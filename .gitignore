@@ -1,0 +1,36 @@
+# Video / audio / rendered binaries (kept local or on Mini PC yzai)
+videos/*.mp4
+videos/*.mov
+videos/*.mkv
+videos/*.webm
+videos/*.mp3
+videos/*.wav
+videos/*.m4a
+referencias/*.mp4
+referencias/*.mov
+referencias/*.mkv
+referencias/*.webm
+exportar/*.mp4
+exportar/*.mov
+exportar/*.webm
+exportar/*.srt
+exportar/*.vtt
+exportar/*.mp3
+exportar/*.wav
+
+# Keep folder structure tracked
+!videos/.gitkeep
+!referencias/.gitkeep
+!exportar/.gitkeep
+
+# Secrets & environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+.DS_Store

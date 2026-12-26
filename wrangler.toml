@@ -1,0 +1,20 @@
+name = "yepzhi-reels"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+[observability]
+enabled = false
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# Rutas de producción en yepzhi.com/reels:
+[[routes]]
+pattern = "yepzhi.com/reels"
+zone_name = "yepzhi.com"
+
+[[routes]]
+pattern = "yepzhi.com/reels/*"
+zone_name = "yepzhi.com"

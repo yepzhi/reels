@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yepzhi Reels Studio · JSweb × Mini PC yzai</title>
+  <meta name="description" content="Estudio de producción automática de Reels para las 234 lecturas de JóvenesSTEM (JSweb), procesado en Mini PC yzai con Qwen, HyperFrames, FFmpeg, Whisper y Edge TTS.">
+  <meta name="theme-color" content="#f3f7fc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=1.0">
+</head>
+<body class="supaste-theme">
+  <div class="app-shell">
+    <!-- Desktop Sidebar Rail -->
+    <aside class="sidebar glass-surface" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M10 9.5L15.5 12L10 14.5V9.5Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Yepzhi Reels</span>
+          <span class="brand-sub">Studio · v1.0</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist" aria-label="Secciones del estudio">
+        <button class="nav-item active" role="tab" aria-selected="true" aria-controls="view-studio" data-tab="studio" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>Studio</span>
+        </button>
+        <button class="nav-item" role="tab" aria-selected="false" aria-controls="view-scripts" data-tab="scripts" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
+          <span>Guiones JSweb</span>
+          <span class="nav-pill" id="nav-count-modules">234</span>
+        </button>
+        <button class="nav-item" role="tab" aria-selected="false" aria-controls="view-style" data-tab="style" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l2.2 4.8L19.5 10l-4.8 2.2L12 17.5l-2.7-5.3L4.5 10l5.3-2.2L12 3z" stroke-linejoin="round"/></svg>
+          <span>Estilo y Referencias</span>
+        </button>
+        <button class="nav-item" role="tab" aria-selected="false" aria-controls="view-queue" data-tab="queue" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 11l5 5 5-5M12 4v12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Cola y Exportar</span>
+          <span class="nav-pill accent" id="nav-count-queue">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="node-badge">
+          <span class="dot live" aria-hidden="true"></span>
+          <div class="node-copy">
+            <strong>Mini PC yzai</strong>
+            <span>Qwen · Local $0</span>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/yepzhi/reels" target="_blank" rel="noopener">github.com/yepzhi/reels ↗</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">JóvenesSTEM × Mini PC yzai</p>
+          <h1 id="page-title">Estudio de Reels Automatizado</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-chip"><span class="dot live"></span>Motor: Qwen (yzai)</span>
+          <button class="btn-secondary" id="btn-export-all" type="button">Exportar progreso JSON</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: STUDIO OVERVIEW -->
+      <section class="view active" id="view-studio" role="tabpanel" aria-label="Studio">
+        <div class="hero-card glass-card">
+          <div class="hero-copy">
+            <span class="hero-badge">Pipeline gratuito · 100% procesado en Mini PC</span>
+            <h2>Convierte las 234 lecturas de JSweb en hasta 468 reels verticales.</h2>
+            <p>
+              Cada lectura genera <strong>2 guiones distintos</strong> con <strong>Qwen</strong> (Reel 1: gancho conceptual · Reel 2: aplicación o dato impactante), voz natural con <strong>Edge TTS</strong>, subtítulos precisos con <strong>Whisper</strong>, animaciones HTML/CSS con <strong>HyperFrames</strong> y ensamble final con <strong>FFmpeg</strong>.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn-primary" type="button" data-goto="scripts">Abrir Guiones JSweb</button>
+              <button class="btn-ghost" type="button" data-goto="style">Ver Hoja de Estilo</button>
+            </div>
+          </div>
+          <div class="hero-folders">
+            <div class="folder-tile">
+              <span class="folder-icon">🎬</span>
+              <strong>videos/</strong>
+              <small>Clips y audios base</small>
+            </div>
+            <div class="folder-tile">
+              <span class="folder-icon">✨</span>
+              <strong>referencias/</strong>
+              <small>Reels virales a estudiar</small>
+            </div>
+            <div class="folder-tile">
+              <span class="folder-icon">📦</span>
+              <strong>exportar/</strong>
+              <small>MP4 finales 1080×1920</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card glass-card">
+            <span class="kpi-label">Lecturas JSweb</span>
+            <strong class="kpi-value" id="kpi-modules">234</strong>
+            <span class="kpi-sub">7 capítulos cargados</span>
+          </article>
+          <article class="kpi-card glass-card">
+            <span class="kpi-label">Reels potenciales</span>
+            <strong class="kpi-value sky" id="kpi-potential">468</strong>
+            <span class="kpi-sub">2 reels por lectura</span>
+          </article>
+          <article class="kpi-card glass-card">
+            <span class="kpi-label">Guiones listos</span>
+            <strong class="kpi-value indigo" id="kpi-drafted">0</strong>
+            <span class="kpi-sub">Guardados en tu sesión</span>
+          </article>
+          <article class="kpi-card glass-card">
+            <span class="kpi-label">Renderizados / Publicados</span>
+            <strong class="kpi-value emerald" id="kpi-done">0</strong>
+            <span class="kpi-sub" id="kpi-progress-label">0% del catálogo</span>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <h3>Las 4 herramientas gratuitas del pipeline</h3>
+          <span class="muted">Orquestadas localmente en <code>yzai-local</code> con Qwen</span>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card glass-card">
+            <div class="tool-head">
+              <span class="tool-badge sky">Animaciones</span>
+              <span class="tool-stars">Apache-2.0</span>
+            </div>
+            <h4>HyperFrames</h4>
+            <p>Renderiza composiciones HTML/CSS/JS deterministas a MP4 con Chrome headless y FFmpeg.</p>
+            <code class="cmd-inline">npx hyperframes render</code>
+          </article>
+          <article class="tool-card glass-card">
+            <div class="tool-head">
+              <span class="tool-badge indigo">Cortes y mezcla</span>
+              <span class="tool-stars">Local</span>
+            </div>
+            <h4>FFmpeg</h4>
+            <p>Detecta cambios de escena en referencias, recorta silencios, mezcla audio y exporta H.264 9:16.</p>
+            <code class="cmd-inline">ffmpeg -i in.mp4 -vf scale=1080:1920</code>
+          </article>
+          <article class="tool-card glass-card">
+            <div class="tool-head">
+              <span class="tool-badge emerald">Subtítulos</span>
+              <span class="tool-stars">MIT</span>
+            </div>
+            <h4>Whisper</h4>
+            <p>Transcribe audio y genera marcas de tiempo exactas por palabra/frase para subtítulos dinámicos.</p>
+            <code class="cmd-inline">whisper voz.mp3 --language es</code>
+          </article>
+          <article class="tool-card glass-card">
+            <div class="tool-head">
+              <span class="tool-badge violet">Voz neural</span>
+              <span class="tool-stars">Requiere red</span>
+            </div>
+            <h4>Edge TTS</h4>
+            <p>Genera locución natural en español mexicano (<code>es-MX-DaliaNeural</code> / <code>JorgeNeural</code>).</p>
+            <code class="cmd-inline">edge-tts --voice es-MX-DaliaNeural</code>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <h3>Flujo automático en la Mini PC yzai</h3>
+          <span class="muted">Sin costo de APIs · sin saturar tu Mac</span>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card glass-card">
+            <span class="step-num">01</span>
+            <h4>Estudiar referencias</h4>
+            <p>Sueltas 2–3 reels virales en <code>referencias/</code>. FFmpeg + Whisper + Qwen escriben <code>ESTILO.md</code>.</p>
+          </div>
+          <div class="step-card glass-card">
+            <span class="step-num">02</span>
+            <h4>Guion con Qwen</h4>
+            <p>Lee la lectura de JSweb y redacta Reel 1 (gancho) y Reel 2 (aplicación) siguiendo el estilo.</p>
+          </div>
+          <div class="step-card glass-card">
+            <span class="step-num">03</span>
+            <h4>Voz + Subtítulos</h4>
+            <p>Edge TTS graba la locución y Whisper extrae el SRT sincronizado para subtítulos estilo viral.</p>
+          </div>
+          <div class="step-card glass-card">
+            <span class="step-num">04</span>
+            <h4>Render a exportar/</h4>
+            <p>HyperFrames + FFmpeg componen el video 1080×1920 listo para Instagram, TikTok y Shorts.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: JSWEB SCRIPTS STUDIO -->
+      <section class="view" id="view-scripts" role="tabpanel" aria-label="Guiones JSweb">
+        <div class="scripts-toolbar glass-card">
+          <input id="search-modules" class="input" type="search" placeholder="Buscar lectura por título, concepto o ID…" aria-label="Buscar lectura">
+          <select id="filter-chapter" class="select" aria-label="Filtrar por capítulo">
+            <option value="all">Todos los capítulos (7)</option>
+          </select>
+          <select id="filter-status" class="select" aria-label="Filtrar por estado">
+            <option value="all">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="guion">Con guion</option>
+            <option value="cola">En cola Mini PC</option>
+            <option value="renderizado">Renderizado</option>
+            <option value="publicado">Publicado</option>
+          </select>
+        </div>
+
+        <div class="scripts-layout">
+          <!-- Module List -->
+          <div class="module-list glass-card" id="module-list" aria-label="Catálogo de lecturas">
+            <div class="empty-state">Cargando 234 lecturas de JSweb…</div>
+          </div>
+
+          <!-- Active Module Editor -->
+          <article class="editor-panel glass-card" id="editor-panel">
+            <div class="editor-empty" id="editor-empty">
+              <h3>Selecciona una lectura</h3>
+              <p>Elige cualquiera de las 234 lecturas de JSweb a la izquierda para editar sus 2 guiones de reel y enviarla a la cola de la Mini PC.</p>
+            </div>
+            <div class="editor-content" id="editor-content" hidden>
+              <div class="editor-meta">
+                <span class="chip sky" id="ed-chapter">Capítulo</span>
+                <span class="chip muted" id="ed-id">ID</span>
+                <span class="chip muted" id="ed-duration">Duración</span>
+              </div>
+              <h2 id="ed-title">Título</h2>
+              <p class="ed-excerpt" id="ed-excerpt"></p>
+
+              <div class="keypoints-box">
+                <h4>Puntos clave de la lectura</h4>
+                <ul id="ed-keypoints"></ul>
+              </div>
+
+              <div class="reel-switch" role="tablist" aria-label="Variante de reel">
+                <button class="reel-tab active" data-slot="1" type="button">Reel 1 · Gancho conceptual</button>
+                <button class="reel-tab" data-slot="2" type="button">Reel 2 · Aplicación / Dato</button>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Estado de este reel</span>
+                  <select id="ed-status" class="select">
+                    <option value="pendiente">Pendiente</option>
+                    <option value="guion">Con guion</option>
+                    <option value="cola">En cola Mini PC</option>
+                    <option value="renderizado">Renderizado</option>
+                    <option value="publicado">Publicado</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Voz Edge TTS</span>
+                  <select id="ed-voice" class="select">
+                    <option value="es-MX-DaliaNeural">es-MX-DaliaNeural (Mujer MX)</option>
+                    <option value="es-MX-JorgeNeural">es-MX-JorgeNeural (Hombre MX)</option>
+                    <option value="es-US-PalomaNeural">es-US-PalomaNeural (Bilingüe)</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Hook (primeros 3 segundos)</span>
+                <input id="ed-hook" class="input" type="text" placeholder="Ej. ¿Sabías que el primer transistor cambió toda la tecnología moderna?">
+              </label>
+
+              <label class="field">
+                <span>Guion completo para narración (45–60 seg · ~110–145 palabras)</span>
+                <textarea id="ed-script" class="textarea" rows="8" placeholder="Escribe o genera con Qwen el guion narrado que leerá Edge TTS…"></textarea>
+              </label>
+
+              <label class="field">
+                <span>Notas visuales / escenas HyperFrames</span>
+                <textarea id="ed-visuals" class="textarea" rows="3" placeholder="Ej. 0-3s título grande con aurora; 3-15s diagrama animado; 15-40s subtítulos palabra por palabra…"></textarea>
+              </label>
+
+              <div class="editor-actions">
+                <button class="btn-primary" id="btn-save-reel" type="button">Guardar cambios</button>
+                <button class="btn-secondary" id="btn-prefill-draft" type="button">Borrador rápido</button>
+                <button class="btn-ghost" id="btn-copy-qwen-cmd" type="button">Copiar comando Qwen</button>
+              </div>
+              <p class="save-hint" id="save-hint" aria-live="polite"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 3: STYLE SHEET & REFERENCES -->
+      <section class="view" id="view-style" role="tabpanel" aria-label="Estilo y Referencias">
+        <div class="style-grid">
+          <article class="glass-card panel-pad">
+            <div class="panel-head">
+              <div>
+                <h3>Hoja de Estilo Maestra (<code>ESTILO.md</code>)</h3>
+                <p class="muted">Regla compartida que Qwen e HyperFrames usan para que todos los reels mantengan la misma estética viral.</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn-secondary" id="btn-download-style" type="button">Descargar ESTILO.md</button>
+                <button class="btn-primary" id="btn-save-style" type="button">Guardar</button>
+              </div>
+            </div>
+            <textarea id="style-editor" class="textarea code-textarea" rows="20" aria-label="Editor de hoja de estilo"></textarea>
+            <p class="save-hint" id="style-hint" aria-live="polite"></p>
+          </article>
+
+          <div class="side-stack">
+            <article class="glass-card panel-pad">
+              <h3>Cómo alimentar <code>referencias/</code></h3>
+              <ol class="clean-steps">
+                <li>Guarda 2 o 3 reels virales en <code>reels/referencias/</code> (en la Mini PC o copia por <code>scp</code>).</li>
+                <li>Ejecuta el analizador para extraer ritmo de cortes (FFmpeg), transcripción (Whisper) y estilo (Qwen).</li>
+                <li>Revisa o pega aquí el resultado en <code>ESTILO.md</code>. Todos tus videos saldrán con esa regla.</li>
+              </ol>
+              <div class="cmd-block">
+                <span class="cmd-label">Copiar referencias a Mini PC</span>
+                <code>scp referencias/*.mp4 yzai-local:~/reels/referencias/</code>
+              </div>
+              <div class="cmd-block">
+                <span class="cmd-label">Generar ESTILO.md con Qwen</span>
+                <code>ssh yzai-local "cd ~/reels && python3 engine/analyze_reference.py"</code>
+              </div>
+            </article>
+
+            <article class="glass-card panel-pad">
+              <h3>Parámetros visuales base (stemOS)</h3>
+              <div class="swatch-row">
+                <div class="swatch"><span style="background:#f3f7fc"></span><code>#f3f7fc</code></div>
+                <div class="swatch"><span style="background:#0ea5e9"></span><code>#0ea5e9</code></div>
+                <div class="swatch"><span style="background:#6366f1"></span><code>#6366f1</code></div>
+                <div class="swatch"><span style="background:#10b981"></span><code>#10b981</code></div>
+                <div class="swatch"><span style="background:#0f172a"></span><code>#0f172a</code></div>
+              </div>
+              <p class="muted" style="margin-top:10px;font-size:13px;">
+                Tipografía recomendada: <strong>Outfit ExtraBold</strong> para ganchos y titulares, <strong>Inter SemiBold</strong> para subtítulos palabra por palabra. Formato vertical <strong>1080×1920 @ 30fps</strong>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: QUEUE & EXPORT -->
+      <section class="view" id="view-queue" role="tabpanel" aria-label="Cola y Exportar">
+        <div class="queue-layout">
+          <article class="glass-card panel-pad">
+            <div class="panel-head">
+              <div>
+                <h3>Cola de render para Mini PC yzai</h3>
+                <p class="muted">Reels marcados como <strong>En cola Mini PC</strong> listos para ejecutarse con Qwen + Edge TTS + Whisper + HyperFrames.</p>
+              </div>
+              <button class="btn-primary" id="btn-download-queue" type="button">Descargar batch JSON</button>
+            </div>
+            <div id="queue-list" class="queue-list">
+              <div class="empty-state">No hay reels en cola todavía. Ve a <strong>Guiones JSweb</strong> y cambia el estado a <em>En cola Mini PC</em>.</div>
+            </div>
+          </article>
+
+          <article class="glass-card panel-pad">
+            <h3>Comandos rápidos en <code>yzai-local</code></h3>
+            <div class="cmd-block">
+              <span class="cmd-label">1. Instalar herramientas (una sola vez)</span>
+              <code>ssh yzai-local "bash ~/reels/engine/setup_minipc.sh"</code>
+            </div>
+            <div class="cmd-block">
+              <span class="cmd-label">2. Generar Reel 1 y 2 con Qwen</span>
+              <code>python3 engine/generate_reel_script.py --module 0-1</code>
+            </div>
+            <div class="cmd-block">
+              <span class="cmd-label">3. Renderizar voz + subtítulos + MP4</span>
+              <code>python3 engine/render_reel.py --script exportar/0-1_reel1.json</code>
+            </div>
+            <div class="cmd-block">
+              <span class="cmd-label">4. Traer MP4 terminados a tu Mac</span>
+              <code>scp yzai-local:~/reels/exportar/*.mp4 ./exportar/</code>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-dock glass-surface" aria-label="Navegación móvil">
+    <button class="dock-item active" data-tab="studio" type="button">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span>Studio</span>
+    </button>
+    <button class="dock-item" data-tab="scripts" type="button">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
+      <span>Guiones</span>
+    </button>
+    <button class="dock-item" data-tab="style" type="button">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l2.2 4.8L19.5 10l-4.8 2.2L12 17.5l-2.7-5.3L4.5 10l5.3-2.2L12 3z" stroke-linejoin="round"/></svg>
+      <span>Estilo</span>
+    </button>
+    <button class="dock-item" data-tab="queue" type="button">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 11l5 5 5-5M12 4v12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Exportar</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js?v=1.0" defer></script>
+</body>
+</html>
