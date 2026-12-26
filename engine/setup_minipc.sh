@@ -17,7 +17,9 @@ echo "==> Creando/actualizando entorno virtual .venv ..."
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
-pip install edge-tts openai-whisper requests
+# PyTorch CPU-only (evita descargar >3GB de CUDA innecesario en Mini PC)
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install edge-tts openai-whisper requests --no-build-isolation || pip install edge-tts openai-whisper requests
 
 echo "==> Verificando CLI de HyperFrames..."
 npx --yes hyperframes --version || echo "Nota: verifica acceso a npm para npx hyperframes"
