@@ -377,9 +377,23 @@
     showToast(`Exportados ${batch.length} reels en cola`);
   });
 
-  // Bootstrap Catalog
+  // Bootstrap Catalog & Style Sheet
   async function init() {
     try {
+      // Load real Qwen-generated ESTILO.md if user has no custom local override
+      if (!localStorage.getItem(STYLE_KEY)) {
+        try {
+          const sRes = await fetch("./estilo.md?v=1.1", { cache: "no-store" });
+          if (sRes.ok) {
+            const md = await sRes.text();
+            if (md.trim().length > 40) {
+              state.styleText = md;
+              styleEditor.value = md;
+            }
+          }
+        } catch {}
+      }
+
       const res = await fetch("./jsweb_catalog.json");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.catalog = await res.json();

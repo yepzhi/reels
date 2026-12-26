@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.0">
+  <link rel="stylesheet" href="./styles.css?v=1.1">
 </head>
 <body class="supaste-theme">
   <div class="app-shell">
@@ -175,30 +175,65 @@
         </div>
 
         <div class="section-heading">
-          <h3>Flujo automático en la Mini PC yzai</h3>
-          <span class="muted">Sin costo de APIs · sin saturar tu Mac</span>
+          <h3>Flujo paso a paso: de lectura JSweb a video MP4</h3>
+          <span class="muted">Todo el procesamiento corre en <code>yzai-local</code> · Qwen local ($0)</span>
         </div>
-        <div class="steps-grid">
-          <div class="step-card glass-card">
-            <span class="step-num">01</span>
-            <h4>Estudiar referencias</h4>
-            <p>Sueltas 2–3 reels virales en <code>referencias/</code>. FFmpeg + Whisper + Qwen escriben <code>ESTILO.md</code>.</p>
-          </div>
-          <div class="step-card glass-card">
-            <span class="step-num">02</span>
-            <h4>Guion con Qwen</h4>
-            <p>Lee la lectura de JSweb y redacta Reel 1 (gancho) y Reel 2 (aplicación) siguiendo el estilo.</p>
-          </div>
-          <div class="step-card glass-card">
-            <span class="step-num">03</span>
-            <h4>Voz + Subtítulos</h4>
-            <p>Edge TTS graba la locución y Whisper extrae el SRT sincronizado para subtítulos estilo viral.</p>
-          </div>
-          <div class="step-card glass-card">
-            <span class="step-num">04</span>
-            <h4>Render a exportar/</h4>
-            <p>HyperFrames + FFmpeg componen el video 1080×1920 listo para Instagram, TikTok y Shorts.</p>
-          </div>
+        <div class="pipeline-flow">
+          <article class="pipe-step glass-card">
+            <div class="pipe-head">
+              <span class="pipe-badge">Paso 1</span>
+              <span class="pipe-tool">FFmpeg + Whisper + Qwen</span>
+            </div>
+            <h4>Aprender tu estilo viral</h4>
+            <p class="pipe-desc">Analiza los reels de muestra que sueltas en <code>referencias/</code> (ritmo de cortes, duración por toma y transcripción).</p>
+            <div class="pipe-io">
+              <div><span class="io-label">Entrada</span> <code>referencias/*.mp4</code></div>
+              <div><span class="io-label out">Salida</span> <code>ESTILO.md</code> (regla maestra)</div>
+            </div>
+            <code class="cmd-inline">python3 engine/analyze_reference.py</code>
+          </article>
+
+          <article class="pipe-step glass-card">
+            <div class="pipe-head">
+              <span class="pipe-badge">Paso 2</span>
+              <span class="pipe-tool">Qwen 3.6 35B (yzai)</span>
+            </div>
+            <h4>Generar 2 guiones por lectura</h4>
+            <p class="pipe-desc">Lee una lectura de JSweb y aplica <code>ESTILO.md</code> para redactar <strong>Reel 1</strong> (gancho conceptual) y <strong>Reel 2</strong> (aplicación / dato).</p>
+            <div class="pipe-io">
+              <div><span class="io-label">Entrada</span> <code>public/jsweb_catalog.json</code> + <code>ESTILO.md</code></div>
+              <div><span class="io-label out">Salida</span> <code>exportar/&lt;id&gt;_reel1.json</code> y <code>_reel2.json</code></div>
+            </div>
+            <code class="cmd-inline">python3 engine/generate_reel_script.py --module 0-1</code>
+          </article>
+
+          <article class="pipe-step glass-card">
+            <div class="pipe-head">
+              <span class="pipe-badge">Paso 3</span>
+              <span class="pipe-tool">Edge TTS + Whisper</span>
+            </div>
+            <h4>Voz neural y subtítulos exactos</h4>
+            <p class="pipe-desc">Convierte el guion en locución mexicana natural (Edge TTS requiere red) y extrae tiempos por frase con Whisper.</p>
+            <div class="pipe-io">
+              <div><span class="io-label">Entrada</span> <code>exportar/&lt;id&gt;_reel1.json</code></div>
+              <div><span class="io-label out">Salida</span> <code>.mp3</code> (voz) + <code>.srt</code> (subtítulos)</div>
+            </div>
+            <code class="cmd-inline">edge-tts → whisper --language es</code>
+          </article>
+
+          <article class="pipe-step glass-card">
+            <div class="pipe-head">
+              <span class="pipe-badge emerald">Paso 4</span>
+              <span class="pipe-tool">HyperFrames + FFmpeg</span>
+            </div>
+            <h4>Renderizar video final 9:16</h4>
+            <p class="pipe-desc">Ensambla el fondo vertical, animaciones, voz y subtítulos quemados listos para subir a Reels, TikTok o Shorts.</p>
+            <div class="pipe-io">
+              <div><span class="io-label">Entrada</span> <code>.mp3</code> + <code>.srt</code> + notas visuales</div>
+              <div><span class="io-label out">Salida</span> <code>exportar/&lt;id&gt;_reel1.mp4</code> (1080×1920)</div>
+            </div>
+            <code class="cmd-inline">python3 engine/render_reel.py --script exportar/0-1_reel1.json</code>
+          </article>
         </div>
       </section>
 
@@ -367,21 +402,21 @@
           </article>
 
           <article class="glass-card panel-pad">
-            <h3>Comandos rápidos en <code>yzai-local</code></h3>
+            <h3>Salida final por cada lectura (Paso 1 → 4)</h3>
             <div class="cmd-block">
-              <span class="cmd-label">1. Instalar herramientas (una sola vez)</span>
-              <code>ssh yzai-local "bash ~/reels/engine/setup_minipc.sh"</code>
+              <span class="cmd-label">Paso 1 · Aprender estilo desde referencias/*.mp4 → ESTILO.md</span>
+              <code>ssh yzai-local "cd ~/reels && source .venv/bin/activate && python3 engine/analyze_reference.py"</code>
             </div>
             <div class="cmd-block">
-              <span class="cmd-label">2. Generar Reel 1 y 2 con Qwen</span>
-              <code>python3 engine/generate_reel_script.py --module 0-1</code>
+              <span class="cmd-label">Paso 2 · Generar Reel 1 y 2 con Qwen → exportar/&lt;id&gt;_reel1.json, _reel2.json</span>
+              <code>ssh yzai-local "cd ~/reels && source .venv/bin/activate && python3 engine/generate_reel_script.py --module 0-1"</code>
             </div>
             <div class="cmd-block">
-              <span class="cmd-label">3. Renderizar voz + subtítulos + MP4</span>
-              <code>python3 engine/render_reel.py --script exportar/0-1_reel1.json</code>
+              <span class="cmd-label">Paso 3 y 4 · Edge TTS (.mp3) + Whisper (.srt) + FFmpeg → exportar/&lt;id&gt;_reel1.mp4</span>
+              <code>ssh yzai-local "cd ~/reels && source .venv/bin/activate && python3 engine/render_reel.py --script exportar/0-1_reel1.json"</code>
             </div>
             <div class="cmd-block">
-              <span class="cmd-label">4. Traer MP4 terminados a tu Mac</span>
+              <span class="cmd-label">Traer los MP4 finales a tu Mac</span>
               <code>scp yzai-local:~/reels/exportar/*.mp4 ./exportar/</code>
             </div>
           </article>
@@ -412,6 +447,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=1.0" defer></script>
+  <script src="./app.js?v=1.1" defer></script>
 </body>
 </html>
