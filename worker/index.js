@@ -41,8 +41,9 @@ export default {
       path = path.slice(BASE_PATH.length);
     }
 
-    if (path === "/" || path === "") {
-      path = "/index.html";
+    // Serve "/" cleanly (avoid Cloudflare Assets 307 redirect from /index.html -> /)
+    if (path === "/index.html" || path === "") {
+      path = "/";
     }
 
     const assetUrl = new URL(request.url);
@@ -51,7 +52,7 @@ export default {
 
     const response = await env.ASSETS.fetch(assetRequest);
     if (response.status === 404 && !path.includes(".")) {
-      assetUrl.pathname = "/index.html";
+      assetUrl.pathname = "/";
       return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
     }
 
