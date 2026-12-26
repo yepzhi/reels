@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 REFS_DIR = ROOT / "referencias"
 STYLE_PATH = ROOT / "ESTILO.md"
 
-QWEN_BASE = os.environ.get("YZAI_BASE_URL", "https://api-yzai.yepzhi.com/v1").rstrip("/")
-QWEN_MODEL = os.environ.get("YZAI_MODEL", "qwen")
+QWEN_BASE = os.environ.get("YZAI_BASE_URL", "http://127.0.0.1:8080/v1").rstrip("/")
+QWEN_MODEL = os.environ.get("YZAI_MODEL", "qwen3.6-35b-a3b")
 QWEN_KEY = os.environ.get("YZAI_API_KEY", "local-yzai")
 
 

@@ -33,6 +33,6 @@ ssh yzai-local "cd ~/reels && source .venv/bin/activate && python3 engine/render
 ```
 
 Variables opcionales para Qwen:
-- `YZAI_BASE_URL` (default: `https://api-yzai.yepzhi.com/v1`)
-- `YZAI_MODEL` (default: `qwen`)
+- `YZAI_BASE_URL` (default: `http://127.0.0.1:8080/v1`)
+- `YZAI_MODEL` (default: `qwen3.6-35b-a3b`)
 - `YZAI_API_KEY` (default: `local-yzai`)
