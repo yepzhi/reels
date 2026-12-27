@@ -208,7 +208,7 @@ def main():
         print("El JSON no contiene texto en 'script'.", file=sys.stderr)
         sys.exit(1)
 
-    voice = data.get("voice") or "es-MX-DaliaNeural"
+    voice = "es-MX-DaliaNeural"
     audio_mp3 = EXPORT_DIR / f"{stem}.mp3"
     vtt_file = EXPORT_DIR / f"{stem}.vtt"
     srt_file = EXPORT_DIR / f"{stem}.srt"

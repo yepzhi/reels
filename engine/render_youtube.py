@@ -294,7 +294,7 @@ def build_srt_and_ass(
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--module", required=True, help="ID del módulo JSweb, ej. 0.1")
-    parser.add_argument("--voice", default="es-MX-DaliaNeural", help="Voz Edge TTS")
+    parser.add_argument("--voice", default="es-MX-DaliaNeural", help="Voz Edge TTS (fija: Dalia Mujer MX)")
     parser.add_argument("--rate", default="+6%", help="Velocidad Edge TTS")
     parser.add_argument("--fps", type=int, default=60, help="FPS de salida (60 default)")
     args = parser.parse_args()
@@ -326,6 +326,7 @@ def main():
     out_mp4 = EXPORT_DIR / f"{mod_id}_youtube.mp4"
     meta_file = EXPORT_DIR / f"{mod_id}_youtube_meta.json"
 
+    voice = "es-MX-DaliaNeural"
     all_entries = []
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -337,7 +338,7 @@ def main():
             print(f"==> Edge TTS segmento {i + 1}/{len(chunks)} ({len(ch_text)} chars)...", flush=True)
             subprocess.run(
                 [
-                    edge_bin, "--voice", args.voice, f"--rate={args.rate}",
+                    edge_bin, "--voice", voice, f"--rate={args.rate}",
                     "--text", ch_text,
                     "--write-media", str(p_mp3),
                     "--write-subtitles", str(p_vtt),
@@ -457,7 +458,7 @@ def main():
             f"#JóvenesSTEM #STEM #Ciencia #Tecnología #Educación #Ingeniería"
         ),
         "tags": ["JóvenesSTEM", "STEM", "Educación", "Ciencia", "Tecnología", f"Módulo {mod_id}", title],
-        "voice": args.voice,
+        "voice": voice,
         "durationSec": round(total_dur, 1),
         "words": len(narration.split()),
         "resolution": "1920x1080",

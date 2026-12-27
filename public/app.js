@@ -175,7 +175,21 @@
     system: "Estilo Maestro y Mini PC"
   };
 
+  function pauseAllVideos(except = null) {
+    document.querySelectorAll("video").forEach(v => {
+      if (v !== except && !v.paused) v.pause();
+    });
+  }
+
+  // Only allow one <video> playing at a time across the entire studio
+  document.addEventListener("play", e => {
+    if (e.target && e.target.tagName === "VIDEO") {
+      pauseAllVideos(e.target);
+    }
+  }, true);
+
   function switchTab(tab) {
+    pauseAllVideos();
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${tab}`));
     document.querySelectorAll(".nav-item").forEach(b => {
       const active = b.dataset.tab === tab;
@@ -424,7 +438,7 @@
 
     // Only overwrite form fields if forced or user hasn't typed unsaved edits
     if (forceFields || !state.dirtyForm) {
-      document.getElementById("ed-voice").value = scriptItem?.voice || "es-MX-DaliaNeural";
+      document.getElementById("ed-voice").value = "es-MX-DaliaNeural";
       document.getElementById("ed-hook").value = scriptItem?.hook || "";
       document.getElementById("ed-script").value = scriptItem?.script || "";
       document.getElementById("ed-visuals").value = scriptItem?.visuals || "";

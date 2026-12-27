@@ -431,7 +431,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "module_id": mod_id,
                 "slot": int(slot),
                 "title": s_title,
-                "voice": str(body.get("voice") or "es-MX-DaliaNeural").strip(),
+                "voice": "es-MX-DaliaNeural",
                 "hook": s_hook,
                 "script": script_text,
                 "visuals": str(body.get("visuals") or "").strip(),
@@ -485,7 +485,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
 
         if parsed.path == "/api/render-youtube":
             mod_id = str(body.get("moduleId") or "").strip()
-            voice = str(body.get("voice") or "es-MX-DaliaNeural").strip()
+            voice = "es-MX-DaliaNeural"
             rate = str(body.get("rate") or "+6%").strip()
             fps = int(body.get("fps") or 60)
             if not SAFE_MOD_RE.match(mod_id):
