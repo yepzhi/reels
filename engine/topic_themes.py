@@ -42,22 +42,22 @@ def _cosmos_hero(pal: dict, mod_id: str, title: str, t_start: float) -> tuple[st
           <circle id="cos-core-halo" cx="410" cy="215" r="46" fill="{acc}" opacity="0.32" style="transform-origin:410px 215px;"/>
           <circle id="cos-core" cx="410" cy="215" r="22" fill="#ffffff" stroke="{acc}" stroke-width="5" style="transform-origin:410px 215px;"/>
           <!-- Epoch pill -->
-          <rect x="255" y="368" width="310" height="46" rx="23" fill="rgba(15,23,42,0.92)" stroke="{acc}" stroke-width="2.5"/>
+          <rect x="190" y="368" width="440" height="46" rx="23" fill="rgba(15,23,42,0.92)" stroke="{acc}" stroke-width="2.5"/>
           <text x="410" y="399" text-anchor="middle" font-family="monospace" font-size="24" font-weight="800" fill="{acc}">Época de Planck &lt; 10⁻⁴³ s</text>
         </svg>
         <div class="hero-caption">No fue una bomba en el vacío: el espacio mismo se estiró</div>
       </div>"""
     tweens = [
-        f'tl.fromTo("#cos-grid", {{ scale: 0.35, opacity: 0.25 }}, {{ scale: 1.06, opacity: 1, duration: 2.6, ease: "power2.out" }}, {t_start + 0.1:.2f});',
-        f'tl.fromTo("#cos-wave1", {{ scale: 0.6, opacity: 0.95 }}, {{ scale: 8.5, opacity: 0, duration: 2.2, ease: "power1.out" }}, {t_start + 0.2:.2f});',
-        f'tl.fromTo("#cos-wave2", {{ scale: 0.6, opacity: 0.9 }}, {{ scale: 7.5, opacity: 0, duration: 2.2, ease: "power1.out" }}, {t_start + 0.9:.2f});',
+        f'tl.fromTo("#cos-grid", {{ scale: 0.35, opacity: 0.25, svgOrigin: "410 215" }}, {{ scale: 1.06, opacity: 1, svgOrigin: "410 215", duration: 2.6, ease: "power2.out" }}, {t_start + 0.1:.2f});',
+        f'tl.fromTo("#cos-wave1", {{ scale: 0.6, opacity: 0.95, svgOrigin: "410 215" }}, {{ scale: 8.5, opacity: 0, svgOrigin: "410 215", duration: 2.2, ease: "power1.out" }}, {t_start + 0.2:.2f});',
+        f'tl.fromTo("#cos-wave2", {{ scale: 0.6, opacity: 0.9, svgOrigin: "410 215" }}, {{ scale: 7.5, opacity: 0, svgOrigin: "410 215", duration: 2.2, ease: "power1.out" }}, {t_start + 0.9:.2f});',
         f'tl.fromTo("#cos-gal1", {{ x: 0, y: 0 }}, {{ x: -175, y: -90, duration: 2.8, ease: "power2.out" }}, {t_start + 0.25:.2f});',
         f'tl.fromTo("#cos-gal2", {{ x: 0, y: 0 }}, {{ x: 185, y: -85, duration: 2.8, ease: "power2.out" }}, {t_start + 0.25:.2f});',
         f'tl.fromTo("#cos-gal3", {{ x: 0, y: 0 }}, {{ x: -160, y: 85, duration: 2.8, ease: "power2.out" }}, {t_start + 0.25:.2f});',
         f'tl.fromTo("#cos-gal4", {{ x: 0, y: 0 }}, {{ x: 170, y: 80, duration: 2.8, ease: "power2.out" }}, {t_start + 0.25:.2f});',
-        f'tl.to("#cos-core-halo", {{ scale: 1.6, opacity: 0.55, duration: 0.85, ease: "sine.inOut" }}, {t_start + 0.3:.2f});',
-        f'tl.to("#cos-core-halo", {{ scale: 1.0, opacity: 0.28, duration: 0.85, ease: "sine.inOut" }}, {t_start + 1.15:.2f});',
-        f'tl.to("#cos-core-halo", {{ scale: 1.65, opacity: 0.55, duration: 0.85, ease: "sine.inOut" }}, {t_start + 2.0:.2f});',
+        f'tl.to("#cos-core-halo", {{ scale: 1.6, opacity: 0.55, svgOrigin: "410 215", duration: 0.85, ease: "sine.inOut" }}, {t_start + 0.3:.2f});',
+        f'tl.to("#cos-core-halo", {{ scale: 1.0, opacity: 0.28, svgOrigin: "410 215", duration: 0.85, ease: "sine.inOut" }}, {t_start + 1.15:.2f});',
+        f'tl.to("#cos-core-halo", {{ scale: 1.65, opacity: 0.55, svgOrigin: "410 215", duration: 0.85, ease: "sine.inOut" }}, {t_start + 2.0:.2f});',
     ]
     return markup, tweens
 

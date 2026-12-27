@@ -121,11 +121,11 @@ def build_hyperframes_project(
     title = html.escape(title_raw)
     hook = html.escape(str(data.get("hook") or ""))
     script_text = str(data.get("script") or "")
-    # Exclude final CTA sentence from concept cards so every card shows real topic content
-    raw_sentences = [s.strip() for s in re.split(r"[.!?]+", script_text) if len(s.strip()) > 14]
+    # Exclude final CTA sentence from concept cards (split only on punctuation followed by whitespace so domains like jovenesstem.com never split!)
+    raw_sentences = [s.strip().rstrip(".!?") for s in re.split(r"(?<=[.!?])\s+", script_text.strip()) if len(s.strip()) > 14]
     content_sentences = [
         s for s in raw_sentences
-        if not re.search(r"(escucha este m[oó]dulo|reg[ií]strate gratis|jovenesstem\.com)", s, re.IGNORECASE)
+        if not re.search(r"(escucha este m[oó]dulo|reg[ií]strate gratis|jovenesstem\.com|sigue tu camino de aprendizaje)", s, re.IGNORECASE)
     ] or raw_sentences
 
     def _pick_sent(idx: int, fallback: str) -> str:
