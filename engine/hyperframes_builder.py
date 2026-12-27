@@ -389,7 +389,7 @@ def build_hyperframes_project(
     text-shadow: 0 10px 30px rgba(0,0,0,0.5);
   }}
   .headline .sub {{
-    margin-top: 14px; font-size: 27px; color: {pal["sub"]}; font-style: italic; font-weight: 600; line-height: 1.28;
+    margin-top: 14px; padding: 0 36px; font-size: 27px; color: {pal["sub"]}; font-style: italic; font-weight: 600; line-height: 1.28;
   }}
 
   /* Stage for 6 kinetic scenes */
@@ -600,8 +600,10 @@ def build_hyperframes_project(
     position: absolute; z-index: 5; pointer-events: none;
     filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45));
   }}
-  #rprop-atom {{ left: 38px; top: 372px; width: 92px; height: 92px; }}
-  #rprop-code {{ right: 40px; top: 388px; width: 108px; height: 66px; }}
+  #rprop-atom {{ left: 26px; top: 432px; width: 78px; height: 78px; }}
+  #rprop-atom svg {{ width: 78px; height: 78px; }}
+  #rprop-code {{ right: 26px; top: 436px; width: 92px; height: 58px; }}
+  #rprop-code svg {{ width: 92px; height: 58px; }}
   #rprop-rocket {{ left: 54px; top: 1235px; width: 82px; height: 98px; }}
 
   /* Waveform visualizer */
