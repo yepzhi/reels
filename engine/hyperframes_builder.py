@@ -602,13 +602,37 @@ def build_hyperframes_project(
   .ig-tag {{
     margin-top: 16px; font-size: 25px; font-weight: 700; color: #ffffff;
   }}
-  .cta-align {{
-    margin-top: 16px; padding: 11px 22px; border-radius: 14px;
-    background: rgba(15, 23, 42, 0.76);
-    border: 1.5px solid rgba(56, 189, 248, 0.42);
-    font-size: 21px; font-weight: 600; color: #e2e8f0; line-height: 1.35;
+  .cta-align-wrap {{
+    margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px;
   }}
-  .cta-align strong {{ color: #facc15; font-weight: 800; }}
+  .cta-align-kicker {{
+    font-size: 18px; font-weight: 800; letter-spacing: 0.14em;
+    color: #94a3b8; text-transform: uppercase;
+  }}
+  .align-badges {{
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  }}
+  .align-chip {{
+    display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 14px;
+    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+  }}
+  .align-chip.bluebook {{
+    background: linear-gradient(135deg, rgba(250,204,21,0.20), rgba(245,158,11,0.08));
+    border: 2px solid rgba(250,204,21,0.78); color: #fde047;
+  }}
+  .align-chip.ngss {{
+    background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(14,165,233,0.08));
+    border: 2px solid rgba(56,189,248,0.78); color: #7dd3fc;
+  }}
+  .align-chip.csta {{
+    background: linear-gradient(135deg, rgba(167,139,250,0.22), rgba(124,58,237,0.08));
+    border: 2px solid rgba(167,139,250,0.78); color: #d8b4fe;
+  }}
+  .align-chip.sep {{
+    background: linear-gradient(135deg, rgba(52,211,153,0.22), rgba(16,185,129,0.08));
+    border: 2px solid rgba(52,211,153,0.78); color: #6ee7b7;
+  }}
   .cta-credit {{
     margin-top: 16px; display: inline-block; padding: 8px 24px; border-radius: 999px;
     background: rgba(56, 189, 248, 0.14);
@@ -793,7 +817,15 @@ def build_hyperframes_project(
         <p>Valida lo que aprendiste hoy con el tutor de IA gratis</p>
         <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
         <div class="ig-tag">Síguenos en Instagram · @jovenesstem</div>
-        <div class="cta-align">Basado en <strong>Bluebook</strong> (Alberto Yépiz) · Alineado a <strong>NGSS · CSTA · SEP CONOCER</strong></div>
+        <div class="cta-align-wrap">
+          <div class="cta-align-kicker">Basado y alineado a</div>
+          <div class="align-badges">
+            <span class="align-chip bluebook">Bluebook · Alberto Yépiz</span>
+            <span class="align-chip ngss">NGSS</span>
+            <span class="align-chip csta">CSTA</span>
+            <span class="align-chip sep">SEP CONOCER</span>
+          </div>
+        </div>
         <div class="cta-credit">Creado por yepzhi.com</div>
       </div>
     </div>
