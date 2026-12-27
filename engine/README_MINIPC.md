@@ -21,15 +21,15 @@ ssh yzai-local "cd ~/reels && source .venv/bin/activate && python3 engine/analyz
 ## 3. Generar 2 reels de una lectura de JSweb con Qwen
 
 ```bash
-ssh yzai-local "cd ~/reels && source .venv/bin/activate && python3 engine/generate_reel_script.py --module 0-1"
+ssh yzai-local "cd ~/reels && source .venv/bin/activate && python3 engine/generate_reel_script.py --module 0.1"
 ```
 
-Esto crea `exportar/0-1_reel1.json` y `exportar/0-1_reel2.json`.
+Esto crea `exportar/0.1_reel1.json` y `exportar/0.1_reel2.json`.
 
 ## 4. Renderizar voz (Edge TTS) + subtítulos (Whisper) + MP4 (FFmpeg)
 
 ```bash
-ssh yzai-local "cd ~/reels && source .venv/bin/activate && python3 engine/render_reel.py --script exportar/0-1_reel1.json"
+ssh yzai-local "cd ~/reels && source .venv/bin/activate && python3 engine/render_reel.py --script exportar/0.1_reel1.json"
 ```
 
 Variables opcionales para Qwen:

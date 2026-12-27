@@ -106,6 +106,17 @@
   document.querySelectorAll("[data-goto]").forEach(btn => {
     btn.addEventListener("click", () => switchTab(btn.dataset.goto));
   });
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const cmd = btn.dataset.copy || "";
+      try {
+        await navigator.clipboard.writeText(cmd);
+        showToast("Comando copiado — pégalo en Terminal");
+      } catch {
+        showToast(cmd);
+      }
+    });
+  });
 
   // Render KPIs & Queue
   function updateStatsAndQueue() {

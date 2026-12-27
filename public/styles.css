@@ -557,6 +557,13 @@ body.supaste-theme {
   white-space: nowrap;
 }
 
+.btn-sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  align-self: flex-start;
+}
+
 .step-num {
   font-family: var(--font-display);
   font-size: 13px;
