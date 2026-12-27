@@ -147,7 +147,7 @@ def vtt_to_srt_and_ass(vtt_path: Path, srt_path: Path, ass_path: Path, data: dic
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
         f"Dialogue: 2,0:00:00.00,{end_ass},Pill,,0,0,0,,  JÓVENESSTEM · MÓDULO {esc_ass(mod_id)}  ",
         f"Dialogue: 2,0:00:00.00,{end_ass},Title,,0,0,0,,{title}",
-        f"Dialogue: 1,0:00:00.00,{end_ass},Brand,,0,0,0,,jovenesstem.com  ·  stemos.org",
+        f"Dialogue: 1,0:00:00.00,{end_ass},Brand,,0,0,0,,jovenesstem.com  ·  creado por yepzhi.com",
     ]
 
     if hook:

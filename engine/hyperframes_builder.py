@@ -374,8 +374,9 @@ def build_hyperframes_project(
     text-align: center;
     font-size: 52px; font-weight: 900; line-height: 1.22;
     color: #ffffff;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 3px #090d16;
     text-shadow: 0 6px 0 #090d16, 0 12px 28px rgba(0,0,0,0.85);
-    -webkit-text-stroke: 2px rgba(9,13,22,0.75);
     opacity: 0;
   }}
   .caption-text .hi {{
@@ -415,7 +416,7 @@ def build_hyperframes_project(
 
   <div class="headline" id="headline">
     <h1>{title}</h1>
-    <div class="sub">{hook[:96]}</div>
+    <div class="sub">{hook}</div>
   </div>
 
   <div class="stage">
@@ -508,7 +509,7 @@ def build_hyperframes_project(
     </svg>
   </div>
 
-  <div class="footer-brand">jovenesstem.com · stemos.org</div>
+  <div class="footer-brand">jovenesstem.com · creado por yepzhi.com</div>
 </div>
 
 <script>

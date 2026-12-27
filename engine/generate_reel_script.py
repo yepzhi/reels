@@ -74,6 +74,7 @@ Lectura fuente de JóvenesSTEM (JSweb):
 - Puntos clave: {json.dumps(mod.get('keyPoints', []), ensure_ascii=False)}
 
 Genera 2 reels distintos en español mexicano (45–55 seg, 110–140 palabras cada uno).
+Regla de marca obligatoria: Nunca menciones stemos.org ni stemOS. Cierra invitando a jovenesstem.com (creado por yepzhi.com).
 Devuelve SOLO un JSON con esta forma exacta:
 {{
   "module_id": "{mod['id']}",
