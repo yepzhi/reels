@@ -288,8 +288,8 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "ok": True,
                 "service": "yepzhi-reels-minipc",
                 "storage": str(EXPORT_DIR),
-                "model": os.environ.get("YZAI_MODEL", "qwen3.6-35b-a3b"),
-                "qwenEndpoint": os.environ.get("YZAI_BASE_URL", "http://127.0.0.1:8080/v1"),
+                "model": "Deshabilitado (guiones curados)",
+                "qwenEndpoint": "deshabilitado",
                 "diskFreeGb": round(disk.free / (1024 ** 3), 1),
                 "diskTotalGb": round(disk.total / (1024 ** 3), 1),
                 "loadAvg": [round(x, 2) for x in load],
@@ -407,10 +407,10 @@ class ReelsHandler(BaseHTTPRequestHandler):
             return self._json({"ok": True, "updatedAt": STYLE_PATH.stat().st_mtime})
 
         if parsed.path == "/api/analyze":
-            cmd = [PYTHON_BIN, str(ROOT / "engine" / "analyze_reference.py")]
-            job = _record_job("analyze", "referencias/", cmd)
-            threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
-            return self._json({"ok": True, "job": job}, 202)
+            return self._json({
+                "ok": False,
+                "error": "Qwen está deshabilitado: el análisis automático y la regeneración de guiones están bloqueados.",
+            }, 403)
 
         if parsed.path == "/api/script":
             mod_id = str(body.get("moduleId") or "").strip()
@@ -450,22 +450,10 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 return self._json({"ok": False, "error": str(exc)}, 400)
 
         if parsed.path == "/api/generate":
-            mod_id = str(body.get("moduleId") or "").strip()
-            voice = str(body.get("voice") or "es-MX-DaliaNeural").strip()
-            raw_slot = body.get("slot")
-            if not SAFE_MOD_RE.match(mod_id):
-                return self._json({"ok": False, "error": "moduleId inválido (ej. 0.1)"}, 400)
-            cmd = [PYTHON_BIN, str(ROOT / "engine" / "generate_reel_script.py"), "--module", mod_id, "--voice", voice]
-            target = mod_id
-            if raw_slot is not None and str(raw_slot).strip() != "":
-                s_str = str(raw_slot).strip()
-                if not SAFE_SLOT_RE.match(s_str) or int(s_str) > 20:
-                    return self._json({"ok": False, "error": "slot inválido (1..20)"}, 400)
-                cmd.extend(["--slot", s_str])
-                target = f"{mod_id}_reel{s_str}"
-            job = _record_job("generate", target, cmd)
-            threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
-            return self._json({"ok": True, "job": job}, 202)
+            return self._json({
+                "ok": False,
+                "error": "Qwen está deshabilitado: los 468 guiones curados están protegidos y no se regeneran.",
+            }, 403)
 
         if parsed.path == "/api/render":
             mod_id = str(body.get("moduleId") or "").strip()

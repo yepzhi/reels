@@ -19,6 +19,7 @@ Mejoras v2:
 """
 import hashlib
 import html
+import json
 import re
 import shutil
 from pathlib import Path
@@ -38,6 +39,27 @@ PALETTES = [
 def _pick_palette(mod_id: str, slot: int) -> dict:
     digest = hashlib.md5(f"{mod_id}:{slot}".encode("utf-8")).digest()
     return PALETTES[digest[0] % len(PALETTES)]
+
+
+_CATALOG_CACHE: dict[str, str] | None = None
+
+
+def _get_module_title(mod_id: str, fallback: str) -> str:
+    global _CATALOG_CACHE
+    if _CATALOG_CACHE is None:
+        _CATALOG_CACHE = {}
+        cat_path = Path(__file__).resolve().parent.parent / "public" / "jsweb_catalog.json"
+        if cat_path.exists():
+            try:
+                raw = json.loads(cat_path.read_text(encoding="utf-8"))
+                for m in raw.get("modules", []):
+                    mid = str(m.get("id") or "").strip()
+                    mt = str(m.get("title") or "").strip()
+                    if mid and mt:
+                        _CATALOG_CACHE[mid] = mt
+            except Exception:
+                pass
+    return _CATALOG_CACHE.get(str(mod_id).strip(), fallback)
 
 
 def parse_vtt_chunks(vtt_path: Path, group_size: int = 4) -> list[dict]:
@@ -118,9 +140,12 @@ def build_hyperframes_project(
     p1_svg, p2_svg, p3_svg = theme["floating_props_svg"](pal)
 
     mod_id = html.escape(mod_id_raw)
-    title_raw = str(data.get("title") or "JóvenesSTEM")
-    title = html.escape(title_raw)
-    hook = html.escape(str(data.get("hook") or ""))
+    title_raw = str(data.get("title") or "JóvenesSTEM").strip()
+    official_title_raw = _get_module_title(mod_id_raw, title_raw)
+    title = html.escape(official_title_raw)
+    hook_raw = str(data.get("hook") or "").strip()
+    subtitle_raw = title_raw if title_raw and title_raw.lower() != official_title_raw.lower() else hook_raw
+    hook = html.escape(subtitle_raw)
     script_text = str(data.get("script") or "")
     # Exclude final CTA sentence from concept cards (split only on punctuation followed by whitespace so domains like jovenesstem.com never split!)
     raw_sentences = [s.strip().rstrip(".!?") for s in re.split(r"(?<=[.!?])\s+", script_text.strip()) if len(s.strip()) > 14]
@@ -577,6 +602,9 @@ def build_hyperframes_project(
   .ig-tag {{
     margin-top: 22px; font-size: 28px; font-weight: 700; color: #ffffff;
   }}
+  .cta-credit {{
+    margin-top: 14px; font-size: 24px; font-weight: 700; color: #cbd5e1; letter-spacing: 0.04em;
+  }}
 
   /* Mascot 1: Profe STEM (Right) */
   .mascot {{
@@ -748,6 +776,7 @@ def build_hyperframes_project(
         <p>Valida lo que aprendiste hoy con el tutor de IA gratis</p>
         <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
         <div class="ig-tag">Síguenos en Instagram · @jovenesstem</div>
+        <div class="cta-credit">Creado por yepzhi.com</div>
       </div>
     </div>
   </div>

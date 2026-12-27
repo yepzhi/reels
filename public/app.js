@@ -236,7 +236,7 @@
     document.getElementById("stat-pct").textContent = `${pct}% de ${totalPotential}`;
     if (state.health) {
       document.getElementById("stat-disk").textContent = `${state.health.diskFreeGb} GB`;
-      document.getElementById("stat-model").textContent = state.health.model || "qwen3.6-35b-a3b";
+      document.getElementById("stat-model").textContent = "Guiones protegidos";
     }
   }
 
@@ -364,15 +364,8 @@
       state.previewSig = "";
       renderModuleList();
       renderEditor(true);
-      showToast(`Listo: Reel ${nextSlot} agregado. Pulsa 'Generar Reel ${nextSlot} (Qwen)'`);
+      showToast(`Listo: Reel ${nextSlot} agregado. Escribe tu guion y pulsa Guardar cambios en Mini PC`);
     });
-
-    const genBtn = document.getElementById("btn-gen-qwen");
-    if (genBtn && !isYt) {
-      genBtn.textContent = Number(state.selectedSlot) >= 3
-        ? `⚡ Generar Reel ${state.selectedSlot} (Qwen)`
-        : "⚡ Generar R1+R2 (Qwen)";
-    }
 
     const reelPane = document.getElementById("reel-pane");
     const ytPane = document.getElementById("youtube-pane");
@@ -446,7 +439,7 @@
       inlineProg.hidden = false;
       document.getElementById("ed-prog-fill").style.width = `${activeJob.progress || 8}%`;
       document.getElementById("ed-prog-text").textContent =
-        `${activeJob.kind === "generate" ? "Qwen generando guion" : "Renderizando MP4"} · ${activeJob.stage || "procesando"} (${activeJob.progress || 0}%)`;
+        `Renderizando MP4 · ${activeJob.stage || "procesando"} (${activeJob.progress || 0}%)`;
     } else {
       inlineProg.hidden = true;
     }
@@ -477,7 +470,7 @@
         `;
         bindCopyIgButtons(previewEl);
       } else {
-        previewEl.innerHTML = `<p class="muted">${f.json ? "Guion listo en SSD. Pulsa <strong>Renderizar MP4</strong> para crear el video." : "Todavía no hay MP4 para este reel. Empieza con <strong>⚡ Generar R1+R2 (Qwen)</strong>."}</p>`;
+        previewEl.innerHTML = `<p class="muted">${f.json ? "Guion curado listo en SSD. Pulsa <strong>Renderizar MP4</strong> para crear el video." : "Todavía no hay MP4 para este reel. Escribe el guion o usa un guion curado y pulsa <strong>Renderizar MP4</strong>."}</p>`;
       }
     }
   }
@@ -595,7 +588,7 @@
       topDot.className = "dot live";
       sideDot.className = "dot live";
       sideNode.classList.remove("offline");
-      topText.textContent = `Qwen ${state.health.model} · ${state.health.diskFreeGb} GB libres`;
+      topText.textContent = `Mini PC yzai · ${state.health.diskFreeGb} GB libres`;
       sideSub.textContent = `${state.health.diskFreeGb} GB SSD · En línea`;
       document.getElementById("tele-model").textContent = state.health.model || "—";
       document.getElementById("tele-endpoint").textContent = state.health.qwenEndpoint || "—";
@@ -622,7 +615,7 @@
       bar.classList.remove("error");
       const pct = running.progress || 5;
       document.getElementById("job-bar-title").textContent =
-        `⏳ ${running.kind === "generate" ? "Qwen generando" : running.kind === "analyze" ? "Analizando referencias" : "Renderizando MP4"}: ${running.target}`;
+        `⏳ Renderizando MP4: ${running.target}`;
       document.getElementById("job-bar-meta").textContent = `${pct}%`;
       document.getElementById("job-bar-fill").style.width = `${pct}%`;
       document.getElementById("job-bar-stage").textContent = `Etapa: ${running.stage || "procesando"}`;
@@ -738,26 +731,6 @@
     }
   }
 
-  document.getElementById("btn-gen-qwen").addEventListener("click", async () => {
-    if (!state.selectedModuleId) return;
-    const slotNum = Number(state.selectedSlot);
-    const isExtra = Number.isInteger(slotNum) && slotNum >= 3;
-    try {
-      showToast("Enviando lectura a Qwen en Mini PC…");
-      const payload = {
-        moduleId: state.selectedModuleId,
-        voice: document.getElementById("ed-voice").value,
-      };
-      if (isExtra) payload.slot = slotNum;
-      await postJson("/api/generate", payload);
-      state.dirtyForm = false;
-      showToast(isExtra ? `✓ Qwen generando Reel ${slotNum} (${state.selectedModuleId})` : `✓ Qwen generando R1 + R2 (${state.selectedModuleId})`);
-      await syncFromMiniPC(true);
-    } catch (err) {
-      showToast(`Error: ${err.message}`);
-    }
-  });
-
   document.getElementById("btn-save-script").addEventListener("click", async () => {
     if (!state.selectedModuleId) return;
     const mod = (state.catalog?.modules || []).find(m => m.id === state.selectedModuleId);
@@ -845,16 +818,6 @@
       await postJson("/api/style", { content: document.getElementById("style-editor").value });
       document.getElementById("style-hint").textContent = "✓ ESTILO.md guardado en ~/reels/ESTILO.md (Mini PC)";
       showToast("ESTILO.md actualizado en SSD");
-    } catch (err) {
-      showToast(`Error: ${err.message}`);
-    }
-  });
-
-  document.getElementById("btn-analyze-refs").addEventListener("click", async () => {
-    try {
-      await postJson("/api/analyze", {});
-      showToast("✨ Analizando referencias/ con Qwen…");
-      await syncFromMiniPC(false);
     } catch (err) {
       showToast(`Error: ${err.message}`);
     }
