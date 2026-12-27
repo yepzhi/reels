@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.3">
+  <link rel="stylesheet" href="./styles.css?v=1.4">
 </head>
 <body class="supaste-theme">
   <div class="app-shell">
@@ -408,6 +408,27 @@
           </div>
         </article>
 
+        <!-- VERBOSE CONSOLE PANEL -->
+        <article class="glass-card panel-pad">
+          <div class="panel-head">
+            <div>
+              <h3>Consola Verbose · Mini PC <code>yzai-local</code></h3>
+              <p class="muted">Modelo activo, herramientas detectadas, disco SSD, carga CPU y log detallado de cada proceso.</p>
+            </div>
+            <div class="btn-group">
+              <button class="btn-secondary btn-sm" id="btn-refresh-verbose" type="button">Refrescar logs</button>
+            </div>
+          </div>
+          <div class="telemetry-grid" id="telemetry-grid">
+            <div class="tele-item"><span>Modelo Qwen</span><strong id="tele-model">—</strong></div>
+            <div class="tele-item"><span>Endpoint local</span><strong id="tele-endpoint">—</strong></div>
+            <div class="tele-item"><span>SSD libre</span><strong id="tele-disk">—</strong></div>
+            <div class="tele-item"><span>Load CPU / PID</span><strong id="tele-load">—</strong></div>
+          </div>
+          <div class="tool-pills" id="tele-tools"></div>
+          <pre class="verbose-console" id="verbose-console">Esperando telemetría de reels-api.yepzhi.com…</pre>
+        </article>
+
         <div class="queue-layout">
           <article class="glass-card panel-pad">
             <div class="panel-head">
@@ -468,6 +489,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=1.3" defer></script>
+  <script src="./app.js?v=1.4" defer></script>
 </body>
 </html>

@@ -9,6 +9,7 @@ import json
 import mimetypes
 import os
 import re
+import shutil
 import subprocess
 import threading
 import time
@@ -41,11 +42,13 @@ JOBS_LOCK = threading.Lock()
 JOBS = []  # recent jobs (max 30)
 
 
-def _record_job(kind: str, target: str) -> dict:
+def _record_job(kind: str, target: str, cmd: list[str] = None) -> dict:
     job = {
         "id": f"job_{int(time.time()*1000)}",
         "kind": kind,
         "target": target,
+        "cmd": " ".join(cmd) if cmd else "",
+        "model": os.environ.get("YZAI_MODEL", "qwen3.6-35b-a3b"),
         "status": "running",
         "startedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "finishedAt": None,
@@ -59,6 +62,16 @@ def _record_job(kind: str, target: str) -> dict:
 
 
 def _run_job(job: dict, cmd: list[str]):
+    t0 = time.time()
+    def append_log(msg: str):
+        ts = time.strftime("%H:%M:%S")
+        with JOBS_LOCK:
+            job["log"].append(f"[{ts}] {msg}")
+            if len(job["log"]) > 250:
+                job["log"] = job["log"][-250:]
+
+    append_log(f"INICIO ({job['kind']}) target={job['target']}")
+    append_log(f"CMD: {' '.join(cmd)}")
     try:
         proc = subprocess.Popen(
             cmd,
@@ -71,19 +84,22 @@ def _run_job(job: dict, cmd: list[str]):
         for line in proc.stdout:
             clean = line.rstrip()
             if clean:
-                with JOBS_LOCK:
-                    job["log"].append(clean)
-                    if len(job["log"]) > 60:
-                        job["log"] = job["log"][-60:]
+                append_log(clean)
         rc = proc.wait()
+        dt = round(time.time() - t0, 2)
         with JOBS_LOCK:
             job["status"] = "done" if rc == 0 else "error"
+            job["durationSec"] = dt
             if rc != 0:
                 job["error"] = f"Exit code {rc}"
             job["finishedAt"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        append_log(f"FIN status={job['status']} exit={rc} duracion={dt}s")
     except Exception as exc:
+        dt = round(time.time() - t0, 2)
+        append_log(f"ERROR: {exc}")
         with JOBS_LOCK:
             job["status"] = "error"
+            job["durationSec"] = dt
             job["error"] = str(exc)
             job["finishedAt"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
@@ -170,11 +186,26 @@ class ReelsHandler(BaseHTTPRequestHandler):
         path = parsed.path
 
         if path == "/api/health":
+            disk = shutil.disk_usage(ROOT)
+            load = os.getloadavg() if hasattr(os, "getloadavg") else (0, 0, 0)
+            tools = {
+                "ffmpeg": bool(shutil.which("ffmpeg")),
+                "edge-tts": (ROOT / ".venv" / "bin" / "edge-tts").exists() or bool(shutil.which("edge-tts")),
+                "whisper": (ROOT / ".venv" / "bin" / "whisper").exists() or bool(shutil.which("whisper")),
+                "node": bool(shutil.which("node")),
+                "npx": bool(shutil.which("npx")),
+            }
             return self._json({
                 "ok": True,
                 "service": "yepzhi-reels-minipc",
                 "storage": str(EXPORT_DIR),
                 "model": os.environ.get("YZAI_MODEL", "qwen3.6-35b-a3b"),
+                "qwenEndpoint": os.environ.get("YZAI_BASE_URL", "http://127.0.0.1:8080/v1"),
+                "diskFreeGb": round(disk.free / (1024 ** 3), 1),
+                "diskTotalGb": round(disk.total / (1024 ** 3), 1),
+                "loadAvg": [round(x, 2) for x in load],
+                "pid": os.getpid(),
+                "tools": tools,
             })
 
         if path == "/api/files":
@@ -265,8 +296,8 @@ class ReelsHandler(BaseHTTPRequestHandler):
             voice = str(body.get("voice") or "es-MX-DaliaNeural").strip()
             if not SAFE_MOD_RE.match(mod_id):
                 return self._json({"ok": False, "error": "moduleId inválido (ej. 0.1)"}, 400)
-            job = _record_job("generate", mod_id)
             cmd = [PYTHON_BIN, str(ROOT / "engine" / "generate_reel_script.py"), "--module", mod_id, "--voice", voice]
+            job = _record_job("generate", mod_id, cmd)
             threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
             return self._json({"ok": True, "job": job}, 202)
 
@@ -278,8 +309,8 @@ class ReelsHandler(BaseHTTPRequestHandler):
             script_rel = f"exportar/{mod_id}_reel{slot}.json"
             if not (ROOT / script_rel).exists():
                 return self._json({"ok": False, "error": f"Primero genera el guion ({script_rel})"}, 400)
-            job = _record_job("render", f"{mod_id}_reel{slot}")
             cmd = [PYTHON_BIN, str(ROOT / "engine" / "render_reel.py"), "--script", script_rel]
+            job = _record_job("render", f"{mod_id}_reel{slot}", cmd)
             threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
             return self._json({"ok": True, "job": job}, 202)
 

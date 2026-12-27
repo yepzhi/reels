@@ -393,14 +393,50 @@
     const jobsEl = document.getElementById("jobs-panel");
     if (!galleryEl) return false;
     try {
-      const [fRes, jRes] = await Promise.all([
+      const [hRes, fRes, jRes] = await Promise.all([
+        fetch(`${MINIPC_API}/api/health`, { cache: "no-store" }),
         fetch(`${MINIPC_API}/api/files`, { cache: "no-store" }),
         fetch(`${MINIPC_API}/api/jobs`, { cache: "no-store" })
       ]);
+      const hData = await hRes.json();
       const fData = await fRes.json();
       const jData = await jRes.json();
       const items = fData.items || [];
       const jobs = jData.jobs || [];
+
+      // Populate Verbose Telemetry Console
+      const elModel = document.getElementById("tele-model");
+      const elEndpoint = document.getElementById("tele-endpoint");
+      const elDisk = document.getElementById("tele-disk");
+      const elLoad = document.getElementById("tele-load");
+      const elTools = document.getElementById("tele-tools");
+      const elConsole = document.getElementById("verbose-console");
+      if (elModel) elModel.textContent = hData.model || "qwen3.6-35b-a3b";
+      if (elEndpoint) elEndpoint.textContent = hData.qwenEndpoint || "http://127.0.0.1:8080/v1";
+      if (elDisk) elDisk.textContent = hData.diskFreeGb != null ? `${hData.diskFreeGb} GB / ${hData.diskTotalGb} GB` : "—";
+      if (elLoad) elLoad.textContent = `${(hData.loadAvg || []).join(" · ")} (PID ${hData.pid || "—"})`;
+      if (elTools && hData.tools) {
+        elTools.innerHTML = Object.entries(hData.tools).map(([name, ok]) =>
+          `<span class="mini-pill ${ok ? "renderizado" : ""}">${ok ? "✓" : "✕"} ${escapeHtml(name)}</span>`
+        ).join("");
+      }
+      if (elConsole) {
+        if (!jobs.length) {
+          elConsole.textContent =
+            `[${new Date().toLocaleTimeString()}] Mini PC yzai-local conectada.\n` +
+            `Modelo: ${hData.model || "qwen3.6-35b-a3b"}\n` +
+            `Almacenamiento: ${hData.storage || "/home/yepzhi/reels/exportar"}\n` +
+            `Archivos en SSD: ${items.length} reel(s)\n` +
+            `Sin trabajos nuevos en esta sesión del servidor. Pulsa "⚡ Generar R1+R2 (Qwen)" o "🎬 Renderizar MP4" para ver cada línea en vivo.`;
+        } else {
+          elConsole.textContent = jobs.map(j => {
+            const head = `=== [${j.status.toUpperCase()}] ${j.kind} · ${j.target} · modelo=${j.model || hData.model || "qwen"} ${j.durationSec != null ? `(${j.durationSec}s)` : ""} ===`;
+            const body = (j.log && j.log.length) ? j.log.join("\n") : (j.cmd ? `CMD: ${j.cmd}` : "(sin salida todavía)");
+            return `${head}\n${body}`;
+          }).join("\n\n");
+          elConsole.scrollTop = 0;
+        }
+      }
 
       if (statusEl) {
         statusEl.textContent = `● Conectado a Mini PC yzai SSD · ${items.length} reel(s) detectados`;
@@ -471,6 +507,7 @@
   }
 
   document.getElementById("btn-refresh-ssd")?.addEventListener("click", loadRemoteGallery);
+  document.getElementById("btn-refresh-verbose")?.addEventListener("click", loadRemoteGallery);
   document.getElementById("btn-quick-gen-01")?.addEventListener("click", () => {
     triggerRemoteJob("generate", { moduleId: "0.1", voice: "es-MX-DaliaNeural" });
   });
