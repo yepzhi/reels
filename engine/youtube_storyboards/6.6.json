@@ -1,0 +1,176 @@
+{
+  "module_id": "6.6",
+  "title": "QBits: El Reinado de la Incertidumbre",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "QBits y Computación Cuántica",
+      "subtitle": "Del algoritmo de Shor al hardware real",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "unidad irreductible",
+      "type": "before_after",
+      "title": "Bit Clásico vs. QBit",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Bit Binario",
+        "subtitle": "Interruptor fijo: 0 o 1"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "QBit en Bloch",
+        "subtitle": "Superposición de |0⟩ y |1⟩"
+      }
+    },
+    {
+      "trigger": "superposición cuántica",
+      "type": "equation_triad",
+      "title": "Escala Exponencial 2ⁿ",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "10 QBits",
+          "subtitle": "1,024 estados"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "50 QBits",
+          "subtitle": "+1 billón estados"
+        },
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "300 QBits",
+          "subtitle": "> átomos del cosmos"
+        }
+      ]
+    },
+    {
+      "trigger": "sincroniza mediante el",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Entrelazamiento Cuántico",
+      "subtitle": "Interferencia constructiva amplifica aciertos",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "supremacía cuántica",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "200 s",
+      "title": "Google Sycamore · 2019",
+      "subtitle": "Frente a miles de años en Summit clásica",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "obstáculo monumental",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Decoherencia y 15 mK",
+      "subtitle": "Criostatos y corrección de errores cuánticos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "qubits hoy frente",
+      "type": "before_after",
+      "title": "Ciberseguridad Cuántica",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "RSA Vulnerable",
+        "subtitle": "Shor requiere ~1M qubits lógicos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "SHA-256 y PQC",
+        "subtitle": "Estándares NIST 2024 seguros"
+      }
+    },
+    {
+      "trigger": "procesador cuántico eagle",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "127",
+      "title": "IBM Eagle · 127 Qubits",
+      "subtitle": "Supera la simulación clásica exhaustiva",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras Cuánticas",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "atom-symbol",
+          "Física Teórica"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Criogenia"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Algoritmos Q"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Cripto PQC"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Superposición, ruido y futuro de internet",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

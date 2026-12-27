@@ -118,6 +118,219 @@ def _highlight_words_html(words: list[str]) -> str:
     return " ".join(out)
 
 
+def _load_module_storyboard(mod_id: str) -> list[dict]:
+    sb_path = Path(__file__).resolve().parent / "youtube_storyboards" / f"{mod_id}.json"
+    if not sb_path.exists():
+        return []
+    try:
+        raw = json.loads(sb_path.read_text(encoding="utf-8"))
+        scenes = raw.get("scenes")
+        return scenes if isinstance(scenes, list) else []
+    except Exception:
+        return []
+
+
+_SB_STOP = {
+    "para", "como", "sobre", "entre", "desde", "hasta", "donde", "cuando",
+    "porque", "esta", "este", "estos", "estas", "todo", "toda", "todos",
+    "todas", "pero", "sino", "solo", "aqui", "alla", "sera", "estan",
+    "tiene", "tienen", "hacer", "puede", "pueden", "cada", "otra", "otro",
+    "otros", "mismo", "nuestro", "nuestra", "parte", "gran", "mayor",
+    "mejor", "antes", "ahora", "luego", "hacia", "mediante", "sobre",
+    "nunca", "siempre", "menos", "nada", "unos", "unas", "esto", "esos",
+    "esas", "cual", "unos", "unas", "saber", "usar", "solo", "stem",
+}
+
+
+def _scene_text_blob(sc: dict) -> str:
+    parts = [str(sc.get("title") or ""), str(sc.get("subtitle") or ""), str(sc.get("stat") or "")]
+    for nd in sc.get("nodes") or []:
+        if isinstance(nd, dict):
+            parts.extend([str(nd.get("title") or ""), str(nd.get("subtitle") or "")])
+    for it in sc.get("items") or []:
+        if isinstance(it, (list, tuple)) and len(it) >= 3:
+            parts.append(str(it[2]))
+        elif isinstance(it, dict):
+            parts.append(str(it.get("label") or ""))
+    for side in ("left", "right"):
+        sd = sc.get(side)
+        if isinstance(sd, dict):
+            parts.extend([str(sd.get("title") or ""), str(sd.get("subtitle") or "")])
+    return " ".join(parts).lower()
+
+
+def _pick_best_sb_scene(
+    seg_text: str,
+    sb_scenes: list[dict],
+    used_indices: set[int],
+    seg_idx: int,
+) -> tuple[int | None, dict | None]:
+    low = seg_text.lower()
+    seg_words = {
+        w for w in re.findall(r"[a-záéíóúñ]{4,}", low)
+        if w not in _SB_STOP
+    }
+    best_i, best_sc, best_score = None, None, 0
+    for i, sc in enumerate(sb_scenes):
+        if i in used_indices:
+            continue
+        trig = str(sc.get("trigger") or "").strip()
+        # Skip final certification CTA scene for content segments 0..4
+        if re.search(r"certif[ií]c\w*|valida lo que aprendiste", trig + " " + str(sc.get("title") or ""), re.IGNORECASE):
+            continue
+        score = 0
+        if trig:
+            try:
+                if re.search(trig, low, re.IGNORECASE):
+                    score += 10
+            except re.error:
+                if trig.lower() in low:
+                    score += 10
+        blob = _scene_text_blob(sc)
+        blob_words = {w for w in re.findall(r"[a-záéíóúñ]{4,}", blob) if w not in _SB_STOP}
+        overlap = len(seg_words & blob_words)
+        score += overlap
+        if score == 0 and seg_idx == 0 and i == 0:
+            score = 2
+        if score > best_score:
+            best_score = score
+            best_i = i
+            best_sc = sc
+    if best_score >= 2 and best_i is not None:
+        return best_i, best_sc
+    return None, None
+
+
+def _render_reel_sb_scene_html(
+    sc: dict,
+    seg_snippet: str,
+    pal: dict,
+    used_icons: set[tuple[str, str]],
+) -> str:
+    stype = str(sc.get("type") or "spotlight").strip().lower()
+    acc = str(sc.get("accent") or pal["accent"])
+    title_txt = html.escape(str(sc.get("title") or "")[:36])
+    sub_txt = html.escape(str(sc.get("subtitle") or "")[:64])
+
+    if stype == "stat_card":
+        ico = sc.get("icon") or ["flat-color-icons", "bullish"]
+        svg, pk = inline_icon_svg("", size=112, force=(str(ico[0]), str(ico[1])))
+        used_icons.add(pk)
+        stat = html.escape(str(sc.get("stat") or "")[:10])
+        return f"""
+      <div class="sbv-card" style="border-color:{acc};">
+        <div class="sbv-ico-ring" style="border-color:{acc};width:152px;height:152px;">{svg}</div>
+        <div class="sbv-stat" style="color:{acc};">{stat}</div>
+        <h2 class="sbv-title">{title_txt}</h2>
+        <div class="sbv-pill" style="border-color:{acc};color:{acc};">{sub_txt or html.escape(seg_snippet[:58])}</div>
+      </div>"""
+
+    if stype == "equation_triad":
+        nodes = list(sc.get("nodes") or [])[:3]
+        rows = []
+        for idx, nd in enumerate(nodes):
+            pk_nm = (str(nd.get("pack") or "flat-color-icons"), str(nd.get("icon") or "idea"))
+            svg, _ = inline_icon_svg("", size=58, force=pk_nm)
+            used_icons.add(pk_nm)
+            nt = html.escape(str(nd.get("title") or "")[:24])
+            ns = html.escape(str(nd.get("subtitle") or "")[:38])
+            rows.append(
+                f'<div class="sbv-row" style="border-color:{acc if idx != 1 else pal["accent"]};">'
+                f'<div class="sbv-row-ico">{svg}</div>'
+                f'<div class="sbv-row-txt"><strong>{nt}</strong><span>{ns}</span></div>'
+                f'</div>'
+            )
+            if idx < len(nodes) - 1:
+                rows.append(f'<div class="sbv-plus" style="color:{acc};">+</div>')
+        return f"""
+      <div class="sbv-panel" style="border-color:{acc};">
+        <div class="sbv-head" style="color:{acc};border-color:{acc};">{title_txt}</div>
+        <div class="sbv-stack">{"".join(rows)}</div>
+      </div>"""
+
+    if stype == "before_after":
+        left = sc.get("left") or {"pack": "flat-color-icons", "icon": "factory", "title": "Antes", "subtitle": ""}
+        right = sc.get("right") or {"pack": "noto", "icon": "rocket", "title": "Después", "subtitle": ""}
+        l_svg, l_k = inline_icon_svg("", size=90, force=(str(left.get("pack", "flat-color-icons")), str(left.get("icon", "factory"))))
+        r_svg, r_k = inline_icon_svg("", size=90, force=(str(right.get("pack", "noto")), str(right.get("icon", "rocket"))))
+        used_icons.update([l_k, r_k])
+        return f"""
+      <div class="sbv-panel" style="border-color:{acc};">
+        <div class="sbv-head" style="color:{acc};border-color:{acc};">{title_txt}</div>
+        <div class="sbv-ba-row">
+          <div class="sbv-ba-box old">
+            {l_svg}
+            <strong>{html.escape(str(left.get("title", ""))[:20])}</strong>
+            <span>{html.escape(str(left.get("subtitle", ""))[:30])}</span>
+          </div>
+          <div class="sbv-arrow" style="color:{acc};border-color:{acc};">→</div>
+          <div class="sbv-ba-box new" style="border-color:{acc};">
+            {r_svg}
+            <strong>{html.escape(str(right.get("title", ""))[:20])}</strong>
+            <span style="color:{acc};">{html.escape(str(right.get("subtitle", ""))[:30])}</span>
+          </div>
+        </div>
+        <div class="sbv-caption">{html.escape(seg_snippet[:86])}</div>
+      </div>"""
+
+    if stype == "device_grid":
+        items = list(sc.get("items") or [])[:4]
+        tiles = []
+        for it in items:
+            if isinstance(it, dict):
+                pk_nm, lbl = (str(it.get("pack", "flat-color-icons")), str(it.get("icon", "idea"))), str(it.get("label", ""))
+            else:
+                pk_nm, lbl = (str(it[0]), str(it[1])), str(it[2])
+            svg, _ = inline_icon_svg("", size=80, force=pk_nm)
+            used_icons.add(pk_nm)
+            tiles.append(
+                f'<div class="sbv-tile" style="border-color:{acc};">{svg}<span>{html.escape(lbl[:18])}</span></div>'
+            )
+        return f"""
+      <div class="sbv-panel" style="border-color:{acc};">
+        <div class="sbv-head" style="color:{acc};border-color:{acc};">{title_txt}</div>
+        <div class="sbv-grid4">{"".join(tiles)}</div>
+      </div>"""
+
+    # Default spotlight
+    ico = sc.get("icon") or ["flat-color-icons", "idea"]
+    svg, pk = inline_icon_svg("", size=128, force=(str(ico[0]), str(ico[1])))
+    used_icons.add(pk)
+    return f"""
+      <div class="sbv-card" style="border-color:{acc};">
+        <div class="sbv-ico-ring" style="border-color:{acc};">{svg}</div>
+        <h2 class="sbv-title">{title_txt}</h2>
+        {f'<div class="sbv-pill" style="border-color:{acc};color:{acc};">{sub_txt}</div>' if sub_txt else ''}
+        <p class="sbv-caption">{html.escape(seg_snippet[:92])}</p>
+      </div>"""
+
+
+def _render_reel_spoken_fallback_html(
+    seg_idx: int,
+    seg_text: str,
+    pal: dict,
+    used_icons: set[tuple[str, str]],
+) -> str:
+    hits = _match_all_rules(seg_text)
+    if hits:
+        label = re.split(r"\s+y\s+|\s*·\s*", hits[0][2])[0].strip()[:26]
+        acc = hits[0][3]
+    else:
+        label = f"Clave 0{seg_idx + 1}"
+        acc = pal["sub"] if seg_idx % 2 == 0 else pal["accent"]
+    svg, chosen = inline_icon_svg(seg_text, size=124, fallback=("flat-color-icons", "idea"), avoid=used_icons)
+    used_icons.add(chosen)
+    snippet = seg_text.strip()
+    if len(snippet) > 96:
+        snippet = snippet[:95].rsplit(" ", 1)[0] + "…"
+    return f"""
+      <div class="sbv-card" style="border-color:{acc};">
+        <div class="sbv-ico-ring" style="border-color:{acc};">{svg}</div>
+        <div class="sbv-head" style="color:{acc};border-color:{acc};">{html.escape(label)}</div>
+        <p class="sbv-spoken">{html.escape(snippet)}</p>
+      </div>"""
+
+
 def build_hyperframes_project(
     project_dir: Path,
     data: dict,
@@ -141,6 +354,10 @@ def build_hyperframes_project(
     title_raw = str(data.get("title") or "JóvenesSTEM").strip()
     official_title_raw = _get_module_title(mod_id_raw, title_raw)
     title = html.escape(official_title_raw)
+    t_len = len(official_title_raw)
+    h1_size = 52 if t_len <= 36 else (40 if t_len <= 64 else 35)
+    stage_top = 530 if t_len <= 36 else 562
+    stage_h = 690 if t_len <= 36 else 665
     hook_raw = str(data.get("hook") or "").strip()
     subtitle_raw = title_raw if title_raw and title_raw.lower() != official_title_raw.lower() else hook_raw
     hook = html.escape(subtitle_raw)
@@ -199,14 +416,54 @@ def build_hyperframes_project(
     c3_svg, _ = inline_icon_svg(card3, size=54, fallback=("noto", "rocket"), avoid=used_card_icos)
     cta_diploma_svg, _ = inline_icon_svg("diploma", size=96, force=("flat-color-icons", "diploma-2"))
 
-    # 6 fast-paced scene boundaries
-    t1 = round(dur * 0.15, 2)
-    t2 = round(dur * 0.31, 2)
-    t3 = round(dur * 0.49, 2)
-    t4 = round(dur * 0.67, 2)
-    t5 = round(dur * 0.85, 2)
+    # Audio-synced scene boundaries from actual VTT speech cues!
+    t_cta = None
+    for ch in chunks:
+        c_txt = " ".join(ch["words"]).lower()
+        if re.search(r"escucha este m[oó]dulo|valida lo que aprendiste|certif[ií]cate como", c_txt):
+            t_cta = round(float(ch["start"]), 2)
+            break
+    if t_cta is None or t_cta < dur * 0.55 or t_cta > dur - 2.0:
+        t_cta = round(dur * 0.84, 2)
 
-    hero_html, hero_tweens = theme["hero_svg"](pal, mod_id_raw, title_raw, t1, card_summary=content_sentences[0][:82] if content_sentences else title_raw)
+    content_chunks = [ch for ch in chunks if float(ch["start"]) < t_cta - 0.15]
+    # Partition [0, t_cta] into 5 contiguous segments snapped to VTT chunk boundaries
+    seg_bounds = [0.0]
+    for k in range(1, 5):
+        target_t = (t_cta * k) / 5.0
+        best_c = min(content_chunks, key=lambda c: abs(float(c["start"]) - target_t), default=None)
+        cand = round(float(best_c["start"]), 2) if best_c else round(target_t, 2)
+        if cand <= seg_bounds[-1] + 2.2:
+            cand = round(min(t_cta - (5 - k) * 2.0, seg_bounds[-1] + 2.5), 2)
+        seg_bounds.append(cand)
+    seg_bounds.append(t_cta)
+
+    t1, t2, t3, t4, t5 = seg_bounds[1], seg_bounds[2], seg_bounds[3], seg_bounds[4], seg_bounds[5]
+
+    # Build 5 audio-synced scenes directly from the module's Storyboard JSON + spoken words
+    sb_scenes = _load_module_storyboard(mod_id_raw)
+    used_sb: set[int] = set()
+    used_reel_icos: set[tuple[str, str]] = set()
+    scene_htmls: list[str] = []
+    for s_idx in range(5):
+        st_s, en_s = seg_bounds[s_idx], seg_bounds[s_idx + 1]
+        seg_words_list = []
+        for c in content_chunks:
+            cs = float(c["start"])
+            if st_s - 0.05 <= cs < en_s + 0.05:
+                seg_words_list.extend(c["words"])
+        seg_text = " ".join(seg_words_list).strip()
+        if not seg_text and content_sentences:
+            seg_text = content_sentences[min(s_idx, len(content_sentences) - 1)]
+        seg_snippet = seg_text[:90] + ("…" if len(seg_text) > 90 else "")
+        picked_i, picked_sc = _pick_best_sb_scene(seg_text, sb_scenes, used_sb, s_idx)
+        if picked_sc is not None and picked_i is not None:
+            used_sb.add(picked_i)
+            scene_htmls.append(_render_reel_sb_scene_html(picked_sc, seg_snippet, pal, used_reel_icos))
+        else:
+            scene_htmls.append(_render_reel_spoken_fallback_html(s_idx, seg_text, pal, used_reel_icos))
+
+    hero_html, hero_tweens = "", []
 
     # Copy audio into project dir
     audio_rel = audio_mp3.name
@@ -423,7 +680,7 @@ def build_hyperframes_project(
     text-align: center; z-index: 15;
   }}
   .headline h1 {{
-    font-size: 52px; font-weight: 900; line-height: 1.08; letter-spacing: -0.025em;
+    font-size: {h1_size}px; font-weight: 900; line-height: 1.08; letter-spacing: -0.025em;
     text-shadow: 0 10px 30px rgba(0,0,0,0.5);
   }}
   .headline .sub {{
@@ -432,8 +689,69 @@ def build_hyperframes_project(
 
   /* Stage for 6 kinetic scenes (compact vertical safe zone) */
   .stage {{
-    position: absolute; top: 530px; left: 60px; right: 60px; height: 690px; z-index: 12;
+    position: absolute; top: {stage_top}px; left: 60px; right: 60px; height: {stage_h}px; z-index: 12;
   }}
+  /* Audio-synced Storyboard Vertical Cards (v9) */
+  .sbv-card, .sbv-panel {{
+    width: 920px; border-radius: 32px; padding: 36px 34px;
+    background: rgba(15, 23, 42, 0.90);
+    border: 2.5px solid {pal["border"]};
+    box-shadow: 0 32px 84px rgba(0,0,0,0.58);
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }}
+  .sbv-ico-ring {{
+    width: 170px; height: 170px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(250,204,21,0.18), rgba(56,189,248,0.08));
+    border: 3px solid {pal["accent"]};
+    box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+  }}
+  .sbv-head {{
+    display: inline-block; padding: 8px 26px; border-radius: 999px;
+    background: rgba(15,23,42,0.95); border: 2px solid {pal["accent"]};
+    font-size: 24px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+  }}
+  .sbv-title {{ font-size: 42px; font-weight: 900; line-height: 1.14; color: #f8fafc; }}
+  .sbv-stat {{ font-size: 112px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; }}
+  .sbv-pill {{
+    display: inline-block; padding: 10px 24px; border-radius: 999px;
+    background: rgba(15,23,42,0.95); border: 2px solid {pal["accent"]};
+    font-size: 23px; font-weight: 800; line-height: 1.25;
+  }}
+  .sbv-caption {{ font-size: 24px; font-weight: 600; color: #cbd5e1; line-height: 1.3; max-width: 820px; }}
+  .sbv-spoken {{ font-size: 33px; font-weight: 800; color: #f8fafc; line-height: 1.28; max-width: 800px; }}
+  .sbv-stack {{ width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }}
+  .sbv-row {{
+    width: 100%; display: flex; align-items: center; gap: 20px; text-align: left;
+    padding: 16px 24px; border-radius: 22px;
+    background: rgba(30, 41, 59, 0.85); border: 2px solid {pal["sub"]};
+  }}
+  .sbv-row-ico {{ width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }}
+  .sbv-row-txt {{ display: flex; flex-direction: column; gap: 3px; }}
+  .sbv-row-txt strong {{ font-size: 29px; font-weight: 800; color: #f8fafc; }}
+  .sbv-row-txt span {{ font-size: 22px; font-weight: 600; color: #cbd5e1; }}
+  .sbv-plus {{ font-size: 30px; font-weight: 900; line-height: 1; }}
+  .sbv-ba-row {{ width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }}
+  .sbv-ba-box {{
+    flex: 1; min-height: 300px; border-radius: 24px; padding: 24px 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: rgba(30, 41, 59, 0.86); border: 2.5px solid #94a3b8;
+  }}
+  .sbv-ba-box strong {{ font-size: 26px; font-weight: 800; color: #f8fafc; }}
+  .sbv-ba-box span {{ font-size: 20px; font-weight: 600; color: #cbd5e1; }}
+  .sbv-arrow {{
+    width: 58px; height: 58px; border-radius: 999px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #0f172a; border: 3px solid {pal["accent"]}; font-size: 34px; font-weight: 900;
+  }}
+  .sbv-grid4 {{ width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }}
+  .sbv-tile {{
+    min-height: 196px; border-radius: 22px; padding: 18px 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: rgba(30, 41, 59, 0.86); border: 2.5px solid {pal["sub"]};
+  }}
+  .sbv-tile span {{ font-size: 24px; font-weight: 800; color: #f8fafc; }}
   .scene {{
     position: absolute; inset: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -758,69 +1076,20 @@ def build_hyperframes_project(
   </div>
 
   <div class="stage">
-    <!-- SCENE 1: Hook Impact Slam with full-color vector illustration -->
-    <div class="scene" id="scene-1">
-      <div class="impact-card">
-        <div class="impact-ico" id="impact-ico">{hook_ico_svg}</div>
-        <div class="impact-tag">&#x26A1; Dato clave en {int(round(dur))}s</div>
-        <h2>{card1}</h2>
-        <div class="impact-line" id="impact-line"></div>
-      </div>
-    </div>
+    <!-- SCENE 1 (0 -> {t1}s): Audio-synced Storyboard Scene -->
+    <div class="scene" id="scene-1">{scene_htmls[0]}</div>
 
-    <!-- SCENE 2: Topic-Specific Animated Hero Visual -->
-    <div class="scene" id="scene-2">
-      {hero_html}
-    </div>
+    <!-- SCENE 2 ({t1} -> {t2}s): Audio-synced Storyboard Scene -->
+    <div class="scene" id="scene-2">{scene_htmls[1]}</div>
 
-    <!-- SCENE 3: Topic-Specific Animated Flow Diagram -->
-    <div class="scene" id="scene-3">
-      <div class="net-panel">
-        <div class="net-title">{html.escape(theme["flow_title"])}</div>
-        <div class="net-link" id="nlink-1" style="left:305px;top:191px;width:310px;"></div>
-        <div class="net-link" id="nlink-2" style="left:305px;top:416px;width:310px;"></div>
-        <div class="net-link-v" id="nlink-3" style="left:191px;top:265px;height:85px;"></div>
-        <div class="net-link-v" id="nlink-4" style="left:721px;top:265px;height:85px;"></div>
+    <!-- SCENE 3 ({t2} -> {t3}s): Audio-synced Storyboard Scene -->
+    <div class="scene" id="scene-3">{scene_htmls[2]}</div>
 
-        <div class="net-node" id="node-1" style="left:85px;top:125px;">{n1_svg}<span>{html.escape(n1_lbl)}</span></div>
-        <div class="net-node" id="node-2" style="right:85px;top:125px;">{n2_svg}<span>{html.escape(n2_lbl)}</span></div>
-        <div class="net-node" id="node-3" style="left:85px;top:350px;">{n3_svg}<span>{html.escape(n3_lbl)}</span></div>
-        <div class="net-node" id="node-4" style="right:85px;top:350px;border-color:{pal["accent"]};">{n4_svg}<span>{html.escape(n4_lbl)}</span></div>
-      </div>
-    </div>
+    <!-- SCENE 4 ({t3} -> {t4}s): Audio-synced Storyboard Scene -->
+    <div class="scene" id="scene-4">{scene_htmls[3]}</div>
 
-    <!-- SCENE 4: 3 Staggered Script-Driven Concept Cards -->
-    <div class="scene" id="scene-4">
-      <div class="cards-stack">
-        <div class="concept-card" id="c-card-1">
-          <div class="concept-icon">{c1_svg}</div>
-          <div><h3>{html.escape(cl1)}</h3><p>{card1}</p></div>
-        </div>
-        <div class="concept-card" id="c-card-2">
-          <div class="concept-icon">{c2_svg}</div>
-          <div><h3>{html.escape(cl2)}</h3><p>{card2}</p></div>
-        </div>
-        <div class="concept-card" id="c-card-3">
-          <div class="concept-icon">{c3_svg}</div>
-          <div><h3>{html.escape(cl3)}</h3><p>{card3}</p></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SCENE 5: Topic-Specific Comparison & Rising Bars -->
-    <div class="scene" id="scene-5">
-      <div class="chart-panel">
-        <div class="compare-row">
-          <div class="badge-no">{html.escape(cmp_no)}</div>
-          <div class="badge-yes">{html.escape(cmp_yes)}</div>
-        </div>
-        <div class="bars">
-          <div class="bar-col"><div class="bar" id="bar-1"></div><span class="bar-lbl">{html.escape(bar1_lbl)}</span></div>
-          <div class="bar-col"><div class="bar green" id="bar-2"></div><span class="bar-lbl">{html.escape(bar2_lbl)}</span></div>
-          <div class="bar-col"><div class="bar gold" id="bar-3"></div><span class="bar-lbl">{html.escape(bar3_lbl)}</span></div>
-        </div>
-      </div>
-    </div>
+    <!-- SCENE 5 ({t4} -> {t5}s): Audio-synced Storyboard Scene -->
+    <div class="scene" id="scene-5">{scene_htmls[4]}</div>
 
     <!-- SCENE 6: CTA Finale -->
     <div class="scene" id="scene-6">
@@ -933,42 +1202,25 @@ def build_hyperframes_project(
   {chr(10).join("  " + ln for ln in bot_tweens)}
   {chr(10).join("  " + ln for ln in prop_tweens)}
 
-  // SCENE 1 (0 -> {t1}s): Impact Slam
-  tl.fromTo("#scene-1", {{ opacity: 0, scale: 0.82, y: 50 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.48, ease: "back.out(1.8)" }}, 0.12);
-  tl.fromTo("#impact-ico", {{ scale: 0.35, rotation: -14 }}, {{ scale: 1, rotation: 0, duration: 0.65, ease: "back.out(2.0)" }}, 0.25);
-  tl.fromTo("#impact-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.9, ease: "power3.out" }}, 0.45);
-  tl.to("#scene-1", {{ opacity: 0, scale: 1.08, y: -30, duration: 0.35 }}, {max(0.8, t1 - 0.38):.2f});
+  // SCENE 1 (0 -> {t1}s): Audio-synced Storyboard Scene
+  tl.fromTo("#scene-1", {{ opacity: 0, scale: 0.84, y: 46 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.48, ease: "back.out(1.7)" }}, 0.12);
+  tl.to("#scene-1", {{ opacity: 0, scale: 1.06, y: -28, duration: 0.34 }}, {max(0.8, t1 - 0.36):.2f});
 
-  // SCENE 2 ({t1} -> {t2}s): Topic-Specific Animated Hero Visual
-  tl.fromTo("#scene-2", {{ opacity: 0, y: 60, scale: 0.92 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }}, {t1:.2f});
-  {chr(10).join("  " + ln for ln in hero_tweens)}
-  tl.to("#scene-2", {{ opacity: 0, x: -70, duration: 0.35 }}, {max(t1 + 1.4, t2 - 0.38):.2f});
+  // SCENE 2 ({t1} -> {t2}s): Audio-synced Storyboard Scene
+  tl.fromTo("#scene-2", {{ opacity: 0, x: 70, scale: 0.92 }}, {{ opacity: 1, x: 0, scale: 1, duration: 0.48, ease: "back.out(1.6)" }}, {t1:.2f});
+  tl.to("#scene-2", {{ opacity: 0, x: -70, duration: 0.34 }}, {max(t1 + 1.2, t2 - 0.36):.2f});
 
-  // SCENE 3 ({t2} -> {t3}s): Animated STEM Network Diagram
-  tl.fromTo("#scene-3", {{ opacity: 0, scale: 0.92 }}, {{ opacity: 1, scale: 1, duration: 0.4 }}, {t2:.2f});
-  tl.fromTo("#node-1", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {t2 + 0.15:.2f});
-  tl.fromTo("#nlink-1", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.4, ease: "power2.out" }}, {t2 + 0.45:.2f});
-  tl.fromTo("#node-2", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {t2 + 0.6:.2f});
-  tl.fromTo("#nlink-3", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.35 }}, {t2 + 0.9:.2f});
-  tl.fromTo("#nlink-4", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.35 }}, {t2 + 0.95:.2f});
-  tl.fromTo("#node-3", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {t2 + 1.05:.2f});
-  tl.fromTo("#nlink-2", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.4 }}, {t2 + 1.3:.2f});
-  tl.fromTo("#node-4", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {t2 + 1.45:.2f});
-  tl.to("#scene-3", {{ opacity: 0, y: -40, duration: 0.35 }}, {max(t2 + 2.2, t3 - 0.38):.2f});
+  // SCENE 3 ({t2} -> {t3}s): Audio-synced Storyboard Scene
+  tl.fromTo("#scene-3", {{ opacity: 0, scale: 0.88, y: 36 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.48, ease: "back.out(1.7)" }}, {t2:.2f});
+  tl.to("#scene-3", {{ opacity: 0, y: -38, duration: 0.34 }}, {max(t2 + 1.2, t3 - 0.36):.2f});
 
-  // SCENE 4 ({t3} -> {t4}s): Staggered Concept Cards + gentle float
-  tl.fromTo("#scene-4", {{ opacity: 0, y: 24 }}, {{ opacity: 1, y: 0, duration: 0.35 }}, {t3:.2f});
-  tl.fromTo("#c-card-1", {{ x: -110, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }}, {t3 + 0.08:.2f});
-  tl.fromTo("#c-card-2", {{ x: 110, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }}, {t3 + 0.5:.2f});
-  tl.fromTo("#c-card-3", {{ x: -110, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }}, {t3 + 0.92:.2f});
-  tl.to("#scene-4", {{ opacity: 0, scale: 0.94, duration: 0.35 }}, {max(t3 + 1.8, t4 - 0.38):.2f});
+  // SCENE 4 ({t3} -> {t4}s): Audio-synced Storyboard Scene
+  tl.fromTo("#scene-4", {{ opacity: 0, x: -70, scale: 0.92 }}, {{ opacity: 1, x: 0, scale: 1, duration: 0.48, ease: "back.out(1.6)" }}, {t3:.2f});
+  tl.to("#scene-4", {{ opacity: 0, scale: 0.94, duration: 0.34 }}, {max(t3 + 1.2, t4 - 0.36):.2f});
 
-  // SCENE 5 ({t4} -> {t5}s): Comparison + Rising Bars
-  tl.fromTo("#scene-5", {{ opacity: 0, y: 36 }}, {{ opacity: 1, y: 0, duration: 0.4 }}, {t4:.2f});
-  tl.fromTo("#bar-1", {{ height: 0 }}, {{ height: 150, duration: 0.85, ease: "back.out(1.3)" }}, {t4 + 0.25:.2f});
-  tl.fromTo("#bar-2", {{ height: 0 }}, {{ height: 210, duration: 0.85, ease: "back.out(1.3)" }}, {t4 + 0.48:.2f});
-  tl.fromTo("#bar-3", {{ height: 0 }}, {{ height: 265, duration: 0.95, ease: "back.out(1.5)" }}, {t4 + 0.72:.2f});
-  tl.to("#scene-5", {{ opacity: 0, y: -32, duration: 0.35 }}, {max(t4 + 1.9, t5 - 0.38):.2f});
+  // SCENE 5 ({t4} -> {t5}s): Audio-synced Storyboard Scene
+  tl.fromTo("#scene-5", {{ opacity: 0, y: 46, scale: 0.9 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "back.out(1.7)" }}, {t4:.2f});
+  tl.to("#scene-5", {{ opacity: 0, y: -32, duration: 0.34 }}, {max(t4 + 1.2, t5 - 0.36):.2f});
 
   // SCENE 6 ({t5} -> {dur}s): Pulsing CTA Finale
   tl.fromTo("#scene-6", {{ opacity: 0, scale: 0.84, y: 40 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" }}, {t5:.2f});

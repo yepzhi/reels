@@ -1,0 +1,158 @@
+{
+  "module_id": "4.1",
+  "title": "Historia: TV Mecánica",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "gear"
+      ],
+      "title": "TV Mecánica: El Origen",
+      "subtitle": "Descomponer el espacio en señales eléctricas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "disco de nipkow",
+      "type": "equation_triad",
+      "title": "Barrido de Nipkow (1884)",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Disco Giratorio",
+          "subtitle": "Orificios en espiral"
+        },
+        {
+          "pack": "noto",
+          "icon": "light-bulb",
+          "title": "Luz por Franja",
+          "subtitle": "Líneas paralelas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Pulsos Eléctricos",
+          "subtitle": "Flujo secuencial"
+        }
+      ]
+    },
+    {
+      "trigger": "fotocelda de selenio",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "Fotocelda de Selenio",
+      "subtitle": "Convierte luz en corriente con inercia lenta",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "john logie baird",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "stat": "30 líneas",
+      "title": "Primera TV · Baird 1925",
+      "subtitle": "12.5 fps · 900 píxeles · Stookie Bill",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "lámpara de gas neón",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "automatic"
+      ],
+      "title": "Receptor Sincronizado",
+      "subtitle": "Neón y persistencia retiniana reconstruyen TV",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "limitaciones mecánicas",
+      "type": "before_after",
+      "title": "Frontera Física del Metal",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "gear",
+        "title": "TV Mecánica",
+        "subtitle": "Inercia, ruido y calor"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "TV Electrónica",
+        "subtitle": "Electrones en el vacío"
+      }
+    },
+    {
+      "trigger": "emisiones pioneras de la",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "stat": "405 líneas",
+      "title": "BBC · Fin Mecánico 1936",
+      "subtitle": "Marconi-EMI desplazó al sistema Baird",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Legado en Ingeniería",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Mecatrónica"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Optoelectrónica"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Microscopía Confocal"
+        ],
+        [
+          "noto",
+          "satellite",
+          "Satélites Climáticos"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de la TV Mecánica",
+      "subtitle": "Nipkow, selenio, 30 líneas y salto electrónico",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

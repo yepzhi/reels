@@ -1,0 +1,130 @@
+{
+  "module_id": "1.22",
+  "title": "Zona de Habitabilidad",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "globe-showing-americas"],
+      "title": "Zona de Habitabilidad",
+      "subtitle": "Dónde buscar vida en el universo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "tierra orbita a",
+      "type": "equation_triad",
+      "title": "Franja Habitable Solar",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Venus · 0.72 UA",
+          "subtitle": "462 °C en superficie"
+        },
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "Tierra · 1.0 UA",
+          "subtitle": "Agua líquida estable"
+        },
+        {
+          "pack": "noto",
+          "icon": "compass",
+          "title": "Marte · 1.52 UA",
+          "subtitle": "Atmósfera muy tenue"
+        }
+      ]
+    },
+    {
+      "trigger": "enanas rojas",
+      "type": "stat_card",
+      "icon": ["noto", "glowing-star"],
+      "stat": "73%",
+      "title": "Enanas Rojas Tipo M",
+      "subtitle": "Zona habitable entre 0.01 y 0.3 UA",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sin campo magnético",
+      "type": "before_after",
+      "title": "Escudo Magnético",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Con Campo",
+        "subtitle": "Desvía el viento solar"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Marte Sin Escudo",
+        "subtitle": "Solo 6.1 milibares hoy"
+      }
+    },
+    {
+      "trigger": "más de 5,500",
+      "type": "stat_card",
+      "icon": ["noto", "telescope"],
+      "stat": "5,500+",
+      "title": "Exoplanetas Confirmados",
+      "subtitle": "~60 rocosos en zona habitable",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "buscan biosignaturas",
+      "type": "device_grid",
+      "title": "Biosignaturas Químicas",
+      "accent": "#34d399",
+      "items": [
+        ["noto", "herb", "Oxígeno O₂"],
+        ["noto", "alembic", "Metano CH₄"],
+        ["noto", "test-tube", "Óxido Nitroso"],
+        ["noto", "seedling", "Clorofila IR"]
+      ]
+    },
+    {
+      "trigger": "espectroscopía de transmisión",
+      "type": "spotlight",
+      "icon": ["noto", "satellite"],
+      "title": "Análisis del James Webb",
+      "subtitle": "Luz estelar filtrada por atmósferas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "siete mundos de",
+      "type": "stat_card",
+      "icon": ["noto", "sparkles"],
+      "stat": "3 de 7",
+      "title": "Sistema TRAPPIST-1",
+      "subtitle": "Planetas e, f y g a 40 años luz",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "Carreras en Astrobiología",
+      "subtitle": "Espectroscopía, telescopios y planetas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.22",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "module_id": "1.4",
+  "title": "El Eco del Universo (CBR)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "El Eco del Universo",
+      "subtitle": "Fondo cósmico de microondas (CMB)",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "penzias y robert wilson",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "stat": "2.725 K",
+      "title": "Descubrimiento · 1964",
+      "subtitle": "Radiación reliquia hallada en Bell Labs",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "recombinación cósmica",
+      "type": "before_after",
+      "title": "Recombinación (380,000 años)",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Plasma Opaco",
+        "subtitle": "Dispersión de Thomson"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Átomos Neutros",
+        "subtitle": "Luz viaja libre · 3,000 K"
+      }
+    },
+    {
+      "trigger": "radiación de cuerpo negro",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "title": "Cuerpo Negro Perfecto",
+      "subtitle": "COBE-FIRAS: precisión < 50 ppm",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "anisotropías térmicas",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "±18 µK",
+      "title": "Anisotropías Térmicas",
+      "subtitle": "Semillas gravitacionales de las galaxias",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "oscilaciones acústicas",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "stat": "147 Mpc",
+      "title": "Regla Estándar BAO",
+      "subtitle": "Ondas sonoras congeladas en el plasma",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "bolómetros criogénicos",
+      "type": "equation_triad",
+      "title": "Composición del Cosmos",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "68.3% Energía Osc.",
+          "subtitle": "Expansión acelerada"
+        },
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "26.8% Mat. Oscura",
+          "subtitle": "Pozos gravitacionales"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "4.9% Bariones",
+          "subtitle": "Materia ordinaria"
+        }
+      ]
+    },
+    {
+      "trigger": "astrofísicos observacionales",
+      "type": "device_grid",
+      "title": "Instrumentación y Datos",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Sensores TES/MKID"
+        ],
+        [
+          "noto",
+          "telescope",
+          "ALMA y Atacama"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Armónicos esféricos"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Imagen médica"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Espectral",
+      "subtitle": "Ionización, picos acústicos y BAO",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.4",
+      "subtitle": "CMB, recombinación, cuerpo negro y BAO",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

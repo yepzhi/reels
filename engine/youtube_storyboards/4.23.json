@@ -1,0 +1,147 @@
+{
+  "module_id": "4.23",
+  "title": "El Transistor (1947)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "El Transistor (1947)",
+      "subtitle": "La chispa de silicio que cambió el mundo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "transistor de contacto puntual",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "idea"
+      ],
+      "title": "Bell Labs · 16 Dic 1947",
+      "subtitle": "Bardeen, Brattain y Shockley: estado sólido",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "impurezas atómicas",
+      "type": "equation_triad",
+      "title": "Química del Silicio Dopado",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Tipo N (Fósforo)",
+          "subtitle": "Electrón extra libre"
+        },
+        {
+          "pack": "noto",
+          "icon": "test-tube",
+          "title": "Tipo P (Boro)",
+          "subtitle": "Huecos positivos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Barrera P-N",
+          "subtitle": "Modula corriente mayor"
+        }
+      ]
+    },
+    {
+      "trigger": "transistor bipolar vs mosfet",
+      "type": "before_after",
+      "title": "BJT vs MOSFET (1959)",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Bipolar (BJT)",
+        "subtitle": "Corriente continua y calor"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "MOSFET (Voltaje)",
+        "subtitle": "Cero consumo en reposo"
+      }
+    },
+    {
+      "trigger": "circuito integrado",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "> 100,000M",
+      "title": "Del 1958 al Chip Actual",
+      "subtitle": "Kilby y Noyce integraron todo en un cristal",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "radio de transistores regency",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "stat": "100,000+",
+      "title": "Regency TR-1 · 1954",
+      "subtitle": "4 transistores de germanio · radio de bolsillo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Dispositivos",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "atom-symbol",
+          "GaAs y GaN 5G"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Modelado SPICE"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Deposición Atómica"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Autos Eléctricos"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves del Transistor",
+      "subtitle": "Estado sólido, dopaje P-N, MOSFET y CI",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

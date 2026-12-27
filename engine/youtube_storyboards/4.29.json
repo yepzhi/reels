@@ -1,0 +1,159 @@
+{
+  "module_id": "4.29",
+  "title": "Jerarquía de Memoria",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Jerarquía de Memoria",
+      "subtitle": "La pirámide de velocidad, capacidad y costo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "registros del procesador",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "< 0.5 ns",
+      "title": "Registros de CPU (SRAM)",
+      "subtitle": "Operan al ciclo exacto del núcleo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "memoria caché",
+      "type": "equation_triad",
+      "title": "Niveles de Caché SRAM",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Caché L1",
+          "subtitle": "32-64 KB · 1 ns"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Caché L2",
+          "subtitle": "512 KB-1 MB · 3-5 ns"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Caché L3",
+          "subtitle": "16-96 MB · 10-15 ns"
+        }
+      ]
+    },
+    {
+      "trigger": "principio de localidad",
+      "type": "before_after",
+      "title": "Principio de Localidad",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Localidad Temporal",
+        "subtitle": "Reutiliza datos recientes"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "template",
+        "title": "Localidad Espacial",
+        "subtitle": "Accede a celdas contiguas"
+      }
+    },
+    {
+      "trigger": "tasa de aciertos",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "stat": "> 95%",
+      "title": "Cache Hit vs Cache Miss",
+      "subtitle": "Solicitudes resueltas sin esperar a la RAM",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "96 MB",
+      "title": "AMD 3D V-Cache (2022)",
+      "subtitle": "Triplicó L3 verticalmente · +25% rendimiento",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Software y Hardware Veloz",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Motores Gráficos"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Diseño Data-Oriented"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Prefetchers CPU"
+        ],
+        [
+          "flat-color-icons",
+          "bar-chart",
+          "Bases en Memoria"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Optimiza datos para vivir en caché L1",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.29",
+      "subtitle": "Registros, L1-L3, localidad y tasa de aciertos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "module_id": "1.8",
+  "title": "Impacto de Theia (Luna)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Impacto de Theia",
+      "subtitle": "La colisión que formó nuestra Luna",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "hipótesis del gran impacto",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "14,000 km/h",
+      "title": "Colisión Planetaria",
+      "subtitle": "Impacto tamaño Marte hace 4,500 Ma",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "nombre de theia",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "title": "Protoplaneta Theia",
+      "subtitle": "Restos de su núcleo bajo África y Pacífico",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "firma isotópica",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "test-tube"
+      ],
+      "stat": "382 kg",
+      "title": "Huella Isotópica Apollo",
+      "subtitle": "Oxígeno, titanio y tungsteno idénticos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "denomina sinestia",
+      "type": "equation_triad",
+      "title": "De Sinestia a la Luna",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Roca Vaporizada",
+          "subtitle": "> 4,000 °C en rosquilla"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "1,000 Años",
+          "subtitle": "Condensación rápida"
+        },
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Luna Naciente",
+          "subtitle": "A solo 22,500 km"
+        }
+      ]
+    },
+    {
+      "trigger": "fuerza de marea",
+      "type": "before_after",
+      "title": "Frenado por Mareas",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Día de 5 Horas",
+        "subtitle": "Luna a 22,500 km"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "globe-showing-americas",
+        "title": "Día de 24 Horas",
+        "subtitle": "Se aleja 3.82 cm/año"
+      }
+    },
+    {
+      "trigger": "reflectores láser del apollo",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "±1 mm",
+      "title": "Reflectores Apollo 11",
+      "subtitle": "100 prismas de cuarzo medidos con láser",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ciencia planetaria",
+      "type": "device_grid",
+      "title": "Exploración Planetaria",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "alembic",
+          "Cosmoquímica"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Simulación impactos"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Misión Artemis III"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Análisis isotópico"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Lunar",
+      "subtitle": "Ángulo de impacto, mareas e isótopos",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.8",
+      "subtitle": "Theia, isótopos, sinestia y mareas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

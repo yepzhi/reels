@@ -1,0 +1,157 @@
+{
+  "module_id": "5.48",
+  "title": "UX: User Experience",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "title": "UX: User Experience",
+      "subtitle": "Psicología y ergonomía de la interacción",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "etapas de empatía",
+      "type": "equation_triad",
+      "title": "Pensamiento de Diseño",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "collaboration",
+          "title": "Empatía",
+          "subtitle": "Definir el problema"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "idea",
+          "title": "Ideación",
+          "subtitle": "Prototipos rápidos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Evaluación",
+          "subtitle": "Validación real"
+        }
+      ]
+    },
+    {
+      "trigger": "métodos cuantitativos y cualitativos",
+      "type": "device_grid",
+      "title": "Investigación de Usuarios",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "questions",
+          "Entrevistas"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Eye-tracking"
+        ],
+        [
+          "flat-color-icons",
+          "bar-chart",
+          "Telemetría"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Pruebas A/B"
+        ]
+      ]
+    },
+    {
+      "trigger": "divide el plano cognitivo",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Mapa de Empatía",
+      "subtitle": "Sintetiza qué ve, piensa y siente el usuario",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "estructuración lógica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "Arquitectura de Información",
+      "subtitle": "Taxonomías y Card Sorting sin fricción",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "ingresos semanales se duplicaron",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "2×",
+      "title": "Ingresos Semanales · Airbnb",
+      "subtitle": "Empatía directa y fotos reales salvaron la app",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "especializaciones altamente cotizadas",
+      "type": "before_after",
+      "title": "Impacto del UX en Negocio",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Sin UX",
+        "subtitle": "Fricción, rebote y soporte"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "positive-dynamic",
+        "title": "Con UX",
+        "subtitle": "Conversión y retención real"
+      }
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "UX antes que UI, sesgos y carga cognitiva",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen de UX",
+      "subtitle": "Empatía, investigación y arquitectura clara",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

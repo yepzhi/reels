@@ -1,0 +1,198 @@
+{
+  "module_id": "1.11",
+  "title": "El Secreto del GPS",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "title": "El Secreto del GPS",
+      "subtitle": "31 satélites y precisión métrica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "constelación de 31 satélites",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "stat": "31 Sat.",
+      "title": "Constelación GPS",
+      "subtitle": "Órbita a 20,200 km · error < 5 metros",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "triangulación satelital",
+      "type": "equation_triad",
+      "title": "Cómo Te Ubica el GPS",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Relojes Atómicos",
+          "subtitle": "Precisión de ±1 ns"
+        },
+        {
+          "pack": "noto",
+          "icon": "satellite-antenna",
+          "title": "3 Satélites",
+          "subtitle": "Fijan posición en 3D"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "4.º Satélite",
+          "subtitle": "Corrige reloj receptor"
+        }
+      ]
+    },
+    {
+      "trigger": "agricultura de precisión",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "seedling"
+      ],
+      "stat": "+12%",
+      "title": "Agricultura de Precisión",
+      "subtitle": "Más soja en Brasil y −15% traslape",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "sincronización de redes",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "Reloj Universal de Redes",
+      "subtitle": "Bolsa de NY, telefonía y redes eléctricas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "geolocalización rtk",
+      "type": "before_after",
+      "title": "GPS Estándar vs. RTK",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "GPS Convencional",
+        "subtitle": "Precisión de metros"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "Estación Base RTK",
+        "subtitle": "Precisión de 1–2 cm"
+      }
+    },
+    {
+      "trigger": "coexiste con otros sistemas",
+      "type": "device_grid",
+      "title": "4 Constelaciones Globales",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "satellite",
+          "GPS (EE. UU.)"
+        ],
+        [
+          "noto",
+          "satellite",
+          "GLONASS (Rusia)"
+        ],
+        [
+          "noto",
+          "satellite",
+          "Galileo (UE)"
+        ],
+        [
+          "noto",
+          "satellite",
+          "BeiDou (China)"
+        ]
+      ]
+    },
+    {
+      "trigger": "corrección relativista",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "calculator"
+      ],
+      "stat": "10 km/día",
+      "title": "Error Sin Relatividad",
+      "subtitle": "Desfase de +38 µs/día corregido en código",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ingeniería aeroespacial",
+      "type": "device_grid",
+      "title": "Campo Laboral GNSS",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "rocket",
+          "Aeroespacial"
+        ],
+        [
+          "noto",
+          "satellite-antenna",
+          "Telecomunicaciones"
+        ],
+        [
+          "noto",
+          "herb",
+          "Agronomía RTK"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Topografía civil"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Satelital",
+      "subtitle": "4 satélites, economía y autos autónomos",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.11",
+      "subtitle": "GPS, triangulación, agro, redes y RTK",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

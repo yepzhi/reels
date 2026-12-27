@@ -1,0 +1,121 @@
+{
+  "module_id": "1.39",
+  "title": "E = mc²: Equivalencia Masa-Energía",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "atom-symbol"],
+      "title": "E = mc²",
+      "subtitle": "Equivalencia masa-energía que cambió todo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "equivalencia masa-energía",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "idea"],
+      "title": "Berna · Septiembre 1905",
+      "subtitle": "Masa y energía son la misma entidad física",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "un kilogramo de materia",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "flash-on"],
+      "stat": "21.5 Mt",
+      "title": "1 kg = 9 × 10¹⁶ Joules",
+      "subtitle": "Equivalente en TNT · Casi 90 petajoules",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "factor c² de conversión",
+      "type": "equation_triad",
+      "title": "Anatomía de E = mc²",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Energía E",
+          "subtitle": "En joules (J)"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Masa m",
+          "subtitle": "En kilogramos (kg)"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "Factor c²",
+          "subtitle": "8.99 × 10¹⁶ J/kg"
+        }
+      ]
+    },
+    {
+      "trigger": "aniquilación electrón-positrón",
+      "type": "stat_card",
+      "icon": ["noto", "sparkles"],
+      "stat": "1.022 MeV",
+      "title": "Aniquilación en el CERN",
+      "subtitle": "Electrón + positrón → 2 fotones de 511 keV",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "cadena protón-protón solar",
+      "type": "before_after",
+      "title": "Conversión Masa → Energía",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "glowing-star",
+        "title": "Fusión Solar",
+        "subtitle": "0.7% masa · 4.26 M t/s"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Fisión U-235",
+        "subtitle": "0.09% masa · 10% red"
+      }
+    },
+    {
+      "trigger": "escáneres pet de",
+      "type": "spotlight",
+      "icon": ["noto", "stethoscope"],
+      "title": "Tomografía PET Médica",
+      "subtitle": "Flúor-18 y fotones de 511 keV en mapa 3D",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Aplicaciones de E = mc²",
+      "accent": "#facc15",
+      "items": [
+        ["noto", "atom-symbol", "Física Nuclear"],
+        ["noto", "stethoscope", "Medicina PET"],
+        ["flat-color-icons", "radar-plot", "Aceleradores LHC"],
+        ["flat-color-icons", "engineering", "Reactores"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.39",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

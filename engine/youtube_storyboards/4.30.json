@@ -1,0 +1,164 @@
+{
+  "module_id": "4.30",
+  "title": "RAM DDR4 vs DDR5",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "RAM DDR4 vs DDR5",
+      "subtitle": "La autopista de alta velocidad del silicio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "memoria ddr5",
+      "type": "before_after",
+      "title": "Salto de Transferencia",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Estándar DDR4",
+        "subtitle": "3,200 MT/s · 1.2 voltios"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Estándar DDR5",
+        "subtitle": "+6,400 MT/s · 1.1 voltios"
+      }
+    },
+    {
+      "trigger": "canales de 32 bits",
+      "type": "before_after",
+      "title": "Arquitectura de Subcanales",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Bus Único 64 bits",
+        "subtitle": "1 operación por módulo"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "call-transfer",
+        "title": "2 x 32 bits DDR5",
+        "subtitle": "Lecturas simultáneas reales"
+      }
+    },
+    {
+      "trigger": "gestión de energía",
+      "type": "equation_triad",
+      "title": "Chip PMIC en Módulo",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "1.1 Voltios",
+          "subtitle": "Menor consumo real"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Menos Ruido",
+          "subtitle": "Mejor señal RF"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Placa Simple",
+          "subtitle": "Regulación local"
+        }
+      ]
+    },
+    {
+      "trigger": "latencia cas",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "Latencia CAS Real",
+      "subtitle": "CL36-40 en DDR5 equivale a 12-14 ns",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "ecc en chip",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "On-die ECC Obligatorio",
+      "subtitle": "Corrige bits invertidos dentro del silicio",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "stat": "460 GB/s",
+      "title": "Servidores de IA (2022)",
+      "subtitle": "12 canales DDR5 para CPUs de 128 núcleos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Memorias",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Integridad de Señal"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Validación de Silicio"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Micron y SK Hynix"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Servidores HPC"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.30",
+      "subtitle": "DDR5, 2x32 bits, PMIC, CAS y On-die ECC",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

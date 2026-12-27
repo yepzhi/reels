@@ -1,0 +1,130 @@
+{
+  "module_id": "5.31",
+  "title": "El DOM y el VDOM",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "mind-map"],
+      "title": "El DOM y el VDOM",
+      "subtitle": "Abstracción reactiva de interfaces modernas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "estructuras de datos",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "workflow"],
+      "title": "DOM: Árbol Jerárquico",
+      "subtitle": "document → html → head y body en memoria",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "jordan walke en",
+      "type": "before_after",
+      "title": "DOM Real vs Virtual DOM",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "DOM Real",
+        "subtitle": "Cada cambio redibuja pantalla"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Virtual DOM (2013)",
+        "subtitle": "Objetos JS en memoria"
+      }
+    },
+    {
+      "trigger": "algoritmo de reconciliación",
+      "type": "before_after",
+      "title": "Reconciliación: O(n³) → O(n)",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "calculator",
+        "title": "Árbol General O(n³)",
+        "subtitle": "Prohibitivo con miles nodos"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Diffing Lineal O(n)",
+        "subtitle": "Keys únicas en un solo lote"
+      }
+    },
+    {
+      "trigger": "manejo de eventos",
+      "type": "equation_triad",
+      "title": "Delegación de Eventos",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "1 Escuchador",
+          "subtitle": "En la raíz del árbol"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "Event Bubbling",
+          "subtitle": "Captura clics y teclas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Synthetic Events",
+          "subtitle": "Ahorra RAM en navegadores"
+        }
+      ]
+    },
+    {
+      "trigger": "single page applications",
+      "type": "device_grid",
+      "title": "Single Page Applications",
+      "accent": "#facc15",
+      "items": [
+        ["flat-color-icons", "flash-on", "1 Carga Base"],
+        ["flat-color-icons", "mind-map", "Virtual DOM"],
+        ["flat-color-icons", "call-transfer", "APIs Asíncronas"],
+        ["noto", "sparkles", "Fluidez Nativa"]
+      ]
+    },
+    {
+      "trigger": "cincuenta por ciento",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "positive-dynamic"],
+      "stat": "-50%",
+      "title": "Caso Facebook · React Fiber",
+      "subtitle": "Menos código y cero bloqueos en 2020",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "técnicas de memorización",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "engineering"],
+      "title": "Carrera en Frontend Reactivo",
+      "subtitle": "useMemo, React.memo e inspectores VDOM",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.31",
+      "subtitle": "DOM, VDOM, Reconciliación, Eventos y SPA",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

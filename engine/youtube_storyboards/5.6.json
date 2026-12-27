@@ -1,0 +1,158 @@
+{
+  "module_id": "5.6",
+  "title": "Alan Turing y Enigma",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Alan Turing y Enigma",
+      "subtitle": "Descifrando la guerra y la computación",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "máquina de turing",
+      "type": "equation_triad",
+      "title": "Máquina Universal · 1936",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Cinta Infinita",
+          "subtitle": "Celdas de símbolos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "reading",
+          "title": "Cabezal",
+          "subtitle": "Lee y escribe"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Estados",
+          "subtitle": "Emula todo algoritmo"
+        }
+      ]
+    },
+    {
+      "trigger": "terreno del criptoanálisis",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Criptoanálisis Industrial",
+      "subtitle": "Estadística bayesiana y deducción",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "máquina enigma",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "stat": "150T+",
+      "title": "Combinaciones de Enigma",
+      "subtitle": "Rotores y clavijas cambiaban cada noche",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "concibieron la bombe",
+      "type": "before_after",
+      "title": "Enigma vs La Bombe",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Descifrado Manual",
+        "subtitle": "Inviable en 24 horas"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "automatic",
+        "title": "La Bombe",
+        "subtitle": "Descarta claves en minutos"
+      }
+    },
+    {
+      "trigger": "problema de la parada",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Problema de la Parada",
+      "subtitle": "Límites absolutos de lo computable",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "batalla del atlántico",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "stat": "1941",
+      "title": "Código Naval Dolphin",
+      "subtitle": "Banburismus desvió convoyes aliados",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "premio turing",
+      "type": "device_grid",
+      "title": "Legado de Turing",
+      "accent": "#facc15",
+      "items": [
+        [
+          "flat-color-icons",
+          "privacy",
+          "Criptografía"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Comp. Cuántica"
+        ],
+        [
+          "noto",
+          "brain",
+          "Test de Turing"
+        ],
+        [
+          "noto",
+          "trophy",
+          "Premio Turing"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.6",
+      "subtitle": "Turing, Criptoanálisis, Bombe y Parada",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

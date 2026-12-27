@@ -1,0 +1,170 @@
+{
+  "module_id": "1.17",
+  "title": "Newton y la Fuerza G",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "idea"
+      ],
+      "title": "Newton y la Fuerza G",
+      "subtitle": "La manzana, la Luna y las matemáticas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "gravedad newtoniana",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "stat": "1687",
+      "title": "Principia Mathematica",
+      "subtitle": "F = G·m₁·m₂/r² unifica cielo y Tierra",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "cálculo diferencial",
+      "type": "before_after",
+      "title": "Newton vs. Leibniz",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "calculator",
+        "title": "Notación Newton (ẏ)",
+        "subtitle": "Cambio instantáneo"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "document",
+        "title": "Notación Leibniz",
+        "subtitle": "dy/dx · uso universal"
+      }
+    },
+    {
+      "trigger": "órbitas elípticas",
+      "type": "equation_triad",
+      "title": "Trayectorias Orbitales",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "Leyes de Kepler",
+          "subtitle": "Observación empírica 1609"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "Ley 1/r² Newton",
+          "subtitle": "Demuestra las elipses"
+        },
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "Rutas NASA",
+          "subtitle": "Vuelos interplanetarios"
+        }
+      ]
+    },
+    {
+      "trigger": "puntos de lagrange",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "1.5M km",
+      "title": "5 Puntos de Lagrange",
+      "subtitle": "JWST opera en L2 · SOHO en L1",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "introdujo el determinismo",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Determinismo vs. Caos",
+      "subtitle": "Laplace frente a cuántica y teoría del caos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "cometa halley",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "stat": "76 años",
+      "title": "Cometa Halley · 1758",
+      "subtitle": "Primera predicción orbital exitosa",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "mecánica orbital",
+      "type": "device_grid",
+      "title": "Aplicaciones de Newton",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "rocket",
+          "Mecánica orbital"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "Física matemática"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Ingeniería civil"
+        ],
+        [
+          "noto",
+          "satellite",
+          "Diseño satelital"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Newtoniana",
+      "subtitle": "Ingeniería, Lagrange y libre albedrío",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.17",
+      "subtitle": "Gravedad, cálculo, órbitas y Lagrange",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "module_id": "5.45",
+  "title": "Progressive Web Apps (PWA)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "title": "Progressive Web Apps",
+      "subtitle": "La web moderna instalable y sin conexión",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "columna vertebral teórica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "title": "Mejora Progresiva",
+      "subtitle": "Base HTML universal que escala por equipo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "servidor proxy en miniatura",
+      "type": "equation_triad",
+      "title": "Motor Service Worker",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "Proxy HTTP",
+          "subtitle": "Intercepta peticiones"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "library",
+          "title": "Cache API",
+          "subtitle": "Carga instantánea"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "iphone",
+          "title": "Offline",
+          "subtitle": "Funciona en modo avión"
+        }
+      ]
+    },
+    {
+      "trigger": "archivo de metadatos json",
+      "type": "device_grid",
+      "title": "Web App Manifest",
+      "accent": "#facc15",
+      "items": [
+        [
+          "flat-color-icons",
+          "template",
+          "Iconos adaptables"
+        ],
+        [
+          "flat-color-icons",
+          "iphone",
+          "Modo standalone"
+        ],
+        [
+          "noto",
+          "artist-palette",
+          "Color de tema"
+        ],
+        [
+          "flat-color-icons",
+          "multiple-devices",
+          "Pantalla de inicio"
+        ]
+      ]
+    },
+    {
+      "trigger": "conexión cifrada de extremo",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "HTTPS Obligatorio",
+      "subtitle": "Cifrado TLS evita ataques Man-in-the-Middle",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "consumo de datos móviles",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "-70%",
+      "title": "Datos Móviles · Twitter Lite",
+      "subtitle": "<1 MB, carga <3s en 3G y +65% páginas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "herramientas como google lighthouse",
+      "type": "before_after",
+      "title": "Impacto en Comercio Digital",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "App Pesada",
+        "subtitle": "100+ MB y alta fricción"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "PWA Optimizada",
+        "subtitle": "Workbox y Lighthouse TTI"
+      }
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Caché, mejora progresiva y seguridad TLS",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen de PWAs",
+      "subtitle": "Service Worker, Manifest y HTTPS seguro",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

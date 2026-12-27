@@ -1,0 +1,122 @@
+{
+  "module_id": "1.31",
+  "title": "Supernovas",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "sparkles"],
+      "title": "Supernovas",
+      "subtitle": "Las explosiones que sembraron el universo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "evento se llama supernova",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "flash-on"],
+      "stat": "99%",
+      "title": "Energía en Neutrinos",
+      "subtitle": "3 × 10⁴⁶ J totales · Solo 1% es luz",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "límite de chandrasekhar",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "calculator"],
+      "stat": "1.4 M☉",
+      "title": "Límite de Chandrasekhar",
+      "subtitle": "Núcleo colapsa de 8,000 km a 20 km en <1 s",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "nucleosíntesis rápida",
+      "type": "device_grid",
+      "title": "Forja del Proceso r",
+      "accent": "#facc15",
+      "items": [
+        ["noto", "trophy", "Oro · 190k t"],
+        ["noto", "sparkles", "Platino"],
+        ["noto", "atom-symbol", "Uranio"],
+        ["noto", "alembic", "Torio"]
+      ]
+    },
+    {
+      "trigger": "núcleo colapsado que",
+      "type": "before_after",
+      "title": "Destino del Núcleo",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "8 a 25 M☉",
+        "subtitle": "Estrella de neutrones"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "> 25 M☉",
+        "subtitle": "Agujero negro estelar"
+      }
+    },
+    {
+      "trigger": "remanente de supernova",
+      "type": "spotlight",
+      "icon": ["noto", "telescope"],
+      "title": "Cassiopeia A · 1680",
+      "subtitle": "Expansión a 6,000 km/s · Detona estrellas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "supernova sn 1987a",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "radar-plot"],
+      "stat": "3 horas",
+      "title": "Neutrinos de SN 1987A",
+      "subtitle": "25 neutrinos llegaron antes que la luz",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "equation_triad",
+      "title": "Campos de Estudio",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "satellite",
+          "title": "Rayos X y Gamma",
+          "subtitle": "Astrofísica altas energías"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Aceleradores",
+          "subtitle": "Física nuclear proceso r"
+        },
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Astroquímica",
+          "subtitle": "Isótopos en meteoritos"
+        }
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.31",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

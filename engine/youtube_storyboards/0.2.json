@@ -1,0 +1,209 @@
+{
+  "module_id": "0.2",
+  "title": "101: Estructura del Curso JóvenesSTEM — El Universo a tu Alcance",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "El Universo a tu Alcance",
+      "subtitle": "Estructura del curso JóvenesSTEM",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "el universo dentro",
+      "type": "device_grid",
+      "title": "El Cosmos en tu Bolsillo",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "glowing-star",
+          "Oro estelar"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Tierras raras"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Litio Big Bang"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Silicio en chips"
+        ]
+      ]
+    },
+    {
+      "trigger": "el orden que",
+      "type": "equation_triad",
+      "title": "Orden Lógico del Curso",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Ciencia",
+          "subtitle": "Base física"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Tecnología",
+          "subtitle": "Aplicación real"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Código",
+          "subtitle": "Idioma lógico"
+        }
+      ]
+    },
+    {
+      "trigger": "efecto túnel cuántico",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Ciencia: Reglas Físicas",
+      "subtitle": "Electrones, fotones y transistores",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "las ondas electromagnéticas",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "Tecnología: Hardware",
+      "subtitle": "Wi-Fi, 5G y semiconductores de silicio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "la capa final",
+      "type": "before_after",
+      "title": "De Usuario a Diseñador",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "laptop",
+        "title": "Usuario Avanzado",
+        "subtitle": "Programa sin contexto físico"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Creador STEM",
+        "subtitle": "Diseña la próxima generación"
+      }
+    },
+    {
+      "trigger": "historia evolutiva que",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "books"
+      ],
+      "stat": "6 Cap.",
+      "title": "Una Sola Historia",
+      "subtitle": "Del Big Bang a tecnologías exponenciales",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "la nucleosíntesis estelar",
+      "type": "equation_triad",
+      "title": "Base: Capítulos I a III",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "I. Astrofísica",
+          "subtitle": "Origen de elementos"
+        },
+        {
+          "pack": "noto",
+          "icon": "dna",
+          "title": "II. Física y Vida",
+          "subtitle": "Química y biología"
+        },
+        {
+          "pack": "noto",
+          "icon": "satellite-antenna",
+          "title": "III. Redes",
+          "subtitle": "Radio, Wi-Fi y 5G"
+        }
+      ]
+    },
+    {
+      "trigger": "en máquinas físicas",
+      "type": "equation_triad",
+      "title": "Acción: Capítulos IV a VI",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "IV. Hardware",
+          "subtitle": "Circuitos y sensores"
+        },
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "V. Código e IA",
+          "subtitle": "Lógica y algoritmos"
+        },
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "VI. Exponenciales",
+          "subtitle": "Inventar el futuro"
+        }
+      ]
+    },
+    {
+      "trigger": "un peldaño que",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Empieza en las Estrellas",
+      "subtitle": "Cada capítulo sostiene al siguiente",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "graduation-cap"
+      ],
+      "title": "Resumen del Mapa STEM",
+      "subtitle": "Ciencia, tecnología y código integrados",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

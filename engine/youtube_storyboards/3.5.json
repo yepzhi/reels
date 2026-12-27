@@ -1,0 +1,169 @@
+{
+  "module_id": "3.5",
+  "title": "Alcance vs Intensidad",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Alcance vs Intensidad",
+      "subtitle": "Leyes físicas de propagación inalámbrica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "denomina atenuación",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
+      "title": "Atenuación de Señal",
+      "subtitle": "Pérdida por aire, lluvia y muros densos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "propagación por línea",
+      "type": "before_after",
+      "title": "Propagación por Línea de Vista",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Con Obstáculos",
+        "subtitle": "Interferencia destructiva"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "satellite-antenna",
+        "title": "Zona de Fresnel",
+        "subtitle": "Canal óptico libre de bloqueos"
+      }
+    },
+    {
+      "trigger": "presupuesto de enlace",
+      "type": "equation_triad",
+      "title": "Presupuesto de Enlace",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Potencia TX",
+          "subtitle": "Vatios o dBm"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "+ Ganancias",
+          "subtitle": "Antenas directivas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "− Pérdidas",
+          "subtitle": "Espacio y lluvia"
+        }
+      ]
+    },
+    {
+      "trigger": "ruido térmico",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Relación Señal-Ruido (SNR)",
+      "subtitle": "Señal útil frente al ruido térmico (0 K)",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "ley del cuadrado inverso",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "calculator"
+      ],
+      "stat": "1 / r²",
+      "title": "Ley del Cuadrado Inverso",
+      "subtitle": "Duplicar distancia reduce la señal a 1/4",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sonda voyager 1",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "stat": "24,000M km",
+      "title": "Voyager 1 y Deep Space",
+      "subtitle": "Antenas de 70 m enfriadas a 4 K captan 20 W",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Propagación",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "satellite",
+          "Satélites LEO"
+        ],
+        [
+          "noto",
+          "satellite-antenna",
+          "Torres Celulares"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Radares Navales"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Certificación EMC"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Densificación, criogenia y clima",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.5",
+      "subtitle": "5 leyes del alcance inalámbrico",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

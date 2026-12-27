@@ -1,0 +1,130 @@
+{
+  "module_id": "5.24",
+  "title": "API REST / RESTful",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "workflow"],
+      "title": "API REST / RESTful",
+      "subtitle": "Arquitectura universal de servicios web",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "roy thomas fielding",
+      "type": "before_after",
+      "title": "De SOAP a REST (2000)",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "CORBA y SOAP",
+        "subtitle": "XML pesado y rígido"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "REST (Fielding)",
+        "subtitle": "Ligero, abierto y web"
+      }
+    },
+    {
+      "trigger": "catálogo de sustantivos",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "globe"],
+      "title": "Recursos y URIs Únicas",
+      "subtitle": "Entidades accesibles vía JSON o XML",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "ningún contexto de",
+      "type": "before_after",
+      "title": "Restricción Stateless",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Sesión en Servidor",
+        "subtitle": "Difícil de balancear"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "positive-dynamic",
+        "title": "Stateless + Tokens",
+        "subtitle": "Escala horizontal directa"
+      }
+    },
+    {
+      "trigger": "interoperabilidad multiplataforma rest",
+      "type": "equation_triad",
+      "title": "Interoperabilidad Total",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "laptop",
+          "title": "TypeScript",
+          "subtitle": "Frontend web"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "iphone",
+          "title": "Swift",
+          "subtitle": "App nativa iOS"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Go",
+          "subtitle": "Microservicio backend"
+        }
+      ]
+    },
+    {
+      "trigger": "economía de las",
+      "type": "device_grid",
+      "title": "La Economía de las APIs",
+      "accent": "#facc15",
+      "items": [
+        ["noto", "globe-showing-americas", "Google Maps"],
+        ["flat-color-icons", "briefcase", "Stripe Pagos"],
+        ["flat-color-icons", "call-transfer", "Twilio SMS"],
+        ["noto", "rocket", "Uber Ensamblado"]
+      ]
+    },
+    {
+      "trigger": "mandato de jeff",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bullish"],
+      "stat": "2002",
+      "title": "Mandato API de Amazon",
+      "subtitle": "Regla interna que originó AWS",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "banca abierta",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "document"],
+      "title": "Open Banking y OpenAPI",
+      "subtitle": "Contratos Swagger antes de programar",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.24",
+      "subtitle": "REST, recursos, stateless y APIs",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

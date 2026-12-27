@@ -1,0 +1,158 @@
+{
+  "module_id": "4.19",
+  "title": "Lytro: Profundidad de Campo",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "title": "Lytro y Campo de Luz",
+      "subtitle": "La revolución de la fotografía plenóptica",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "fotografía plenóptica",
+      "type": "before_after",
+      "title": "Cámara Clásica vs Plenóptica",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "camera",
+        "title": "Sensor Convencional",
+        "subtitle": "Solo brillo, pierde ángulos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "Campo de Luz 4D",
+        "subtitle": "Registra dirección de rayos"
+      }
+    },
+    {
+      "trigger": "matriz de microlentes",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "stat": "> 100,000",
+      "title": "Matriz de Microlentes",
+      "subtitle": "Ren Ng (Stanford): separa ángulos sobre CMOS",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "reenfoque computacional",
+      "type": "equation_triad",
+      "title": "Enfoque Post-Captura",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Rayos Vectoriales",
+          "subtitle": "Datos 4D guardados"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Lente Virtual",
+          "subtitle": "Recombina por software"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Enfoque Libre",
+          "subtitle": "Elige plano tras disparar"
+        }
+      ]
+    },
+    {
+      "trigger": "estimación de profundidad pasiva",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Mapa 3D Sin Láser",
+      "subtitle": "Triangulación entre microlentes en 1 disparo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "cámara lytro",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
+      "stat": "40 → 2.5 MP",
+      "title": "Peaje de Resolución",
+      "subtitle": "16 píxeles por microlente limitaron el consumo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "lytro immerge",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Cine VR · Lytro Immerge",
+      "subtitle": "Esfera plenóptica con paralaje real en 6DoF",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Legado Plenóptico",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "microscope",
+          "Microscopía Neuronal"
+        ],
+        [
+          "noto",
+          "robot",
+          "Percepción Autónoma"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "Pantallas Holográficas"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Visión Computacional"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de Lytro",
+      "subtitle": "Campo de luz, microlentes y reenfoque 3D",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

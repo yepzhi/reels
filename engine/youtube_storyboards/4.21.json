@@ -1,0 +1,147 @@
+{
+  "module_id": "4.21",
+  "title": "QIS (Quanta Image Sensor)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "QIS: Sensor Cuántico",
+      "subtitle": "Fotografía al límite fundamental de la luz",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "sensor de imagen cuántica",
+      "type": "before_after",
+      "title": "CMOS Clásico vs QIS",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "camera",
+        "title": "Píxel CMOS (1–3 µm)",
+        "subtitle": "Carga analógica, ruido oscuro"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Jot QIS (< 1 µm)",
+        "subtitle": "Cuenta fotones 0 o 1"
+      }
+    },
+    {
+      "trigger": "fotodiodo de avalancha",
+      "type": "equation_triad",
+      "title": "Detección SPAD en Modo Geiger",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "1 Solo Fotón",
+          "subtitle": "Impacta zona ruptura"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Avalancha e-",
+          "subtitle": "Ionización por impacto"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Pulso Binario",
+          "subtitle": "Conteo sin ambigüedad"
+        }
+      ]
+    },
+    {
+      "trigger": "ruido de lectura sub",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
+      "stat": "< 0.15 e-",
+      "title": "Ruido Sub-Electrónico",
+      "subtitle": "Frente a 1.2 e- RMS en CMOS · < 1 fF nodo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "fotografía en condiciones de",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "Visión con Luz Estelar",
+      "subtitle": "Chips 3D suman millones de jots sin flash",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "gigajot technology",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "stat": "0.2 e-",
+      "title": "Gigajot · NASA y Defensa",
+      "subtitle": "16 MP a temperatura ambiente sin criogenia",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Aplicaciones del QIS",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "atom-symbol",
+          "Óptica Cuántica"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Células sin Fotodaño"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "LiDAR SPAD 3D"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Circuitos Ultra Bajo W"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves del Sensor QIS",
+      "subtitle": "Jots binarios, SPAD, < 0.15 e- y luz estelar",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

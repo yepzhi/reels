@@ -1,0 +1,186 @@
+{
+  "module_id": "1.2",
+  "title": "Eras de la Materia (Quarks)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Eras de la Materia",
+      "subtitle": "Del plasma de quarks a los nucleones",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "dos billones de kelvin",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "2×10¹² K",
+      "title": "Régimen de Quarks",
+      "subtitle": "Libertad asintótica antes de 10⁻⁵ s",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "plasma quark-gluón",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Plasma Quark-Gluón",
+      "subtitle": "Fluido cuántico de viscosidad mínima",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "formando cada hadrón",
+      "type": "equation_triad",
+      "title": "Confinamiento en Hadrones",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Protón (uud)",
+          "subtitle": "938.27 MeV/c² estable"
+        },
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Neutrón (udd)",
+          "subtitle": "939.57 MeV/c² nuclear"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "99% Gluones",
+          "subtitle": "Energía de confinamiento"
+        }
+      ]
+    },
+    {
+      "trigger": "familia del leptón",
+      "type": "before_after",
+      "title": "Quarks vs. Leptones",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Hadrones (Quarks)",
+        "subtitle": "Sienten la fuerza fuerte"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Leptones",
+        "subtitle": "Electrones, muones y tau"
+      }
+    },
+    {
+      "trigger": "fondo cósmico de neutrinos",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "336/cm³",
+      "title": "Neutrinos Reliquia",
+      "subtitle": "Desacoplados a t ≈ 1 s · hoy a 1.95 K",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "detector alice del cern",
+      "type": "device_grid",
+      "title": "Experimento ALICE (LHC)",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "atom-symbol",
+          "Iones Pb-208"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "5.36 TeV/par"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Cámaras TPC"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "5×10¹² kelvin"
+        ]
+      ]
+    },
+    {
+      "trigger": "físicos experimentales",
+      "type": "device_grid",
+      "title": "Física e Ingeniería",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Colisionadores"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Sensores silicio"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Datos TB/s"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Tomografía médica"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Subatómica",
+      "subtitle": "Color, masa del protón y neutrinos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.2",
+      "subtitle": "Quarks, QGP, hadrones y leptones",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

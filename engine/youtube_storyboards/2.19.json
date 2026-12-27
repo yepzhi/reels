@@ -1,0 +1,157 @@
+{
+  "module_id": "2.19",
+  "title": "Termodinámica",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Termodinámica",
+      "subtitle": "Leyes que gobiernan la energía cósmica",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "primera ley de",
+      "type": "equation_triad",
+      "title": "Conservación · ΔU = Q - W",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "factory",
+          "title": "Calor (Q)",
+          "subtitle": "Energía térmica"
+        },
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Trabajo (W)",
+          "subtitle": "Vapor y turbinas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Electricidad",
+          "subtitle": "Balance exacto"
+        }
+      ]
+    },
+    {
+      "trigger": "grado de dispersión",
+      "type": "before_after",
+      "title": "Entropía · S = kB ln(Ω)",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "template",
+        "title": "Cristal de Hielo",
+        "subtitle": "Baja entropía · Orden"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Agua Líquida",
+        "subtitle": "Más microestados Ω"
+      }
+    },
+    {
+      "trigger": "segunda ley de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "Flecha del Tiempo",
+      "subtitle": "La entropía crece · Límite de Carnot",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "seres vivos son",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "herb"
+      ],
+      "title": "Vida y Sistemas Abiertos",
+      "subtitle": "Prigogine · Orden local exportando calor",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "muerte térmica",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "stat": "10¹⁰⁰",
+      "title": "Años · Muerte Térmica",
+      "subtitle": "Evaporación de Hawking y cero flujo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "sadi carnot y",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "calculator"
+      ],
+      "title": "Ciclo de Carnot (1824)",
+      "subtitle": "Eficiencia solo depende de T fría y caliente",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Ciencia de la Energía",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "factory",
+          "Potencia Térmica"
+        ],
+        [
+          "noto",
+          "dna",
+          "Plegamiento"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Nanomateriales"
+        ],
+        [
+          "noto",
+          "telescope",
+          "Astrofísica"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.19",
+      "subtitle": "1ª y 2ª ley, entropía y muerte térmica",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "module_id": "5.50",
+  "title": "Integer vs Float",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "calculator"
+      ],
+      "title": "Integer vs Float",
+      "subtitle": "Exactitud discreta frente al infinito continuo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "sistema de complemento a",
+      "type": "before_after",
+      "title": "Enteros vs Punto Flotante",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "calculator",
+        "title": "Integer",
+        "subtitle": "Exacto, sin decimales"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Float",
+        "subtitle": "Notación científica binaria"
+      }
+    },
+    {
+      "trigger": "un bit de signo",
+      "type": "equation_triad",
+      "title": "Anatomía del Float",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Signo (s)",
+          "subtitle": "Positivo o negativo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "Exponente (e)",
+          "subtitle": "Escala de magnitud"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "Mantisa (m)",
+          "subtitle": "Dígitos de precisión"
+        }
+      ]
+    },
+    {
+      "trigger": "unificó bajo el estándar",
+      "type": "device_grid",
+      "title": "Estándar IEEE 754 (1985)",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "float 32 bits"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "double 64 bits"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "Infinito (±∞)"
+        ],
+        [
+          "flat-color-icons",
+          "questions",
+          "Valor NaN"
+        ]
+      ]
+    },
+    {
+      "trigger": "fracciones periódicas infinitas",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Error de Redondeo",
+      "subtitle": "0.1 + 0.2 produce 0.30000000000000004",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "desfase temporal de 0",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "0.34 s",
+      "title": "Fallo del Misil Patriot · 1991",
+      "subtitle": "Truncado a 24 bits desplazó el radar >500 m",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "industria financiera y bancaria",
+      "type": "before_after",
+      "title": "Uso Profesional Seguro",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Banca y Dinero",
+        "subtitle": "Enteros fijos o BigDecimal"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "brain",
+        "title": "GPUs e IA",
+        "subtitle": "FP16 y BF16 acelerados"
+      }
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Base binaria, finanzas y error acumulado",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Numérico",
+      "subtitle": "Integer, precisión, IEEE 754 y redondeo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

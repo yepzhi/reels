@@ -1,0 +1,121 @@
+{
+  "module_id": "2.33",
+  "title": "Células de Combustible PEM",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "flash-on"],
+      "title": "Células de Combustible PEM",
+      "subtitle": "Hidrógeno convertido en energía limpia",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "células de combustible pem",
+      "type": "before_after",
+      "title": "Térmico vs. Celda PEM",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Motor Térmico",
+        "subtitle": "Combustión y emisiones"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "herb",
+        "title": "Celda PEM (>55%)",
+        "subtitle": "Electricidad y agua pura"
+      }
+    },
+    {
+      "trigger": "membrana de intercambio",
+      "type": "spotlight",
+      "icon": ["noto", "atom-symbol"],
+      "title": "Membrana de Nafion",
+      "subtitle": "Deja pasar protones H⁺ y bloquea electrones",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "nanopartículas de platino",
+      "type": "equation_triad",
+      "title": "Electrocatálisis PEM",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "test-tube",
+          "title": "Ánodo (H₂)",
+          "subtitle": "H₂ → 2H⁺ + 2e⁻"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Circuito Externo",
+          "subtitle": "Flujo eléctrico útil"
+        },
+        {
+          "pack": "noto",
+          "icon": "alembic",
+          "title": "Cátodo (O₂)",
+          "subtitle": "Forma agua pura H₂O"
+        }
+      ]
+    },
+    {
+      "trigger": "kilovatios por litro",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "positive-dynamic"],
+      "stat": "4.5 kW/L",
+      "title": "Alta Densidad de Potencia",
+      "subtitle": "Módulos >100 kW para transporte pesado",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "fibra de carbono",
+      "type": "stat_card",
+      "icon": ["noto", "rocket"],
+      "stat": "700 bar",
+      "title": "Vehículos FCEV",
+      "subtitle": ">600 km de autonomía · carga en 3–5 min",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "juegos olímpicos de tokio",
+      "type": "spotlight",
+      "icon": ["noto", "globe-showing-americas"],
+      "title": "Buses Sora en Tokio",
+      "subtitle": "100+ buses FCEV con 9 kW de respaldo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ingenieros electroquímicos",
+      "type": "device_grid",
+      "title": "Industria del Hidrógeno",
+      "accent": "#c4b5fd",
+      "items": [
+        ["noto", "alembic", "Electroquímica"],
+        ["noto", "microscope", "Catalizadores"],
+        ["flat-color-icons", "engineering", "Alta Presión"],
+        ["noto", "herb", "Hidrógeno Verde"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Celdas PEM",
+      "subtitle": "Nafion, platino, densidad y FCEV",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

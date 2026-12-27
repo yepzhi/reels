@@ -1,0 +1,171 @@
+{
+  "module_id": "1.19",
+  "title": "Fisiología Humana en G",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "stethoscope"
+      ],
+      "title": "Fisiología Humana en G",
+      "subtitle": "El cuerpo ante ingravidez y fuerza G",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "ingravidez orbital",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "stat": "7.66 km/s",
+      "title": "Ingravidez Orbital",
+      "subtitle": "Caída libre continua a 400 km (88.5% g₀)",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "atrofia muscular antigravitatoria",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
+      "stat": "−20%",
+      "title": "Atrofia Muscular",
+      "subtitle": "Pérdida en pantorrilla y masa cardíaca",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "desmineralización ósea",
+      "type": "equation_triad",
+      "title": "Huesos en Microgravedad",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "bar-chart",
+          "title": "−1.5% / Mes",
+          "subtitle": "Pérdida ósea trabecular"
+        },
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Riesgo Renal",
+          "subtitle": "Calcio elevado en orina"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "Sistema ARED",
+          "subtitle": "2 h/día · hasta 272 kg"
+        }
+      ]
+    },
+    {
+      "trigger": "múltiplos de fuerza g",
+      "type": "before_after",
+      "title": "Orientación ante Fuerza G",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Eje +Gz (Cabeza-Pies)",
+        "subtitle": "Síncope G-LOC hacia +5 G"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Eje +Gx (Pecho-Espalda)",
+        "subtitle": "Tolera 4–8 G en cápsulas"
+      }
+    },
+    {
+      "trigger": "centrifugadora humana",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "gear"
+      ],
+      "stat": "+9 Gz",
+      "title": "Centrifugadora Humana",
+      "subtitle": "Trajes anti-G y maniobras elevan PA >180",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "estudio de gemelos",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "dna"
+      ],
+      "stat": "340 Días",
+      "title": "Gemelos NASA (Scott/Mark)",
+      "subtitle": "Telómeros, epigenética y 2 L de fluido",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "fisiología gravitacional",
+      "type": "device_grid",
+      "title": "Biomedicina Espacial",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "stethoscope",
+          "Fármacos óseos"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Trajes presurizados"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Telemetría médica"
+        ],
+        [
+          "noto",
+          "dna",
+          "Rehabilitación"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Biomédica",
+      "subtitle": "Eje +Gx, viaje a Marte y Coriolis",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.19",
+      "subtitle": "Ingravidez, atrofia, huesos y fuerza G",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

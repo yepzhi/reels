@@ -1,0 +1,184 @@
+{
+  "module_id": "3.4",
+  "title": "El Espectro de Radio",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "El Espectro de Radio",
+      "subtitle": "Océano invisible de radiación cósmica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "espectro de radio",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "stat": "300k km/s",
+      "title": "Ondas de 3 kHz a 300 GHz",
+      "subtitle": "Viajan en el vacío a la velocidad de la luz",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "mide en hertz",
+      "type": "before_after",
+      "title": "Frecuencia y Longitud (c=λ·f)",
+      "accent": "#facc15",
+      "left": {
+        "pack": "noto",
+        "icon": "satellite-antenna",
+        "title": "Radio AM · 1 MHz",
+        "subtitle": "Longitud de onda: 300 metros"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "Wi-Fi · 5 GHz",
+        "subtitle": "Longitud de onda: 6 centímetros"
+      }
+    },
+    {
+      "trigger": "bandas de frecuencia",
+      "type": "equation_triad",
+      "title": "Parcelas del Espectro (UIT)",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "VHF",
+          "subtitle": "Radio y marítimo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "iphone",
+          "title": "UHF",
+          "subtitle": "Celular y TV"
+        },
+        {
+          "pack": "noto",
+          "icon": "satellite",
+          "title": "SHF",
+          "subtitle": "Radares y espacio"
+        }
+      ]
+    },
+    {
+      "trigger": "aplicar la modulación",
+      "type": "equation_triad",
+      "title": "Modulación de Señales",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "bar-chart",
+          "title": "Amplitud (AM)",
+          "subtitle": "Altura de onda"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Frecuencia (FM)",
+          "subtitle": "Ritmo de ciclos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "Fase (QAM)",
+          "subtitle": "Datos digitales"
+        }
+      ]
+    },
+    {
+      "trigger": "ancho de banda",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "title": "Teorema de Shannon",
+      "subtitle": "Más ancho de banda B = mayor tasa de bits",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "dividendo digital",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "stat": "700 MHz",
+      "title": "Dividendo Digital · LatAm",
+      "subtitle": "Banda liberada para llevar 4G a zonas rurales",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras de Radiofrecuencia",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "rules",
+          "Regulación RF"
+        ],
+        [
+          "noto",
+          "satellite-antenna",
+          "Diseño Antenas"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Radar Aeroespacial"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Radiodifusión"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Física de antenas, bien público y Shannon",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.4",
+      "subtitle": "5 pilares del espectro de radio",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

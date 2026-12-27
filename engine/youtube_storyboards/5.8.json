@@ -1,0 +1,158 @@
+{
+  "module_id": "5.8",
+  "title": "Margaret Hamilton y Apollo 11",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "Margaret Hamilton",
+      "subtitle": "El software que salvó al Apollo 11",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ingeniería de software",
+      "type": "before_after",
+      "title": "Nace una Disciplina",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "document",
+        "title": "Antes · Secundario",
+        "subtitle": "Sin rigor formal"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "engineering",
+        "title": "Ing. de Software",
+        "subtitle": "Ciencia de misión crítica"
+      }
+    },
+    {
+      "trigger": "computadora de guía",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "72 KB",
+      "title": "Apollo Guidance Computer",
+      "subtitle": "72 KB ROM · 4 KB RAM · 1 MHz en silicio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "programación por prioridad",
+      "type": "equation_triad",
+      "title": "Prioridad Asíncrona",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Sobrecarga",
+          "subtitle": "Radar satura CPU"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Descarta",
+          "subtitle": "Pausa tareas bajas"
+        },
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "Alunizaje",
+          "subtitle": "100% a propulsores"
+        }
+      ]
+    },
+    {
+      "trigger": "memoria de núcleos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "Core Rope Memory",
+      "subtitle": "Código tejido en cobre y ferrita inmune",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "tolerancia a fallos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Tolerancia a Fallos",
+      "subtitle": "Recuperación en milisegundos sin colapsar",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "alarma 1202 se",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "25 s",
+      "title": "Decisión 'GO' · Alarma 1202",
+      "subtitle": "Steve Bales confirmó el rescate del AGC",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "sistemas de misión crítica",
+      "type": "device_grid",
+      "title": "Misión Crítica Hoy",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "rocket",
+          "Aeroespacial"
+        ],
+        [
+          "flat-color-icons",
+          "bullish",
+          "SRE 99.999%"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Marcapasos"
+        ],
+        [
+          "noto",
+          "robot",
+          "Autos Autónomos"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.8",
+      "subtitle": "AGC, Prioridad, Core Rope y Resiliencia",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

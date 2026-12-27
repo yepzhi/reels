@@ -1,0 +1,157 @@
+{
+  "module_id": "5.52",
+  "title": "Ciclos: For y While",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "automatic"
+      ],
+      "title": "Ciclos: For y While",
+      "subtitle": "La maquinaria de la repetición en cómputo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "delegación de tareas repetitivas",
+      "type": "before_after",
+      "title": "Poder de la Automatización",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Trabajo Manual",
+        "subtitle": "Fatiga y errores humanos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "automatic",
+        "title": "Ciclos en CPU",
+        "subtitle": "Miles de millones por segundo"
+      }
+    },
+    {
+      "trigger": "tres componentes formales",
+      "type": "equation_triad",
+      "title": "Anatomía del Ciclo For",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Inicio",
+          "subtitle": "Variable contadora"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "questions",
+          "title": "Condición",
+          "subtitle": "Prueba booleana"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "Paso",
+          "subtitle": "Incremento exacto"
+        }
+      ]
+    },
+    {
+      "trigger": "ciclo de juego",
+      "type": "device_grid",
+      "title": "Game Loop en Tiempo Real",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "iphone",
+          "Lee controles"
+        ],
+        [
+          "noto",
+          "gear",
+          "Calcula física"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Render 60-120 FPS"
+        ],
+        [
+          "flat-color-icons",
+          "automatic",
+          "while activo"
+        ]
+      ]
+    },
+    {
+      "trigger": "problema de la parada",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Ciclos Infinitos y Turing",
+      "subtitle": "Daemons útiles vs CPU al 100% sin salida",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "sesenta millones de llamadas",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "call-transfer"
+      ],
+      "stat": "60M+",
+      "title": "Llamadas Caídas · AT&T 1990",
+      "subtitle": "Error de salida en bucle paralizó 9 horas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "desenrollado de bucles",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
+      "title": "Optimización Profesional",
+      "subtitle": "Loop Unrolling, SIMD y análisis estático",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "For vs While, Game Loop y Halting Problem",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen de Ciclos",
+      "subtitle": "Automatización, For, Game Loop e infinitos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

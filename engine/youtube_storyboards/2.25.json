@@ -1,0 +1,121 @@
+{
+  "module_id": "2.25",
+  "title": "Isótopos y Radiactividad",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "atom-symbol"],
+      "title": "Isótopos y Radiactividad",
+      "subtitle": "Los relojes del universo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "radiactividad natural",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "flash-on"],
+      "title": "Radiactividad Natural",
+      "subtitle": "Emisión espontánea alfa, beta o gamma",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "fuerza nuclear residual",
+      "type": "stat_card",
+      "icon": ["noto", "atom-symbol"],
+      "stat": "100×",
+      "title": "Fuerza Nuclear Fuerte",
+      "subtitle": "Vence la repulsión a escala de 10⁻¹⁵ m",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "isótopos inestables",
+      "type": "before_after",
+      "title": "Carbono-12 vs. Carbono-14",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Carbono-12",
+        "subtitle": "6p + 6n · estable"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Carbono-14",
+        "subtitle": "6p + 8n · T½ = 5,730 años"
+      }
+    },
+    {
+      "trigger": "vida media biológica",
+      "type": "equation_triad",
+      "title": "Tiempos en el Organismo",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Vida Física",
+          "subtitle": "Decaimiento nuclear"
+        },
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Vida Biológica",
+          "subtitle": "Excreción metabólica"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "Vida Efectiva",
+          "subtitle": "Seguridad clínica"
+        }
+      ]
+    },
+    {
+      "trigger": "medicina nuclear",
+      "type": "spotlight",
+      "icon": ["noto", "stethoscope"],
+      "title": "Medicina Nuclear y PET",
+      "subtitle": "Tc-99m y ¹⁸F-FDG revelan metástasis",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "datación por radiocarbono",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "clock"],
+      "stat": "50,000 años",
+      "title": "Alcance del Carbono-14",
+      "subtitle": "Reloj arqueológico medido por AMS",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "horizontes profesionales",
+      "type": "device_grid",
+      "title": "Campo Laboral Nuclear",
+      "accent": "#c4b5fd",
+      "items": [
+        ["noto", "alembic", "Radioquímica"],
+        ["noto", "globe-showing-americas", "Geocronología"],
+        ["flat-color-icons", "engineering", "Reactores"],
+        ["flat-color-icons", "rules", "Inspección OIEA"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen de Isótopos",
+      "subtitle": "Fuerza fuerte, decaimiento y medicina",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

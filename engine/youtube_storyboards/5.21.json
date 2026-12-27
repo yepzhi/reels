@@ -1,0 +1,130 @@
+{
+  "module_id": "5.21",
+  "title": "Protocolo HTTP",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "globe"],
+      "title": "Protocolo HTTP",
+      "subtitle": "La autopista digital de la web",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "marzo de 1989",
+      "type": "spotlight",
+      "icon": ["noto", "light-bulb"],
+      "title": "Origen en el CERN · 1989",
+      "subtitle": "Hipertexto en red para la World Wide Web",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "protocolos sin estado",
+      "type": "before_after",
+      "title": "Sin Estado vs Sesión",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "HTTP Stateless",
+        "subtitle": "Cada petición es aislada"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Cookies y JWT",
+        "subtitle": "Estado para compras y login"
+      }
+    },
+    {
+      "trigger": "confidencialidad e integridad",
+      "type": "equation_triad",
+      "title": "Seguridad con HTTPS / TLS",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "Handshake",
+          "subtitle": "Saludo criptográfico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Certificados",
+          "subtitle": "Identidad verificada"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "AES-256 / ECDHE",
+          "subtitle": "Tráfico cifrado"
+        }
+      ]
+    },
+    {
+      "trigger": "cinco familias numéricas",
+      "type": "device_grid",
+      "title": "Códigos de Estado HTTP",
+      "accent": "#facc15",
+      "items": [
+        ["flat-color-icons", "approval", "2xx Éxito (200)"],
+        ["flat-color-icons", "call-transfer", "3xx Redirección"],
+        ["flat-color-icons", "questions", "4xx Cliente (404)"],
+        ["flat-color-icons", "electronics", "5xx Servidor (500)"]
+      ]
+    },
+    {
+      "trigger": "multiplexación http",
+      "type": "before_after",
+      "title": "De HTTP/1.1 a HTTP/2 y 3",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "HTTP/1.1",
+        "subtitle": "Bloqueo cabeza de línea"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "HTTP/2 y QUIC",
+        "subtitle": "Tramas en paralelo"
+      }
+    },
+    {
+      "trigger": "adopción de https",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bullish"],
+      "stat": ">95%",
+      "title": "Tráfico Web Cifrado",
+      "subtitle": "De 40% a >95% con Let's Encrypt",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "análisis de protocolos",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "engineering"],
+      "title": "Campo Laboral en Redes",
+      "subtitle": "Nginx, Envoy, 0-RTT y defensa DDoS",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.21",
+      "subtitle": "HTTP, Stateless, HTTPS, códigos y HTTP/2",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "module_id": "4.39",
+  "title": "MEMS: Micro-Máquinas",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "gear"
+      ],
+      "title": "MEMS: Micro-Máquinas",
+      "subtitle": "Mecánica de Newton esculpida en silicio",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "acelerómetro mems",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "title": "Acelerómetro Capacitivo",
+      "subtitle": "Masa de silicio mide gravedad en femtofaradios",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "giroscopio mems",
+      "type": "equation_triad",
+      "title": "Trío de Sensores MEMS",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Acelerómetro",
+          "subtitle": "Aceleración lineal"
+        },
+        {
+          "pack": "noto",
+          "icon": "compass",
+          "title": "Giroscopio",
+          "subtitle": "Efecto Coriolis"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Micrófono",
+          "subtitle": "Membrana de 1 µm"
+        }
+      ]
+    },
+    {
+      "trigger": "micrófonos mems",
+      "type": "before_after",
+      "title": "Electret vs Micrófono MEMS",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Electret Antiguo",
+        "subtitle": "Sensible al calor y ruido"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "microscope",
+        "title": "MEMS Polisilicio",
+        "subtitle": "Soporta 260 °C · cero EMI"
+      }
+    },
+    {
+      "trigger": "barómetros mems",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "stat": "< 30 cm",
+      "title": "Altitud Barométrica GPS",
+      "subtitle": "Ubica el piso exacto en emergencias",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "microfabricación de silicio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
+      "stat": "50:1",
+      "title": "Grabado Profundo DRIE",
+      "subtitle": "Plasma de flúor talla resortes y cavidades",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "stat": "10x menos",
+      "title": "Chip ADXL50 Airbags (1991)",
+      "subtitle": "Analog Devices reemplazó bolas de acero",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Aplicaciones MEMS",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "stethoscope",
+          "Lab-on-a-Chip"
+        ],
+        [
+          "noto",
+          "satellite",
+          "Satélites Pequeños"
+        ],
+        [
+          "noto",
+          "robot",
+          "Drones Autónomos"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Diseño Analógico"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.39",
+      "subtitle": "MEMS, acelerómetro, Coriolis, audio y DRIE",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

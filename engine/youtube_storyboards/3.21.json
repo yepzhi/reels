@@ -1,0 +1,169 @@
+{
+  "module_id": "3.21",
+  "title": "Bluetooth Architecture",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "title": "Bluetooth Architecture",
+      "subtitle": "La microred invisible del entorno personal",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "nombre de bluetooth",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "Piconet en 2.4 GHz (10 m)",
+      "subtitle": "1 maestro coordina hasta 7 dispositivos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resiliencia de señal",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "1,600/s",
+      "title": "Salto de Frecuencia (FHSS)",
+      "subtitle": "Salta entre 79 canales de 1 MHz sin choques",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "bajo consumo ble",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "99%",
+      "title": "Bluetooth Low Energy (4.0)",
+      "subtitle": "En reposo profundo: años con pila de botón",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "códecs de audio",
+      "type": "equation_triad",
+      "title": "Códecs Psicoacústicos",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "iphone",
+          "title": "AAC / aptX",
+          "subtitle": "Compresión ágil"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "LDAC 990 kbps",
+          "subtitle": "Audio 24 bits"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Alta Fidelidad",
+          "subtitle": "Rivaliza con cable"
+        }
+      ]
+    },
+    {
+      "trigger": "red en malla",
+      "type": "before_after",
+      "title": "Piconet vs. Bluetooth Mesh",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "call-transfer",
+        "title": "Punto a Punto",
+        "subtitle": "Alcance limitado a 10 metros"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "mind-map",
+        "title": "Red en Malla",
+        "subtitle": "Cada foco repite a toda la casa"
+      }
+    },
+    {
+      "trigger": "airpods de apple",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "Caso AirPods · Chip W1/H1",
+      "subtitle": "Escucha simultánea sin relé maestro-esclavo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Bluetooth",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Firmware BLE"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "Audio DSP"
+        ],
+        [
+          "flat-color-icons",
+          "mind-map",
+          "Domótica Mesh"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Ciberseguridad"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "FHSS, cobertura en malla y latencia de audio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.21",
+      "subtitle": "5 pilares de la arquitectura Bluetooth",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

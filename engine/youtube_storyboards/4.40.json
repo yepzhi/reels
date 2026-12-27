@@ -1,0 +1,165 @@
+{
+  "module_id": "4.40",
+  "title": "Biometría: FaceID",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Biometría: FaceID",
+      "subtitle": "Fotónica infrarroja de autenticación 3D",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "visión artificial 3d",
+      "type": "before_after",
+      "title": "Cámara 2D vs Malla 3D",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "camera",
+        "title": "Foto 2D Simple",
+        "subtitle": "Engañable con una imagen"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "Luz Estructurada 3D",
+        "subtitle": "Mide profundidad real"
+      }
+    },
+    {
+      "trigger": "iluminador de infrarrojos",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "940 nm",
+      "title": "Diodo VCSEL Infrarrojo",
+      "subtitle": "Invisible al ojo · opera a plena oscuridad",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "proyector de puntos",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "stat": "30,000+",
+      "title": "Puntos Infrarrojos (DOE)",
+      "subtitle": "Nube 3D leída por cámara infrarroja",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "motor neuronal",
+      "type": "equation_triad",
+      "title": "Flujo de Inferencia Facial",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "camera",
+          "title": "Nube 3D",
+          "subtitle": "Mapa geométrico"
+        },
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Neural Engine",
+          "subtitle": "Vector matemático"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Enclave Seguro",
+          "subtitle": "Solo sí o no"
+        }
+      ]
+    },
+    {
+      "trigger": "enclave seguro",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Enclave Seguro en Silicio",
+      "subtitle": "Claves aisladas · datos jamás salen del chip",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "before_after",
+      "title": "TrueDepth en iPhone X (2017)",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "TouchID (Huella)",
+        "subtitle": "Error: 1 en 50,000"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "FaceID TrueDepth",
+        "subtitle": "Error: 1 en 1,000,000"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Biometría y Fotónica",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Optoelectrónica Láser"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Criptografía Hardware"
+        ],
+        [
+          "flat-color-icons",
+          "briefcase",
+          "Banca Liveness Check"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Prótesis 3D Médicas"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.40",
+      "subtitle": "FaceID 3D, VCSEL 940 nm, Neural y Enclave",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "module_id": "5.16",
+  "title": "Internet vs La Web",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "before_after",
+      "title": "Internet vs La Web",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "satellite-antenna",
+        "title": "Internet",
+        "subtitle": "Autopistas y fibra"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "La Web (HTTP)",
+        "subtitle": "Vehículos y páginas"
+      }
+    },
+    {
+      "trigger": "conmutación de paquetes",
+      "type": "before_after",
+      "title": "ARPANET · 1969",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "call-transfer",
+        "title": "Circuitos",
+        "subtitle": "Falla si se corta 1 cable"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Paquetes",
+        "subtitle": "Rutas dinámicas seguras"
+      }
+    },
+    {
+      "trigger": "protocolo tcp",
+      "type": "equation_triad",
+      "title": "Suite TCP/IP",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "IP",
+          "subtitle": "Direcciones 32/128 bits"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "TCP",
+          "subtitle": "Orden e integridad"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "HTTP / SMTP",
+          "subtitle": "Servicios arriba"
+        }
+      ]
+    },
+    {
+      "trigger": "servidor dns",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "library"
+      ],
+      "stat": "1983",
+      "title": "Directorio DNS Global",
+      "subtitle": "Traduce dominios humanos a direcciones IP",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "arquitectura descentralizada",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "title": "Sin Botón de Apagado",
+      "subtitle": "Protocolo BGP recalcula rutas ante fallos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "cable transatlántico marea",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "200 Tbps",
+      "title": "Cable Submarino Marea",
+      "subtitle": "6,600 km de fibra entre EE. UU. y España",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Dos Mundos Profesionales",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "satellite-antenna",
+          "Ing. de Redes"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Fibra y Routers"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Arquitectura Web"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Redes CDN"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión de Redes",
+      "subtitle": "Resiliencia topológica y resolución DNS",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.16",
+      "subtitle": "Internet, Web, TCP/IP, DNS y BGP",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

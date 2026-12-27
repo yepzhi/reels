@@ -1,0 +1,169 @@
+{
+  "module_id": "3.26",
+  "title": "LASER Physics",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Física del Láser",
+      "subtitle": "La sinfonía cuántica de fotones coherentes",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "cuántica es el laser",
+      "type": "before_after",
+      "title": "Luz Común vs. Haz Láser",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "Lámpara Común",
+        "subtitle": "Fotones caóticos y dispersos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Haz Láser",
+        "subtitle": "Un solo color, fase y dirección"
+      }
+    },
+    {
+      "trigger": "emisión estimulada",
+      "type": "equation_triad",
+      "title": "Clonación Cuántica Fotónica",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "1 Fotón Entra",
+          "subtitle": "Energía exacta"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Átomo Excitado",
+          "subtitle": "Desciende nivel"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "2 Fotones Salen",
+          "subtitle": "Idénticos en fase"
+        }
+      ]
+    },
+    {
+      "trigger": "inversión de población",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": ">50%",
+      "title": "Inversión de Población",
+      "subtitle": "Bombeo óptico o eléctrico supera la absorción",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "cavidad resonante",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
+      "title": "Cavidad Fabry-Pérot",
+      "subtitle": "Espejo 100% + acoplador 1% amplifican el haz",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "láser es su coherencia",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Coherencia Espacial y Temporal",
+      "subtitle": "Monocromático y colimado para fibra óptica",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "láser de rubí",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "stat": "694.3 nm",
+      "title": "Láser de Rubí · Maiman 1960",
+      "subtitle": "Primer destello rojo coherente en Malibú",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Industrias del Láser",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Diodos DFB/VCSEL"
+        ],
+        [
+          "noto",
+          "robot",
+          "Sensores LiDAR"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Oftalmología"
+        ],
+        [
+          "flat-color-icons",
+          "factory",
+          "Litografía EUV"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Bombeo, cavidad óptica y coherencia en fibra",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.26",
+      "subtitle": "5 pilares de la física del LASER",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

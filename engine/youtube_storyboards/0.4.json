@@ -1,0 +1,208 @@
+{
+  "module_id": "0.4",
+  "title": "El Método Científico: La Brújula de la Razón",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "El Método Científico",
+      "subtitle": "La brújula de la razón en la exploración",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "con la observación",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "1. Observación",
+      "subtitle": "Registrar patrones y anomalías con rigor",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "la llamamos hipótesis",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "2. Hipótesis Falsable",
+      "subtitle": "Explicación tentativa sometida a prueba",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "a la experimentación",
+      "type": "equation_triad",
+      "title": "3. Experimentación",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "alembic",
+          "title": "Control",
+          "subtitle": "Aísla variables"
+        },
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Pruebas",
+          "subtitle": "Refuta o valida"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Replicable",
+          "subtitle": "Mismo resultado"
+        }
+      ]
+    },
+    {
+      "trigger": "correlación y causalidad",
+      "type": "before_after",
+      "title": "Correlación vs. Causalidad",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Coincidencia",
+        "subtitle": "Ocurren juntos sin causa"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "test-tube",
+        "title": "Doble Ciego",
+        "subtitle": "Aísla el mecanismo real"
+      }
+    },
+    {
+      "trigger": "la reproducibilidad científica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "document"
+      ],
+      "title": "Reproducibilidad Global",
+      "subtitle": "Cualquier laboratorio valida los hallazgos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ocultar datos desfavorables",
+      "type": "before_after",
+      "title": "Honestidad Empírica",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Ocultar Fallos",
+        "subtitle": "Corrompe el avance científico"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "Transparencia",
+        "subtitle": "Reportar todas las pruebas"
+      }
+    },
+    {
+      "trigger": "concepto de leyes",
+      "type": "before_after",
+      "title": "Teorías vs. Leyes",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "brain",
+        "title": "Teoría",
+        "subtitle": "Explica el por qué"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "calculator",
+        "title": "Ley Científica",
+        "subtitle": "Describe el cómo exacto"
+      }
+    },
+    {
+      "trigger": "el científico francés",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "alembic"
+      ],
+      "stat": "1864",
+      "title": "Caso: Louis Pasteur",
+      "subtitle": "Matraces cuello de cisne refutan mito",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "equation_triad",
+      "title": "Campo Laboral",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Investigación",
+          "subtitle": "Protocolos básicos"
+        },
+        {
+          "pack": "noto",
+          "icon": "test-tube",
+          "title": "Farmacéutica",
+          "subtitle": "Control químico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "Validación",
+          "subtitle": "Pruebas de esfuerzo"
+        }
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "device_grid",
+      "title": "Ciclo del Método",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "microscope",
+          "Observación"
+        ],
+        [
+          "flat-color-icons",
+          "questions",
+          "Hipótesis"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Experimento"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Leyes"
+        ]
+      ]
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

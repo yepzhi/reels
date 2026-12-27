@@ -1,0 +1,186 @@
+{
+  "module_id": "1.5",
+  "title": "Nacimiento de Galaxias",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "Nacimiento de Galaxias",
+      "subtitle": "Formación jerárquica en la red cósmica",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "red cósmica",
+      "type": "device_grid",
+      "title": "Topología de la Red Cósmica",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "mind-map",
+          "Filamentos"
+        ],
+        [
+          "flat-color-icons",
+          "template",
+          "Paredes"
+        ],
+        [
+          "noto",
+          "milky-way",
+          "Nodos de cúmulos"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "Vacíos cósmicos"
+        ]
+      ]
+    },
+    {
+      "trigger": "halo de materia oscura",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "Halo de Materia Oscura",
+      "subtitle": "Pozos gravitacionales que atraen el gas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "inestabilidad de jeans",
+      "type": "equation_triad",
+      "title": "Colapso de Jeans (1902)",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "bar-chart",
+          "title": "Enfriamiento H₂",
+          "subtitle": "Baja la presión térmica"
+        },
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Autogravedad",
+          "subtitle": "Supera presión interna"
+        },
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Protoestrellas",
+          "subtitle": "Fragmentación de nubes"
+        }
+      ]
+    },
+    {
+      "trigger": "galaxia espiral",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "stat": "220 km/s",
+      "title": "Rotación de la Vía Láctea",
+      "subtitle": "Disco de 30 kpc · 6×10¹⁰ masas solares",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "campo profundo de hubble",
+      "type": "before_after",
+      "title": "Evolución Galáctica",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Galaxias Jóvenes",
+        "subtitle": "Compactas, ricas en gas"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Espirales Actuales",
+        "subtitle": "Discos ordenados masivos"
+      }
+    },
+    {
+      "trigger": "censos infrarrojos de jades",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "290 Ma",
+      "title": "JADES-GS-z14-0 (JWST)",
+      "subtitle": "Galaxia confirmada a z = 14.32",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "astrofísicos computacionales",
+      "type": "device_grid",
+      "title": "Astrofísica Computacional",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "GADGET-4 y AREPO"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Supercómputo"
+        ],
+        [
+          "noto",
+          "telescope",
+          "Vera C. Rubin"
+        ],
+        [
+          "noto",
+          "brain",
+          "Visión por IA"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Galáctica",
+      "subtitle": "Población III, Vera Rubin y JWST",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.5",
+      "subtitle": "Red cósmica, halos, Jeans y Hubble",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

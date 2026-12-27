@@ -1,0 +1,165 @@
+{
+  "module_id": "4.52",
+  "title": "RGB Mini-LED: Retroiluminación Espectral Nativa y Control por IA",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "artist-palette"
+      ],
+      "title": "RGB Mini-LED Nativo",
+      "subtitle": "Color espectral directo y control por IA",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "desplazamiento de stokes",
+      "type": "before_after",
+      "title": "LED Azul vs RGB Nativo",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "LED Azul + Fósforo",
+        "subtitle": "Pierde 2/3 en filtros LCD"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "InGaN + AlGaInP RGB",
+        "subtitle": "100% BT.2020 · hasta 3,500 nits"
+      }
+    },
+    {
+      "trigger": "atenuación local dual",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "stat": "2,520+ zonas",
+      "title": "Brillo + Color por Zona",
+      "subtitle": "Enciende solo R, G o B · minimiza el halo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "el reto de control",
+      "type": "equation_triad",
+      "title": "Control Hi-View AI RGB",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "bar-chart",
+          "title": "Deriva Térmica",
+          "subtitle": "Compensa LEDs rojos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Sincronía LCD",
+          "subtitle": "Evita color fringing"
+        },
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "8.3M Píxeles",
+          "subtitle": "Calibra cada cuadro"
+        }
+      ]
+    },
+    {
+      "trigger": "recubrimientos obsidian",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "180 Hz",
+      "title": "Obsidian + 180 Hz VRR",
+      "subtitle": "Antirreflejo multicapa · FreeSync y Dolby",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "comparación con oled",
+      "type": "before_after",
+      "title": "El Puente hacia MicroLED",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "multiple-devices",
+        "title": "OLED Autoemisivo",
+        "subtitle": "Píxel puro · riesgo burn-in"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "RGB Mini-LED",
+        "subtitle": "Alto brillo sostenido · sin burn-in"
+      }
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "title": "Hisense UR8S (2026)",
+      "subtitle": "3,500 nits, 180 Hz, Obsidian y Hi-View AI RGB",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras Optoelectrónicas",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Empaquetado LED"
+        ],
+        [
+          "noto",
+          "artist-palette",
+          "Calibración Color"
+        ],
+        [
+          "noto",
+          "brain",
+          "Procesadores ISP IA"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Películas Antirreflejo"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Óptica",
+      "subtitle": "Eficiencia RGB, deriva térmica y MicroLED",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

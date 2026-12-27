@@ -1,0 +1,122 @@
+{
+  "module_id": "1.37",
+  "title": "Materia Oscura",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "milky-way"],
+      "title": "Materia Oscura",
+      "subtitle": "La masa invisible que sostiene al universo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "constituye el 27",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "combo-chart"],
+      "stat": "27%",
+      "title": "Materia Oscura Cósmica",
+      "subtitle": "Frente a solo 5% de materia ordinaria",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "curvas de rotación galáctica",
+      "type": "before_after",
+      "title": "Vera Rubin · Andrómeda",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "calculator",
+        "title": "Predicción Kepler",
+        "subtitle": "Bordes giran más lento"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Observado Real",
+        "subtitle": "Velocidad constante"
+      }
+    },
+    {
+      "trigger": "cúmulo bala",
+      "type": "spotlight",
+      "icon": ["noto", "telescope"],
+      "title": "Lente Gravitatoria · Bala",
+      "subtitle": "La masa oscura cruzó sin colisionar",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "candidatos teóricos principales",
+      "type": "equation_triad",
+      "title": "Búsqueda de Partículas",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "WIMPs",
+          "subtitle": "10 a 10,000× protón"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "XENON1T",
+          "subtitle": "3.2 t xenón subterráneo"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Axiones",
+          "subtitle": "Candidatos ultraligeros"
+        }
+      ]
+    },
+    {
+      "trigger": "efecto halo",
+      "type": "stat_card",
+      "icon": ["noto", "glowing-star"],
+      "stat": "300,000 al",
+      "title": "Halo de la Vía Láctea",
+      "subtitle": "10× más masa que todas sus estrellas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "mapa de materia oscura",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "camera"],
+      "stat": "100 M",
+      "title": "Dark Energy Survey",
+      "subtitle": "Galaxias mapeadas con cámara de 570 MP",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Cosmología",
+      "accent": "#34d399",
+      "items": [
+        ["noto", "atom-symbol", "Detectores Subt."],
+        ["noto", "laptop", "Supercómputo"],
+        ["noto", "telescope", "Lentes Grav."],
+        ["flat-color-icons", "bar-chart", "Red Cósmica"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.37",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

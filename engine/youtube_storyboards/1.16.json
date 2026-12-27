@@ -1,0 +1,169 @@
+{
+  "module_id": "1.16",
+  "title": "Lactómeda",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "Lactómeda",
+      "subtitle": "Fusión de la Vía Láctea y Andrómeda",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "acercan mutuamente a 110",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "stat": "110 km/s",
+      "title": "Rumbo de Colisión",
+      "subtitle": "Fusión en ~4,500 Ma · Andrómeda a 2.5M al",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "galaxia elíptica",
+      "type": "before_after",
+      "title": "Transformación Morfológica",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "2 Galaxias Espirales",
+        "subtitle": "Brazos con rotación ordenada"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "1 Galaxia Elíptica",
+        "subtitle": "Distribución suave sin brazos"
+      }
+    },
+    {
+      "trigger": "halo gravitacional galáctico",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Halos de Materia Oscura",
+      "subtitle": "Los halos de ambas galaxias ya se tocan",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "agujeros negros supermasivos",
+      "type": "equation_triad",
+      "title": "Fusión de Núcleos",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "Sagitario A*",
+          "subtitle": "4 millones masas solares"
+        },
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Núcleo M31",
+          "subtitle": "140 millones masas sol."
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Ondas Gravit.",
+          "subtitle": "Orbitan y se fusionan"
+        }
+      ]
+    },
+    {
+      "trigger": "fuerzas de marea",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Colas de Marea Estelares",
+      "subtitle": "Corrientes de hasta 500,000 años luz",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "galaxias antennae",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "10×",
+      "title": "Laboratorio Antennae",
+      "subtitle": "10 veces más formación estelar al chocar",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "astrofísica galáctica",
+      "type": "device_grid",
+      "title": "Estudio de Fusiones",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Simulación N-cuerpos"
+        ],
+        [
+          "noto",
+          "telescope",
+          "Lente gravit. débil"
+        ],
+        [
+          "noto",
+          "satellite-antenna",
+          "Interferómetro ALMA"
+        ],
+        [
+          "noto",
+          "milky-way",
+          "Dinámica galáctica"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión de Lactómeda",
+      "subtitle": "Estrellas sin choque y corrimiento al azul",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.16",
+      "subtitle": "Lactómeda, elíptica, halo y mareas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

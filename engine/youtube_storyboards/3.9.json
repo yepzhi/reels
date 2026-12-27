@@ -1,0 +1,169 @@
+{
+  "module_id": "3.9",
+  "title": "GPRS y Datos (2.5G)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "GPRS y Datos (2.5G)",
+      "subtitle": "Nacimiento del internet celular continuo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "introducción del gprs",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Conexión Always-On (2.5G)",
+      "subtitle": "Internet permanente pagando solo por bytes",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conmutación de paquetes",
+      "type": "before_after",
+      "title": "Circuitos vs. Paquetes",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Circuitos Fijos",
+        "subtitle": "Canal bloqueado incluso en silencio"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Paquetes Dinámicos",
+        "subtitle": "Datos en bloques compartiendo aire"
+      }
+    },
+    {
+      "trigger": "estandarizaron el protocolo wap",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "stat": "40 kbps",
+      "title": "Protocolo WAP y WML",
+      "subtitle": "Web compacta para móviles con 64 KB de RAM",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "contexto pdp",
+      "type": "equation_triad",
+      "title": "Túnel Lógico (Contexto PDP)",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "iphone",
+          "title": "IP y APN",
+          "subtitle": "Sesión del usuario"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "SGSN / GGSN",
+          "subtitle": "Enrutamiento móvil"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Calidad QoS",
+          "subtitle": "Acceso a Internet"
+        }
+      ]
+    },
+    {
+      "trigger": "surgió el estándar mms",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "title": "Mensajería Multimedia (MMS)",
+      "subtitle": "Fotos JPEG y audio sobre túnel GPRS",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "blackberry 5810",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "briefcase"
+      ],
+      "stat": "2002",
+      "title": "BlackBerry 5810 y Push Mail",
+      "subtitle": "La oficina nómada sobre GPRS siempre activo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería IP Móvil",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "workflow",
+          "Nodos GGSN"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Protocolos RF"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "Tasación Datos"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Telemetría M2M"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Paquetes, límites WAP y conexión continua",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.9",
+      "subtitle": "5 pilares de GPRS y datos 2.5G",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

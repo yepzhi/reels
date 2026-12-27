@@ -1,0 +1,176 @@
+{
+  "module_id": "6.1",
+  "title": "Combustibles de Fusión y Motores Espaciales",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "Motores de Fusión Espacial",
+      "subtitle": "Energía de las estrellas hacia Marte",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "impulso específico",
+      "type": "before_after",
+      "title": "Impulso Específico",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Motor Químico",
+        "subtitle": "Hasta 450 s · 7–9 meses a Marte"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Fusión Nuclear",
+        "subtitle": "100,000 s · aceleración continua"
+      }
+    },
+    {
+      "trigger": "tobera magnética de plasma",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Tobera Magnética de Plasma",
+      "subtitle": "Confina plasma a +100M °C sin tocar paredes",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "superconductores de alta",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "20 T",
+      "title": "Imanes REBCO a 77 K",
+      "subtitle": "Resistencia nula en reactores compactos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "combustibles aneutrónicos",
+      "type": "before_after",
+      "title": "Combustibles de Fusión",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "Deuterio-Tritio",
+        "subtitle": "Neutrones dañinos · blindaje pesado"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Deuterio + Helio-3",
+        "subtitle": "Partículas cargadas · empuje limpio"
+      }
+    },
+    {
+      "trigger": "motores de fusión",
+      "type": "equation_triad",
+      "title": "Direct Fusion Drive (DFD)",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Plasma >100 km/s",
+          "subtitle": "Iones ultrarrápidos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Electricidad",
+          "subtitle": "Cientos de kW"
+        },
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "Saturno <2 años",
+          "subtitle": "Espacio profundo"
+        }
+      ]
+    },
+    {
+      "trigger": "reactor experimental sparc",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
+      "stat": "<90 días",
+      "title": "SPARC y Viaje a Marte",
+      "subtitle": "Imán de 20 T del MIT hacia ganancia Q > 1",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Campo Laboral Aeroespacial",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "atom-symbol",
+          "Física de Plasma"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Superconductores"
+        ],
+        [
+          "noto",
+          "rocket",
+          "NASA y ESA"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Metalurgia"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Fusión, confinamiento y helio-3 lunar",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 6.1",
+      "subtitle": "5 pilares de la propulsión por fusión",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

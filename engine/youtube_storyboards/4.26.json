@@ -1,0 +1,159 @@
+{
+  "module_id": "4.26",
+  "title": "Nodos de Litografía (nm)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Nodos de Litografía",
+      "subtitle": "Escultura de circuitos a escala nanométrica",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "nodos de litografía",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "15,000M",
+      "title": "Transistores en 1 Uña",
+      "subtitle": "3 nm y 2 nm indican densidad y eficiencia",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "litografía ultravioleta extrema",
+      "type": "equation_triad",
+      "title": "Máquina EUV de ASML",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "50,000 Gotas/s",
+          "subtitle": "Estaño + láser CO2"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Luz 13.5 nm",
+          "subtitle": "Ultravioleta extrema"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Espejos Bragg",
+          "subtitle": "Precisión atómica"
+        }
+      ]
+    },
+    {
+      "trigger": "transistores finfet y gaafet",
+      "type": "before_after",
+      "title": "De FinFET a GAAFET",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "template",
+        "title": "FinFET (3 Caras)",
+        "subtitle": "Aleta 3D desde 2011"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "GAAFET (4 Caras)",
+        "subtitle": "Nanosheets en 3 y 2 nm"
+      }
+    },
+    {
+      "trigger": "límite cuántico de tunelamiento",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Tunelamiento Cuántico",
+      "subtitle": "A 1–2 nm los electrones cruzan la barrera",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "rendimiento de oblea",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "factory"
+      ],
+      "stat": "40% → 90%",
+      "title": "Rendimiento (Wafer Yield)",
+      "subtitle": "> 1,000 pasos en 3 meses en salas ultralimpias",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "chip apple a17 pro",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "stat": "19,000M",
+      "title": "TSMC 3 nm · A17 Pro (2023)",
+      "subtitle": "Primer chip comercial masivo con EUV 2ª gen",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Talento en Semiconductores",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "microscope",
+          "Física Óptica EUV"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Química Photoresists"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Diseño Layout DRC"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Metrología ASML/Zeiss"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de Litografía",
+      "subtitle": "EUV 13.5 nm, GAAFET, tunelamiento y yield",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

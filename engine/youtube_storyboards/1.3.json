@@ -1,0 +1,197 @@
+{
+  "module_id": "1.3",
+  "title": "El Dilema de la Antimateria",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Dilema de la Antimateria",
+      "subtitle": "Asimetría bariónica y Sájarov",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "paul dirac obtuvo",
+      "type": "before_after",
+      "title": "Materia vs. Antimateria",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Electrón (−e)",
+        "subtitle": "Masa 9.109 × 10⁻³¹ kg"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Positrón (+e)",
+        "subtitle": "Confirmado en 1932"
+      }
+    },
+    {
+      "trigger": "aniquilación par-antipar",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "511 keV",
+      "title": "Aniquilación Total",
+      "subtitle": "100% de la masa en 2 fotones gamma",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "simetría cpt",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "Teorema Simetría CPT",
+      "subtitle": "Misma masa medida en BASE a 10⁻¹²",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "razón barión-fotón",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
+      "stat": "1 : 1.6B",
+      "title": "Exceso de Materia",
+      "subtitle": "1 barión por 1,600 millones de fotones",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "andréi sájarov demostró",
+      "type": "equation_triad",
+      "title": "3 Condiciones de Sájarov",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Violar Número B",
+          "subtitle": "Cambio neto bariónico"
+        },
+        {
+          "pack": "noto",
+          "icon": "puzzle-piece",
+          "title": "Ruptura C y CP",
+          "subtitle": "Asimetría en decaimiento"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Fuera Equilibrio",
+          "subtitle": "Transición de fase"
+        }
+      ]
+    },
+    {
+      "trigger": "violación cp",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Violación CP y CKM",
+      "subtitle": "Kaones (1964) y búsqueda de nueva física",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "detector lhcb del cern",
+      "type": "device_grid",
+      "title": "Experimento LHCb (CERN)",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Vértices silicio"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Mesones B y D"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Colisiones 13.6 TeV"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Triángulo CKM"
+        ]
+      ]
+    },
+    {
+      "trigger": "ingeniería biomédica",
+      "type": "device_grid",
+      "title": "Física y Medicina PET",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "atom-symbol",
+          "DUNE Neutrinos"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Ciclotrones"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Tomógrafos PET"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Flúor-18 y Ga-68"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Bariónica",
+      "subtitle": "Equilibrio térmico, DUNE y trampas Penning",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.3",
+      "subtitle": "Antimateria, CPT, bariogénesis y CP",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

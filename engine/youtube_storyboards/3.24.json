@@ -1,0 +1,170 @@
+{
+  "module_id": "3.24",
+  "title": "Física de la Luz",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Física de la Luz",
+      "subtitle": "Naturaleza ondulatoria y cuántica del fotón",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "onda electromagnética",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "stat": "299,792 km/s",
+      "title": "Onda Electromagnética",
+      "subtitle": "Campos eléctrico y magnético en el vacío",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "longitud de onda",
+      "type": "before_after",
+      "title": "Ventanas Infrarrojas en Fibra",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "Espectro Visible",
+        "subtitle": "Mayor atenuación en vidrio"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "1,310 y 1,550 nm",
+        "subtitle": "Máxima transparencia en sílice"
+      }
+    },
+    {
+      "trigger": "experimenta la refracción",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "calculator"
+      ],
+      "title": "Refracción y Ley de Snell",
+      "subtitle": "La luz se frena (v=c/n) y curva su trayectoria",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "reflexión interna total",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "stat": "100%",
+      "title": "Reflexión Interna Total",
+      "subtitle": "Confina la luz en el núcleo de fibra óptica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "régimen cuántico fotónico",
+      "type": "equation_triad",
+      "title": "Dualidad del Fotón (Einstein)",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Como Onda",
+          "subtitle": "Se propaga continua"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Como Fotón",
+          "subtitle": "Paquetes E = h·f"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Fotodetector",
+          "subtitle": "Lee pulsos ópticos"
+        }
+      ]
+    },
+    {
+      "trigger": "ole rømer en 1676",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "1676",
+      "title": "Ole Rømer y Júpiter · 1676",
+      "subtitle": "Probó que la luz tiene velocidad finita",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Fotónica y Óptica Aplicada",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "microscope",
+          "Física Óptica"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Redes DWDM"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Cripto QKD"
+        ],
+        [
+          "flat-color-icons",
+          "clock",
+          "Relojes Atómicos"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Snell, infrarrojo y dualidad cuántica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.24",
+      "subtitle": "5 leyes de la física de la luz",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

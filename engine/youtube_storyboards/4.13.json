@@ -1,0 +1,158 @@
+{
+  "module_id": "4.13",
+  "title": "Refresh Rate (Hz)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "Refresh Rate (Hz)",
+      "subtitle": "Fluidez visual y sincronización fotónica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "tasa de refresco",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "2.77 ms",
+      "title": "De 60 Hz hasta 360 Hz",
+      "subtitle": "16.67 ms (60 Hz) → 2.77 ms por cuadro (360 Hz)",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "percepción visual y persistencia",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "title": "Fusión de Parpadeo",
+      "subtitle": "Sobre 50–90 Hz el cerebro integra movimiento",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "desgarro de imagen",
+      "type": "before_after",
+      "title": "Desfase vs Sincronización",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Screen Tearing",
+        "subtitle": "Dos cuadros partidos en uno"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "VRR Adaptativo",
+        "subtitle": "Panel espera el ritmo GPU"
+      }
+    },
+    {
+      "trigger": "tasa de refresco variable",
+      "type": "equation_triad",
+      "title": "Ecosistema VRR y DSC",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "G-Sync / FreeSync",
+          "subtitle": "Refresco dinámico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bullish",
+          "title": "DisplayPort 1.4",
+          "subtitle": "> 40 Gbps en 4K"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Compresión DSC",
+          "subtitle": "Reduce a 1/3 sin lag"
+        }
+      ]
+    },
+    {
+      "trigger": "tiempo de respuesta",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Respuesta de Píxel",
+      "subtitle": "Si tarda más que el cuadro aparece ghosting",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "módulo fpga dedicado",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
+      "stat": "0–144 Hz",
+      "title": "NVIDIA G-Sync · 2013",
+      "subtitle": "FPGA Altera + DDR3 asumió el barrido vertical",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Aplicaciones de Alta Hz",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Transceptores DP"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Firmware Adaptativo"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Laparoscopía 3D 120Hz"
+        ],
+        [
+          "noto",
+          "brain",
+          "Ergonomía Cognitiva"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves Refresh Rate",
+      "subtitle": "Hercios, VRR, DSC y tiempo de respuesta",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

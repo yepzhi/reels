@@ -1,0 +1,175 @@
+{
+  "module_id": "3.7",
+  "title": "DynaTAC 8000X",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "title": "DynaTAC 8000X",
+      "subtitle": "El icono que desató la movilidad humana",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "motorola dynatac 8000x",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "stat": "793 g",
+      "title": "El Ladrillo · US$3,995",
+      "subtitle": "Primer celular comercial · 1983 · 800 MHz",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "efecto memoria",
+      "type": "before_after",
+      "title": "Batería de Níquel-Cadmio",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "10 h de Carga",
+        "subtitle": "Efecto memoria y peso alto"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "30 min de Voz",
+        "subtitle": "Límite antes del litio"
+      }
+    },
+    {
+      "trigger": "antena de látigo",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "Antena de Látigo (λ/4)",
+      "subtitle": "Varilla de 8.5 cm para captar 800 MHz",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "complejo circuito impreso",
+      "type": "equation_triad",
+      "title": "Circuito Impreso Multicapa",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Transistores",
+          "subtitle": "VCO y filtros RF"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Amplificador 1W",
+          "subtitle": "Disipación térmica"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "Placas PCB",
+          "subtitle": "Unidas con flex"
+        }
+      ]
+    },
+    {
+      "trigger": "estaciones base",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "call-transfer"
+      ],
+      "title": "Estaciones Base y MTSO",
+      "subtitle": "Torres que enlazan el celular a la red fija",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "aprobación regulatoria",
+      "type": "before_after",
+      "title": "Batalla FCC (1973–1983)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Modelo AT&T",
+        "subtitle": "Teléfonos solo en automóviles"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "Visión Motorola",
+        "subtitle": "Comunicación portátil personal"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Hardware Móvil",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Empaquetado EMI"
+        ],
+        [
+          "noto",
+          "test-tube",
+          "Electroquímica"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Circuitos RF"
+        ],
+        [
+          "flat-color-icons",
+          "library",
+          "Museos Ciencia"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Baterías, regulación y ergonomía RF",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.7",
+      "subtitle": "5 hitos del Motorola DynaTAC 8000X",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

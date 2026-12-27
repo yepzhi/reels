@@ -1,0 +1,120 @@
+{
+  "module_id": "5.36",
+  "title": "Modelo (Datos)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "library"],
+      "title": "Modelo (Datos) en MVC",
+      "subtitle": "El corazón del patrón arquitectónico",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "trygve reenskaug concibió",
+      "type": "stat_card",
+      "icon": ["noto", "light-bulb"],
+      "stat": "1979",
+      "title": "Origen de MVC en Xerox PARC",
+      "subtitle": "Trygve Reenskaug separa datos e interfaz",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "representación de la",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "mind-map"],
+      "title": "Modelado de Dominio",
+      "subtitle": "Entidades con estado y reglas matemáticas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "base de datos",
+      "type": "before_after",
+      "title": "Persistencia en Base de Datos",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "command-line",
+        "title": "Objetos en RAM",
+        "subtitle": "Active Record / Data Mapper"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "library",
+        "title": "PostgreSQL / Mongo",
+        "subtitle": "Aislado del motor físico"
+      }
+    },
+    {
+      "trigger": "enlace de datos",
+      "type": "equation_triad",
+      "title": "Data Binding Automático",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "library",
+          "title": "Modelo",
+          "subtitle": "Muta saldo o estado"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "Data Binding",
+          "subtitle": "Sincroniza en vivo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Vista",
+          "subtitle": "Actualiza sin código manual"
+        }
+      ]
+    },
+    {
+      "trigger": "barrera defensiva que",
+      "type": "device_grid",
+      "title": "Validación de Negocio",
+      "accent": "#facc15",
+      "items": [
+        ["flat-color-icons", "approval", "Campos Requeridos"],
+        ["flat-color-icons", "rules", "Sintaxis Correo"],
+        ["flat-color-icons", "calculator", "Montos Válidos"],
+        ["flat-color-icons", "clock", "Fechas Coherentes"]
+      ]
+    },
+    {
+      "trigger": "comercio shopify",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "Caso Shopify · Active Record",
+      "subtitle": "Order, LineItem e Inventory protegen ventas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "diseño dirigido por",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "engineering"],
+      "title": "Backend y Domain-Driven Design",
+      "subtitle": "Entidades, Value Objects y servicios seguros",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.36",
+      "subtitle": "Modelo, dominio, DB, Binding y validación",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

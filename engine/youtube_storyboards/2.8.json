@@ -1,0 +1,185 @@
+{
+  "module_id": "2.8",
+  "title": "Las 4 Fuerzas",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "Las 4 Fuerzas",
+      "subtitle": "Pilares que sostienen el universo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "fuerzas fundamentales",
+      "type": "device_grid",
+      "title": "4 Interacciones Cósmicas",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "globe-showing-americas",
+          "Gravedad"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Electromagnetismo"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Nuclear Fuerte"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "Nuclear Débil"
+        ]
+      ]
+    },
+    {
+      "trigger": "primera interacción descubierta",
+      "type": "before_after",
+      "title": "Paradoja de la Gravedad",
+      "accent": "#facc15",
+      "left": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Escala Atómica",
+        "subtitle": "10³⁶ veces más débil"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Escala Cósmica",
+        "subtitle": "Curva el espacio-tiempo"
+      }
+    },
+    {
+      "trigger": "moldea nuestra experiencia",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Electromagnetismo",
+      "subtitle": "Fotones, luz, química y materia sólida",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "fuerza nuclear fuerte",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "stat": "137×",
+      "title": "Fuerza Nuclear Fuerte",
+      "subtitle": "Supera al electromagnetismo a 1 fm",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "fuerza nuclear débil",
+      "type": "equation_triad",
+      "title": "Fuerza Nuclear Débil",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Bosones W/Z",
+          "subtitle": "Masa > 80 GeV/c²"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Cambio Sabor",
+          "subtitle": "Desintegración beta"
+        },
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Motor Solar",
+          "subtitle": "Fusión de hidrógeno"
+        }
+      ]
+    },
+    {
+      "trigger": "anhelo cumbre de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Fuerza Electrodébil",
+      "subtitle": "Unificación a energías > 100 GeV",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "confirmación experimental de",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "title": "CERN 1983 · Bosones W y Z",
+      "subtitle": "Rubbia y van der Meer · Nobel 1984",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Fronteras de la Física",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "telescope",
+          "Cosmología CMB"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Fusión ITER"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "LIGO y Virgo"
+        ],
+        [
+          "noto",
+          "books",
+          "Gravedad Cuántica"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.8",
+      "subtitle": "Gravedad, EM, fuerte y débil",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

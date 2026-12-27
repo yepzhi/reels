@@ -1,0 +1,158 @@
+{
+  "module_id": "4.35",
+  "title": "Puertos: USB-C & Thunderbolt",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "title": "USB-C & Thunderbolt",
+      "subtitle": "Energía, datos y video en un solo cable",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conector usb-c",
+      "type": "before_after",
+      "title": "El Fin de la Fragmentación",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "USB-A (1996)",
+        "subtitle": "Asimétrico · límite 2.5 W"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "call-transfer",
+        "title": "USB-C Reversible",
+        "subtitle": "24 pines · datos, video y carga"
+      }
+    },
+    {
+      "trigger": "power delivery",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "240 W",
+      "title": "USB Power Delivery (EPR)",
+      "subtitle": "Negociación digital inteligente vía pines CC",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "protocolo thunderbolt",
+      "type": "equation_triad",
+      "title": "Tunelización Thunderbolt",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "4 Carriles PCIe",
+          "subtitle": "eGPU y discos NVMe"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "DisplayPort",
+          "subtitle": "Monitores 4K / 8K"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "40 a 120 Gbps",
+          "subtitle": "Thunderbolt y USB4"
+        }
+      ]
+    },
+    {
+      "trigger": "displayport alt mode",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "laptop"
+      ],
+      "title": "DisplayPort Alt Mode",
+      "subtitle": "Video nativo 8K a 60 Hz y carga en un cable",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexión en cadena",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Daisy Chaining (MST)",
+      "subtitle": "Múltiples monitores en serie desde 1 puerto",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "stat": "2024",
+      "title": "Mandato Europeo USB-C",
+      "subtitle": "Cargador universal obligatorio contra e-waste",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Conectividad",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Señal de Alta Frec."
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Firmware PMIC"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Chips Retimer 40G"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Carga en Vehículos EV"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.35",
+      "subtitle": "USB-C, 240W PD, Thunderbolt, Alt Mode y MST",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

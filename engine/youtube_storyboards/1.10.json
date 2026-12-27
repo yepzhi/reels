@@ -1,0 +1,169 @@
+{
+  "module_id": "1.10",
+  "title": "Dilatación Temporal",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "Dilatación Temporal",
+      "subtitle": "Velocidad, gravedad y relojes atómicos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "dilatación temporal",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Luz Constante (c)",
+      "subtitle": "299,792,458 m/s en todo marco inercial",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "factor de lorentz",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "calculator"
+      ],
+      "stat": "γ > 7,200",
+      "title": "Factor de Lorentz",
+      "subtitle": "En protones de 6.8 TeV en el LHC",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "paradoja de los gemelos",
+      "type": "before_after",
+      "title": "Paradoja de los Gemelos",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "globe-showing-americas",
+        "title": "Gemelo en Tierra",
+        "subtitle": "Pasan 20 años inerciales"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Viajero a 0.866c",
+        "subtitle": "Solo envejece 10 años"
+      }
+    },
+    {
+      "trigger": "dilatación gravitacional",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "Dilatación Gravitacional",
+      "subtitle": "Verificada en Harvard en torre de 22.5 m",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "reloj atómico",
+      "type": "equation_triad",
+      "title": "Relatividad en el GPS",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "−7.2 µs/día",
+          "subtitle": "Atraso por velocidad"
+        },
+        {
+          "pack": "noto",
+          "icon": "satellite",
+          "title": "+45.7 µs/día",
+          "subtitle": "Adelanto gravitacional"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "+38.5 µs Neto",
+          "subtitle": "Evita 11.5 km error/día"
+        }
+      ]
+    },
+    {
+      "trigger": "flujo atmosférico de muones",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "stat": "20 µs",
+      "title": "Muones Atmosféricos",
+      "subtitle": "Vida media crece de 2.2 µs a 20 µs (γ≈9.1)",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "navegación satelital",
+      "type": "device_grid",
+      "title": "Metrología y Satélites",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "satellite",
+          "GPS y Galileo"
+        ],
+        [
+          "flat-color-icons",
+          "clock",
+          "Relojes estroncio"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Geodesia 1 cm"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "Efecto Sagnac"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Temporal",
+      "subtitle": "Postulado inercial, GPS vs. EEI y muones",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.10",
+      "subtitle": "Lorentz, gemelos, gravedad y reloj atómico",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

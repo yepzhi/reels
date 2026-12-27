@@ -1,0 +1,131 @@
+{
+  "module_id": "1.40",
+  "title": "Deuterio: El Fuego Estelar",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "atom-symbol"],
+      "title": "Deuterio: Fuego Estelar",
+      "subtitle": "El combustible del Sol artificial",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "33 gramos por",
+      "type": "stat_card",
+      "icon": ["noto", "globe-showing-americas"],
+      "stat": "33 g/m³",
+      "title": "Deuterio en el Océano",
+      "subtitle": "1 de cada 6,420 H · Energía por eones",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "intenta dominarla es iter",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "collaboration"],
+      "stat": "Q = 10",
+      "title": "Proyecto ITER · Francia",
+      "subtitle": "35 países · 500 MW con 50 MW de entrada",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "confinamiento del plasma",
+      "type": "equation_triad",
+      "title": "Confinamiento Tokamak",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "150 M °C",
+          "subtitle": "Plasma sin contacto"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "13 Teslas",
+          "subtitle": "Campo toroidal cerrado"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "5–10 Segundos",
+          "subtitle": "Criterio de Lawson"
+        }
+      ]
+    },
+    {
+      "trigger": "bobinas de iter",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "electronics"],
+      "stat": "68,000 A",
+      "title": "Superconductor Nb₃Sn",
+      "subtitle": "Sin resistencia a -269 °C · 600 t de cable",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "problemas de ingeniería son",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "engineering"],
+      "title": "Inestabilidades ELMs",
+      "subtitle": "10 MJ/m² en ms · Supresión con hielo e imanes",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "fusión aneutrónica",
+      "type": "before_after",
+      "title": "D-T vs. Protón-Boro",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Fusión D-T",
+        "subtitle": "150 M °C · Con neutrones"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Fusión p-¹¹B",
+        "subtitle": "1,500 M °C · Sin neutrones"
+      }
+    },
+    {
+      "trigger": "récord de jet",
+      "type": "stat_card",
+      "icon": ["noto", "trophy"],
+      "stat": "59 MJ",
+      "title": "Récord del Tokamak JET",
+      "subtitle": "5 segundos de fusión D-T · Base de ITER",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Fusión",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "flash-on", "Física Plasmas"],
+        ["flat-color-icons", "engineering", "Tungsteno y Be"],
+        ["flat-color-icons", "automatic", "Criogenia 4.2 K"],
+        ["noto", "atom-symbol", "Diagnósticos"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.40",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

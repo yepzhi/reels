@@ -1,0 +1,169 @@
+{
+  "module_id": "3.6",
+  "title": "Redes 1G: El Inicio (AMPS)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "call-transfer"
+      ],
+      "title": "Redes 1G: El Inicio (AMPS)",
+      "subtitle": "Nacimiento de la telefonía celular analógica",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "redes 1g",
+      "type": "before_after",
+      "title": "Del Cobre al Aire (1G)",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Transmisor Único",
+        "subtitle": "Solo una docena de canales"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "satellite-antenna",
+        "title": "Voz FM Celular",
+        "subtitle": "Telefonía móvil sin ataduras"
+      }
+    },
+    {
+      "trigger": "sistema celular",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Sistema Celular Hexagonal",
+      "subtitle": "Bell Labs: estaciones base cada 2–3 km",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "reutilización de frecuencias",
+      "type": "equation_triad",
+      "title": "Reutilización de Frecuencias",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Baja Potencia",
+          "subtitle": "Atenuación rápida"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "mind-map",
+          "title": "Celdas Lejanas",
+          "subtitle": "Mismo canal sin eco"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bullish",
+          "title": "Gran Escala",
+          "subtitle": "Miles de llamadas"
+        }
+      ]
+    },
+    {
+      "trigger": "traspaso de celda",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "call-transfer"
+      ],
+      "title": "Traspaso de Celda (Handoff)",
+      "subtitle": "Cambio automático de torre sin cortar la voz",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "estándar amps",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "stat": "800 MHz",
+      "title": "Estándar AMPS · Sin Cifrado",
+      "subtitle": "Canales FM de 30 kHz vulnerables a escuchas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "amps en chicago",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "stat": "1983",
+      "title": "Primera Red AMPS · Chicago",
+      "subtitle": "Llamada comercial desde el Soldier Field",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería Celular",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "mind-map",
+          "Planif. Celular"
+        ],
+        [
+          "flat-color-icons",
+          "call-transfer",
+          "Conmutación"
+        ],
+        [
+          "noto",
+          "satellite-antenna",
+          "Estaciones Base"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Patentes Móviles"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Hexágonos, privacidad y handoff",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.6",
+      "subtitle": "5 pilares de las redes 1G y AMPS",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

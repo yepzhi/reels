@@ -1,0 +1,158 @@
+{
+  "module_id": "5.15",
+  "title": "JS: La Interactividad",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "JS: La Interactividad",
+      "subtitle": "Sistema nervioso de la web en tiempo real",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "programación dirigida por",
+      "type": "equation_triad",
+      "title": "Flujo de Eventos",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "iphone",
+          "title": "Interacción",
+          "subtitle": "Clic, tecla o toque"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Listener",
+          "subtitle": "addEventListener()"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Respuesta",
+          "subtitle": "Lógica en ms"
+        }
+      ]
+    },
+    {
+      "trigger": "lado del cliente",
+      "type": "before_after",
+      "title": "Ejecución Local vs Remota",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Centro de Datos",
+        "subtitle": "Viaje HTTP lento"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "laptop",
+        "title": "Lado del Cliente",
+        "subtitle": "Valida en milisegundos"
+      }
+    },
+    {
+      "trigger": "apis del navegador",
+      "type": "device_grid",
+      "title": "APIs Nativas del Navegador",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "globe",
+          "Geolocalización"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "WebRTC Video"
+        ],
+        [
+          "flat-color-icons",
+          "library",
+          "IndexedDB"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "WebGL y WebGPU"
+        ]
+      ]
+    },
+    {
+      "trigger": "ecosistema de bibliotecas",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "2M+",
+      "title": "Paquetes en npm",
+      "subtitle": "Node.js (2009), React, Vue y Svelte",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "reingeniería de trello",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "collaboration"
+      ],
+      "stat": "2011",
+      "title": "Trello y Optimistic UI",
+      "subtitle": "Tableros Kanban en vivo con WebSockets",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "briefcase"
+      ],
+      "title": "Perfil Más Demandado",
+      "subtitle": "Frontend, Fullstack y optimización TTI",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Seguridad y Reflexión",
+      "subtitle": "Prevención de ataques XSS en el cliente",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.15",
+      "subtitle": "Eventos, Cliente, APIs y Ecosistema npm",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

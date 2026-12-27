@@ -1,0 +1,157 @@
+{
+  "module_id": "5.51",
+  "title": "Strings y Booleanos",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "document"
+      ],
+      "title": "Strings y Booleanos",
+      "subtitle": "La palabra y la verdad en el silicio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "estándar estadounidense ascii",
+      "type": "before_after",
+      "title": "De ASCII a Unicode UTF-8",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "document",
+        "title": "ASCII · 1963",
+        "subtitle": "Solo 128 símbolos en 7 bits"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Unicode UTF-8",
+        "subtitle": "140,000+ glifos y emojis"
+      }
+    },
+    {
+      "trigger": "operadores lógicos elementales",
+      "type": "equation_triad",
+      "title": "Álgebra de Boole",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "AND",
+          "subtitle": "Todas verdaderas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "OR",
+          "subtitle": "Al menos una"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "NOT",
+          "subtitle": "Invierte verdad"
+        }
+      ]
+    },
+    {
+      "trigger": "instrumento supremo en las",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "command-line"
+      ],
+      "title": "Expresiones Regulares",
+      "subtitle": "Autómatas finitos validan texto al instante",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "objetos inmutables en memoria",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "Concatenación Inmutable",
+      "subtitle": "Unir texto reserva nuevos bloques en RAM",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "codifica más del 98",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "stat": "98%+",
+      "title": "Web Codificada en UTF-8",
+      "subtitle": "Diseñado en 1992 en una servilleta (1–4 B)",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "procesamiento de texto y",
+      "type": "device_grid",
+      "title": "Aplicaciones Reales",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "brain",
+          "NLP y lenguaje"
+        ],
+        [
+          "noto",
+          "dna",
+          "Genomas con Regex"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Reglas IDS Snort"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Control de flujo"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "UTF-8, inmutabilidad y álgebra booleana",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Strings y Bool",
+      "subtitle": "UTF-8, lógica booleana, Regex y cadenas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

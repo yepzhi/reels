@@ -1,0 +1,170 @@
+{
+  "module_id": "1.15",
+  "title": "Alfa Centauri",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "glowing-star"
+      ],
+      "title": "Alfa Centauri",
+      "subtitle": "Nuestro vecindario estelar más cercano",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sistema alfa centauri",
+      "type": "equation_triad",
+      "title": "Sistema Estelar Triple",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Alfa Centauri A",
+          "subtitle": "Tipo G2 · 1.1 masas Sol"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Alfa Centauri B",
+          "subtitle": "Tipo K1 · 0.9 masas Sol"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Próxima Centauri",
+          "subtitle": "Enana roja a 4.24 al"
+        }
+      ]
+    },
+    {
+      "trigger": "enana roja próxima centauri",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Estrella de Llamaradas",
+      "subtitle": "12% masa solar · ráfagas intensas de UV/X",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "existencia de próxima b",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "stat": "11.2 días",
+      "title": "Exoplaneta Próxima b",
+      "subtitle": "1.17 masas terrestres en zona habitable",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "vela solar",
+      "type": "before_after",
+      "title": "Viaje a Alfa Centauri",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "satellite",
+        "title": "Voyager 1 (17 km/s)",
+        "subtitle": "Tardaría 73,000 años"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Vela Láser (20% c)",
+        "subtitle": "Llegaría en solo 20 años"
+      }
+    },
+    {
+      "trigger": "breakthrough starshot",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "100 GW",
+      "title": "Breakthrough Starshot",
+      "subtitle": "Nanosondas de 1 g aceleradas a 60,000 km/s",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "detección de próxima b",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "1.4 m/s",
+      "title": "Espectrógrafo HARPS",
+      "subtitle": "16 años midiendo bamboleo en La Silla",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "astrofísica estelar",
+      "type": "device_grid",
+      "title": "Ciencia de Exoplanetas",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "telescope",
+          "Astrofísica estelar"
+        ],
+        [
+          "flat-color-icons",
+          "template",
+          "Velas grafeno"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Láseres de potencia"
+        ],
+        [
+          "noto",
+          "globe-showing-americas",
+          "Habitabilidad"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Interestelar",
+      "subtitle": "Llamaradas, nanosondas y luz solar",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.15",
+      "subtitle": "Alfa Centauri, Próxima b y Starshot",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

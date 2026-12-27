@@ -1,0 +1,192 @@
+{
+  "module_id": "2.2",
+  "title": "La Doble Hélice (ADN)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "dna"
+      ],
+      "title": "La Doble Hélice (ADN)",
+      "subtitle": "Manual de instrucciones de la vida",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "arquitectura inmortal es",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Fotografía 51 y Hélice",
+      "subtitle": "Dos cadenas antiparalelas · 2 nm",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "peldaños formados por",
+      "type": "device_grid",
+      "title": "4 Bases Nitrogenadas",
+      "accent": "#facc15",
+      "items": [
+        [
+          "noto",
+          "dna",
+          "Adenina (A=T)"
+        ],
+        [
+          "noto",
+          "puzzle-piece",
+          "Timina (T=A)"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Guanina (G≡C)"
+        ],
+        [
+          "noto",
+          "test-tube",
+          "Citosina (C≡G)"
+        ]
+      ]
+    },
+    {
+      "trigger": "pares de cromosomas",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "library"
+      ],
+      "stat": "3,200M",
+      "title": "Pares de Bases Humanos",
+      "subtitle": "Empaquetados en 23 pares cromosómicos",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "replicación semiconservativa",
+      "type": "equation_triad",
+      "title": "Replicación del ADN",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Helicasa",
+          "subtitle": "Desenrolla la hélice"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Polimerasa",
+          "subtitle": "Copia hebra molde"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Corrección",
+          "subtitle": "< 1 error en 10⁹"
+        }
+      ]
+    },
+    {
+      "trigger": "genoma experimenta continuas",
+      "type": "before_after",
+      "title": "Mutaciones y Evolución",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Cambio en Secuencia",
+        "subtitle": "Errores o radiación UV"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "seedling",
+        "title": "Variabilidad Genética",
+        "subtitle": "Motor de selección natural"
+      }
+    },
+    {
+      "trigger": "edición dirigida mediante",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "automatic"
+      ],
+      "title": "Tijera Molecular CRISPR",
+      "subtitle": "Cas9 + ARN guía editan el genoma",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "aprobación clínica de",
+      "type": "before_after",
+      "title": "Caso Casgevy (2023)",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "stethoscope",
+        "title": "Anemia Falciforme",
+        "subtitle": "Crisis oclusivas severas"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "dna",
+        "title": "Edición BCL11A",
+        "subtitle": "Activa hemoglobina fetal"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Carreras en Genómica",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "stethoscope",
+          "Genómica Clínica"
+        ],
+        [
+          "noto",
+          "brain",
+          "Bioinformática IA"
+        ],
+        [
+          "noto",
+          "herb",
+          "Agro Molecular"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Edición CRISPR"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.2",
+      "subtitle": "Hélice, bases, replicación y CRISPR",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

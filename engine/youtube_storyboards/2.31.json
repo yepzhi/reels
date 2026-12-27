@@ -1,0 +1,129 @@
+{
+  "module_id": "2.31",
+  "title": "Human Connectome Project",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "brain"],
+      "title": "Human Connectome Project",
+      "subtitle": "El mapa de las carreteras del cerebro",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "millones de neuronas",
+      "type": "stat_card",
+      "icon": ["noto", "brain"],
+      "stat": "86,000M",
+      "title": "Neuronas Conectadas",
+      "subtitle": "Más de 150 billones de sinapsis activas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "individuos sanos empleando",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "mind-map"],
+      "title": "Atlas de 360 Áreas",
+      "subtitle": "Topología de mundo pequeño del córtex",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "tractos de materia blanca",
+      "type": "before_after",
+      "title": "Conducción con Mielina",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Sin Mielina",
+        "subtitle": "Impulso lento (~1 m/s)"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Conducción Saltatoria",
+        "subtitle": "Más de 120 m/s en axones"
+      }
+    },
+    {
+      "trigger": "resonancia magnética de difusión",
+      "type": "equation_triad",
+      "title": "Tractografía DTI In Vivo",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "test-tube",
+          "title": "Difusión de Agua",
+          "subtitle": "Sigue el eje del axón"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Anisotropía",
+          "subtitle": "Gradientes espaciales"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "mind-map",
+          "title": "Mapa 3D",
+          "subtitle": "Reconstruye cada haz"
+        }
+      ]
+    },
+    {
+      "trigger": "hendidura sináptica",
+      "type": "spotlight",
+      "icon": ["noto", "sparkles"],
+      "title": "Escala Sináptica",
+      "subtitle": "Mapear el cerebro humano exige >1 ZB",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "moldeada por la",
+      "type": "spotlight",
+      "icon": ["noto", "brain"],
+      "title": "Neuroplasticidad Hebbiana",
+      "subtitle": "El aprendizaje reconfigura el conectoma",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "mosca adulta drosophila",
+      "type": "stat_card",
+      "icon": ["noto", "microscope"],
+      "stat": "54M",
+      "title": "Conectoma FlyWire",
+      "subtitle": "Sinapsis mapeadas en Drosophila (2023)",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "neuroingenieros desarrollan",
+      "type": "device_grid",
+      "title": "Carreras en Conectómica",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "command-line", "Neuroingeniería IA"],
+        ["noto", "stethoscope", "Neurocirugía DTI"],
+        ["noto", "brain", "Neuropsiquiatría"],
+        ["flat-color-icons", "mind-map", "Teoría de Grafos"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Conectoma",
+      "subtitle": "Materia blanca, DTI, sinapsis y plasticidad",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

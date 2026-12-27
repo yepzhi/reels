@@ -1,0 +1,138 @@
+{
+  "module_id": "5.37",
+  "title": "Vista (Interfaz)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "artist-palette"],
+      "title": "Vista (Interfaz) en MVC",
+      "subtitle": "Lienzo entre software y mente humana",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "douglas engelbart presentó",
+      "type": "before_after",
+      "title": "Evolución de la Interfaz",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Tarjetas Perforadas",
+        "subtitle": "Teletipos sin visual"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "laptop",
+        "title": "Ventanas y Vista MVC",
+        "subtitle": "Engelbart (1968) y PARC"
+      }
+    },
+    {
+      "trigger": "prisma óptico que",
+      "type": "spotlight",
+      "icon": ["noto", "sparkles"],
+      "title": "Proyectar sin Calcular",
+      "subtitle": "Traduce datos en colores, formas y gráficos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "html semántico",
+      "type": "device_grid",
+      "title": "HTML Semántico y Accesibilidad",
+      "accent": "#34d399",
+      "items": [
+        ["flat-color-icons", "template", "<header> y <nav>"],
+        ["flat-color-icons", "document", "<main> y <article>"],
+        ["flat-color-icons", "reading", "Lector de Pantalla"],
+        ["flat-color-icons", "approval", "Navegación Braille"]
+      ]
+    },
+    {
+      "trigger": "ley de fitts",
+      "type": "equation_triad",
+      "title": "Diseño Centrado en el Usuario",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Donald Norman",
+          "subtitle": "Tecnología para humanos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Ley de Fitts",
+          "subtitle": "Distancia y tamaño botón"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Ley Hick-Hyman",
+          "subtitle": "Reduce tiempo decisión"
+        }
+      ]
+    },
+    {
+      "trigger": "maquetación adaptativa de",
+      "type": "before_after",
+      "title": "Responsive Web Design (2010)",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "Sitios Aislados",
+        "subtitle": "Rígidos por dispositivo"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "multiple-devices",
+        "title": "Grids y @media",
+        "subtitle": "De móvil a monitor 4K"
+      }
+    },
+    {
+      "trigger": "trasciende barreras culturales",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "globe"],
+      "title": "Internacionalización (i18n)",
+      "subtitle": "UTF-8, idiomas RTL y API Intl de monedas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "inferiores a dos",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "approval"],
+      "stat": "< 2 s",
+      "title": "Caso GOV.UK · WCAG 2.1 AAA",
+      "subtitle": "Accesibilidad universal · Design of the Year",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "auditores de accesibilidad",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "Frontend, UI/UX y CPWA",
+      "subtitle": "Design Systems en React, Vue y accesibilidad",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.37",
+      "subtitle": "Vista, HTML semántico, UCD, Responsive e i18n",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "module_id": "1.7",
+  "title": "Enfriamiento y Corteza",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "title": "Enfriamiento y Corteza",
+      "subtitle": "De mar de magma a planeta habitable",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "diferenciación planetaria",
+      "type": "before_after",
+      "title": "Diferenciación por Densidad",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Roca Fundida",
+        "subtitle": "> 4,000 °C hace 4,500 Ma"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "globe-showing-americas",
+        "title": "Capas Definidas",
+        "subtitle": "Hierro al centro, silicatos fuera"
+      }
+    },
+    {
+      "trigger": "núcleo terrestre",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Núcleo y Geodínamo",
+      "subtitle": "Hierro líquido crea el escudo magnético",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "encuentra el manto",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "stat": "84%",
+      "title": "El Manto Terrestre",
+      "subtitle": "2,900 km de espesor · convección lenta",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "corteza terrestre",
+      "type": "equation_triad",
+      "title": "Anatomía de la Corteza",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Oceánica (5 km)",
+          "subtitle": "Basalto joven < 200 Ma"
+        },
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "Continental (70 km)",
+          "subtitle": "Granito de hasta 4,000 Ma"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Acasta (Canadá)",
+          "subtitle": "Rocas de 4,030 Ma"
+        }
+      ]
+    },
+    {
+      "trigger": "tectónica de placas",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "puzzle-piece"
+      ],
+      "stat": "15 Placas",
+      "title": "Tectónica de Placas",
+      "subtitle": "Se mueven ~5 cm/año hacia Pangea Última",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "cinturón de fuego",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "90%",
+      "title": "Cinturón de Fuego",
+      "subtitle": "90% de sismos y 75% de volcanes activos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "geofísica y la sismología",
+      "type": "device_grid",
+      "title": "Ciencias de la Tierra",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Sismología"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Geología estructural"
+        ],
+        [
+          "noto",
+          "satellite",
+          "Geodesia GPS"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Radar SAR"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Geológica",
+      "subtitle": "Geodínamo, corteza y energía geotérmica",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.7",
+      "subtitle": "Diferenciación, núcleo, manto y placas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

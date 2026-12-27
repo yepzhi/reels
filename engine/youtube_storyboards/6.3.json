@@ -1,0 +1,175 @@
+{
+  "module_id": "6.3",
+  "title": "Chips Neurales (Neuralink)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "title": "Chips Neurales (Neuralink)",
+      "subtitle": "Puente bioeléctrico entre mente y máquina",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "génesis de esta disciplina",
+      "type": "before_after",
+      "title": "Registro Neuronal",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "EEG Superficial",
+        "subtitle": "Señal difusa en cuero cabelludo"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Implante Intracortical",
+        "subtitle": "Neuronas individuales en ms"
+      }
+    },
+    {
+      "trigger": "concurso de la neuroelectrónica",
+      "type": "equation_triad",
+      "title": "Cadena Neuroelectrónica",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Microvoltios",
+          "subtitle": "Potenciales de acción"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "ADC + Filtros",
+          "subtitle": "Oblea de silicio"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Algoritmos IA",
+          "subtitle": "Decodifica intención"
+        }
+      ]
+    },
+    {
+      "trigger": "la biocompatibilidad",
+      "type": "before_after",
+      "title": "Reto Inmunológico",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "engineering",
+        "title": "Agujas Rígidas",
+        "subtitle": "Cicatriz glial y rechazo inmune"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "robot",
+        "title": "Hilos Flexibles",
+        "subtitle": "Poliimida con robot quirúrgico"
+      }
+    },
+    {
+      "trigger": "ancho de banda neural",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "1,024",
+      "title": "Canales del Chip N1",
+      "subtitle": "De 96 en BrainGate hacia millones de hilos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "adaptación cortical",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Plasticidad Cortical",
+      "subtitle": "El cerebro adopta el dispositivo biónico",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "macaco rhesus llamado pager",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "title": "Caso Pager · Pong Mental",
+      "subtitle": "Control inalámbrico en tiempo real (2021)",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Campo en Neurotecnología",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Microelectrónica"
+        ],
+        [
+          "noto",
+          "brain",
+          "Neurociencia"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Neurocirugía"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Datos Biomédicos"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Plasticidad, privacidad mental y materiales",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 6.3",
+      "subtitle": "5 pilares de las interfaces neuronales",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

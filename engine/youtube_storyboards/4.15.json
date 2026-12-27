@@ -1,0 +1,165 @@
+{
+  "module_id": "4.15",
+  "title": "Frame Rate & FPS",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "Frame Rate y FPS",
+      "subtitle": "Cadencia temporal en cine y videojuegos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "persistencia de la visión",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "stat": "> 16 FPS",
+      "title": "Ilusión del Movimiento",
+      "subtitle": "La corteza visual fusiona cuadros discretos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "desenfoque de movimiento",
+      "type": "equation_triad",
+      "title": "Fluidez del Cine a 24 FPS",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "camera",
+          "title": "24 Cuadros/s",
+          "subtitle": "Estándar cine sonoro"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Obturador 180°",
+          "subtitle": "1/48 s de exposición"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Motion Blur",
+          "subtitle": "Suaviza transiciones"
+        }
+      ]
+    },
+    {
+      "trigger": "videojuegos y la simulación",
+      "type": "before_after",
+      "title": "Cine 24 FPS vs Gaming",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "camera",
+        "title": "Cine (24 FPS)",
+        "subtitle": "Desenfoque óptico natural"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Esports (120–240)",
+        "subtitle": "Cuadros nítidos, mínima latencia"
+      }
+    },
+    {
+      "trigger": "screen tearing",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Screen Tearing",
+      "subtitle": "Desfase GPU-monitor parte el cuadro en dos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sincronización adaptativa",
+      "type": "before_after",
+      "title": "V-Sync vs G-Sync/FreeSync",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "V-Sync Clásico",
+        "subtitle": "Retiene GPU, añade lag"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "automatic",
+        "title": "Adaptativo",
+        "subtitle": "Monitor sigue a la GPU"
+      }
+    },
+    {
+      "trigger": "el hobbit de peter",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "stat": "48 FPS",
+      "title": "El Hobbit HFR · 2012",
+      "subtitle": "Hiperrealismo abrió debate estético en cine",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Alta Velocidad",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "camera",
+          "Dirección Fotográfica"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Motores Gráficos"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "VR 90–120 FPS"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Cámaras Phantom"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de Frame Rate",
+      "subtitle": "Persistencia, 24 vs 240 FPS y sync adaptativo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

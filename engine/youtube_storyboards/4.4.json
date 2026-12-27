@@ -1,0 +1,158 @@
+{
+  "module_id": "4.4",
+  "title": "Plasma y OLED",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Plasma y OLED",
+      "subtitle": "La revolución del píxel autónomo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "mezclas de gases nobles",
+      "type": "equation_triad",
+      "title": "Física del Panel Plasma",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Voltaje",
+          "subtitle": "Ioniza neón y xenón"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Fotones UV",
+          "subtitle": "147 y 173 nanómetros"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Fósforos RGB",
+          "subtitle": "Luz en microsegundos"
+        }
+      ]
+    },
+    {
+      "trigger": "diodo orgánico electroluminiscente",
+      "type": "before_after",
+      "title": "Plasma vs OLED",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Plasma (300–500W)",
+        "subtitle": "Calor y celdas grandes"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "OLED Orgánico",
+        "subtitle": "Emisión directa eficiente"
+      }
+    },
+    {
+      "trigger": "negros verdaderos",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "stat": "0 nits",
+      "title": "Negro Verdadero OLED",
+      "subtitle": "Píxel apagado · contraste estático infinito",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "matriz activa",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "Control AMOLED",
+      "subtitle": "Transistores TFT LTPS/IGZO por cada subpíxel",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "pantallas enrollables",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "title": "Pantallas Flexibles",
+      "subtitle": "Poliimida de 15 µm con barrera TFE al vacío",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "retirada del plasma",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "factory"
+      ],
+      "stat": "> 700 W",
+      "title": "Límite 4K del Plasma",
+      "subtitle": "Panasonic cerró Amagasaki en 2013 hacia OLED",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en OLED",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "alembic",
+          "Química de Polímeros"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Estado Sólido"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Encapsulación TFE"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Cabinas Flexibles"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves Plasma y OLED",
+      "subtitle": "Autoemisión, 0 nits, AMOLED y sustratos flex",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

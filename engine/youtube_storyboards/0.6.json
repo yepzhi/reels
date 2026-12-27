@@ -1,0 +1,201 @@
+{
+  "module_id": "0.6",
+  "title": "Agente de Cambio STEM",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "seedling"
+      ],
+      "title": "Agente de Cambio STEM",
+      "subtitle": "Transformar el mundo con acción lógica",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "robusto pensamiento sistémico",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Pensamiento Sistémico",
+      "subtitle": "Comprender cómo interactúa cada pieza",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "distribuir botellas de",
+      "type": "before_after",
+      "title": "Síntoma vs. Causa Raíz",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Ayuda Temporal",
+        "subtitle": "Botellas ante sequía"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "globe-showing-americas",
+        "title": "Solución Sistémica",
+        "subtitle": "Cuencas y purificación local"
+      }
+    },
+    {
+      "trigger": "del diseño iterativo",
+      "type": "equation_triad",
+      "title": "Diseño Iterativo",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "Prototipo MVP",
+          "subtitle": "Rápido y económico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bar-chart",
+          "title": "Datos Reales",
+          "subtitle": "Uso en comunidad"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Iteración",
+          "subtitle": "Mejora continua"
+        }
+      ]
+    },
+    {
+      "trigger": "la fortaleza intelectual",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "Resiliencia ante el Fallo",
+      "subtitle": "Fallar, medir e iterar como SpaceX",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "emprendimiento social tecnológico",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "title": "Emprendimiento Social",
+      "subtitle": "Empresas viables que resuelven crisis",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "de soluciones escalables",
+      "type": "before_after",
+      "title": "Soluciones Escalables",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "calculator",
+        "title": "Filtro de $1,000",
+        "subtitle": "Complejo e inaccesible"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "herb",
+        "title": "Filtro de $10",
+        "subtitle": "Replicable e impacto masivo"
+      }
+    },
+    {
+      "trigger": "boya recolectora ocean",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "stat": "2013",
+      "title": "Caso: Ocean Cleanup",
+      "subtitle": "Boyan Slat usa corrientes para limpiar",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "equation_triad",
+      "title": "Impacto Profesional",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "collaboration",
+          "title": "Innovación",
+          "subtitle": "Proyectos locales"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "Startups",
+          "subtitle": "Impacto sostenible"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "Fab. Digital",
+          "subtitle": "Prototipos 3D"
+        }
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Empatía + Rigor Lógico",
+      "subtitle": "Diseña el mundo en el que deseas vivir",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "device_grid",
+      "title": "Kit del Agente STEM",
+      "accent": "#facc15",
+      "items": [
+        [
+          "flat-color-icons",
+          "mind-map",
+          "Sistémico"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Resiliencia"
+        ],
+        [
+          "flat-color-icons",
+          "bullish",
+          "Emprendimiento"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Escalable"
+        ]
+      ]
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

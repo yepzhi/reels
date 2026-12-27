@@ -1,0 +1,174 @@
+{
+  "module_id": "5.13",
+  "title": "HTML: El Esqueleto",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "template"
+      ],
+      "title": "HTML: El Esqueleto",
+      "subtitle": "Estructura fundacional de la Web · 1989",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "lenguaje de marcado",
+      "type": "before_after",
+      "title": "Marcado vs Programación",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "command-line",
+        "title": "Código (C / JS)",
+        "subtitle": "Bucles y cálculos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "document",
+        "title": "HTML Marcado",
+        "subtitle": "Etiquetas y estructura"
+      }
+    },
+    {
+      "trigger": "etiqueta semántica",
+      "type": "device_grid",
+      "title": "Etiquetas Semánticas HTML5",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "template",
+          "<header>"
+        ],
+        [
+          "noto",
+          "compass",
+          "<nav>"
+        ],
+        [
+          "flat-color-icons",
+          "document",
+          "<main>"
+        ],
+        [
+          "flat-color-icons",
+          "reading",
+          "<article>"
+        ]
+      ]
+    },
+    {
+      "trigger": "jerarquía de nodos",
+      "type": "equation_triad",
+      "title": "Árbol del DOM",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "<html>",
+          "subtitle": "Nodo raíz"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "<head>",
+          "subtitle": "Metadatos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "<body>",
+          "subtitle": "Contenido visible"
+        }
+      ]
+    },
+    {
+      "trigger": "accesibilidad web",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "collaboration"
+      ],
+      "title": "Accesibilidad Universal",
+      "subtitle": "Atributos alt, ARIA y lectores de pantalla",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "fue el hipertexto",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "Malla de Hipertexto",
+      "subtitle": "Enlaces <a href> y URLs no lineales",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "estándar abierto html",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "stat": "2004",
+      "title": "WHATWG y HTML5",
+      "subtitle": "Estándares abiertos vencieron a Flash",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Roles en Estándares Web",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Frontend"
+        ],
+        [
+          "flat-color-icons",
+          "bullish",
+          "SEO Técnico"
+        ],
+        [
+          "flat-color-icons",
+          "approval",
+          "Auditores CPACC"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "WCAG 2.2 AA"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.13",
+      "subtitle": "Marcado, Semántica, DOM y Accesibilidad",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

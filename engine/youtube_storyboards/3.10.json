@@ -1,0 +1,170 @@
+{
+  "module_id": "3.10",
+  "title": "EDGE: Pre-3G (2.75G)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "title": "EDGE: Pre-3G (2.75G)",
+      "subtitle": "El puente veloz hacia la era multimedia",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "estándar edge",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "384 kbps",
+      "title": "EDGE (2.75G) · 3× GPRS",
+      "subtitle": "Triplica la velocidad en los mismos 200 kHz",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "ocho fases angulares",
+      "type": "before_after",
+      "title": "GMSK vs. Modulación 8-PSK",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "GMSK (2G/GPRS)",
+        "subtitle": "1 bit por cada símbolo"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "8-PSK (EDGE)",
+        "subtitle": "8 fases = 3 bits por símbolo"
+      }
+    },
+    {
+      "trigger": "estricta retrocompatibilidad",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "call-transfer"
+      ],
+      "title": "Retrocompatibilidad Total",
+      "subtitle": "Cambia a GPRS sin cortar la sesión de datos",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "navegadores web móviles",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "stat": "90%",
+      "title": "Opera Mini y Compresión Web",
+      "subtitle": "Reduce peso HTML para cargar en 2–3 segundos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "esquema de codificación",
+      "type": "equation_triad",
+      "title": "Codificación Adaptativa MCS",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "MCS-9",
+          "subtitle": "Señal limpia · 8-PSK"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Ajuste Real",
+          "subtitle": "Detecta ruido y muros"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "MCS-1",
+          "subtitle": "Robusto en sótanos"
+        }
+      ]
+    },
+    {
+      "trigger": "iphone original",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "stat": "2007",
+      "title": "iPhone Original sobre EDGE",
+      "subtitle": "Safari móvil saturó AT&T y aceleró el 3G",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Modulación y Redes Móviles",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "calculator",
+          "DSP Viterbi"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Navegadores"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Planif. RF"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Redes M2M"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "8-PSK, MCS adaptativo y retrocompatibilidad",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.10",
+      "subtitle": "5 pilares de EDGE (2.75G)",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

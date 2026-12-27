@@ -1,0 +1,170 @@
+{
+  "module_id": "1.12",
+  "title": "La Barrera de la Luz",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "La Barrera de la Luz",
+      "subtitle": "El límite de velocidad del universo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "velocidad de la luz",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "299,792 km/s",
+      "title": "Constante Cósmica c",
+      "subtitle": "Frontera infranqueable para la materia",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "masa en reposo",
+      "type": "before_after",
+      "title": "Partículas con y sin Masa",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Masa > 0 (Cohetes)",
+        "subtitle": "Requieren energía infinita"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Fotones (Masa = 0)",
+        "subtitle": "Viajan exactamente a c"
+      }
+    },
+    {
+      "trigger": "próxima centauri",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "glowing-star"
+      ],
+      "stat": "4.24 años luz",
+      "title": "Próxima Centauri",
+      "subtitle": "Voyager 1 tardaría 73,000 años en llegar",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "fibra monomodo",
+      "type": "equation_triad",
+      "title": "Luz en Fibra Óptica",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Núcleo 9 µm",
+          "subtitle": "Vidrio de sílice puro"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "200,000 km/s",
+          "subtitle": "Dos tercios de c"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "200 Tbps MAREA",
+          "subtitle": "6,600 km submarinos"
+        }
+      ]
+    },
+    {
+      "trigger": "tierra y marte tarda",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "robot"
+      ],
+      "title": "Latencia en Marte y Bolsas",
+      "subtitle": "3–22 min a Marte · 4 ms menos en fibra",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "experimento de fizeau",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "gear"
+      ],
+      "stat": "315,000 km/s",
+      "title": "Rueda de Fizeau · 1849",
+      "subtitle": "720 dientes en París · solo 5% de error",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "física de partículas",
+      "type": "device_grid",
+      "title": "Carreras en Fotónica",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "atom-symbol",
+          "Aceleradores"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Fibra submarina"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Láseres ópticos"
+        ],
+        [
+          "noto",
+          "robot",
+          "Rovers autónomos"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Lumínica",
+      "subtitle": "Fotones vs. electrones y misiones a Marte",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.12",
+      "subtitle": "Constante c, masa, años luz y fibra",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

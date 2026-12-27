@@ -1,0 +1,157 @@
+{
+  "module_id": "5.17",
+  "title": "C-Sharp (#) y .NET",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "command-line"
+      ],
+      "title": "C-Sharp (#) y .NET",
+      "subtitle": "Arquitectura corporativa de alto rendimiento",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "seguridad de tipos",
+      "type": "before_after",
+      "title": "Contratos en Compilación",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Riesgo de Memoria",
+        "subtitle": "Nulos y desbordes"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Seguridad de Tipos",
+        "subtitle": "Validación determinista"
+      }
+    },
+    {
+      "trigger": "common language runtime",
+      "type": "equation_triad",
+      "title": "Ejecución en el CLR",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "CIL",
+          "subtitle": "Código intermedio"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "JIT + PGO",
+          "subtitle": "Compilación nativa"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "GC Gen 0-2",
+          "subtitle": "Memoria sin pausas"
+        }
+      ]
+    },
+    {
+      "trigger": "motor unity",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "C# en Motor Unity",
+      "subtitle": "Scripting 3D, LINQ e IL2CPP para consolas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "integración con la nube",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "ASP.NET Core y la Nube",
+      "subtitle": "Kestrel, async/await y Native AOT",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "migración de stack overflow",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "< 15%",
+      "title": "CPU en Stack Overflow",
+      "subtitle": "Tráfico global con ~10 servidores .NET",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Industrias con .NET",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "briefcase",
+          "Banca y Fintech"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Backend Cloud"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Simuladores 3D"
+        ],
+        [
+          "flat-color-icons",
+          "factory",
+          "Gemelos Digitales"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión de Sistemas",
+      "subtitle": "CIL, recolección generacional y async/await",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.17",
+      "subtitle": "C#, Tipos, CLR, Unity y Nube",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

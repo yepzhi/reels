@@ -1,0 +1,174 @@
+{
+  "module_id": "5.41",
+  "title": "Python: Ciencia de Datos",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Python: Ciencia de Datos",
+      "subtitle": "Lenguaje universal del descubrimiento actual",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "compromiso con la legibilidad",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "reading"
+      ],
+      "title": "El Zen de Python",
+      "subtitle": "Indentación limpia como pseudocódigo claro",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "vasto catálogo de librerías",
+      "type": "device_grid",
+      "title": "Ecosistema Científico",
+      "accent": "#facc15",
+      "items": [
+        [
+          "flat-color-icons",
+          "calculator",
+          "NumPy (ndarray)"
+        ],
+        [
+          "flat-color-icons",
+          "bar-chart",
+          "Pandas tabular"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Matplotlib"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "SciPy numérico"
+        ]
+      ]
+    },
+    {
+      "trigger": "rutinas compiladas en",
+      "type": "before_after",
+      "title": "Velocidad C bajo Python",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Bucle puro",
+        "subtitle": "Interpretado paso a paso"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Vectorización",
+        "subtitle": "Núcleos C, Fortran y SIMD"
+      }
+    },
+    {
+      "trigger": "puente indispensable que une",
+      "type": "equation_triad",
+      "title": "Computación Científica",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "dna",
+          "title": "Proteínas",
+          "subtitle": "Biología molecular"
+        },
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "LIGO",
+          "subtitle": "Ondas gravitacionales"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Clústeres GPU",
+          "subtitle": "Supercómputo masivo"
+        }
+      ]
+    },
+    {
+      "trigger": "ocho radiotelescopios distribuidos",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "8",
+      "title": "Radiotelescopios del EHT",
+      "subtitle": "Imagen del agujero negro M87 hecha en Python",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "competencias más cotizadas",
+      "type": "device_grid",
+      "title": "Carreras con Python",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Ciencia de datos"
+        ],
+        [
+          "noto",
+          "brain",
+          "PyTorch y ML"
+        ],
+        [
+          "flat-color-icons",
+          "bullish",
+          "Finanzas quant"
+        ],
+        [
+          "noto",
+          "dna",
+          "Bioinformática"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Vectorización, legibilidad y arquitectura",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen de Python",
+      "subtitle": "Sintaxis clara y cálculo de alto nivel",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

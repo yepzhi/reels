@@ -1,0 +1,176 @@
+{
+  "module_id": "2.1",
+  "title": "Carbono: Átomo Maestro",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Carbono: Átomo Maestro",
+      "subtitle": "Arquitecto supremo de la vida",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "nube de electrones",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Valencia Tetravalente",
+      "subtitle": "4 electrones para enlaces covalentes",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "diez millones de",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "test-tube"
+      ],
+      "stat": "+10M",
+      "title": "Compuestos Orgánicos",
+      "subtitle": "ADN, lípidos, enzimas y azúcares",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "maestro del disfraz",
+      "type": "equation_triad",
+      "title": "Alotropía del Carbono",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Diamante",
+          "subtitle": "Red tetraédrica dura"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Grafito",
+          "subtitle": "Láminas hexagonales"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Grafeno",
+          "subtitle": "Capa monoatómica 2D"
+        }
+      ]
+    },
+    {
+      "trigger": "hornos nucleares estelares",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "glowing-star"
+      ],
+      "title": "Proceso Triple-Alfa",
+      "subtitle": "3 núcleos de helio forjan carbono-12",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ciclo del carbono",
+      "type": "before_after",
+      "title": "Pulso del Ciclo Planetario",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "herb",
+        "title": "Fotosíntesis",
+        "subtitle": "Fija CO2 en biomasa"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "globe-showing-americas",
+        "title": "Respiración y Océanos",
+        "subtitle": "Retorno y carbonatos"
+      }
+    },
+    {
+      "trigger": "quema acelerada de",
+      "type": "before_after",
+      "title": "Balance Climático",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Emisión Acelerada",
+        "subtitle": "Hidrocarburos en décadas"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "seedling",
+        "title": "Homeostasis Global",
+        "subtitle": "Cuidar el ciclo natural"
+      }
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
+      "stat": "60 GPa",
+      "title": "Grafeno y Nanotubos",
+      "subtitle": "Resistencia extrema · Geim y Novoselov",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Carreras del Carbono",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Nanomateriales"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Farmacología"
+        ],
+        [
+          "noto",
+          "globe-showing-americas",
+          "Geoquímica"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Climatología"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.1",
+      "subtitle": "Valencia, alotropía y ciclo global",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

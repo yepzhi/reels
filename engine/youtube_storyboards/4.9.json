@@ -1,0 +1,154 @@
+{
+  "module_id": "4.9",
+  "title": "Quantum Dots (qDOT)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Quantum Dots (qDOT)",
+      "subtitle": "Control cuántico del color con nanocristales",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "punto cuántico",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "stat": "2–10 nm",
+      "title": "Nanocristales Cuánticos",
+      "subtitle": "Premio Nobel de Química 2023 · Ekimov y Brus",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "confinamiento cuántico",
+      "type": "equation_triad",
+      "title": "Color Según el Tamaño",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "2 nm (Azul)",
+          "subtitle": "Confinamiento intenso"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Intermedio",
+          "subtitle": "Emisión verde 530 nm"
+        },
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "6–7 nm (Rojo)",
+          "subtitle": "Menor brecha, 630 nm"
+        }
+      ]
+    },
+    {
+      "trigger": "capa de puntos cuánticos",
+      "type": "before_after",
+      "title": "Fósforo vs Lámina QDEF",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "Fósforo Amarillo",
+        "subtitle": "Espectro ancho y mezclado"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "artist-palette",
+        "title": "Película QDEF",
+        "subtitle": "Picos puros RGB < 30 nm"
+      }
+    },
+    {
+      "trigger": "gama de color",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "> 95%",
+      "title": "Cobertura DCI-P3",
+      "subtitle": "Frente a ~70% en pantallas LCD convencionales",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "fosfuro de indio",
+      "type": "before_after",
+      "title": "Transición Ecológica RoHS",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "alembic",
+        "title": "Cadmio (CdSe)",
+        "subtitle": "Metal pesado tóxico"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "herb",
+        "title": "InP / ZnS",
+        "subtitle": "> 90% eficiencia sin cadmio"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Fronteras del qDOT",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "test-tube",
+          "Síntesis Coloidal"
+        ],
+        [
+          "flat-color-icons",
+          "multiple-devices",
+          "Pantallas QLED"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Celdas Tándem"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Marcaje Tumoral"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de Quantum Dots",
+      "subtitle": "Confinamiento cuántico, QDEF y gama DCI-P3",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

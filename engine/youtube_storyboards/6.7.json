@@ -1,0 +1,157 @@
+{
+  "module_id": "6.7",
+  "title": "Model Context Protocol (MCP): El USB-C de la IA",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "call-transfer"
+      ],
+      "title": "MCP: El USB-C de la IA",
+      "subtitle": "Estándar universal para agentes inteligentes",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "superar esta dispersión",
+      "type": "before_after",
+      "title": "Adiós Conectores Ad-Hoc",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Adaptadores Propios",
+        "subtitle": "Deuda técnica e incompatibilidad"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Protocolo MCP",
+        "subtitle": "Un contrato abierto universal"
+      }
+    },
+    {
+      "trigger": "estandarización de apis",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "Estandarización JSON-RPC",
+      "subtitle": "Descubrimiento, recursos y permisos unificados",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "clientes mcp",
+      "type": "equation_triad",
+      "title": "Topología Cliente-Servidor",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "laptop",
+          "title": "Cliente MCP",
+          "subtitle": "VS Code, Cursor, Claude"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "JSON-RPC 2.0",
+          "subtitle": "Contrato seguro"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Servidor MCP",
+          "subtitle": "SQL, Git y archivos"
+        }
+      ]
+    },
+    {
+      "trigger": "interacción bidireccional",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "robot"
+      ],
+      "title": "De Texto a Agente Activo",
+      "subtitle": "Inspecciona, compila y corrige con feedback",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "finales de 2024",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "stat": "2024",
+      "title": "Claude + PostgreSQL Local",
+      "subtitle": "Consultas SQL sin sacar datos del firewall",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Roles en Infraestructura IA",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "robot",
+          "Ing. de Agentes"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Seguridad APIs"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Arq. Cognitiva"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Servidores MCP"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Deuda técnica, ciberseguridad y estándares",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 6.7",
+      "subtitle": "5 claves del Model Context Protocol",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "module_id": "3.23",
+  "title": "WPA2 y WPA3",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "WPA2 y WPA3",
+      "subtitle": "La fortaleza criptográfica del Wi-Fi",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "planeta fue wpa2",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "stat": "128 bits",
+      "title": "WPA2 · Cifrado AES-CCMP",
+      "subtitle": "Convierte el tráfico aéreo en ruido cifrado",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "ataque de diccionario",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Ataque Offline al Handshake",
+      "subtitle": "GPUs prueban claves sin tocar la red real",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "estándar wpa3",
+      "type": "before_after",
+      "title": "Salto de WPA2 a WPA3 (2018)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "rules",
+        "title": "WPA2 (2004)",
+        "subtitle": "PSK vulnerable a capturas"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "WPA3 (2018)",
+        "subtitle": "SAE, PMF y cifrado 192 bits"
+      }
+    },
+    {
+      "trigger": "protocolo sae",
+      "type": "equation_triad",
+      "title": "Protocolo SAE (Dragonfly)",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "Curvas Elípticas",
+          "subtitle": "Intercambio seguro"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "En Tiempo Real",
+          "subtitle": "Exige hablar al AP"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Cero Offline",
+          "subtitle": "Bloquea fuerza bruta"
+        }
+      ]
+    },
+    {
+      "trigger": "secreto hacia adelante",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Forward Secrecy",
+      "subtitle": "Claves efímeras blindan el tráfico del pasado",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "vulnerabilidad krack",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "stat": "2017",
+      "title": "Ataque KRACK contra WPA2",
+      "subtitle": "Reinstalar la clave rompió la sesión WPA2",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ciberseguridad Inalámbrica",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "privacy",
+          "Auditoría SAE"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "RADIUS / TLS"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Pentesting"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Silicio Cripto"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "SAE, Forward Secrecy y migración IoT",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.23",
+      "subtitle": "5 pilares de seguridad WPA2 y WPA3",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

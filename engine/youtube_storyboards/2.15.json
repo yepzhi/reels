@@ -1,0 +1,158 @@
+{
+  "module_id": "2.15",
+  "title": "Vida Media",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "Vida Media",
+      "subtitle": "El reloj imparable de los átomos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "cada isótopo posee",
+      "type": "equation_triad",
+      "title": "Escalas de Vida Media",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Polonio-214",
+          "subtitle": "164 microsegundos"
+        },
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Yodo-131",
+          "subtitle": "8 días · Médico"
+        },
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "Uranio-238",
+          "subtitle": "4,470M años"
+        }
+      ]
+    },
+    {
+      "trigger": "datación radiométrica",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "stat": "4,540M",
+      "title": "Años · Edad de la Tierra",
+      "subtitle": "Calculada con isótopos padre e hijo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "herramienta predilecta es",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "herb"
+      ],
+      "stat": "5,730",
+      "title": "Años · Carbono-14",
+      "subtitle": "Método de Willard Libby (1949)",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "reloj atómico interno",
+      "type": "before_after",
+      "title": "Reloj Mecánico vs. Nuclear",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "gear",
+        "title": "Reloj de Cuarzo",
+        "subtitle": "Afectado por calor y uso"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Reloj Nuclear",
+        "subtitle": "Inmune al entorno físico"
+      }
+    },
+    {
+      "trigger": "decaimiento exponencial",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "title": "Curva Exponencial",
+      "subtitle": "50 % → 25 % → <0.1 % tras 10 vidas medias",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sábana santa de",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Caso: Sábana de Turín",
+      "subtitle": "3 laboratorios AMS · 1260–1390 d.C.",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Carreras en Datación",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "globe-showing-americas",
+          "Geocronología"
+        ],
+        [
+          "noto",
+          "books",
+          "Arqueometría"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Paleoclima"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Física Forense"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.15",
+      "subtitle": "Radiometría, C-14 y decaimiento",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

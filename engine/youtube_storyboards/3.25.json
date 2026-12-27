@@ -1,0 +1,175 @@
+{
+  "module_id": "3.25",
+  "title": "Dualidad Onda-Partícula",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Dualidad Onda-Partícula",
+      "subtitle": "La paradoja cuántica en la raíz de la luz",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "louis de broglie",
+      "type": "before_after",
+      "title": "Física Clásica vs. Cuántica",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "rules",
+        "title": "División Clásica",
+        "subtitle": "Onda o partícula por separado"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Ente Cuántico",
+        "subtitle": "De Broglie (λ=h/p): ambos a la vez"
+      }
+    },
+    {
+      "trigger": "radiación es el fotón",
+      "type": "equation_triad",
+      "title": "El Fotón (Planck · E=h·f)",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Sin Masa",
+          "subtitle": "Viaja a velocidad c"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "Energía h·f",
+          "subtitle": "Proporcional a frec."
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Momento h/λ",
+          "subtitle": "Impulso cuantizado"
+        }
+      ]
+    },
+    {
+      "trigger": "emisión fotoelectrónica",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "light-bulb"
+      ],
+      "stat": "1905",
+      "title": "Efecto Fotoeléctrico (1905)",
+      "subtitle": "Fotones sobre el umbral liberan electrones",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "en la difracción",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Difracción e Interferencia",
+      "subtitle": "Young (1801): un fotón interfiere solo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "función de onda probabilística",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "title": "Función de Onda |Ψ|²",
+      "subtitle": "Schrödinger y Born: densidad de probabilidad",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "doble rendija",
+      "type": "before_after",
+      "title": "Doble Rendija (1961–1974)",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "Sin Detector",
+        "subtitle": "Franjas ondulatorias"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "Al Observar",
+        "subtitle": "Colapsa en 2 bandas balísticas"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Tecnologías Cuánticas",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "camera",
+          "Sensores CMOS"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Cripto QKD"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Microscopía TEM"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Cómputo Cuántico"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Cuantos, probabilidad y espionaje cuántico",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.25",
+      "subtitle": "5 claves de la dualidad onda-partícula",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

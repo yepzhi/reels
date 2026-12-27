@@ -1,0 +1,209 @@
+{
+  "module_id": "0.9",
+  "title": "The Patent World",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "idea"
+      ],
+      "title": "The Patent World",
+      "subtitle": "Proteger y comercializar el ingenio",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "la propiedad intelectual",
+      "type": "device_grid",
+      "title": "Propiedad Intelectual",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Patentes"
+        ],
+        [
+          "flat-color-icons",
+          "approval",
+          "Marcas"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Software"
+        ],
+        [
+          "noto",
+          "books",
+          "Literatura"
+        ]
+      ]
+    },
+    {
+      "trigger": "conocidas coloquialmente como",
+      "type": "before_after",
+      "title": "Innovación vs. Trolls",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Patentes Trolls",
+        "subtitle": "Demandan sin fabricar nada"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Innovadores",
+        "subtitle": "Invierten en I+D y productos"
+      }
+    },
+    {
+      "trigger": "es la novedad",
+      "type": "equation_triad",
+      "title": "3 Requisitos de Patente",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Novedad",
+          "subtitle": "Idea inédita global"
+        },
+        {
+          "pack": "noto",
+          "icon": "light-bulb",
+          "title": "Act. Inventiva",
+          "subtitle": "Salto no obvio"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "factory",
+          "title": "Uso Industrial",
+          "subtitle": "Fabricable real"
+        }
+      ]
+    },
+    {
+      "trigger": "la actividad inventiva",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Actividad Inventiva",
+      "subtitle": "Salto creativo real, no obvio para expertos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "la aplicación industrial",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "factory"
+      ],
+      "title": "Aplicación Industrial",
+      "subtitle": "Fabricable y útil en la economía real",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "estado del arte",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "reading"
+      ],
+      "title": "Estado del Arte",
+      "subtitle": "Investiga antes para evitar demandas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "ecosistema legal es",
+      "type": "equation_triad",
+      "title": "Estrategia de Protección",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Patente 20 años",
+          "subtitle": "Exclusividad legal"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Código Abierto",
+          "subtitle": "Impulsa comunidad"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Secreto",
+          "subtitle": "Fórmula protegida"
+        }
+      ]
+    },
+    {
+      "trigger": "de los leds",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "light-bulb"
+      ],
+      "stat": "2014",
+      "title": "Caso: LEDs Azules",
+      "subtitle": "Nobel de Física a Shuji Nakamura por GaN",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "equation_triad",
+      "title": "Campo Laboral",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Patentes",
+          "subtitle": "Redacción legal"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Transferencia",
+          "subtitle": "Lab a industria"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "combo-chart",
+          "title": "Inteligencia",
+          "subtitle": "Tendencias mercado"
+        }
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Del Ingenio al Mercado",
+      "subtitle": "Protege, licencia y escala tus inventos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

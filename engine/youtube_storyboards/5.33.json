@@ -1,0 +1,124 @@
+{
+  "module_id": "5.33",
+  "title": "SQL: El Lenguaje de Datos",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "library"],
+      "title": "SQL: Lenguaje de Datos",
+      "subtitle": "Persistencia relacional moderna",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "edgar frank codd",
+      "type": "before_after",
+      "title": "Modelo Relacional · 1970",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Cintas y Punteros",
+        "subtitle": "Navegación física manual"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "template",
+        "title": "Tablas de Codd (SQL)",
+        "subtitle": "Consultas declarativas"
+      }
+    },
+    {
+      "trigger": "álgebra relacional",
+      "type": "equation_triad",
+      "title": "Álgebra Relacional",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Selección (σ)",
+          "subtitle": "Filtra filas por condición"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Proyección (π)",
+          "subtitle": "Elige columnas exactas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "JOIN (⋈)",
+          "subtitle": "Cruza tablas con llaves"
+        }
+      ]
+    },
+    {
+      "trigger": "operaciones crud",
+      "type": "device_grid",
+      "title": "Sentencias CRUD en SQL",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "reading", "SELECT · Leer"],
+        ["flat-color-icons", "idea", "INSERT · Crear"],
+        ["flat-color-icons", "engineering", "UPDATE · Editar"],
+        ["flat-color-icons", "rules", "DELETE · Borrar"]
+      ]
+    },
+    {
+      "trigger": "mil millones de",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "flash-on"],
+      "stat": "O(log n)",
+      "title": "Índices con Árboles B-Tree",
+      "subtitle": "3-4 lecturas entre 1,000M de registros",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "acrónimo acid",
+      "type": "device_grid",
+      "title": "Integridad: Propiedades ACID",
+      "accent": "#34d399",
+      "items": [
+        ["noto", "atom-symbol", "Atomicidad"],
+        ["flat-color-icons", "approval", "Consistencia"],
+        ["flat-color-icons", "privacy", "Aislamiento"],
+        ["flat-color-icons", "library", "Durabilidad"]
+      ]
+    },
+    {
+      "trigger": "reservas de aerolíneas",
+      "type": "spotlight",
+      "icon": ["noto", "globe-showing-americas"],
+      "title": "Caso Sabre: Vuelos Globales",
+      "subtitle": "Bloqueos por fila evitan doble reserva",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "administradores de bases",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "DBA, Data & Warehouses",
+      "subtitle": "3NF, sharding, PostgreSQL, BigQuery",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.33",
+      "subtitle": "SQL, Álgebra, CRUD, B-Tree y ACID",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

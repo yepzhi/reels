@@ -1,0 +1,174 @@
+{
+  "module_id": "2.6",
+  "title": "Historia Atómica",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Historia Atómica",
+      "subtitle": "De Demócrito a la nube cuántica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "siglo xx pulverizó",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "stat": "99.99%",
+      "title": "Espacio Libre Atómico",
+      "subtitle": "Hallazgo del núcleo por Rutherford",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "modelo de bohr",
+      "type": "before_after",
+      "title": "De Órbitas a Orbitales",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Modelo de Bohr",
+        "subtitle": "Órbitas circulares fijas"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Nubes Cuánticas",
+        "subtitle": "Densidad de probabilidad |ψ|²"
+      }
+    },
+    {
+      "trigger": "nubes de probabilidad",
+      "type": "device_grid",
+      "title": "Orbitales de Schrödinger",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "atom-symbol",
+          "Orbitales s"
+        ],
+        [
+          "noto",
+          "puzzle-piece",
+          "Orbitales p"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "Orbitales d"
+        ],
+        [
+          "flat-color-icons",
+          "mind-map",
+          "Orbitales f"
+        ]
+      ]
+    },
+    {
+      "trigger": "principio de incertidumbre",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "Incertidumbre · Heisenberg",
+      "subtitle": "Δx · Δp ≥ ℏ/2 · Límite del cosmos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ondas de materia",
+      "type": "equation_triad",
+      "title": "Dualidad de De Broglie",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Partícula",
+          "subtitle": "Momento lineal p"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Onda λ=h/p",
+          "subtitle": "Difracción cuántica"
+        },
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Microscopía",
+          "subtitle": "Resolución atómica"
+        }
+      ]
+    },
+    {
+      "trigger": "experimento de la",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "idea"
+      ],
+      "title": "Doble Rendija Cuántica",
+      "subtitle": "Interferencia de electrones y moléculas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Tecnología Cuántica",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Chips de 2 nm"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Química DFT"
+        ],
+        [
+          "noto",
+          "laptop",
+          "Cúbits IBM/Google"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Física Aplicada"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.6",
+      "subtitle": "Bohr, orbitales, incertidumbre y ondas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

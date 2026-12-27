@@ -1,0 +1,146 @@
+{
+  "module_id": "5.43",
+  "title": "Híbrido: Flutter e Ionic",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "title": "Híbrido: Flutter e Ionic",
+      "subtitle": "Una sola base de código para iOS y Android",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "abstracción de plataforma",
+      "type": "equation_triad",
+      "title": "Abstracción de Plataforma",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Código Único",
+          "subtitle": "Lógica compartida"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "Puente API",
+          "subtitle": "Canales binarios"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "iOS y Android",
+          "subtitle": "Hardware nativo"
+        }
+      ]
+    },
+    {
+      "trigger": "primera corresponde al enfoque",
+      "type": "before_after",
+      "title": "Dos Arquitecturas Híbridas",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Enfoque Web",
+        "subtitle": "Ionic en WebView nativo"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Lienzo Directo",
+        "subtitle": "Flutter con Skia e Impeller"
+      }
+    },
+    {
+      "trigger": "recarga en caliente de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Stateful Hot Reload",
+      "subtitle": "Inyecta código sin perder el estado activo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "ochenta millones de clientes",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "-50%",
+      "title": "Tiempo de Desarrollo · Nubank",
+      "subtitle": "80M+ clientes unificados con Flutter",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "demanda de ingenieros especializados",
+      "type": "device_grid",
+      "title": "Perfiles Multiplataforma",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Flutter y Dart"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Ionic y Capacitor"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "BLoC y Riverpod"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Rápido lanzamiento"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "WebView vs Impeller y Hot Reload",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Híbrido",
+      "subtitle": "Abstracción, Web, Canvas y Hot Reload",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

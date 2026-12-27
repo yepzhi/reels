@@ -1,0 +1,158 @@
+{
+  "module_id": "5.11",
+  "title": "Programación Reactiva",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Programación Reactiva",
+      "subtitle": "Coreografía asíncrona en tiempo real",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "flujos de datos asíncronos",
+      "type": "equation_triad",
+      "title": "Señales de un Stream",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "Valor",
+          "subtitle": "Dato en vivo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "questions",
+          "title": "Error",
+          "subtitle": "Falla propagada"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Completado",
+          "subtitle": "Fin del flujo"
+        }
+      ]
+    },
+    {
+      "trigger": "patrón observador",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Patrón Observador",
+      "subtitle": "Un emisor notifica a múltiples suscriptores",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "acción la contrapresión",
+      "type": "before_after",
+      "title": "Control de Contrapresión",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "Sin Control",
+        "subtitle": "1M/s satura la RAM"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "rules",
+        "title": "Backpressure",
+        "subtitle": "Regula la tasa segura"
+      }
+    },
+    {
+      "trigger": "operadores de transformación",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "300 ms",
+      "title": "Operador Debounce",
+      "subtitle": "map, filter y debounce limpian eventos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "arquitectura reactiva de netflix",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "stat": "2013",
+      "title": "Netflix crea RxJava",
+      "subtitle": "Streaming masivo no bloqueante en AWS",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Frameworks Reactivos",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Spring WebFlux"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "RxJS y Angular"
+        ],
+        [
+          "flat-color-icons",
+          "iphone",
+          "Flutter / SwiftUI"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Project Reactor"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Reactiva",
+      "subtitle": "Inmutabilidad frente a condiciones de carrera",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.11",
+      "subtitle": "Streams, Observador y Contrapresión",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

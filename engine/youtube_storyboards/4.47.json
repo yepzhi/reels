@@ -1,0 +1,159 @@
+{
+  "module_id": "4.47",
+  "title": "Fenómenos de Alta Tensión y Estado Cuántico",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Alta Tensión y Cuántica",
+      "subtitle": "Ruptura dieléctrica, resonancia y cero ohm",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ruptura dieléctrica",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Avalancha Dieléctrica",
+      "subtitle": "Ley de Paschen · aislante ionizado en plasma",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "campos de alta tensión",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "3 kV/mm",
+      "title": "Rigidez del Aire Seco",
+      "subtitle": "Efecto corona o arco térmico > 10,000 K",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "bobina de tesla",
+      "type": "before_after",
+      "title": "Transformador vs Tesla Coil",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "gear",
+        "title": "Núcleo de Hierro",
+        "subtitle": "50-60 Hz · satura el núcleo"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Bobina de Tesla",
+        "subtitle": "50-500 kHz · supera 1 MV"
+      }
+    },
+    {
+      "trigger": "se denomina piezoelectricidad",
+      "type": "equation_triad",
+      "title": "Aplicaciones Piezoeléctricas",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Cuarzo 32,768 Hz",
+          "subtitle": "Relojes de precisión"
+        },
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Ultrasonido",
+          "subtitle": "Imágenes médicas"
+        },
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Cabezales AFM",
+          "subtitle": "Escala subnanométrica"
+        }
+      ]
+    },
+    {
+      "trigger": "aparece la superconductividad",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "stat": "R = 0 Ω",
+      "title": "Pares de Cooper y Meissner",
+      "subtitle": "Descubierta a 4.2 K · expulsa flujo magnético",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "stat": "1.9 K",
+      "title": "Dipolos del LHC (CERN)",
+      "subtitle": "1,232 imanes NbTi · 11,850 A · 8.33 teslas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Alta Tensión y Criogenia",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Subestaciones IEC"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Resonancia 1.5–7 T"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Limitadores de Falla"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Sensores MEMS PZT"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.47",
+      "subtitle": "Ruptura, Tesla, piezoelectricidad y 0 Ω",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

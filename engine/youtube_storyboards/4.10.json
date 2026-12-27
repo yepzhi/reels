@@ -1,0 +1,147 @@
+{
+  "module_id": "4.10",
+  "title": "OLED Architecture",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Arquitectura OLED",
+      "subtitle": "Física y química de diodos autoluminiscentes",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "píxel autoluminiscente",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "8.2M",
+      "title": "Diodos Autónomos en 4K",
+      "subtitle": "Cada píxel se enciende o apaga sin lámpara",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "electroluminiscencia orgánica",
+      "type": "equation_triad",
+      "title": "Generación de Fotones",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Ánodo y Cátodo",
+          "subtitle": "Inyectan huecos y e-"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Excitones",
+          "subtitle": "Recombinación orgánica"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Fotones Puros",
+          "subtitle": "Emisión sin calor extra"
+        }
+      ]
+    },
+    {
+      "trigger": "negro perfecto y contraste",
+      "type": "before_after",
+      "title": "LCD vs OLED en Oscuridad",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "LCD (0.05 nits)",
+        "subtitle": "Fuga trasera gris lechoso"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "OLED (0.0000 nits)",
+        "subtitle": "Corriente cero · contraste ∞"
+      }
+    },
+    {
+      "trigger": "degradación de emisores",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Desgaste y Burn-in",
+      "subtitle": "Emisor azul (~3 eV) fatiga enlaces más rápido",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "arquitectura woled",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "stat": "> 800 nits",
+      "title": "WOLED con Subpíxel Blanco",
+      "subtitle": "LG Display reduce estrés térmico en gran TV",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Fronteras del OLED",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "alembic",
+          "Emisores TADF"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Física Estado Sólido"
+        ],
+        [
+          "flat-color-icons",
+          "iphone",
+          "Pantallas Flexibles"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Parches Biosensores"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves Arquitectura OLED",
+      "subtitle": "Autoemisión, excitones, 0 nits y WOLED",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

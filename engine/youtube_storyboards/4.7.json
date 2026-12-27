@@ -1,0 +1,158 @@
+{
+  "module_id": "4.7",
+  "title": "LED LCD Backlight",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "light-bulb"
+      ],
+      "title": "LED LCD Backlight",
+      "subtitle": "La evolución de la retroiluminación plana",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "lámparas ccfl imponían",
+      "type": "before_after",
+      "title": "CCFL vs Diodos LED",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Tubos CCFL",
+        "subtitle": "> 200W, 1000V y mercurio"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "LED Estado Sólido",
+        "subtitle": "2–3V, 60–90W, sin tóxicos"
+      }
+    },
+    {
+      "trigger": "nitruro de galio",
+      "type": "equation_triad",
+      "title": "Luz Blanca InGaN + YAG",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Chip InGaN",
+          "subtitle": "Fotones azules 450 nm"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Fósforo YAG:Ce",
+          "subtitle": "Reemite luz amarilla"
+        },
+        {
+          "pack": "noto",
+          "icon": "light-bulb",
+          "title": "Blanco Estable",
+          "subtitle": "Alta eficiencia óptica"
+        }
+      ]
+    },
+    {
+      "trigger": "perfil delgado",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "stat": "< 10 mm",
+      "title": "Topología Edge-Lit LED",
+      "subtitle": "Tiras perimetrales + placa guía PMMA",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "difusor óptico",
+      "type": "device_grid",
+      "title": "Láminas del Difusor",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "template",
+          "Placa Guía LGP"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "Difusor Policarbonato"
+        ],
+        [
+          "flat-color-icons",
+          "positive-dynamic",
+          "Prismas BEF"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Polarizador DBEF"
+        ]
+      ]
+    },
+    {
+      "trigger": "atenuación local por zonas",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Atenuación por Zonas",
+      "subtitle": "Cuadrícula trasera regula brillo por sector",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "eficiencia energética",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "60,000 h",
+      "title": "Salto en Eficiencia LED",
+      "subtitle": "60–90W frente a 250W en CCFL · cero mercurio",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "directiva europea rohs",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "herb"
+      ],
+      "title": "Directiva RoHS (2006)",
+      "subtitle": "Prohibió el mercurio y consolidó el LED global",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves LED Backlight",
+      "subtitle": "InGaN, Edge-Lit, difusores y eficiencia",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

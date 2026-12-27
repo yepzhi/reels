@@ -1,0 +1,169 @@
+{
+  "module_id": "3.11",
+  "title": "Redes 3G: UMTS y CDMA",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "Redes 3G: UMTS y CDMA",
+      "subtitle": "La conquista de la banda ancha móvil",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "mediante las redes 3g",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "2 Mbps",
+      "title": "Estándar IMT-2000 (3G)",
+      "subtitle": "El móvil evoluciona a ordenador multimedia",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "ancho de banda 3g",
+      "type": "before_after",
+      "title": "Salto en Ancho de Banda",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "GSM 2G · 200 kHz",
+        "subtitle": "Canales estrechos de voz"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "combo-chart",
+        "title": "UMTS 3G · 5 MHz",
+        "subtitle": "Banda 25× más ancha (Shannon)"
+      }
+    },
+    {
+      "trigger": "estándar wcdma",
+      "type": "equation_triad",
+      "title": "Acceso Múltiple WCDMA",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Misma Banda",
+          "subtitle": "Todos en 5 MHz"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Código Único",
+          "subtitle": "Secuencia ortogonal"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Decodificación",
+          "subtitle": "Extrae tu voz limpia"
+        }
+      ]
+    },
+    {
+      "trigger": "videollamada móvil",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "title": "Videollamada Móvil · 2003",
+      "subtitle": "Cámaras frontales y video en tiempo real",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "tiendas de aplicaciones",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "title": "Tiendas de Aplicaciones",
+      "subtitle": "Descarga inalámbrica y economía móvil global",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ntt docomo en japón",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "stat": "2001",
+      "title": "Red FOMA · NTT DoCoMo",
+      "subtitle": "Primera red 3G WCDMA comercial en Tokio",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Banda Ancha",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Planif. RF"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "DSP Señales"
+        ],
+        [
+          "flat-color-icons",
+          "iphone",
+          "Apps Móviles"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Infraestructura"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Shannon-Hartley, WCDMA y tiendas de apps",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.11",
+      "subtitle": "5 pilares de las redes 3G",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

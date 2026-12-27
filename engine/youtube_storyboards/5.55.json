@@ -1,0 +1,157 @@
+{
+  "module_id": "5.55",
+  "title": "Timeline: Babbage to Python",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "De Babbage a Python",
+      "subtitle": "Dos siglos de evolución computacional",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "molino de cálculo aritmético",
+      "type": "equation_triad",
+      "title": "Máquina de Babbage · 1837",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Molino",
+          "subtitle": "Procesador aritmético"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "library",
+          "title": "Almacén",
+          "subtitle": "Memoria mecánica"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "idea",
+          "title": "Ada Lovelace",
+          "subtitle": "Primer algoritmo"
+        }
+      ]
+    },
+    {
+      "trigger": "instrucciones y datos en",
+      "type": "before_after",
+      "title": "Revolución von Neumann",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "engineering",
+        "title": "Antes de 1945",
+        "subtitle": "Recableado físico manual"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Memoria Unificada",
+        "subtitle": "Software maleable en RAM"
+      }
+    },
+    {
+      "trigger": "programas pequeños que hacen",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "command-line"
+      ],
+      "title": "UNIX (1969) y Lenguaje C",
+      "subtitle": "Modularidad, pipes y portabilidad universal",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "sintaxis limpia y semántica",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Ecosistema Python · 1991",
+      "subtitle": "Democratizó ciencia, astronomía e IA",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "pionera del compilador",
+      "type": "device_grid",
+      "title": "Hitos Clave del Software",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "calculator",
+          "Fortran y COBOL"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Apollo 11 (1969)"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Web, Java y JS"
+        ],
+        [
+          "flat-color-icons",
+          "iphone",
+          "Swift y Kotlin"
+        ]
+      ]
+    },
+    {
+      "trigger": "55 millones de años",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "55M",
+      "title": "Años Luz · Agujero Negro M87",
+      "subtitle": "Síntesis de von Neumann, UNIX, C y Python",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "quienes entienden las decisiones",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "Perspectiva de Futuro",
+      "subtitle": "Base para cómputo cuántico y distribuido",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Babbage, C y abstracción hacia la IA",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

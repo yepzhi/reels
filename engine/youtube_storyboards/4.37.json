@@ -1,0 +1,158 @@
+{
+  "module_id": "4.37",
+  "title": "Batería de Ion-Litio",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Batería de Ion-Litio",
+      "subtitle": "La electroquímica portátil del mundo moderno",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "metal más ligero",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "stat": "-3.04 V",
+      "title": "Potencial del Litio (Z=3)",
+      "subtitle": "Premio Nobel de Química 2019",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "principio de intercalación",
+      "type": "equation_triad",
+      "title": "Intercalación Reversible",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "test-tube",
+          "title": "Ánodo Grafito",
+          "subtitle": "Aloja iones en carga"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "Electrolito",
+          "subtitle": "Transporta iones Li+"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Cátodo LiCoO₂",
+          "subtitle": "Libera electrones"
+        }
+      ]
+    },
+    {
+      "trigger": "densidad energética",
+      "type": "before_after",
+      "title": "Salto en Densidad Energética",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Plomo-Ácido",
+        "subtitle": "Solo 35 Wh/kg · muy pesada"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "Ion-Litio NMC",
+        "subtitle": "250 a 300 Wh/kg (~10x más)"
+      }
+    },
+    {
+      "trigger": "sistema de gestión",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Sistema BMS de Control",
+      "subtitle": "Vigila 2.5V–4.2V para evitar fuga térmica",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "ciclos de vida",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "3,000+",
+      "title": "Ciclos de Vida (LFP)",
+      "subtitle": "Frente a 500–1,000 ciclos en celdas clásicas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "title": "Sony Handycam (1991)",
+      "subtitle": "Primera celda 18650 · mitad de peso, doble uso",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Industria de Baterías",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "alembic",
+          "Ingeniería Química"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Módulos Cell-to-Pack"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Control Embebido BMS"
+        ],
+        [
+          "noto",
+          "herb",
+          "Reciclaje > 95%"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.37",
+      "subtitle": "Ion-litio, intercalación, densidad, BMS y vida",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

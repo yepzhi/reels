@@ -1,0 +1,121 @@
+{
+  "module_id": "1.32",
+  "title": "El Hierro: El Asesino",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "atom-symbol"],
+      "title": "El Hierro: El Asesino",
+      "subtitle": "El asesino silencioso de las estrellas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "fusiona en hierro atómico",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "rules"],
+      "title": "Hierro-56: Fin de Línea",
+      "subtitle": "Elemento 26 · El núcleo más estable",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "curva de energía",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "combo-chart"],
+      "stat": "8.8 MeV",
+      "title": "Cima de la Curva Nuclear",
+      "subtitle": "Ni fusionar ni fisionar hierro da energía",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "colapso gravitacional",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "flash-on"],
+      "stat": "70,000 km/s",
+      "title": "Colapso a 23% de c",
+      "subtitle": "8,000 km a 20 km · 4 × 10¹⁴ g/cm³",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "barrera de fisión-fusión",
+      "type": "before_after",
+      "title": "Barrera del Hierro",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "glowing-star",
+        "title": "Ligeros (< Fe)",
+        "subtitle": "Forjados por fusión"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Pesados (> Fe)",
+        "subtitle": "Proceso r en supernovas"
+      }
+    },
+    {
+      "trigger": "enfriamiento nuclear",
+      "type": "equation_triad",
+      "title": "Secuencia del Colapso",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Sin Fusión",
+          "subtitle": "Cae la presión térmica"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Neutrinos",
+          "subtitle": "Llevan 99% de energía"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Onda de Choque",
+          "subtitle": "Expulsa capas externas"
+        }
+      ]
+    },
+    {
+      "trigger": "telescopio nustar",
+      "type": "spotlight",
+      "icon": ["noto", "satellite"],
+      "title": "NuSTAR en Cassiopeia A",
+      "subtitle": "Hierro expulsado en chorros asimétricos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras Asociadas",
+      "accent": "#34d399",
+      "items": [
+        ["noto", "atom-symbol", "Física Nuclear"],
+        ["noto", "laptop", "Hidrodinámica 3D"],
+        ["flat-color-icons", "factory", "Siderurgia"],
+        ["flat-color-icons", "engineering", "Aleaciones"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.32",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

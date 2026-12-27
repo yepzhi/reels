@@ -1,0 +1,158 @@
+{
+  "module_id": "5.5",
+  "title": "Ada Lovelace: La Primera Coder",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Ada Lovelace",
+      "subtitle": "La primera programadora de la historia",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "primer algoritmo computacional",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "document"
+      ],
+      "stat": "1843",
+      "title": "La Nota G · Bernoulli",
+      "subtitle": "Primer algoritmo formal para computadora",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ciencia poética",
+      "type": "equation_triad",
+      "title": "Ciencia Poética",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "Rigor",
+          "subtitle": "Lógica matemática"
+        },
+        {
+          "pack": "noto",
+          "icon": "artist-palette",
+          "title": "Imaginación",
+          "subtitle": "Visión creativa"
+        },
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "Futuro Digital",
+          "subtitle": "Arte y sociedad"
+        }
+      ]
+    },
+    {
+      "trigger": "instrumento físico que",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "gear"
+      ],
+      "title": "La Máquina Analítica",
+      "subtitle": "Molino, Almacén y tarjetas programables",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "abstracción simbólica",
+      "type": "before_after",
+      "title": "Salto Conceptual Supremo",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "calculator",
+        "title": "Solo Números",
+        "subtitle": "Visión de Babbage"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Símbolos Libres",
+        "subtitle": "Música, texto y gráficos"
+      }
+    },
+    {
+      "trigger": "bucle y subrutina",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "automatic"
+      ],
+      "title": "Bucles y Subrutinas",
+      "subtitle": "Reutilizar y saltar instrucciones",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "arquitectura del algoritmo",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "stat": "2012",
+      "title": "Verificación en Londres",
+      "subtitle": "Simulación probó que Nota G funcionaba",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "legado de lovelace",
+      "type": "device_grid",
+      "title": "Legado Contemporáneo",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "satellite",
+          "Lenguaje Ada"
+        ],
+        [
+          "noto",
+          "artist-palette",
+          "Arte Generativo"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Diseño Lenguajes"
+        ],
+        [
+          "noto",
+          "brain",
+          "Ciencia de Datos"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.5",
+      "subtitle": "Algoritmo, Símbolos, Bucles y Subrutinas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "module_id": "4.16",
+  "title": "Sensor CMOS",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "title": "Sensor CMOS",
+      "subtitle": "El ojo digital que venció a la película",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "eric fossum",
+      "type": "before_after",
+      "title": "CCD vs CMOS Activo (JPL)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Sensor CCD",
+        "subtitle": "Alto consumo, arrastra carga"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "CMOS APS",
+        "subtitle": "Amplificador en cada píxel"
+      }
+    },
+    {
+      "trigger": "efecto fotoeléctrico interno",
+      "type": "equation_triad",
+      "title": "De Fotón a Electrón",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Fotón > 1.12 eV",
+          "subtitle": "Impacta el silicio"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Par e- / Hueco",
+          "subtitle": "Rompe enlace covalente"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bar-chart",
+          "title": "Pozo Cuántico",
+          "subtitle": "Acumula carga útil"
+        }
+      ]
+    },
+    {
+      "trigger": "filtro de bayer",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "artist-palette"
+      ],
+      "stat": "50% Verde",
+      "title": "Mosaico RGGB de Bayer",
+      "subtitle": "25% rojo, 25% azul · imita el ojo humano",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "obturador rodante",
+      "type": "before_after",
+      "title": "Rolling vs Global Shutter",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Rolling Shutter",
+        "subtitle": "Lee por líneas, deforma"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "Global Shutter",
+        "subtitle": "Captura simultánea exacta"
+      }
+    },
+    {
+      "trigger": "carga analógica se cuantifica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "command-line"
+      ],
+      "title": "Conversión A/D en Chip",
+      "subtitle": "Palabras de 12–14 bits por cada columna",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "mars 2020 perseverance",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "stat": "23 cámaras",
+      "title": "CMOS en Marte (2021)",
+      "subtitle": "Perseverance grabó a 30 fps con 10× menos W",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Fronteras del CMOS",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Diseño VLSI"
+        ],
+        [
+          "noto",
+          "robot",
+          "Autos Autónomos"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Bioluminiscencia sCMOS"
+        ],
+        [
+          "noto",
+          "telescope",
+          "Exoplanetas"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves del Sensor CMOS",
+      "subtitle": "APS, efecto fotoeléctrico, Bayer y A/D",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "module_id": "4.33",
+  "title": "SSD: Silencio Sólido",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "SSD: Silencio Sólido",
+      "subtitle": "Memoria flash NAND sin piezas móviles",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "memoria flash nand",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Trampa Cuántica de Carga",
+      "subtitle": "Electrones confinados años sin energía",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "controlador ssd",
+      "type": "equation_triad",
+      "title": "El Cerebro ARM del SSD",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "mind-map",
+          "title": "Traducción LBA",
+          "subtitle": "Direcciones físicas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Error LDPC",
+          "subtitle": "Corrección en vivo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Comando TRIM",
+          "subtitle": "Libera bloques"
+        }
+      ]
+    },
+    {
+      "trigger": "nand 3d",
+      "type": "before_after",
+      "title": "NAND Planar vs NAND 3D",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "template",
+        "title": "NAND 2D (<15 nm)",
+        "subtitle": "Interferencia entre celdas"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "NAND 3D Vertical",
+        "subtitle": "Hasta 200 capas apiladas"
+      }
+    },
+    {
+      "trigger": "nivelación de desgaste",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "Wear Leveling y TBW",
+      "subtitle": "Reparte escrituras para maximizar vida útil",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "10x",
+      "title": "Samsung V-NAND (2013)",
+      "subtitle": "24 capas verticales · -40% consumo eléctrico",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Estado Sólido",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Firmware Embebido"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Física Estado Sólido"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Nube AWS y Azure"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Informática Forense"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Técnica",
+      "subtitle": "Tunelamiento, capas 3D y durabilidad TBW",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.33",
+      "subtitle": "SSD, NAND 3D, controlador y wear leveling",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

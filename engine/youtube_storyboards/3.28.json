@@ -1,0 +1,158 @@
+{
+  "module_id": "3.28",
+  "title": "Retraso de Transmisión",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "Retraso de Transmisión",
+      "subtitle": "La física del tiempo en las redes digitales",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "retraso de propagación",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "stat": "204k km/s",
+      "title": "Retraso de Propagación (D/v)",
+      "subtitle": "Límite físico en fibra: ~5 µs por kilómetro",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "retraso de transmisión",
+      "type": "before_after",
+      "title": "Retraso de Transmisión (L/R)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Enlace 1 Mbps",
+        "subtitle": "1,500 B tardan 12 ms"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Enlace 10 Gbps",
+        "subtitle": "Mismo paquete en 1.2 µs"
+      }
+    },
+    {
+      "trigger": "retraso de cola",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
+      "title": "Retraso de Cola y Bufferbloat",
+      "subtitle": "Búferes llenos descartan paquetes y frenan",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "retraso de procesamiento",
+      "type": "equation_triad",
+      "title": "Procesamiento en Routers ASIC",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Checksum",
+          "subtitle": "Verifica errores"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Tabla IP",
+          "subtitle": "Elige mejor ruta"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Chip ASIC",
+          "subtitle": "Fracción de µs"
+        }
+      ]
+    },
+    {
+      "trigger": "hibernia express",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "59.9 ms",
+      "title": "Hibernia Express · US$300M",
+      "subtitle": "Ruta geodésica recorta 5 ms en trading HFT",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Baja Latencia",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "workflow",
+          "Tráfico QoS/CoDel"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "FPGA en HFT"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Edge Computing"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Redes CDN Anycast"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Propagación vs. transmisión, bufferbloat y HFT",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.28",
+      "subtitle": "4 retrasos que componen la latencia de red",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

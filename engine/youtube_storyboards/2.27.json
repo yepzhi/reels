@@ -1,0 +1,121 @@
+{
+  "module_id": "2.27",
+  "title": "Beta Decay (Betavoltaicas)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "flash-on"],
+      "title": "Baterías Betavoltaicas",
+      "subtitle": "Energía casi eterna desde el átomo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "desintegración beta",
+      "type": "equation_triad",
+      "title": "Desintegración Beta",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Neutrón",
+          "subtitle": "Fuerza nuclear débil"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Electrón Beta",
+          "subtitle": "Alta velocidad (keV)"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Protón + ν̄",
+          "subtitle": "Sube número atómico"
+        }
+      ]
+    },
+    {
+      "trigger": "baterías betavoltaicas",
+      "type": "before_after",
+      "title": "Electroquímica vs. Nuclear",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Batería Química",
+        "subtitle": "Se degrada en pocos años"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Betavoltaica",
+        "subtitle": "Décadas sin recarga"
+      }
+    },
+    {
+      "trigger": "principio de transducción",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "electronics"],
+      "title": "Pares Electrón-Hueco",
+      "subtitle": "La unión p-n convierte betas en corriente",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "vida media operacional",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "clock"],
+      "stat": "5,700 años",
+      "title": "Autonomía con Carbono-14",
+      "subtitle": "Tritio 12.3 años · Níquel-63 >100 años",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "batería de diamante",
+      "type": "spotlight",
+      "icon": ["noto", "sparkles"],
+      "title": "Batería de Diamante C-14",
+      "subtitle": "Emisor, semiconductor y blindaje en uno",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "marcapasos cardíacos",
+      "type": "stat_card",
+      "icon": ["noto", "stethoscope"],
+      "stat": "30+ años",
+      "title": "Marcapasos Nucleares",
+      "subtitle": "Operaron décadas sin cirugía de reemplazo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "satélites cubesat",
+      "type": "device_grid",
+      "title": "Aplicaciones Estratégicas",
+      "accent": "#38bdf8",
+      "items": [
+        ["noto", "satellite", "Satélites CubeSat"],
+        ["noto", "globe-showing-americas", "Sensores Marinos"],
+        ["noto", "brain", "Implantes Neurales"],
+        ["flat-color-icons", "electronics", "Semiconductores SiC"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Betavoltaico",
+      "subtitle": "Beta, pares e-h, vida media y diamante",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "module_id": "3.12",
+  "title": "HSPA+: El 3.5G",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "title": "HSPA+: El 3.5G",
+      "subtitle": "La cumbre matemática de la tercera generación",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "estándar hspa",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "42 Mbps",
+      "title": "HSPA+ Evolucionado (3.5G)",
+      "subtitle": "Multiplica por 10× las tasas del 3G original",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "incorporación de mimo",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "Antenas Múltiples (2×2 MIMO)",
+      "subtitle": "Usa rebotes espaciales para duplicar caudal",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "constelación de 64",
+      "type": "before_after",
+      "title": "16-QAM vs. 64-QAM",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "16-QAM (3G)",
+        "subtitle": "4 bits por símbolo"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "combo-chart",
+        "title": "64-QAM (HSPA+)",
+        "subtitle": "6 bits por símbolo (+50% tasa)"
+      }
+    },
+    {
+      "trigger": "dos portadoras de",
+      "type": "equation_triad",
+      "title": "Agregación Dual-Carrier",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Portadora 1",
+          "subtitle": "5 MHz (21 Mbps)"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Portadora 2",
+          "subtitle": "5 MHz (21 Mbps)"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "Tubería 10 MHz",
+          "subtitle": "42 Mbps combinados"
+        }
+      ]
+    },
+    {
+      "trigger": "tiempo de ida",
+      "type": "before_after",
+      "title": "Reducción de Latencia (RTT)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "3G Primitivo",
+        "subtitle": ">150 ms por nodos RNC"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "HSPA+ Plano",
+        "subtitle": "<50 ms directo a núcleo IP"
+      }
+    },
+    {
+      "trigger": "comercialización de hspa",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "2010",
+      "title": "Caso T-Mobile y AT&T",
+      "subtitle": "HSPA+ de 42 Mbps avalado comercialmente",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Capa Física",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Capa Física RF"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Núcleo IP"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Test Módems"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Espectro 5G"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "MIMO, exigencia SNR y arquitectura plana",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.12",
+      "subtitle": "5 pilares de HSPA+ (3.5G)",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

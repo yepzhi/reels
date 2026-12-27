@@ -1,0 +1,201 @@
+{
+  "module_id": "0.5",
+  "title": "Ética en la Ciencia",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "Ética en la Ciencia",
+      "subtitle": "La frontera moral del conocimiento",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "una naturaleza dual",
+      "type": "before_after",
+      "title": "Naturaleza Dual",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "herb",
+        "title": "Progreso Humano",
+        "subtitle": "Fertilizantes contra el hambre"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Riesgo Bélico",
+        "subtitle": "Uso destructivo sin ética"
+      }
+    },
+    {
+      "trigger": "comités de ética",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Comités Independientes",
+      "subtitle": "Protegen derechos y mitigan riesgos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "la integridad científica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Integridad Científica",
+      "subtitle": "Honestidad absoluta al reportar datos",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "revisión por pares",
+      "type": "equation_triad",
+      "title": "Filtros de Confianza",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "collaboration",
+          "title": "Pares",
+          "subtitle": "Detecta fallas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Registro",
+          "subtitle": "Evita ocultamiento"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Equidad",
+          "subtitle": "Acceso justo"
+        }
+      ]
+    },
+    {
+      "trigger": "principio de precaución",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "Principio de Precaución",
+      "subtitle": "Detener si hay riesgo grave irreversible",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "juego la bioética",
+      "type": "device_grid",
+      "title": "Fronteras de Bioética",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "dna",
+          "Edición CRISPR"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Medicina"
+        ],
+        [
+          "noto",
+          "test-tube",
+          "Ensayos clínicos"
+        ],
+        [
+          "flat-color-icons",
+          "approval",
+          "Consentimiento"
+        ]
+      ]
+    },
+    {
+      "trigger": "el sesgo algorítmico",
+      "type": "before_after",
+      "title": "Sesgo en Software e IA",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "Datos Sesgados",
+        "subtitle": "Replican prejuicios históricos"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "brain",
+        "title": "IA Responsable",
+        "subtitle": "Auditoría ética del código"
+      }
+    },
+    {
+      "trigger": "el caso hela",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "dna"
+      ],
+      "stat": "1951",
+      "title": "Caso: Células HeLa",
+      "subtitle": "Henrietta Lacks reescribió la bioética",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "equation_triad",
+      "title": "Carreras en Ética STEM",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Bioética",
+          "subtitle": "Regulación médica"
+        },
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Auditoría IA",
+          "subtitle": "Corrige sesgos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Compliance",
+          "subtitle": "Cumplimiento legal"
+        }
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "graduation-cap"
+      ],
+      "title": "Ciencia con Conciencia",
+      "subtitle": "Integridad, bioética y equidad global",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "module_id": "5.23",
+  "title": "Métodos HTTP: CRUD",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "command-line"],
+      "title": "Métodos HTTP: CRUD",
+      "subtitle": "La semántica uniforme de la Web",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "acrónimo crud",
+      "type": "device_grid",
+      "title": "Las 4 Operaciones CRUD",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "idea", "Create · POST"],
+        ["flat-color-icons", "reading", "Read · GET"],
+        ["flat-color-icons", "engineering", "Update · PUT"],
+        ["flat-color-icons", "rules", "Delete · DELETE"]
+      ]
+    },
+    {
+      "trigger": "pilar absoluto de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "reading"],
+      "title": "GET: Lectura Segura",
+      "subtitle": "Idempotente, sin efectos y cacheable",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "código de estado",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "approval"],
+      "stat": "201",
+      "title": "POST: Crear Recursos",
+      "subtitle": "No idempotente · Devuelve 201 Created",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "reemplazar completamente la",
+      "type": "equation_triad",
+      "title": "Modificar y Borrar",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "PUT",
+          "subtitle": "Reemplazo completo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "PATCH",
+          "subtitle": "Cambio parcial"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "DELETE",
+          "subtitle": "Suprime el recurso"
+        }
+      ]
+    },
+    {
+      "trigger": "propiedad matemática y",
+      "type": "before_after",
+      "title": "Idempotencia en la Red",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "GET / PUT / DELETE",
+        "subtitle": "Reintentar da igual estado"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "POST Repetido",
+        "subtitle": "Crea registros duplicados"
+      }
+    },
+    {
+      "trigger": "api de github",
+      "type": "device_grid",
+      "title": "Caso Real: API de GitHub",
+      "accent": "#34d399",
+      "items": [
+        ["flat-color-icons", "reading", "GET /repos"],
+        ["flat-color-icons", "document", "POST /issues"],
+        ["flat-color-icons", "engineering", "PATCH etiquetas"],
+        ["flat-color-icons", "rules", "DELETE rama"]
+      ]
+    },
+    {
+      "trigger": "ingenieros de backend",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "Carrera en APIs y Seguridad",
+      "subtitle": "Middlewares confiables y auditoría HTTP",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.23",
+      "subtitle": "Verbos HTTP, CRUD e idempotencia",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

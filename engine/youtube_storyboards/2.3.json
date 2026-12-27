@@ -1,0 +1,176 @@
+{
+  "module_id": "2.3",
+  "title": "Extinciones Masivas",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "title": "Extinciones Masivas",
+      "subtitle": "5 colapsos de la biosfera terrestre",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "concepto formal de",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
+      "stat": ">75%",
+      "title": "Umbral de Extinción Masiva",
+      "subtitle": "Pérdida rápida de especies del planeta",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "primera ocurrió hace",
+      "type": "before_after",
+      "title": "Ordovícico y Devónico",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Glaciación Gondwana",
+        "subtitle": "Hace 445M de años"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "test-tube",
+        "title": "Anoxia Oceánica",
+        "subtitle": "Mares sin oxígeno"
+      }
+    },
+    {
+      "trigger": "mayor extinción masiva",
+      "type": "equation_triad",
+      "title": "Crisis Pérmico-Triásico",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Trampas Siberianas",
+          "subtitle": "Basalto y carbón"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "factory",
+          "title": "CO2 y Metano",
+          "subtitle": "Hipertermal +10 °C"
+        },
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "Mares Ácidos",
+          "subtitle": "Colapso de la vida"
+        }
+      ]
+    },
+    {
+      "trigger": "noventa y seis",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "stat": "96%",
+      "title": "Especies Marinas Perdidas",
+      "subtitle": "El colapso extremo hace 252M de años",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "cincuenta millones de",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Triásico y Chicxulub",
+      "subtitle": "Asteroide de 10 km hace 66M años",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "radiación adaptativa",
+      "type": "before_after",
+      "title": "Radiación Adaptativa",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Nichos Vacantes",
+        "subtitle": "Fin de linajes dominantes"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "seedling",
+        "title": "Explosión Mamífera",
+        "subtitle": "Cetáceos, aves y primates"
+      }
+    },
+    {
+      "trigger": "gran barrera de",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Caso: Gran Barrera de Coral",
+      "subtitle": "Blanqueamiento y acidificación actual",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Ciencias de la Biosfera",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "books",
+          "Paleontología"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Paleoclimatología"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Geoquímica"
+        ],
+        [
+          "noto",
+          "herb",
+          "Conservación"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.3",
+      "subtitle": "Las 5 Grandes y radiación adaptativa",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

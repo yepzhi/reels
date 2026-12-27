@@ -1,0 +1,157 @@
+{
+  "module_id": "3.29",
+  "title": "Circuitos LC: Ondas Vivas",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "Circuitos LC: Ondas Vivas",
+      "subtitle": "El corazón oscilante de las telecomunicaciones",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "oscilación electromagnética",
+      "type": "before_after",
+      "title": "Péndulo Eléctrico-Magnético",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Condensador (C)",
+        "subtitle": "Energía en campo eléctrico"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "Inductor (L)",
+        "subtitle": "Energía en campo magnético"
+      }
+    },
+    {
+      "trigger": "frecuencia de resonancia",
+      "type": "equation_triad",
+      "title": "Ecuación de Thomson (1853)",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "f₀ = 1/2π√LC",
+          "subtitle": "Ritmo natural"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "X_L = X_C",
+          "subtitle": "Desfase 180° opuesto"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Resonancia",
+          "subtitle": "Reactancia neta cero"
+        }
+      ]
+    },
+    {
+      "trigger": "factor de calidad q",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "title": "Factor de Calidad Q",
+      "subtitle": "Alto Q = curva estrecha y mínima pérdida",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "sintonizador de radiofrecuencia",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "Sintonizador RF (Varicap)",
+      "subtitle": "Amplifica una emisora y rechaza las demás",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "radio de galena",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "light-bulb"
+      ],
+      "stat": "0 W",
+      "title": "Radio de Galena (1900–1920)",
+      "subtitle": "Sin baterías: bobina + condensador + cristal",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Diseño Electrónico RF",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "satellite-antenna",
+          "Redes Pi y T"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Osciladores VCO"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Filtros Radar"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Blindaje EMC"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Resonancia, factor Q e inductores en silicio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.29",
+      "subtitle": "5 pilares de los circuitos LC resonantes",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

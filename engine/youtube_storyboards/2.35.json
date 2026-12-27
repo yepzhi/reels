@@ -1,0 +1,120 @@
+{
+  "module_id": "2.35",
+  "title": "CRISPR: Edición Genética",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "dna"],
+      "title": "CRISPR: Edición Genética",
+      "subtitle": "Reescribiendo el código de la vida",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "endonucleasa cas9",
+      "type": "spotlight",
+      "icon": ["noto", "microscope"],
+      "title": "Endonucleasa Cas9",
+      "subtitle": "Memoria inmune bacteriana contra virus",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "arn guía sintético",
+      "type": "equation_triad",
+      "title": "Mecanismo de Corte",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "dna",
+          "title": "gRNA (20 nt)",
+          "subtitle": "Localiza el gen diana"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Sitio PAM",
+          "subtitle": "Secuencia 5'-NGG-3'"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "NHEJ o HDR",
+          "subtitle": "Repara o reescribe"
+        }
+      ]
+    },
+    {
+      "trigger": "impulsor genético",
+      "type": "before_after",
+      "title": "Herencia Mendel vs. Drive",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "Herencia Clásica",
+        "subtitle": "50% de probabilidad"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "dna",
+        "title": "Gene Drive (>99%)",
+        "subtitle": "Copia en ambos cromosomas"
+      }
+    },
+    {
+      "trigger": "mayor avance terapéutico",
+      "type": "spotlight",
+      "icon": ["noto", "stethoscope"],
+      "title": "Edición Ex-Vivo (Casgevy)",
+      "subtitle": "Células madre editadas reactivan HbF",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "gobernanza bioética genómica",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "rules"],
+      "title": "Moratoria de la OMS",
+      "subtitle": "Límite entre terapia somática y germinal",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "millones de dólares",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "briefcase"],
+      "stat": "$2.2M",
+      "title": "Reto de Equidad Clínica",
+      "subtitle": "Victoria Gray curada · debate de acceso",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ingenieros genéticos",
+      "type": "device_grid",
+      "title": "Carreras en Biotecnología",
+      "accent": "#38bdf8",
+      "items": [
+        ["noto", "dna", "Cas12 y Cas13"],
+        ["noto", "test-tube", "Editores de Bases"],
+        ["noto", "stethoscope", "Terapia GMP"],
+        ["flat-color-icons", "rules", "Bioseguridad"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Edición Genética",
+      "subtitle": "Cas9, gRNA, gene drive, ex-vivo y ética",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

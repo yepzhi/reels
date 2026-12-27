@@ -1,0 +1,130 @@
+{
+  "module_id": "5.32",
+  "title": "Bibliotecas: JQuery",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "library"],
+      "title": "Bibliotecas: jQuery",
+      "subtitle": "Unificación del desarrollo web moderno",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "guerra de los",
+      "type": "before_after",
+      "title": "Caos de Navegadores (2006)",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "APIs Incompatibles",
+        "subtitle": "IE, Firefox y Safari dispares"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "library",
+        "title": "jQuery (John Resig)",
+        "subtitle": "Código reutilizable y uniforme"
+      }
+    },
+    {
+      "trigger": "abstracción dom",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Write Less, Do More",
+      "subtitle": "Una interfaz limpia sobre cualquier navegador",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "selectores de hojas",
+      "type": "equation_triad",
+      "title": "Selector '$' y Chaining",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "$('#boton')",
+          "subtitle": "Sintaxis tipo CSS"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Method Chaining",
+          "subtitle": "Operaciones en 1 línea"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Legibilidad",
+          "subtitle": "Menos bucles engorrosos"
+        }
+      ]
+    },
+    {
+      "trigger": "manipulación dom",
+      "type": "device_grid",
+      "title": "Manipulación DOM y Eventos",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "template", "Clases CSS"],
+        ["flat-color-icons", "mind-map", "Insertar Nodos"],
+        ["noto", "sparkles", "Animaciones"],
+        ["flat-color-icons", "radar-plot", "Eventos Exactos"]
+      ]
+    },
+    {
+      "trigger": "democratización de",
+      "type": "before_after",
+      "title": "Revolución AJAX",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "XMLHttpRequest",
+        "subtitle": "ActiveX y código verboso"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "call-transfer",
+        "title": "$.ajax()",
+        "subtitle": "Datos en vivo sin recargar"
+      }
+    },
+    {
+      "trigger": "millón de sitios",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bullish"],
+      "stat": ">70%",
+      "title": "Impacto Histórico de jQuery",
+      "subtitle": "Inspiró querySelectorAll() y fetch() nativos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "sistemas heredados",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "Legacy y Migración Vanilla JS",
+      "subtitle": "WordPress, portales y optimización móvil",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.32",
+      "subtitle": "Bibliotecas, DOM, Selector $, AJAX",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

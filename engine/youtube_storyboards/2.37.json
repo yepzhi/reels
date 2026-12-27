@@ -1,0 +1,128 @@
+{
+  "module_id": "2.37",
+  "title": "Flujo de Materia, Energía y Redes en Ecosistemas",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "globe-showing-americas"],
+      "title": "Energía y Redes en Ecosistemas",
+      "subtitle": "La termodinámica de la vida",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "un solo sentido",
+      "type": "before_after",
+      "title": "Energía vs. Materia",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "La Energía Fluye",
+        "subtitle": "Luz → química → calor"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "seedling",
+        "title": "La Materia Recicla",
+        "subtitle": "C, N y P en ciclos eternos"
+      }
+    },
+    {
+      "trigger": "respiración celular",
+      "type": "equation_triad",
+      "title": "Motor Bioenergético",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "herb",
+          "title": "Fotosíntesis",
+          "subtitle": "Luz + CO₂ → Glucosa"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "ATP Celular",
+          "subtitle": "Moneda energética"
+        },
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Respiración",
+          "subtitle": "Oxida glucosa y cierra"
+        }
+      ]
+    },
+    {
+      "trigger": "regla del 10",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bar-chart"],
+      "stat": "10%",
+      "title": "Regla del 10% Trófico",
+      "subtitle": "10,000 → 1,000 → 100 → 10 kcal",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ciclos biogeoquímicos",
+      "type": "spotlight",
+      "icon": ["noto", "globe-showing-americas"],
+      "title": "Ciclos de Carbono y N₂",
+      "subtitle": "78% del aire es N₂ · fijación bacteriana",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "capacidad de carga",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "positive-dynamic"],
+      "title": "Capacidad de Carga (K)",
+      "subtitle": "Crecimiento logístico dN/dt = rN(1−N/K)",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "interdependencia ecológica",
+      "type": "spotlight",
+      "icon": ["noto", "seedling"],
+      "title": "Redes y Especies Clave",
+      "subtitle": "Polinizadores, sombra y nutrias en kelp",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "lobos de yellowstone",
+      "type": "spotlight",
+      "icon": ["noto", "compass"],
+      "title": "Cascada en Yellowstone",
+      "subtitle": "Lobos (1995) alteran alces, sauces y ríos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Ecología",
+      "accent": "#38bdf8",
+      "items": [
+        ["noto", "herb", "Biología y Ecología"],
+        ["flat-color-icons", "engineering", "Ing. Ambiental"],
+        ["noto", "satellite", "Sensores Satelitales"],
+        ["flat-color-icons", "combo-chart", "Datos Biodiversidad"]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "questions"],
+      "title": "Reflexión Ecológica",
+      "subtitle": "Aplica energía, nitrógeno y carga K",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

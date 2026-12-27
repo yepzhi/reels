@@ -1,0 +1,173 @@
+{
+  "module_id": "5.40",
+  "title": "Visual Studio Code (IDE)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "command-line"
+      ],
+      "title": "Visual Studio Code (IDE)",
+      "subtitle": "El taller digital del programador moderno",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resaltado sintáctico de alto",
+      "type": "device_grid",
+      "title": "Un IDE Ligero y Modular",
+      "accent": "#facc15",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Editor rápido"
+        ],
+        [
+          "flat-color-icons",
+          "idea",
+          "IntelliSense"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Depurador visual"
+        ],
+        [
+          "flat-color-icons",
+          "multiple-devices",
+          "Multiplataforma"
+        ]
+      ]
+    },
+    {
+      "trigger": "procesos independientes del sistema",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "puzzle-piece"
+      ],
+      "title": "Extensiones Aisladas",
+      "subtitle": "Extension Host protege la fluidez del editor",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "combinar el motor de",
+      "type": "equation_triad",
+      "title": "Arquitectura Electron",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Chromium",
+          "subtitle": "Renderizado web"
+        },
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Node.js",
+          "subtitle": "Acceso al sistema"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "WebGL",
+          "subtitle": "Tipografía nítida"
+        }
+      ]
+    },
+    {
+      "trigger": "consola interactiva incrustada",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "Terminal Integrado",
+      "subtitle": "Bash, Git, npm y Docker sin salir del editor",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "soporte avanzado para",
+      "type": "before_after",
+      "title": "Revolución del Protocolo LSP",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Antes del LSP",
+        "subtitle": "M × N plugins repetidos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "collaboration",
+        "title": "Con LSP abierto",
+        "subtitle": "Estándar JSON-RPC universal"
+      }
+    },
+    {
+      "trigger": "entornos reproducibles mediante",
+      "type": "device_grid",
+      "title": "VS Code en la Industria",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "laptop",
+          "Remote - SSH"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Dev Containers"
+        ],
+        [
+          "noto",
+          "robot",
+          "Asistentes de IA"
+        ],
+        [
+          "flat-color-icons",
+          "briefcase",
+          "Flujo full-stack"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "LSP, aislamiento de procesos y Electron",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen de VS Code",
+      "subtitle": "IDE, extensiones, Electron y terminal",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

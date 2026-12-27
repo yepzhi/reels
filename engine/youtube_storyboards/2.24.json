@@ -1,0 +1,121 @@
+{
+  "module_id": "2.24",
+  "title": "Radiación Ionizante",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "atom-symbol"],
+      "title": "Radiación Ionizante",
+      "subtitle": "Energía que reescribe la materia",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "umbral de ionización",
+      "type": "before_after",
+      "title": "Umbral de Ionización",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "Luz Visible (~2 eV)",
+        "subtitle": "Estimula sin romper enlaces"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Ionizante (10–13.6 eV)",
+        "subtitle": "Arranca electrones vitales"
+      }
+    },
+    {
+      "trigger": "radiólisis del agua",
+      "type": "equation_triad",
+      "title": "Cascada de Radiólisis",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "test-tube",
+          "title": "Agua (>70%)",
+          "subtitle": "Blanco celular principal"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Impacto Ionizante",
+          "subtitle": "Disocia H₂O en fs"
+        },
+        {
+          "pack": "noto",
+          "icon": "alembic",
+          "title": "Radicales •OH",
+          "subtitle": "Reactividad voraz"
+        }
+      ]
+    },
+    {
+      "trigger": "especies reactivas del oxígeno",
+      "type": "spotlight",
+      "icon": ["noto", "microscope"],
+      "title": "Estrés Oxidativo (ROS)",
+      "subtitle": "Desborda defensas y ataca la cromatina",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "mutación genética inducida",
+      "type": "spotlight",
+      "icon": ["noto", "dna"],
+      "title": "Rotura de Doble Cadena",
+      "subtitle": "Daño al ADN, aberraciones y apoptosis",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "dosimetría de radiación",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "calculator"],
+      "stat": "20×",
+      "title": "Factor Biológico Alfa",
+      "subtitle": "Gy (absorbida) vs. Sv (equivalente)",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "catástrofe de chernóbil",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "factory"],
+      "stat": "3.5 Gy",
+      "title": "Chernóbil y Dosimetría",
+      "subtitle": "Dosis letal 50 sin atención médica",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "áreas médicas y tecnológicas",
+      "type": "device_grid",
+      "title": "Carreras en Radioprotección",
+      "accent": "#34d399",
+      "items": [
+        ["noto", "stethoscope", "Oncología Radio"],
+        ["flat-color-icons", "engineering", "Ingeniería Nuclear"],
+        ["flat-color-icons", "rules", "Normas ICRP"],
+        ["noto", "rocket", "Aeroespacial"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen de Ionización",
+      "subtitle": "Umbral, radiólisis, ROS, ADN y dosis",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "module_id": "4.46",
+  "title": "Robótica: Boston Dynamics",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "robot"
+      ],
+      "title": "Robótica: Boston Dynamics",
+      "subtitle": "Física del equilibrio dinámico autónomo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "equilibrio dinámico activo",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Caída Controlada (1992)",
+      "subtitle": "Marc Raibert · locomoción animal en miliseg.",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "actuadores hidráulicos",
+      "type": "before_after",
+      "title": "Hidráulica vs Eléctrica",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "gear",
+        "title": "Hidráulico (>200 bar)",
+        "subtitle": "Fuerza brutal · fugas y ruido"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Servomotores Brushless",
+        "subtitle": "Silencioso · 3x más eficiente"
+      }
+    },
+    {
+      "trigger": "control predictivo por modelo",
+      "type": "equation_triad",
+      "title": "Control Predictivo (MPC)",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Sensores Inercia",
+          "subtitle": "Lee fricción y masa"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "Predice 0.5 s",
+          "subtitle": "Anticipa resbalones"
+        },
+        {
+          "pack": "noto",
+          "icon": "robot",
+          "title": "Ajuste en Vivo",
+          "subtitle": "Recupera equilibrio"
+        }
+      ]
+    },
+    {
+      "trigger": "robots colaborativos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "collaboration"
+      ],
+      "title": "Cobots Sin Jaulas",
+      "subtitle": "LiDAR y sensores de par junto a humanos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "robot"
+      ],
+      "stat": "360°",
+      "title": "Atlas Eléctrico (2024)",
+      "subtitle": "Articulaciones rotatorias continuas · Hyundai",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Robótica",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Mecatrónica"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Control y SLAM"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Flotas Logísticas AMR"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Exploración Lunar"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Biomecánica",
+      "subtitle": "Estabilidad dinámica, par eléctrico y MPC",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.46",
+      "subtitle": "Robótica móvil, actuadores, MPC y cobots",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

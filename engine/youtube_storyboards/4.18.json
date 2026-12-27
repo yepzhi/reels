@@ -1,0 +1,147 @@
+{
+  "module_id": "4.18",
+  "title": "OIS: Estabilización Mecánica",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "title": "OIS: Estabilización",
+      "subtitle": "Venciendo el pulso humano en cada disparo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "temblor muscular involuntario",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "1–12 Hz",
+      "title": "Pulso Humano vs Óptica",
+      "subtitle": "OIS desplaza lentes para fijar el punto focal",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sensor angular ois",
+      "type": "equation_triad",
+      "title": "Bucle Electromecánico OIS",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Giroscopio MEMS",
+          "subtitle": "Efecto Coriolis 3 ejes"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Motor VCM",
+          "subtitle": "Fuerza de Lorentz"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "< 2 ms",
+          "subtitle": "Ajuste micrométrico"
+        }
+      ]
+    },
+    {
+      "trigger": "teleobjetivos periscópicos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "title": "Periscopio 5x y 10x",
+      "subtitle": "Micromotores rotan un prisma con < 0.01°",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "propio sensor cmos",
+      "type": "before_after",
+      "title": "IBIS Mecánico vs EIS Digital",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "engineering",
+        "title": "IBIS (5 Ejes)",
+        "subtitle": "Mueve el sensor CMOS"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "command-line",
+        "title": "EIS (Software)",
+        "subtitle": "Recorta 10% y alinea"
+      }
+    },
+    {
+      "trigger": "iphone 12 pro max",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "stat": "10,000/s",
+      "title": "Sensor-Shift OIS · Apple",
+      "subtitle": "Ajustes por segundo · fotos nocturnas de 2 s",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Control Inercial Aplicado",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Mecatrónica"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Drones Aeroespaciales"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Microcirugía Ocular"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Control Tiempo Real"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de Estabilización",
+      "subtitle": "MEMS, motor VCM, IBIS 5 ejes y EIS",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

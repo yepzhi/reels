@@ -1,0 +1,224 @@
+{
+  "module_id": "0.3",
+  "title": "World of Standards",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "World of Standards",
+      "subtitle": "Infraestructura invisible del progreso",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "un estándar técnico",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "Estándar Técnico",
+      "subtitle": "Reglas comunes para producción confiable",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "garantizan la compatibilidad",
+      "type": "device_grid",
+      "title": "Compatibilidad Física",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "iphone",
+          "Puerto USB-C"
+        ],
+        [
+          "flat-color-icons",
+          "template",
+          "Tarjetas"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Voltaje seguro"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Enchufes"
+        ]
+      ]
+    },
+    {
+      "trigger": "soluciones propietarias cerradas",
+      "type": "before_after",
+      "title": "Cerrado vs. Abierto",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Mercado Cerrado",
+        "subtitle": "Monopolios y altos costos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Estándar Abierto",
+        "subtitle": "Compiten calidad y precio"
+      }
+    },
+    {
+      "trigger": "la llamamos interoperabilidad",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "call-transfer"
+      ],
+      "title": "Interoperabilidad",
+      "subtitle": "Sistemas distintos hablan igual protocolo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "grados celsius y",
+      "type": "before_after",
+      "title": "Rigor en Protocolos",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Sin Protocolo",
+        "subtitle": "Celsius vs. Fahrenheit: fallas"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "Protocolo Claro",
+        "subtitle": "Datos exactos en red y órbita"
+      }
+    },
+    {
+      "trigger": "estricto control de",
+      "type": "device_grid",
+      "title": "Control de Calidad",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "rocket",
+          "Aeroespacial"
+        ],
+        [
+          "noto",
+          "gear",
+          "Automotriz"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Médica"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "Metrología"
+        ]
+      ]
+    },
+    {
+      "trigger": "través del consenso",
+      "type": "equation_triad",
+      "title": "Consenso Internacional",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "ISO",
+          "subtitle": "Normalización global"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "W3C",
+          "subtitle": "Estándares Web"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "IEEE",
+          "subtitle": "Ingeniería eléctrica"
+        }
+      ]
+    },
+    {
+      "trigger": "estandarización del puerto",
+      "type": "before_after",
+      "title": "Caso: Estándar USB-C",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "multiple-devices",
+        "title": "Cables Exclusivos",
+        "subtitle": "Basura electrónica y caos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "Norma USB-C",
+        "subtitle": "Carga, datos y ley europea"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "equation_triad",
+      "title": "Carreras en Estándares",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Certificación",
+          "subtitle": "Auditoría ISO"
+        },
+        {
+          "pack": "noto",
+          "icon": "satellite-antenna",
+          "title": "Telecom",
+          "subtitle": "Protocolos de red"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Calidad",
+          "subtitle": "Validación industrial"
+        }
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen de Estándares",
+      "subtitle": "Compatibilidad, calidad y consenso",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

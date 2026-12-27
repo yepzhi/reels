@@ -1,0 +1,148 @@
+{
+  "module_id": "5.20",
+  "title": "Frontend vs Backend",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "multiple-devices"],
+      "title": "Frontend vs Backend",
+      "subtitle": "Arquitectura desacoplada moderna",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "arquitectura de software",
+      "type": "before_after",
+      "title": "Evolución Arquitectónica",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Monolito Cerrado",
+        "subtitle": "Todo en un solo circuito"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Capas Desacopladas",
+        "subtitle": "Contratos API independientes"
+      }
+    },
+    {
+      "trigger": "punto de contacto",
+      "type": "device_grid",
+      "title": "Frontend: Lado del Cliente",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "iphone", "Móviles"],
+        ["noto", "laptop", "Navegador Web"],
+        ["flat-color-icons", "template", "HTML y CSS"],
+        ["flat-color-icons", "command-line", "JS y TypeScript"]
+      ]
+    },
+    {
+      "trigger": "extremo opuesto del",
+      "type": "equation_triad",
+      "title": "Backend: Lado del Servidor",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "Lógica",
+          "subtitle": "Reglas del negocio"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "library",
+          "title": "Datos",
+          "subtitle": "PostgreSQL y MongoDB"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Seguridad",
+          "subtitle": "Tokens criptográficos"
+        }
+      ]
+    },
+    {
+      "trigger": "ciclo completo del",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "collaboration"],
+      "title": "Ingeniero Full Stack",
+      "subtitle": "Domina cliente, HTTP, caché y datos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "entorno del servidor",
+      "type": "before_after",
+      "title": "Frontera de Confianza",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "reading",
+        "title": "Cliente Editable",
+        "subtitle": "Inspeccionable en navegador"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Servidor Protegido",
+        "subtitle": "Pagos y datos cifrados"
+      }
+    },
+    {
+      "trigger": "migración de netflix",
+      "type": "stat_card",
+      "icon": ["noto", "rocket"],
+      "stat": "200M+",
+      "title": "Caso Netflix en la Nube",
+      "subtitle": "+1,000 microservicios · 7 años a AWS",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "perfiles de alta",
+      "type": "equation_triad",
+      "title": "Perfiles Profesionales",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "artist-palette",
+          "title": "Frontend",
+          "subtitle": "Web Vitals y WCAG"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Backend",
+          "subtitle": "Alta concurrencia"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "briefcase",
+          "title": "CTO / Arquitecto",
+          "subtitle": "Trade-offs de escala"
+        }
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.20",
+      "subtitle": "5 pilares de arquitectura cliente-servidor",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

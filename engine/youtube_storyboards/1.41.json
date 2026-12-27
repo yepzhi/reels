@@ -1,0 +1,140 @@
+{
+  "module_id": "1.41",
+  "title": "Clima Planetario y Sostenibilidad Humana",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "globe-showing-americas"],
+      "title": "Clima y Sostenibilidad",
+      "subtitle": "La física de nuestra casa común",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "balance radiativo",
+      "type": "stat_card",
+      "icon": ["noto", "glowing-star"],
+      "stat": "340 W/m²",
+      "title": "Balance Radiativo Terrestre",
+      "subtitle": "30% albedo reflejado · 240 W/m² absorbidos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "efecto invernadero",
+      "type": "before_after",
+      "title": "Efecto Invernadero",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Sin Atmósfera",
+        "subtitle": "−18 °C congelada"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "herb",
+        "title": "Natural +33 °C",
+        "subtitle": "+15 °C · Hoy >420 ppm"
+      }
+    },
+    {
+      "trigger": "forzamiento radiativo",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "combo-chart"],
+      "stat": "> 90%",
+      "title": "Calor en los Océanos",
+      "subtitle": "Expansión térmica y olas de calor marinas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "retroalimentaciones climáticas",
+      "type": "equation_triad",
+      "title": "Albedo del Hielo",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Nieve: 85%",
+          "subtitle": "Refleja radiación solar"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Hielo: 50–70%",
+          "subtitle": "Se derrite al calentarse"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Océano: 6%",
+          "subtitle": "Absorbe mucho más calor"
+        }
+      ]
+    },
+    {
+      "trigger": "modelado climático computacional",
+      "type": "spotlight",
+      "icon": ["noto", "laptop"],
+      "title": "Modelos Climáticos 3D",
+      "subtitle": "Celdas de 50–100 km validadas por hindcasting",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "dividen en mitigación",
+      "type": "before_after",
+      "title": "Mitigación vs. Adaptación",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Mitigación",
+        "subtitle": "Solar, eólica y redes"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "seedling",
+        "title": "Adaptación",
+        "subtitle": "Goteo IoT y resiliencia"
+      }
+    },
+    {
+      "trigger": "economía circular",
+      "type": "device_grid",
+      "title": "Economía Circular",
+      "accent": "#34d399",
+      "items": [
+        ["flat-color-icons", "electronics", "Litio Baterías"],
+        ["flat-color-icons", "flash-on", "Silicio Paneles"],
+        ["flat-color-icons", "workflow", "Metales Críticos"],
+        ["noto", "herb", "Menos Residuos"]
+      ]
+    },
+    {
+      "trigger": "curva de keeling",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bar-chart"],
+      "stat": "420+ ppm",
+      "title": "Curva de Keeling · Mauna Loa",
+      "subtitle": "De 315 ppm en 1958 a más de 420 ppm hoy",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "Carreras en Sostenibilidad",
+      "subtitle": "Climatología, renovables y gestión hídrica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "module_id": "4.48",
+  "title": "Ingeniería Eléctrica y Electrónica de Potencia",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Electrónica de Potencia",
+      "subtitle": "Conversión y transmisión a gran escala",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sistemas trifásicos",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "120°",
+      "title": "Sistemas Trifásicos (1888)",
+      "subtitle": "Tesla · potencia constante y campo rotativo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "transformador de potencia",
+      "type": "before_after",
+      "title": "Elevación de Voltaje (I²R)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Salida 20,000 V",
+        "subtitle": "Alta corriente · más calor"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Líneas 765,000 V",
+        "subtitle": "Mínimas pérdidas en ruta"
+      }
+    },
+    {
+      "trigger": "líneas hvdc",
+      "type": "before_after",
+      "title": "AC Submarina vs HVDC",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "AC (> 600 km)",
+        "subtitle": "Pérdidas capacitivas altas"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "positive-dynamic",
+        "title": "HVDC (> 500 kV)",
+        "subtitle": "IGBT SiC · cero reactivas"
+      }
+    },
+    {
+      "trigger": "smart grid",
+      "type": "equation_triad",
+      "title": "Arquitectura Smart Grid",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "satellite",
+          "title": "PMU con GPS",
+          "subtitle": "Medición fasorial"
+        },
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "IA Predictiva",
+          "subtitle": "Balance en segundos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Aislamiento",
+          "subtitle": "Evita apagones"
+        }
+      ]
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "herb"
+      ],
+      "stat": "1,400 MW",
+      "title": "HVDC NordLink (2020)",
+      "subtitle": "623 km submarinos · Noruega y Alemania ±525 kV",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Potencia",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Sistemas SEP / CENACE"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Inversores SiC 800V"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Relés y SCADA"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Redes Renovables"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Eléctrica",
+      "subtitle": "Trifásica, enlaces HVDC y redes inteligentes",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.48",
+      "subtitle": "Potencia, trifásica, transformador, HVDC y red",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

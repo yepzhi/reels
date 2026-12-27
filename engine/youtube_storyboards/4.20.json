@@ -1,0 +1,157 @@
+{
+  "module_id": "4.20",
+  "title": "Lidar y ToF (3D)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "LiDAR y ToF (3D)",
+      "subtitle": "Topografía de la luz en tres dimensiones",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "tecnología lidar",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "Del Apolo 15 al Robot",
+      "subtitle": "Pulsos láser infrarrojos miden coordenada Z",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "tiempo de vuelo directo",
+      "type": "equation_triad",
+      "title": "Física del Tiempo de Vuelo",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Pulso Láser",
+          "subtitle": "Viaja a 300,000 km/s"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Picosegundos",
+          "subtitle": "Cronometra ida y vuelta"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "d = (c × t) / 2",
+          "subtitle": "dToF directo o iToF fase"
+        }
+      ]
+    },
+    {
+      "trigger": "nube de puntos 3d",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Nube de Puntos 3D",
+      "subtitle": "Millones de coordenadas X, Y, Z sin ilusiones",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "lidar de estado sólido",
+      "type": "before_after",
+      "title": "Mecánico vs Estado Sólido",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "gear",
+        "title": "Cúpula Giratoria",
+        "subtitle": "> $75,000, desgaste mecánico"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Chip VCSEL / MEMS",
+        "subtitle": "Compacto, pocos cientos USD"
+      }
+    },
+    {
+      "trigger": "mapeo y localización simultáneos",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Algoritmo SLAM",
+      "subtitle": "Mapea el entorno y se ubica sin señal GPS",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ciudades mayas ocultas",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "stat": "> 60,000",
+      "title": "Estructuras Mayas · 2018",
+      "subtitle": "LiDAR filtró la selva del Petén en Guatemala",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras con LiDAR",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "robot",
+          "Autos Autónomos"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Fotogrametría Dron"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Infraestructura Civil"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "Escaneo 3D VFX"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de LiDAR y ToF",
+      "subtitle": "dToF/iToF, nubes 3D, estado sólido y SLAM",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

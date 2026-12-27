@@ -1,0 +1,176 @@
+{
+  "module_id": "3.13",
+  "title": "4G LTE",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "4G LTE: Imperio All-IP",
+      "subtitle": "Red pura de paquetes y alta velocidad móvil",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "estándar 4g lte",
+      "type": "before_after",
+      "title": "Ruptura All-IP (EPC)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "call-transfer",
+        "title": "3G Híbrido",
+        "subtitle": "Circuitos fijos para voz"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "4G LTE All-IP",
+        "subtitle": "Todo en paquetes · <20 ms"
+      }
+    },
+    {
+      "trigger": "acceso múltiple ofdma",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "title": "OFDMA Ortogonal (15 kHz)",
+      "subtitle": "Miles de subportadoras sin interferencia mutua",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "despliegue de volte",
+      "type": "equation_triad",
+      "title": "Voz sobre LTE (VoLTE)",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "iphone",
+          "title": "Códec AMR-WB",
+          "subtitle": "Voz en alta definición"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Núcleo IMS",
+          "subtitle": "Prioridad QoS"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Voz + Datos",
+          "subtitle": "Simultáneos a tope"
+        }
+      ]
+    },
+    {
+      "trigger": "agregación de portadoras",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "1 Gbps",
+      "title": "LTE-Advanced · 5 Portadoras",
+      "subtitle": "Combina bloques de 20 MHz hasta 100 MHz",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "bandas flexibles",
+      "type": "before_after",
+      "title": "Bandas Flexibles (1.4–20 MHz)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "700 MHz",
+        "subtitle": "Gran alcance y penetra muros"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "bullish",
+        "title": "2.6 GHz",
+        "subtitle": "Alta capacidad en estadios"
+      }
+    },
+    {
+      "trigger": "verizon wireless",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "stat": "110M",
+      "title": "Despliegue Verizon · 2010",
+      "subtitle": "38 ciudades en 700 MHz · 5× más rápido que 3G",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Redes LTE",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "bar-chart",
+          "Optimización KPI"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Redes All-IP"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Chips RF MIMO"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Streaming Móvil"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "All-IP, ortogonalidad OFDMA y portadoras",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.13",
+      "subtitle": "5 pilares de la tecnología 4G LTE",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

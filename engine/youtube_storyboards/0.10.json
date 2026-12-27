@@ -1,0 +1,219 @@
+{
+  "module_id": "0.10",
+  "title": "Los 10 Mandamientos de la Ciencia",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "10 Mandamientos Ciencia",
+      "subtitle": "El decálogo cósmico de Neosys Aeon",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "desde la disciplina",
+      "type": "equation_triad",
+      "title": "Cadena Operativa",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Comprender",
+          "subtitle": "Disciplina mental"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Validar",
+          "subtitle": "Evidencia empírica"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "Aplicar",
+          "subtitle": "Impacto real"
+        }
+      ]
+    },
+    {
+      "trigger": "honrarás la verdad",
+      "type": "before_after",
+      "title": "I. Verdad vs. Comodidad",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Certeza Falsa",
+        "subtitle": "Defender el ego y la ilusión"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "Verdad Real",
+        "subtitle": "Abandonar hipótesis refutadas"
+      }
+    },
+    {
+      "trigger": "cultivarás la curiosidad",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "II. Curiosidad Virtuosa",
+      "subtitle": "Preguntar y explorar antes de juzgar",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "eres polvo de",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "glowing-star"
+      ],
+      "title": "III. Polvo de Estrellas",
+      "subtitle": "Carbono, hierro y silicio de supernovas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "evidencia como brújula",
+      "type": "before_after",
+      "title": "IV–V. Evidencia y Humildad",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "compass",
+        "title": "Evidencia",
+        "subtitle": "Falsable y reproducible"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "telescope",
+        "title": "Humildad Cósmica",
+        "subtitle": "Asombro sin arrogancia"
+      }
+    },
+    {
+      "trigger": "cuidarás la tierra",
+      "type": "device_grid",
+      "title": "VI–VII. Tierra y Vida",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "globe-showing-americas",
+          "Único Hogar"
+        ],
+        [
+          "noto",
+          "herb",
+          "Agua y Clima"
+        ],
+        [
+          "noto",
+          "dna",
+          "Dignidad Viva"
+        ],
+        [
+          "noto",
+          "brain",
+          "Ética en IA"
+        ]
+      ]
+    },
+    {
+      "trigger": "no convertirás el",
+      "type": "before_after",
+      "title": "VIII. Misterio no es Magia",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Superstición",
+        "subtitle": "Detiene el progreso científico"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "alembic",
+        "title": "Investigación",
+        "subtitle": "Aún no lo sabemos = experimento"
+      }
+    },
+    {
+      "trigger": "transmitirás el conocimiento",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "books"
+      ],
+      "title": "IX. Compartir como Luz",
+      "subtitle": "Educación abierta y software libre",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "no serás solo",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "X. Serás Constructor",
+      "subtitle": "Traduce ciencia en soluciones reales",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "punto azul pálido",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "stat": "6,000M km",
+      "title": "Caso: Voyager 1 · 1990",
+      "subtitle": "Un pixel inspiró ciencia abierta",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "equation_triad",
+      "title": "Liderazgo y Campo Laboral",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "IA Responsable",
+          "subtitle": "Audita datos y sesgos"
+        },
+        {
+          "pack": "noto",
+          "icon": "herb",
+          "title": "Energía Limpia",
+          "subtitle": "Resiliencia hídrica"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "graduation-cap",
+          "title": "Divulgación",
+          "subtitle": "Líderes STEM"
+        }
+      ]
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

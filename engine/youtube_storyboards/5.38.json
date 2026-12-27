@@ -1,0 +1,112 @@
+{
+  "module_id": "5.38",
+  "title": "Controlador (Puente)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "workflow"],
+      "title": "Controlador (Puente) MVC",
+      "subtitle": "Director de orquesta del software",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "gestión de flujos",
+      "type": "device_grid",
+      "title": "Flujo de Compra Orquestado",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "privacy", "1. Valida Token"],
+        ["flat-color-icons", "briefcase", "2. Cobra Pago"],
+        ["flat-color-icons", "library", "3. Resta Stock"],
+        ["flat-color-icons", "call-transfer", "4. Envía Correo"]
+      ]
+    },
+    {
+      "trigger": "árboles de prefijos",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "mind-map"],
+      "title": "Ruteo en Microsegundos",
+      "subtitle": "Tries y regex despachan cada URL HTTP",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "controladores son delgados",
+      "type": "before_after",
+      "title": "Desacoplamiento: Skinny MVC",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Fat Controller",
+        "subtitle": "Mezcla SQL y HTML dentro"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "Skinny Controller",
+        "subtitle": "Solo media; fácil de probar"
+      }
+    },
+    {
+      "trigger": "permisos por rol",
+      "type": "equation_triad",
+      "title": "Lógica de Aplicación",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Permisos",
+          "subtitle": "Control por rol"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Serialización",
+          "subtitle": "JSON o XML"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "Plantilla",
+          "subtitle": "Según dispositivo"
+        }
+      ]
+    },
+    {
+      "trigger": "cien mil ciudades",
+      "type": "stat_card",
+      "icon": ["noto", "globe-showing-americas"],
+      "stat": "100K+",
+      "title": "Caso Airbnb: Reservas",
+      "subtitle": "Ciudades coordinadas por controladores",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "puertas de entrada",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "API Gateways y QA Testing",
+      "subtitle": "Middlewares asíncronos y pruebas sin UI",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.38",
+      "subtitle": "Controlador, flujos, ruteo y desacoplamiento",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

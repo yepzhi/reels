@@ -1,0 +1,122 @@
+{
+  "module_id": "1.33",
+  "title": "Estrellas de Neutrones",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "milky-way"],
+      "title": "Estrellas de Neutrones",
+      "subtitle": "Los objetos más densos del universo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "cucharadita de material",
+      "type": "stat_card",
+      "icon": ["noto", "atom-symbol"],
+      "stat": "6,000 M t",
+      "title": "Densidad Inimaginable",
+      "subtitle": "1.4–2.1 soles en solo 20 km de diámetro",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "límite de tolman",
+      "type": "before_after",
+      "title": "Límite TOV (~2.1 M☉)",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "< 2.1 Masas Sol",
+        "subtitle": "Presión neutrónica frena"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "> 2.1 Masas Sol",
+        "subtitle": "Colapso a agujero negro"
+      }
+    },
+    {
+      "trigger": "pasta nuclear",
+      "type": "device_grid",
+      "title": "Fases de Pasta Nuclear",
+      "accent": "#facc15",
+      "items": [
+        ["noto", "atom-symbol", "Gnocchi · Esferas"],
+        ["flat-color-icons", "workflow", "Spaghetti · Tubos"],
+        ["flat-color-icons", "template", "Lasagna · Láminas"],
+        ["flat-color-icons", "privacy", "10¹⁰× Acero"]
+      ]
+    },
+    {
+      "trigger": "telescopio nicer",
+      "type": "stat_card",
+      "icon": ["noto", "satellite"],
+      "stat": "11–13 km",
+      "title": "Curvatura y NICER",
+      "subtitle": "La gravedad deja ver >50% de su superficie",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resultado es una kilonova",
+      "type": "stat_card",
+      "icon": ["noto", "trophy"],
+      "stat": "3–13 M⊕",
+      "title": "Kilonova GW170817",
+      "subtitle": "Masas terrestres de oro + 40 de platino",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "astronomía multimensajera",
+      "type": "equation_triad",
+      "title": "Evento GW170817 · 2017",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "LIGO y Virgo",
+          "subtitle": "100 s de ondas grav."
+        },
+        {
+          "pack": "noto",
+          "icon": "satellite",
+          "title": "Fermi +1.7 s",
+          "subtitle": "Estallido gamma corto"
+        },
+        {
+          "pack": "noto",
+          "icon": "telescope",
+          "title": "70 Observatorios",
+          "subtitle": "Todo el espectro EM"
+        }
+      ]
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "Frontera Científica",
+      "subtitle": "Ecuación de estado, LIGO y espectroscopía",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.33",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

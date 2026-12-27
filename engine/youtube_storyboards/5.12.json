@@ -1,0 +1,159 @@
+{
+  "module_id": "5.12",
+  "title": "Netscape y el Origen de JS",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "El Origen de JavaScript",
+      "subtitle": "La chispa de la web interactiva · 1995",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "brendan eich programó",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "10 días",
+      "title": "Prototipo en Netscape",
+      "subtitle": "De Mocha y LiveScript a JavaScript",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ejecución del lado",
+      "type": "before_after",
+      "title": "Lado del Cliente",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Solo Servidor",
+        "subtitle": "Recarga lenta por módem"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "laptop",
+        "title": "En tu Navegador",
+        "subtitle": "Validación instantánea"
+      }
+    },
+    {
+      "trigger": "manipulación del dom",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Manipulación del DOM",
+      "subtitle": "Árbol vivo de nodos en memoria RAM",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "guerras de navegadores",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "stat": "ES6",
+      "title": "Estándar ECMAScript",
+      "subtitle": "TC39 unifica Chrome, Firefox, Safari y Edge",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "bucle de eventos",
+      "type": "equation_triad",
+      "title": "Event Loop a 60 FPS",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Call Stack",
+          "subtitle": "Un solo hilo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Task Queue",
+          "subtitle": "Tareas en espera"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Sin Bloqueo",
+          "subtitle": "Pantalla fluida"
+        }
+      ]
+    },
+    {
+      "trigger": "invención de ajax",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "stat": "2005",
+      "title": "AJAX y Google Maps",
+      "subtitle": "Mapas arrastrables sin recargar la página",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Dominio de JavaScript",
+      "accent": "#facc15",
+      "items": [
+        [
+          "flat-color-icons",
+          "template",
+          "React y Next.js"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Node.js y Deno"
+        ],
+        [
+          "flat-color-icons",
+          "iphone",
+          "React Native"
+        ],
+        [
+          "flat-color-icons",
+          "positive-dynamic",
+          "Web Perf"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.12",
+      "subtitle": "JS, Cliente, DOM, ECMAScript y Event Loop",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

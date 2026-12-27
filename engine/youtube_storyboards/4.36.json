@@ -1,0 +1,158 @@
+{
+  "module_id": "4.36",
+  "title": "Voltios, Amperios y Watts",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Voltios, Amperios y Watts",
+      "subtitle": "La física fundamental de la energía eléctrica",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "diferencia de potencial eléctrico",
+      "type": "equation_triad",
+      "title": "La Tríada de la Ley de Ohm",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Voltaje (V)",
+          "subtitle": "Presión que impulsa"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "Corriente (A)",
+          "subtitle": "Caudal de electrones"
+        },
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Resistencia (Ω)",
+          "subtitle": "Oposición y calor"
+        }
+      ]
+    },
+    {
+      "trigger": "corriente eléctrica",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "stat": "6.24×10¹⁸",
+      "title": "Un Amperio por Segundo",
+      "subtitle": "Un culombio de electrones cruzando el cable",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resistencia eléctrica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "calculator"
+      ],
+      "title": "Efecto Joule: P = I² × R",
+      "subtitle": "El calor crece con el cuadrado de la corriente",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "potencia eléctrica",
+      "type": "before_after",
+      "title": "Entregar 100 Watts (P = V×I)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "10 V × 10 A",
+        "subtitle": "Alta corriente · más calor"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "positive-dynamic",
+        "title": "100 V × 1 A",
+        "subtitle": "Alto voltaje · cables finos"
+      }
+    },
+    {
+      "trigger": "arquitectura de 800v",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "Arquitectura EV de 800V",
+      "subtitle": "Mitad de corriente · recargas ultrarrápidas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "22 min",
+      "title": "Porsche Taycan 800V (2019)",
+      "subtitle": "5% a 80% a 270 kW · ahorra 30 kg de cobre",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Potencia",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Fuentes SMPS"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Racks IA de 48V DC"
+        ],
+        [
+          "noto",
+          "light-bulb",
+          "Inversores MPPT"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Redes Eléctricas"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.36",
+      "subtitle": "Voltaje, corriente, resistencia, watts y 800V",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

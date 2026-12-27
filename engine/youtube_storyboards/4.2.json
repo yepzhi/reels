@@ -1,0 +1,158 @@
+{
+  "module_id": "4.2",
+  "title": "Philo Farnsworth y el CRT",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Farnsworth y el CRT",
+      "subtitle": "La pintura magnética de electrones",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "exploración electrónica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "idea"
+      ],
+      "title": "Surcos de Luz (1927)",
+      "subtitle": "Haz de electrones sin piezas mecánicas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "tubo de rayos catódicos",
+      "type": "equation_triad",
+      "title": "Anatomía del Tubo CRT",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Cañón 25 kV",
+          "subtitle": "Emisión termoiónica"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Bobinas Lorentz",
+          "subtitle": "Deflexión magnética"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Fósforos RGB",
+          "subtitle": "Emisión de fotones"
+        }
+      ]
+    },
+    {
+      "trigger": "estándar ntsc adoptó",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
+      "stat": "525 líneas",
+      "title": "Escaneo Entrelazado NTSC",
+      "subtitle": "Campos impares y pares · ahorra 50% de banda",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "formato entrelazado cedió",
+      "type": "before_after",
+      "title": "Entrelazado vs Progresivo",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Entrelazado (i)",
+        "subtitle": "Campos alternos, efecto peine"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "positive-dynamic",
+        "title": "Progresivo (p)",
+        "subtitle": "Barrido completo 720p/1080p"
+      }
+    },
+    {
+      "trigger": "retardo de entrada",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "< 1 µs",
+      "title": "Latencia Analógica CRT",
+      "subtitle": "Frente a 5–30 ms en pantallas planas digitales",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "disputa de patentes",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "Farnsworth vs RCA (1939)",
+      "subtitle": "El boceto escolar de 1922 validó su patente",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Aplicaciones del Haz",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "microscope",
+          "Microscopios SEM"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Osciloscopios"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Radioterapia"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Proyectores Láser"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves del Tubo CRT",
+      "subtitle": "Barrido magnético, entrelazado y cero lag",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

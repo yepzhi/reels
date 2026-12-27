@@ -1,0 +1,121 @@
+{
+  "module_id": "2.21",
+  "title": "Espectro EM",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "sparkles"],
+      "title": "Espectro Electromagnético",
+      "subtitle": "El arcoíris invisible que rodea todo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "velocidad de la luz",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "flash-on"],
+      "stat": "299,792",
+      "title": "Velocidad c (km/s)",
+      "subtitle": "Campos eléctricos y magnéticos · c = λ·f",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "extremo de menor energía",
+      "type": "spotlight",
+      "icon": ["noto", "satellite-antenna"],
+      "title": "Ondas de Radio",
+      "subtitle": "Baja frecuencia para telecom y FAST",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "estrecha ventana central",
+      "type": "stat_card",
+      "icon": ["noto", "light-bulb"],
+      "stat": "380–750 nm",
+      "title": "Luz Visible",
+      "subtitle": "Franja que detecta la retina humana",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "hornos microondas",
+      "type": "device_grid",
+      "title": "Usos de las Microondas",
+      "accent": "#c4b5fd",
+      "items": [
+        ["flat-color-icons", "flash-on", "Magnetrón 2.45 GHz"],
+        ["noto", "satellite-antenna", "WiFi y 5G"],
+        ["noto", "satellite", "Satélites GPS"],
+        ["flat-color-icons", "radar-plot", "Radares"]
+      ]
+    },
+    {
+      "trigger": "límite de máxima frecuencia",
+      "type": "spotlight",
+      "icon": ["noto", "milky-way"],
+      "title": "Rayos Gamma",
+      "subtitle": "Supernovas, reactores y radiocirugía",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ventanas atmosféricas",
+      "type": "before_after",
+      "title": "Filtro Atmosférico",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "globe-showing-americas",
+        "title": "Desde el Suelo",
+        "subtitle": "Solo luz visible y radio"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "telescope",
+        "title": "En el Espacio",
+        "subtitle": "Chandra (X) y Fermi (γ)"
+      }
+    },
+    {
+      "trigger": "ingenieros de telecomunicaciones",
+      "type": "equation_triad",
+      "title": "Campos Profesionales",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "satellite-antenna",
+          "title": "Telecom",
+          "subtitle": "Antenas y satélites"
+        },
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Física Médica",
+          "subtitle": "Aceleradores lineales"
+        },
+        {
+          "pack": "noto",
+          "icon": "telescope",
+          "title": "Astrofísica",
+          "subtitle": "Datos multiespectrales"
+        }
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen del Espectro",
+      "subtitle": "De ondas de radio a rayos gamma",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

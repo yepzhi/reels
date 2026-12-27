@@ -1,0 +1,121 @@
+{
+  "module_id": "2.26",
+  "title": "Alpha Decay (Factor Q=20)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "atom-symbol"],
+      "title": "Desintegración Alfa",
+      "subtitle": "Fisión espontánea que ioniza la materia",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "partícula alfa compuesta",
+      "type": "equation_triad",
+      "title": "Transmutación Alfa",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Uranio-238",
+          "subtitle": "Núcleo inestable"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Partícula Alfa",
+          "subtitle": "2p + 2n · Helio-4"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Torio-234",
+          "subtitle": "Libera 4.27 MeV"
+        }
+      ]
+    },
+    {
+      "trigger": "poder de ionización",
+      "type": "spotlight",
+      "icon": ["noto", "dna"],
+      "title": "Alto Poder de Ionización",
+      "subtitle": "LET de 100–200 keV/µm fractura el ADN",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "dosis absorbida en grays",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "calculator"],
+      "stat": "Q = 20",
+      "title": "Factor de Ponderación Alfa",
+      "subtitle": "20× más daño genético que rayos gamma",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "poder de penetración",
+      "type": "before_after",
+      "title": "Paradoja de Penetración",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "document",
+        "title": "Fuente Externa",
+        "subtitle": "La detiene papel o piel"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "stethoscope",
+        "title": "Inhalada o Ingerida",
+        "subtitle": "Impacto letal en mucosas"
+      }
+    },
+    {
+      "trigger": "efecto túnel cuántico",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "radar-plot"],
+      "title": "Efecto Túnel de Gamow",
+      "subtitle": "Se filtra por la barrera culombiana",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "detectores de humo",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "electronics"],
+      "stat": "432 años",
+      "title": "Americio-241 en Hogares",
+      "subtitle": "Ioniza el aire y detecta aerosoles",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "físicos médicos en oncología",
+      "type": "device_grid",
+      "title": "Carreras en Física Alfa",
+      "accent": "#34d399",
+      "items": [
+        ["noto", "stethoscope", "Terapia Alfa TAT"],
+        ["noto", "atom-symbol", "Actinio-225"],
+        ["flat-color-icons", "privacy", "Control Radón-222"],
+        ["noto", "alembic", "Radioquímica"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen de Radiación Alfa",
+      "subtitle": "Ionización, Factor Q=20 y efecto túnel",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

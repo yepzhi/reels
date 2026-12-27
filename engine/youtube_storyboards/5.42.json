@@ -1,0 +1,174 @@
+{
+  "module_id": "5.42",
+  "title": "Desarrollo Móvil Nativo",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "title": "Desarrollo Móvil Nativo",
+      "subtitle": "Precisión directa sobre el silicio móvil",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "compilación directa de código",
+      "type": "before_after",
+      "title": "Compilación Nativa ARM",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Interpretado",
+        "subtitle": "Capas y máquinas virtuales"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Swift y Kotlin",
+        "subtitle": "Binario ARM 64-bit directo"
+      }
+    },
+    {
+      "trigger": "gestión rigurosa del ciclo",
+      "type": "equation_triad",
+      "title": "Optimización de Recursos",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Batería",
+          "subtitle": "Límites térmicos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Memoria ARC",
+          "subtitle": "Sin pausas en iOS"
+        },
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "ART AOT/JIT",
+          "subtitle": "Eficiencia Android"
+        }
+      ]
+    },
+    {
+      "trigger": "acceso al hardware",
+      "type": "device_grid",
+      "title": "Acceso Directo al Hardware",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Radar LiDAR"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "Cámaras Pro"
+        ],
+        [
+          "noto",
+          "brain",
+          "Chips NPU"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Secure Enclave"
+        ]
+      ]
+    },
+    {
+      "trigger": "guías de diseño humano",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "artist-palette"
+      ],
+      "title": "Ergonomía y Diseño Humano",
+      "subtitle": "Física táctil y áreas mínimas de 48 px",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "fotografías computacionales de 48",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "stat": "48 MP",
+      "title": "Caso Halide Camera",
+      "subtitle": "RAW en milisegundos con Swift y Metal",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "trayectorias altamente cotizadas",
+      "type": "device_grid",
+      "title": "Campo Laboral Nativo",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "iphone",
+          "iOS y SwiftUI"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Android Kotlin"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Banca biométrica"
+        ],
+        [
+          "flat-color-icons",
+          "bar-chart",
+          "Profiler móvil"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "ARM, biometría segura y ergonomía",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Móvil Nativo",
+      "subtitle": "Compilación, recursos, hardware y diseño",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

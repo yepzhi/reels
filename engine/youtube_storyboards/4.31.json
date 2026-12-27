@@ -1,0 +1,165 @@
+{
+  "module_id": "4.31",
+  "title": "GDDR: Memoria Gráfica",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "title": "GDDR: Memoria Gráfica",
+      "subtitle": "Ancho de banda masivo para GPU e IA",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "diferencia arquitectónica fundamental",
+      "type": "before_after",
+      "title": "DDR vs GDDR (VRAM)",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "DDR para CPU",
+        "subtitle": "Prioriza baja latencia"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "GDDR para GPU",
+        "subtitle": "Prioriza ancho de banda"
+      }
+    },
+    {
+      "trigger": "bus de memoria",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "call-transfer"
+      ],
+      "stat": "1,000 GB/s",
+      "title": "Bus Paralelo 256-512 bits",
+      "subtitle": "Supera 1 TB/s frente a 64 bits de RAM",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "paralelismo masivo",
+      "type": "equation_triad",
+      "title": "Alimentando la GPU",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Bancos Paralelos",
+          "subtitle": "Lectura simultánea"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Prefetch Doble",
+          "subtitle": "Bloques contiguos"
+        },
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Miles de Núcleos",
+          "subtitle": "Píxeles y tensores IA"
+        }
+      ]
+    },
+    {
+      "trigger": "señalización pam4",
+      "type": "before_after",
+      "title": "NRZ vs Señalización PAM4",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "Modulación NRZ",
+        "subtitle": "2 niveles · 1 bit por ciclo"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "combo-chart",
+        "title": "PAM4 (GDDR6X/7)",
+        "subtitle": "4 voltajes · 2 bits por ciclo"
+      }
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "936 GB/s",
+      "title": "NVIDIA RTX 3090 (2020)",
+      "subtitle": "24 GB GDDR6X · 384 bits · reto > 100 °C",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Hardware de Alto Rendimiento",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Integridad de Señal"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Empaquetado BGA"
+        ],
+        [
+          "noto",
+          "brain",
+          "Clústeres de LLMs"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "GDDR y HBM3"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Técnica",
+      "subtitle": "Bus ancho, PAM4 y gestión térmica en VRAM",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.31",
+      "subtitle": "GDDR, VRAM, bus masivo, paralelismo y PAM4",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

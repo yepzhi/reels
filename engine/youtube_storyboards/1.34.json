@@ -1,0 +1,122 @@
+{
+  "module_id": "1.34",
+  "title": "Pulsares: Faros",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "sparkles"],
+      "title": "Pulsares: Faros",
+      "subtitle": "Los faros más precisos del cosmos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "jocelyn bell burnell",
+      "type": "stat_card",
+      "icon": ["noto", "satellite-antenna"],
+      "stat": "716 Hz",
+      "title": "Púlsar Más Rápido",
+      "subtitle": "3,300+ hallados · Ecuador a 24% de c",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "efecto faro",
+      "type": "spotlight",
+      "icon": ["noto", "compass"],
+      "title": "El Efecto Faro",
+      "subtitle": "Eje magnético inclinado barre el espacio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "momento angular",
+      "type": "before_after",
+      "title": "Conservación L = Iω",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "glowing-star",
+        "title": "Núcleo 50,000 km",
+        "subtitle": "Gira 1 vez por mes"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Púlsar 10 km",
+        "subtitle": "Cientos de giros/seg"
+      }
+    },
+    {
+      "trigger": "relojes cósmicos",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "clock"],
+      "stat": "10⁻²⁰",
+      "title": "Relojes Cósmicos",
+      "subtitle": "PSR J0437-4715 rivaliza relojes atómicos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "nanograv publicó evidencia",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "radar-plot"],
+      "stat": "67",
+      "title": "Fondo Nanohertz · 2023",
+      "subtitle": "Pulsares en 15 años detectan agujeros negros",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "russell hulse y",
+      "type": "equation_triad",
+      "title": "Binario PSR B1913+16",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "7.75 Horas",
+          "subtitle": "Dos estrellas neutrones"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "combo-chart",
+          "title": "-3.5 m/año",
+          "subtitle": "Órbita se encoge"
+        },
+        {
+          "pack": "noto",
+          "icon": "trophy",
+          "title": "Nobel 1993",
+          "subtitle": "Prueba ondas Einstein"
+        }
+      ]
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Campos Profesionales",
+      "accent": "#34d399",
+      "items": [
+        ["noto", "satellite-antenna", "MeerKAT y FAST"],
+        ["flat-color-icons", "calculator", "Relatividad"],
+        ["flat-color-icons", "clock", "Metrología"],
+        ["noto", "rocket", "Navegación Profunda"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.34",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

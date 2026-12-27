@@ -1,0 +1,158 @@
+{
+  "module_id": "4.45",
+  "title": "Platino vs Nanotubos",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "alembic"
+      ],
+      "title": "Platino vs Nanotubos",
+      "subtitle": "Catálisis molecular para hidrógeno limpio",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "metal precioso usado",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "$30,000/kg",
+      "title": "La Barrera del Platino",
+      "subtitle": "Abundancia ~0.005 ppm · frena celdas PEMFC",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "principio de sabatier",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "title": "Curva de Volcán (ORR)",
+      "subtitle": "Rompe O₂ y libera agua sin bloquearse",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "envenenamiento del catalizador",
+      "type": "before_after",
+      "title": "Platino vs CNT Dopados",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "test-tube",
+        "title": "Platino Noble",
+        "subtitle": "Caro · envenenado por CO y SO₂"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Nanotubos N/P/B",
+        "subtitle": "Carbono dopado · bajo costo"
+      }
+    },
+    {
+      "trigger": "área superficial",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "1,000 m²/g",
+      "title": "Área Superficial Extrema",
+      "subtitle": "1 gramo equivale a 4 canchas de tenis",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "equation_triad",
+      "title": "Catalizador LANL Fe-N-C (2019)",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "alembic",
+          "title": "Sin Platino",
+          "subtitle": "CNT + Fe + Nitrógeno"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "+500 Horas",
+          "subtitle": "Prueba PEM a 80 °C"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Alta Potencia",
+          "subtitle": "Compite con platino"
+        }
+      ]
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Energía Limpia y Catálisis",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "microscope",
+          "Microscopía TEM"
+        ],
+        [
+          "noto",
+          "test-tube",
+          "Química Inorgánica"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Celdas Toyota/Hyundai"
+        ],
+        [
+          "noto",
+          "herb",
+          "Reciclaje 98% Platino"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Electroquímica",
+      "subtitle": "Sabatier, dopaje con N y pureza del H₂",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.45",
+      "subtitle": "Platino, catálisis, envenenamiento y CNT",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

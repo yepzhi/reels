@@ -1,0 +1,159 @@
+{
+  "module_id": "2.4",
+  "title": "El Meteorito K-T",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "El Meteorito K-T",
+      "subtitle": "El asteroide que borró a los dinosaurios",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "frontera geológica conocida",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "66M",
+      "title": "Años Atrás · Límite K-T",
+      "subtitle": "Desapareció más del 75 % de especies",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "asteroide de chicxulub",
+      "type": "equation_triad",
+      "title": "Impacto en Yucatán",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "20 km/s",
+          "subtitle": "Bólido de 10-12 km"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "100M Mt",
+          "subtitle": "Energía cinética"
+        },
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "180 km",
+          "subtitle": "Cráter y tsunamis"
+        }
+      ]
+    },
+    {
+      "trigger": "anomalía de iridio",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "stat": "30×",
+      "title": "Anomalía de Iridio",
+      "subtitle": "Firma extraterrestre · Equipo Alvarez",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "invierno nuclear",
+      "type": "before_after",
+      "title": "El Invierno por Impacto",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "herb",
+        "title": "Mesozoico Cálido",
+        "subtitle": "Luz solar y fotosíntesis"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Oscuridad Global",
+        "subtitle": "Caída de 20 °C y lluvia ácida"
+      }
+    },
+    {
+      "trigger": "primeros minutos posteriores",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Lluvia de Tektitas",
+      "subtitle": "Esferas de roca fundida · Sitio Tanis",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "expedición de perforación",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
+      "stat": "1,335 m",
+      "title": "Perforación Chicxulub",
+      "subtitle": "Expedición IODP-ICDP 364 (2016)",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Defensa Planetaria",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "telescope",
+          "Rastreo NEOs"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Misión DART"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Espectrometría"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Geofísica Marina"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.4",
+      "subtitle": "Chicxulub, iridio, invierno y tektitas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

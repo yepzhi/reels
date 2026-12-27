@@ -1,0 +1,158 @@
+{
+  "module_id": "2.11",
+  "title": "Bosón de Higgs",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Bosón de Higgs",
+      "subtitle": "La partícula que da masa al universo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "solución descansa en",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "El Campo de Higgs",
+      "subtitle": "Campo escalar que impregna todo el vacío",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "manifestación física y",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "stat": "125 GeV",
+      "title": "Bosón de Higgs · Espín 0",
+      "subtitle": "Vida media fugaz de 1.6 × 10⁻²² s",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "mecanismo de masa",
+      "type": "equation_triad",
+      "title": "Acoplamiento de Masa",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Quark Top",
+          "subtitle": "Arrastre · 173 GeV"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Electrón",
+          "subtitle": "Acoplamiento débil"
+        },
+        {
+          "pack": "noto",
+          "icon": "light-bulb",
+          "title": "Fotón",
+          "subtitle": "Masa 0 · Luz libre"
+        }
+      ]
+    },
+    {
+      "trigger": "falso vacío",
+      "type": "before_after",
+      "title": "Estabilidad del Vacío",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "combo-chart",
+        "title": "Falso Vacío",
+        "subtitle": "Mínimo local metaestable"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Vacío Verdadero",
+        "subtitle": "Estado de menor energía"
+      }
+    },
+    {
+      "trigger": "transición de fase",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Transición de Fase",
+      "subtitle": "Burbuja cuántica a velocidad de la luz",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "búsqueda experimental de",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "stat": "500T",
+      "title": "Colisiones para 5 Sigma",
+      "subtitle": "Higgs y Englert · Nobel de Física 2013",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Futuro de Partículas",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Colisionador FCC"
+        ],
+        [
+          "noto",
+          "milky-way",
+          "Cosmología"
+        ],
+        [
+          "noto",
+          "books",
+          "Teoría de Campos"
+        ],
+        [
+          "flat-color-icons",
+          "questions",
+          "Materia Oscura"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.11",
+      "subtitle": "Campo, bosón, masa y falso vacío",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

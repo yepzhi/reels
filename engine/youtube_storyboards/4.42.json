@@ -1,0 +1,157 @@
+{
+  "module_id": "4.42",
+  "title": "Grafeno: El Material 2D",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Grafeno: El Material 2D",
+      "subtitle": "Una lámina de carbono de un solo átomo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "grafeno monocapa",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Descubrimiento en 2004",
+      "subtitle": "Geim y Novoselov · exfoliado con cinta",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "propiedades mecánicas incomparables",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "200x Acero",
+      "title": "Red Hexagonal sp² (1 TPa)",
+      "subtitle": "Se estira hasta 20% sin fracturarse",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "movilidad electrónica",
+      "type": "equation_triad",
+      "title": "Récords Físicos del Grafeno",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "100x Silicio",
+          "subtitle": "Fermiones de Dirac"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "5,000 W/m·K",
+          "subtitle": "Supera al diamante"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "97.7% Óptico",
+          "subtitle": "Casi transparente"
+        }
+      ]
+    },
+    {
+      "trigger": "electrónica flexible",
+      "type": "before_after",
+      "title": "ITO Quebradizo vs Grafeno",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "template",
+        "title": "Conductor ITO",
+        "subtitle": "Se fractura al doblarse"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "Grafeno Flexible",
+        "subtitle": "Millones de dobleces"
+      }
+    },
+    {
+      "trigger": "barrera de energía nula",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "El Reto: Cero Bandgap",
+      "subtitle": "Conos de Dirac impiden apagar el transistor",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "factory"
+      ],
+      "title": "Roll-to-Roll CVD (Samsung)",
+      "subtitle": "Hornos a 1,000 °C con metano en rollos de 30\"",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Frontera en Materiales 2D",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "satellite-antenna",
+          "Transistores 6G / THz"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Biosensores en Saliva"
+        ],
+        [
+          "noto",
+          "test-tube",
+          "Síntesis Química CVD"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Pantallas Plegables"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.42",
+      "subtitle": "Grafeno 2D, movilidad, flexibilidad y bandgap",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

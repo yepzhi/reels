@@ -1,0 +1,192 @@
+{
+  "module_id": "3.3",
+  "title": "Ecosistemas Digitales",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "title": "Ecosistemas Digitales",
+      "subtitle": "Arquitectura y continuidad tecnológica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "ecosistema digital",
+      "type": "device_grid",
+      "title": "Organismo Tecnológico",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "iphone",
+          "Smartphone"
+        ],
+        [
+          "noto",
+          "laptop",
+          "Portátil"
+        ],
+        [
+          "flat-color-icons",
+          "multiple-devices",
+          "Tableta y Reloj"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Servicios Nube"
+        ]
+      ]
+    },
+    {
+      "trigger": "efectos de red",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "V ∝ n²",
+      "title": "Ley de Metcalfe",
+      "subtitle": "Más usuarios multiplican el valor de la red",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "continuidad digital",
+      "type": "before_after",
+      "title": "Continuidad Sin Fricción",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "Empieza en Móvil",
+        "subtitle": "Redacta en camino al trabajo"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "laptop",
+        "title": "Sigue en Laptop",
+        "subtitle": "Mismo cursor vía BLE y Wi-Fi"
+      }
+    },
+    {
+      "trigger": "sincronización en la nube",
+      "type": "equation_triad",
+      "title": "Sincronización en la Nube",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Cambios Diff",
+          "subtitle": "Cifrados al instante"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "CRDTs",
+          "subtitle": "Cero conflictos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Respaldo",
+          "subtitle": "Verdad compartida"
+        }
+      ]
+    },
+    {
+      "trigger": "autenticación unificada",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Single Sign-On (SSO)",
+      "subtitle": "OAuth 2.0: comodidad vs. autonomía",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "microsoft 365",
+      "type": "before_after",
+      "title": "Caso Microsoft 365 · 2014",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "document",
+        "title": "Licencia en CD",
+        "subtitle": "Software estático y aislado"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "collaboration",
+        "title": "Nube Azure",
+        "subtitle": "Coedición viva multidispositivo"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Ecosistemas",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "workflow",
+          "Sincronización"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Identidad IAM"
+        ],
+        [
+          "flat-color-icons",
+          "template",
+          "Experiencia UX"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Derecho Digital"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Competencia, identidad y portabilidad",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.3",
+      "subtitle": "5 pilares de los ecosistemas digitales",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

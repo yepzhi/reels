@@ -1,0 +1,130 @@
+{
+  "module_id": "5.25",
+  "title": "Computación Invisible",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "sparkles"],
+      "title": "Computación Invisible",
+      "subtitle": "Ubicuidad silenciosa y era del IoT",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "mark weiser reflexionó",
+      "type": "spotlight",
+      "icon": ["noto", "light-bulb"],
+      "title": "Visión de Mark Weiser · 1991",
+      "subtitle": "La tecnología profunda se vuelve invisible",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sistemas embebidos",
+      "type": "device_grid",
+      "title": "Sistemas Embebidos",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "electronics", "ARM Cortex-M / ESP32"],
+        ["noto", "stethoscope", "Marcapasos"],
+        ["flat-color-icons", "automatic", "Termostatos"],
+        ["noto", "satellite", "Satélites"]
+      ]
+    },
+    {
+      "trigger": "computación en el",
+      "type": "before_after",
+      "title": "Nube vs Edge Computing",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Nube Central",
+        "subtitle": "Satura red y sube latencia"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Edge Computing",
+        "subtitle": "IA local en milisegundos"
+      }
+    },
+    {
+      "trigger": "entorno físico para",
+      "type": "equation_triad",
+      "title": "Ambient Intelligence",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Sensores",
+          "subtitle": "IR, CO₂ y luz"
+        },
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Algoritmos",
+          "subtitle": "Telemetría en vivo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Actuadores",
+          "subtitle": "Clima y luz autónoma"
+        }
+      ]
+    },
+    {
+      "trigger": "batería de litio",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "clock"],
+      "stat": "10 años",
+      "title": "Protocolos de Bajo Consumo",
+      "subtitle": "Zigbee, Thread, BLE y LoRaWAN en deep sleep",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "protocolo matter",
+      "type": "before_after",
+      "title": "Caso Matter (2022)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Domótica Fragmentada",
+        "subtitle": "Apps incompatibles en nube"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Estándar Matter",
+        "subtitle": "Malla Thread local e IPv6"
+      }
+    },
+    {
+      "trigger": "ciudades inteligentes",
+      "type": "spotlight",
+      "icon": ["noto", "globe-showing-americas"],
+      "title": "Bioingeniería y Smart Cities",
+      "subtitle": "Implantes BLE y redes LoRaWAN urbanas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.25",
+      "subtitle": "IoT, embebidos, Edge y bajo consumo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

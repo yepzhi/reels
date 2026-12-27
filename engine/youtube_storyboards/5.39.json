@@ -1,0 +1,157 @@
+{
+  "module_id": "5.39",
+  "title": "Git: Control de Versiones",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "Git: Control de Versiones",
+      "subtitle": "Red criptográfica de inteligencia colectiva",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "instantáneas atómicas e inmutables",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Commits e Integridad SHA",
+      "subtitle": "Instantáneas enlazadas en árbol de Merkle",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "puntero móvil de 41",
+      "type": "before_after",
+      "title": "Branching en Milisegundos",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Subversion",
+        "subtitle": "Copia pesada en el servidor"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Ramas en Git",
+        "subtitle": "Puntero móvil de 41 bytes"
+      }
+    },
+    {
+      "trigger": "cada clon local",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "Control Descentralizado",
+      "subtitle": "Historial íntegro sin punto único de falla",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "invención del pull request",
+      "type": "equation_triad",
+      "title": "Ritual del Pull Request",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Diffs",
+          "subtitle": "Compara cada cambio"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "collaboration",
+          "title": "Revisión",
+          "subtitle": "Debate por pares"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "CI/CD",
+          "subtitle": "Pruebas automáticas"
+        }
+      ]
+    },
+    {
+      "trigger": "treinta millones de líneas",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "command-line"
+      ],
+      "stat": "30M+",
+      "title": "Líneas del Kernel Linux",
+      "subtitle": "20,000+ colaboradores coordinados con Git",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "búsquedas binarias automatizadas",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Depuración con git bisect",
+      "subtitle": "Halla fallas en segundos sobre el grafo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "estrategias de ramificación",
+      "type": "device_grid",
+      "title": "Git en Campo Laboral",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "workflow",
+          "Gitflow y Trunk"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Rebase interactivo"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "DevOps e IaC"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Flujos GitOps"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen de Git",
+      "subtitle": "Commits, ramas, nodos locales y PRs",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

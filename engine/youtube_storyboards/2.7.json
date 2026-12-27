@@ -1,0 +1,174 @@
+{
+  "module_id": "2.7",
+  "title": "Estructura: Protones",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Estructura: Protones",
+      "subtitle": "Quarks, leptones y fuerza fuerte",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "partículas elementales",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "12",
+      "title": "Fermiones Fundamentales",
+      "subtitle": "Bloques indivisibles a escala 10⁻¹⁹ m",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "constituidos internamente por",
+      "type": "before_after",
+      "title": "Receta de Quarks",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Protón (+1e)",
+        "subtitle": "2 quarks up + 1 down (uud)"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "puzzle-piece",
+        "title": "Neutrón (0)",
+        "subtitle": "2 quarks down + 1 up (udd)"
+      }
+    },
+    {
+      "trigger": "otra familia de",
+      "type": "device_grid",
+      "title": "Familia de Leptones",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Electrón (e⁻)"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "Muón (μ⁻)"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Tau (τ⁻)"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "3 Neutrinos"
+        ]
+      ]
+    },
+    {
+      "trigger": "cromodinámica cuántica",
+      "type": "equation_triad",
+      "title": "Cromodinámica (QCD)",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "artist-palette",
+          "title": "Carga Color",
+          "subtitle": "Rojo, verde, azul"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "8 Gluones",
+          "subtitle": "Mediadores sin masa"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Tubos de Flujo",
+          "subtitle": "Autointeracción fuerte"
+        }
+      ]
+    },
+    {
+      "trigger": "confinamiento de color",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Confinamiento de Color",
+      "subtitle": "Nunca existen quarks aislados · Jets",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "descubrimiento de la",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "title": "Libertad Asintótica",
+      "subtitle": "Premio Nobel 2004 · Plasma quark-gluón",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Física de Altas Energías",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Aceleradores CERN"
+        ],
+        [
+          "noto",
+          "brain",
+          "ML en Detectores"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Terapia Protones"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Imanes RMN"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.7",
+      "subtitle": "Quarks, leptones, QCD y confinamiento",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

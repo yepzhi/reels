@@ -195,30 +195,26 @@
                 <div class="settings-grid">
                   <label class="field">
                     <span>Motor de video</span>
-                    <select id="ed-engine" class="select">
-                      <option value="hyperframes">HyperFrames (animado + mascota)</option>
-                      <option value="ffmpeg">FFmpeg (rápido, sin escenas)</option>
+                    <select id="ed-engine" class="select" disabled>
+                      <option value="hyperframes" selected>HyperFrames (animado + mascota)</option>
                     </select>
                   </label>
                   <label class="field">
                     <span>Cuadros por segundo</span>
-                    <select id="ed-fps" class="select">
-                      <option value="30">30 fps (recomendado)</option>
-                      <option value="60">60 fps (ultra fluido)</option>
+                    <select id="ed-fps" class="select" disabled>
+                      <option value="60" selected>60 fps (ultra fluido)</option>
                     </select>
                   </label>
                   <label class="field">
                     <span>Voz Edge TTS</span>
-                    <select id="ed-voice" class="select">
+                    <select id="ed-voice" class="select" disabled>
                       <option value="es-MX-DaliaNeural" selected>Dalia (Mujer MX)</option>
                     </select>
                   </label>
                   <label class="field">
                     <span>Velocidad de voz</span>
-                    <select id="ed-rate" class="select">
-                      <option value="+0%">Normal (+0%)</option>
-                      <option value="+10%" selected>Ágil (+10%)</option>
-                      <option value="+15%">Rápido (+15%)</option>
+                    <select id="ed-rate" class="select" disabled>
+                      <option value="+0%" selected>Normal (+0%)</option>
                     </select>
                   </label>
                 </div>
@@ -411,6 +407,6 @@
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=2.8" defer></script>
+  <script src="./app.js?v=2.9" defer></script>
 </body>
 </html>

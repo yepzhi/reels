@@ -1,0 +1,174 @@
+{
+  "module_id": "4.5",
+  "title": "LCD TFT",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "title": "LCD TFT: Pantallas Delgadas",
+      "subtitle": "Persianas ópticas de cristal líquido",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "derivados del colesterol",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Cristal Líquido (1888)",
+      "subtitle": "Reinitzer y Lehmann: fase mesomorfa óptica",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "cristal líquido nemático",
+      "type": "before_after",
+      "title": "Efecto Nemático Trenzado",
+      "accent": "#facc15",
+      "left": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "Sin Voltaje",
+        "subtitle": "Hélice 90° deja pasar luz"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Con 1–5 Voltios",
+        "subtitle": "Alineación bloquea la luz"
+      }
+    },
+    {
+      "trigger": "múltiples capas",
+      "type": "device_grid",
+      "title": "Arquitectura en Capas",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "light-bulb",
+          "Retroiluminación"
+        ],
+        [
+          "flat-color-icons",
+          "template",
+          "Polarizadores 90°"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Cristal 3–5 µm"
+        ],
+        [
+          "noto",
+          "artist-palette",
+          "Filtros RGB"
+        ]
+      ]
+    },
+    {
+      "trigger": "matriz de transistores",
+      "type": "equation_triad",
+      "title": "Control Activo TFT",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Transistor a-Si",
+          "subtitle": "Interruptor analógico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Condensador",
+          "subtitle": "Retiene tensión 16.6 ms"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Cero Diafonía",
+          "subtitle": "Subpíxel independiente"
+        }
+      ]
+    },
+    {
+      "trigger": "inversión angular nemática",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Límite Angular TN",
+      "subtitle": "Más de 30° invierte color y reduce contraste",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "ibm thinkpad 700c",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "laptop"
+      ],
+      "stat": "921,000 TFT",
+      "title": "IBM ThinkPad 700C · 1992",
+      "subtitle": "10.4 pulgadas VGA · consumo < 10 vatios",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Industria LCD Moderna",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "test-tube",
+          "Cristales Fluorados"
+        ],
+        [
+          "flat-color-icons",
+          "factory",
+          "Fábricas Gen 10.5"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Fotolitografía"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Paneles -40 a 85 °C"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves del LCD TFT",
+      "subtitle": "Modulación nemática, capas ópticas y TFT",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "module_id": "1.35",
+  "title": "Agujeros Negros",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "milky-way"],
+      "title": "Agujeros Negros",
+      "subtitle": "Donde el espacio-tiempo se rompe",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "karl schwarzschild en",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "calculator"],
+      "title": "Solución de Schwarzschild",
+      "subtitle": "Calculada en 1916 · Gravedad sin escape",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "encuentra la singularidad",
+      "type": "spotlight",
+      "icon": ["noto", "atom-symbol"],
+      "title": "La Singularidad",
+      "subtitle": "Densidad infinita · Gravedad cuántica",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "horizonte de eventos",
+      "type": "stat_card",
+      "icon": ["noto", "compass"],
+      "stat": "9 mm",
+      "title": "Radio de Schwarzschild",
+      "subtitle": "Horizonte terrestre: 9 mm · Solar: 3 km",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "experimenta espaguetización",
+      "type": "before_after",
+      "title": "Fuerzas de Marea",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Estelar (10 M☉)",
+        "subtitle": "Espaguetización letal"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Supermasivo Sgr A*",
+        "subtitle": "Cruce suave del horizonte"
+      }
+    },
+    {
+      "trigger": "radiación de hawking",
+      "type": "stat_card",
+      "icon": ["noto", "sparkles"],
+      "stat": "60 nK",
+      "title": "Radiación de Hawking",
+      "subtitle": "Fluctuaciones cuánticas evaporan agujeros",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "imagen del agujero",
+      "type": "stat_card",
+      "icon": ["noto", "satellite-antenna"],
+      "stat": "6,500 M M☉",
+      "title": "M87* · Event Horizon 2019",
+      "subtitle": "8 radiotelescopios a 55 M años luz",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Campos Profesionales",
+      "accent": "#38bdf8",
+      "items": [
+        ["noto", "milky-way", "Relatividad"],
+        ["noto", "satellite-antenna", "Interferometría"],
+        ["noto", "atom-symbol", "Gravedad Cuántica"],
+        ["flat-color-icons", "radar-plot", "Discos Acreción"]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "questions"],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Paradoja de información y evaporación",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.35",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

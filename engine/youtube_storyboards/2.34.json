@@ -1,0 +1,121 @@
+{
+  "module_id": "2.34",
+  "title": "Nanomedicina",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "microscope"],
+      "title": "Nanomedicina",
+      "subtitle": "La medicina a escala molecular",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "1 y 100 nanómetros",
+      "type": "stat_card",
+      "icon": ["noto", "atom-symbol"],
+      "stat": "1–100 nm",
+      "title": "Escala Nanométrica",
+      "subtitle": "Efectos cuánticos y gran área superficial",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "liberación dirigida de fármacos",
+      "type": "before_after",
+      "title": "Quimioterapia vs. Nano",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "test-tube",
+        "title": "Terapia Sistémica",
+        "subtitle": "Daña tejidos sanos"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "stethoscope",
+        "title": "Efecto EPR Dirigido",
+        "subtitle": "Se acumula en el tumor"
+      }
+    },
+    {
+      "trigger": "nanopartículas lipídicas",
+      "type": "spotlight",
+      "icon": ["noto", "dna"],
+      "title": "Nanopartículas Lipídicas",
+      "subtitle": "Protegen el ARNm y habilitan endocitosis",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "nanobots de adn",
+      "type": "equation_triad",
+      "title": "Origami de ADN Inteligente",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "dna",
+          "title": "Andamio 3D",
+          "subtitle": "ADN plegado programado"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Aptámeros",
+          "subtitle": "Detectan biomarcadores"
+        },
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Liberación",
+          "subtitle": "Ocluye vasos tumorales"
+        }
+      ]
+    },
+    {
+      "trigger": "puntos cuánticos biocompatibles",
+      "type": "spotlight",
+      "icon": ["noto", "sparkles"],
+      "title": "Puntos Cuánticos (2–10 nm)",
+      "subtitle": "Faros fluorescentes guían cirugía cerebral",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "aprobó doxil",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "clock"],
+      "stat": "50+ h",
+      "title": "Doxil: Primer Nanofármaco",
+      "subtitle": "Liposomas PEG de 100 nm aprobados en 1995",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "convergencia interdisciplinaria",
+      "type": "device_grid",
+      "title": "Carreras en Nanomedicina",
+      "accent": "#38bdf8",
+      "items": [
+        ["noto", "alembic", "Química Sintética"],
+        ["noto", "microscope", "Bioingeniería"],
+        ["noto", "test-tube", "Lípidos y ARNm"],
+        ["noto", "stethoscope", "Oncología Clínica"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Nanomedicina",
+      "subtitle": "EPR, LNPs, nanobots y puntos cuánticos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

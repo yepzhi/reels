@@ -1,0 +1,121 @@
+{
+  "module_id": "2.22",
+  "title": "Espectroscopia",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "sparkles"],
+      "title": "Espectroscopia",
+      "subtitle": "La huella dactilar de los elementos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "574 franjas oscuras",
+      "type": "stat_card",
+      "icon": ["noto", "telescope"],
+      "stat": "574",
+      "title": "Líneas de Fraunhofer",
+      "subtitle": "Franjas oscuras descubiertas en el Sol",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "líneas de absorción",
+      "type": "equation_triad",
+      "title": "Cómo Nacen las Líneas",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "light-bulb",
+          "title": "Luz Continua",
+          "subtitle": "Atraviesa gas frío"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Absorción",
+          "subtitle": "Fotón con E = h·f"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bar-chart",
+          "title": "Banda Oscura",
+          "subtitle": "Huella del orbital"
+        }
+      ]
+    },
+    {
+      "trigger": "firma química estelar",
+      "type": "spotlight",
+      "icon": ["noto", "glowing-star"],
+      "title": "Firma Química Estelar",
+      "subtitle": "Secuencia O B A F G K M · H y He",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "brillante línea amarilla",
+      "type": "stat_card",
+      "icon": ["noto", "atom-symbol"],
+      "stat": "587.49 nm",
+      "title": "Hallazgo del Helio",
+      "subtitle": "Detectado en el Sol 27 años antes",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "efecto doppler espectroscópico",
+      "type": "before_after",
+      "title": "Efecto Doppler en Luz",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Se Aleja (Rojo)",
+        "subtitle": "Redshift · expansión cósmica"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Se Acerca (Azul)",
+        "subtitle": "Blueshift · exoplanetas"
+      }
+    },
+    {
+      "trigger": "telescopio james webb",
+      "type": "spotlight",
+      "icon": ["noto", "telescope"],
+      "title": "JWST y WASP-39b",
+      "subtitle": "CO₂ y SO₂ detectados a 4.3 micrómetros",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "químicos analíticos emplean",
+      "type": "device_grid",
+      "title": "Aplicaciones Profesionales",
+      "accent": "#34d399",
+      "items": [
+        ["noto", "test-tube", "Química Analítica"],
+        ["noto", "alembic", "Fármacos y RMN"],
+        ["noto", "satellite", "Óptica Espacial"],
+        ["noto", "globe-showing-americas", "Astrobiología"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen de Espectroscopia",
+      "subtitle": "Absorción, helio, firmas y Doppler",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

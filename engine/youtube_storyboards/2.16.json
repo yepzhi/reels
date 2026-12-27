@@ -1,0 +1,164 @@
+{
+  "module_id": "2.16",
+  "title": "Fisión de Uranio",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Fisión de Uranio",
+      "subtitle": "La reacción en cadena que cambió el mundo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "fisión nuclear",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "200 MeV",
+      "title": "Energía por Fisión",
+      "subtitle": "Un neutrón divide el núcleo pesado",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "multiplicar esta energía",
+      "type": "before_after",
+      "title": "Criticidad Nuclear",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Crítico (k = 1)",
+        "subtitle": "Central eléctrica estable"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Supercrítico (k > 1)",
+        "subtitle": "Explosión en microsegundos"
+      }
+    },
+    {
+      "trigger": "proyecto manhattan",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "briefcase"
+      ],
+      "title": "Proyecto Manhattan",
+      "subtitle": "120,000 personas · Prueba Trinity 1945",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "reactores modulares pequeños",
+      "type": "equation_triad",
+      "title": "Reactores SMR Modernos",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "factory",
+          "title": "< 300 MWe",
+          "subtitle": "Diseño modular"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Seguridad Pasiva",
+          "subtitle": "Gravedad y convección"
+        },
+        {
+          "pack": "noto",
+          "icon": "herb",
+          "title": "Cero CO2",
+          "subtitle": "Energía continua"
+        }
+      ]
+    },
+    {
+      "trigger": "pastilla de dióxido",
+      "type": "before_after",
+      "title": "Densidad del Uranio-235",
+      "accent": "#facc15",
+      "left": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "1 Pastilla UO₂",
+        "subtitle": "Solo 1 cm de altura"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "1 Tonelada Carbón",
+        "subtitle": "O 400 L de petróleo"
+      }
+    },
+    {
+      "trigger": "desastre de fukushima",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "Fukushima (2011)",
+      "subtitle": "Impulsó el enfriamiento pasivo obligatorio",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Ingeniería Nuclear",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Diseño Reactores"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Termohidráulica"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Regulación NRC"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Sales Fundidas"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.16",
+      "subtitle": "Fisión, cadena, SMR y uranio-235",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

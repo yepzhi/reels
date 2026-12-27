@@ -1,0 +1,175 @@
+{
+  "module_id": "4.24",
+  "title": "Microprocesadores y SoC",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "Microprocesadores y SoC",
+      "subtitle": "Integración total del cerebro digital en 1 cm²",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "sistema en un chip",
+      "type": "device_grid",
+      "title": "Todo Dentro del SoC",
+      "accent": "#facc15",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Núcleos CPU"
+        ],
+        [
+          "flat-color-icons",
+          "template",
+          "Gráficos GPU"
+        ],
+        [
+          "noto",
+          "brain",
+          "Acelerador NPU"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Memoria Unificada"
+        ]
+      ]
+    },
+    {
+      "trigger": "ciclo de instrucción",
+      "type": "equation_triad",
+      "title": "Ritmo a 2–5 GHz",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "reading",
+          "title": "1. Fetch",
+          "subtitle": "Busca orden en caché"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "mind-map",
+          "title": "2. Decode",
+          "subtitle": "Interpreta la orden"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "3. Execute",
+          "subtitle": "Opera con pipelining"
+        }
+      ]
+    },
+    {
+      "trigger": "arquitectura arm vs x86",
+      "type": "before_after",
+      "title": "x86 (CISC) vs ARM (RISC)",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "laptop",
+        "title": "x86 · CISC",
+        "subtitle": "Instrucciones complejas, potencia"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "ARM · RISC",
+        "subtitle": "Simples, máxima eficiencia"
+      }
+    },
+    {
+      "trigger": "interconexión en chip",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "stat": "1 ns",
+      "title": "Autopista Network-on-Chip",
+      "subtitle": "Cientos de GB/s enlazando bloques del silicio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "unidad de procesamiento neural",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "title": "NPU para IA Local",
+      "subtitle": "Miles de unidades MAC para matrices 8/16-bit",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "chip apple m1",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "laptop"
+      ],
+      "stat": "3× / vatio",
+      "title": "Apple M1 · 5 nm (2020)",
+      "subtitle": "8 CPU + 8 GPU + 16 NPU · duplicó batería",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Silicio",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Arquitectura RTL"
+        ],
+        [
+          "flat-color-icons",
+          "approval",
+          "Verificación Funcional"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Compiladores"
+        ],
+        [
+          "noto",
+          "laptop",
+          "Kernels Linux/Android"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de SoC y CPU",
+      "subtitle": "Ciclo F-D-E, ARM vs x86, NoC y NPU",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

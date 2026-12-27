@@ -1,0 +1,130 @@
+{
+  "module_id": "5.22",
+  "title": "Request y Response",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "call-transfer"],
+      "title": "Request y Response",
+      "subtitle": "El diálogo fundamental de la web",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "proveedores de recursos",
+      "type": "before_after",
+      "title": "Arquitectura Cliente-Servidor",
+      "accent": "#facc15",
+      "left": {
+        "pack": "noto",
+        "icon": "laptop",
+        "title": "Cliente Activo",
+        "subtitle": "Inicia y pide recursos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Servidor Pasivo",
+        "subtitle": "Escucha en puertos 80/443"
+      }
+    },
+    {
+      "trigger": "petición http",
+      "type": "device_grid",
+      "title": "Anatomía del HTTP Request",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "command-line", "Método (GET/POST)"],
+        ["flat-color-icons", "globe", "Ruta URI"],
+        ["flat-color-icons", "document", "Cabeceras Accept"],
+        ["flat-color-icons", "privacy", "Authorization"]
+      ]
+    },
+    {
+      "trigger": "respuesta http",
+      "type": "equation_triad",
+      "title": "Anatomía del HTTP Response",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Código",
+          "subtitle": "200 OK o 404"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Cabeceras",
+          "subtitle": "Content-Type y Caché"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Contenido",
+          "subtitle": "HTML, JSON o media"
+        }
+      ]
+    },
+    {
+      "trigger": "carga útil de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "document"],
+      "title": "Payload: La Carga Útil",
+      "subtitle": "Datos serializados en JSON, HTML o binario",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "cien milisegundos se",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "clock"],
+      "stat": "100 ms",
+      "title": "Umbral de Latencia Crítica",
+      "subtitle": "DNS + TLS + TTFB define retención web",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sistema de pagos",
+      "type": "before_after",
+      "title": "Caso Stripe: Idempotencia",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Sin Clave Única",
+        "subtitle": "Riesgo de doble cobro"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "Idempotency-Key",
+        "subtitle": "UUID evita cargos dobles"
+      }
+    },
+    {
+      "trigger": "redes de distribución",
+      "type": "spotlight",
+      "icon": ["noto", "satellite-antenna"],
+      "title": "CDNs y Seguridad WAF",
+      "subtitle": "Cloudflare en el borde y defensa DPI",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.22",
+      "subtitle": "Cliente-servidor, Request, Response y latencia",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

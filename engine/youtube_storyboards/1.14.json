@@ -1,0 +1,187 @@
+{
+  "module_id": "1.14",
+  "title": "El Pálido Punto Azul",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "title": "El Pálido Punto Azul",
+      "subtitle": "Astrodinámica y viaje de Voyager 1",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "sonda voyager 1",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "stat": ">165 UA",
+      "title": "Voyager 1 (1977)",
+      "subtitle": "A >24,700M km · 17 km/s con plutonio-238",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "astrónomo carl sagan",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "stat": "0.12 px",
+      "title": "Foto de Carl Sagan · 1990",
+      "subtitle": "La Tierra vista desde 6,000 millones de km",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "velocidad de escape solar",
+      "type": "equation_triad",
+      "title": "Escapar del Sol",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "11.2 km/s Tierra",
+          "subtitle": "Impulso inicial Titan IIIE"
+        },
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "Júpiter y Saturno",
+          "subtitle": "Asistencia gravitacional"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bullish",
+          "title": "42.1 km/s Solar",
+          "subtitle": "Trayectoria hiperbólica"
+        }
+      ]
+    },
+    {
+      "trigger": "cruzó la heliopausa",
+      "type": "before_after",
+      "title": "Frontera de la Heliopausa",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "glowing-star",
+        "title": "Viento Solar",
+        "subtitle": "Cae 99.9% en 2012"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Medio Interestelar",
+        "subtitle": "Rayos cósmicos galácticos"
+      }
+    },
+    {
+      "trigger": "disco de oro",
+      "type": "device_grid",
+      "title": "El Disco de Oro (Sagan)",
+      "accent": "#facc15",
+      "items": [
+        [
+          "flat-color-icons",
+          "camera",
+          "116 Imágenes"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "55 Idiomas"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "90 min Música"
+        ],
+        [
+          "flat-color-icons",
+          "clock",
+          "Vida 1,000 Ma"
+        ]
+      ]
+    },
+    {
+      "trigger": "señal más lejana",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "stat": "10⁻¹⁶ W",
+      "title": "Deep Space Network",
+      "subtitle": "Antena de 70 m recibe señal tras >22 horas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "propulsión espacial",
+      "type": "device_grid",
+      "title": "Ingeniería de Espacio Profundo",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "rocket",
+          "Propulsión"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Sensores plasma"
+        ],
+        [
+          "noto",
+          "satellite-antenna",
+          "Antenas alta ganancia"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Telemetría JPL"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Interestelar",
+      "subtitle": "Escape solar, Disco de Oro y nuevas sondas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.14",
+      "subtitle": "Voyager 1, heliopausa y Disco de Oro",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

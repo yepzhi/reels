@@ -1,0 +1,147 @@
+{
+  "module_id": "2.14",
+  "title": "Radiactividad",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Radiactividad",
+      "subtitle": "Energía que escapa de núcleos inestables",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "marie curie descubrió",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "alembic"
+      ],
+      "stat": "400×",
+      "title": "Polonio vs. Uranio",
+      "subtitle": "Descubierto por Marie Curie en 1898",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "isótopo potasio",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "herb"
+      ],
+      "stat": "+4,000/s",
+      "title": "Potasio-40 en tu Cuerpo",
+      "subtitle": "Desintegraciones naturales inofensivas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "origen a la",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "stethoscope"
+      ],
+      "title": "Radioterapia de Precisión",
+      "subtitle": "Aceleradores lineales destruyen tumores",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "desintegración nuclear",
+      "type": "equation_triad",
+      "title": "3 Tipos de Radiación",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Alfa (⁴He)",
+          "subtitle": "Frenada por papel"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Beta (e⁻/e⁺)",
+          "subtitle": "Milímetros de tejido"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Gamma (γ)",
+          "subtitle": "Exige plomo denso"
+        }
+      ]
+    },
+    {
+      "trigger": "tragedia radiológica de",
+      "type": "before_after",
+      "title": "Lección de Goiânia (1987)",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Cesio-137 Abandonado",
+        "subtitle": "200+ personas contaminadas"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "rules",
+        "title": "Normas OIEA",
+        "subtitle": "Trazabilidad hospitalaria"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Carreras Radiológicas",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "stethoscope",
+          "Física Médica"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Radioprotección"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Radiofarmacia"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Irradiación Gamma"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.14",
+      "subtitle": "Polonio, K-40, radioterapia y decaimiento",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

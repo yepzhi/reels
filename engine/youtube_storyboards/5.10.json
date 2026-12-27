@@ -1,0 +1,157 @@
+{
+  "module_id": "5.10",
+  "title": "POO (Orientada a Objetos)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "puzzle-piece"
+      ],
+      "title": "Orientada a Objetos",
+      "subtitle": "Software inspirado en el mundo real",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "núcleo conceptual de",
+      "type": "before_after",
+      "title": "Clase vs Objeto",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "template",
+        "title": "Clase",
+        "subtitle": "Plano arquitectónico"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Objeto",
+        "subtitle": "Instancia viva en RAM"
+      }
+    },
+    {
+      "trigger": "impone el encapsulamiento",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Encapsulamiento",
+      "subtitle": "Datos privados y métodos públicos seguros",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "través de la herencia",
+      "type": "equation_triad",
+      "title": "Jerarquía de Herencia",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "briefcase",
+          "title": "CuentaBancaria",
+          "subtitle": "Superclase base"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bullish",
+          "title": "Ahorro",
+          "subtitle": "Hereda y especializa"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "combo-chart",
+          "title": "Inversión",
+          "subtitle": "Reglas propias"
+        }
+      ]
+    },
+    {
+      "trigger": "alcanza con el polimorfismo",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Polimorfismo",
+      "subtitle": "Un mismo mensaje, respuestas especializadas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "invención de smalltalk",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "laptop"
+      ],
+      "stat": "1979",
+      "title": "Smalltalk y Xerox PARC",
+      "subtitle": "Primera GUI con ventanas e iconos vivos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ecosistema POO Global",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "briefcase",
+          "Java y C#"
+        ],
+        [
+          "flat-color-icons",
+          "iphone",
+          "Kotlin y Swift"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Unreal C++"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "SOLID y GoF"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión de Diseño",
+      "subtitle": "Composición moderna frente a herencia",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.10",
+      "subtitle": "Abstracción, Encapsulamiento y Polimorfismo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

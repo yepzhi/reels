@@ -1,0 +1,158 @@
+{
+  "module_id": "4.6",
+  "title": "IPS vs VA",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "template"
+      ],
+      "title": "IPS vs VA",
+      "subtitle": "Dos arquitecturas para dominar el LCD",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "tecnología ips",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "In-Plane Switching (IPS)",
+      "subtitle": "Electrodos en un plano: rotación paralela",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ángulo de visión",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "stat": "178°",
+      "title": "Ángulo de Visión IPS",
+      "subtitle": "Fidelidad cromática sin desviación angular",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "relación de contraste estático",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
+      "stat": "1,000:1",
+      "title": "Contraste Típico IPS",
+      "subtitle": "Negros de 0.10–0.15 nits · efecto IPS Glow",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "tecnología va",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "Vertical Alignment (VA)",
+      "subtitle": "Moléculas perpendiculares bloquean la luz",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "triplicando la profundidad",
+      "type": "before_after",
+      "title": "IPS vs VA Frente a Frente",
+      "accent": "#facc15",
+      "left": {
+        "pack": "noto",
+        "icon": "artist-palette",
+        "title": "Panel IPS",
+        "subtitle": "178° color · 1,000:1 contraste"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "Panel VA",
+        "subtitle": "3,000–5,000:1 · ángulo < 30°"
+      }
+    },
+    {
+      "trigger": "monitores médicos barco",
+      "type": "equation_triad",
+      "title": "Uso Clínico vs Cine en Casa",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Radiología IPS",
+          "subtitle": "Norma DICOM 10-bit"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "collaboration",
+          "title": "Múltiples Vistas",
+          "subtitle": "Cero desvío gamma"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "Cine en Casa VA",
+          "subtitle": "Negros más profundos"
+        }
+      ]
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Metrología y Color",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Espectrorradiómetros"
+        ],
+        [
+          "noto",
+          "artist-palette",
+          "Coloristas DCI-P3"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Química de Cristales"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Calibración Óptica"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves IPS vs VA",
+      "subtitle": "Precisión angular IPS vs contraste profundo VA",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

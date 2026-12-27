@@ -1,0 +1,157 @@
+{
+  "module_id": "5.44",
+  "title": "Webassembly (Wasm)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "WebAssembly (Wasm)",
+      "subtitle": "Aceleración binaria nativa en el navegador",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "cuatro tipos numéricos fundamentales",
+      "type": "device_grid",
+      "title": "Bytecode Wasm en Pila",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "calculator",
+          "Enteros i32"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "Enteros i64"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Flotantes f32"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Flotantes f64"
+        ]
+      ]
+    },
+    {
+      "trigger": "flujo denso y prevalidado",
+      "type": "before_after",
+      "title": "Formato Binario Compacto",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "document",
+        "title": "JavaScript",
+        "subtitle": "Texto plano por analizar"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Módulo .wasm",
+        "subtitle": "Compilación por streaming"
+      }
+    },
+    {
+      "trigger": "memoria lineal acotada",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Ejecución en Sandbox",
+      "subtitle": "Memoria lineal aislada con permisos explícitos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "era dorada de reutilización",
+      "type": "equation_triad",
+      "title": "Reutilización de Código",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "C / C++ / Rust",
+          "subtitle": "Bases consolidadas"
+        },
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Emscripten",
+          "subtitle": "Compilador a Wasm"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "En la Web",
+          "subtitle": "FFmpeg, OpenCV, SQLite"
+        }
+      ]
+    },
+    {
+      "trigger": "tiempos de carga inicial",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "artist-palette"
+      ],
+      "stat": "-60%",
+      "title": "Carga Inicial en Figma",
+      "subtitle": "Motor C++ compilado a Wasm a 60 FPS",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "especificación wasi",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "WASI y Edge Computing",
+      "subtitle": "Funciones serverless en microsegundos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Streaming, sandbox lineal y WASI",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen de WebAssembly",
+      "subtitle": "Bytecode, formato compacto y reutilización",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

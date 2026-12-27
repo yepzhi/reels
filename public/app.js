@@ -205,19 +205,13 @@
   document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
   document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.goto)));
 
-  // Restore saved render preferences
+  // Locked render settings for Reels (cannot be changed in UI)
   const elEngine = document.getElementById("ed-engine");
   const elFps = document.getElementById("ed-fps");
   const elRate = document.getElementById("ed-rate");
-  if (state.prefs.engine) elEngine.value = state.prefs.engine;
-  if (state.prefs.fps) elFps.value = String(state.prefs.fps);
-  if (state.prefs.rate) elRate.value = state.prefs.rate;
-  [elEngine, elFps, elRate].forEach(el => {
-    el.addEventListener("change", () => {
-      state.prefs = { engine: elEngine.value, fps: Number(elFps.value), rate: elRate.value };
-      savePrefs();
-    });
-  });
+  elEngine.value = "hyperframes";
+  elFps.value = "60";
+  elRate.value = "+0%";
 
   // Word count helper
   function updateWordCount() {
@@ -429,7 +423,6 @@
                 <a class="btn-primary btn-sm" href="${MINIPC_API}${yf.mp4.url}?download=1">Descargar YouTube MP4 (${formatBytes(yf.mp4.size)})</a>
                 ${renderCopyIgControl(buildIgCaption({ ...ytItem, moduleId: mod.id, slot: "youtube", title: ytItem?.title || mod.title }))}
                 ${yf.mp3 ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${yf.mp3.url}?download=1">Audio MP3</a>` : ""}
-                ${yf.srt ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${yf.srt.url}?download=1">Subtítulos SRT</a>` : ""}
               </div>
               ${ytItem.description ? `<div class="yt-seo-box"><strong>${escapeHtml(ytItem.title)}</strong>\n\n${escapeHtml(ytItem.description)}</div>` : ""}
             </div>
@@ -482,7 +475,6 @@
                 <a class="btn-primary btn-sm" href="${MINIPC_API}${f.mp4.url}?download=1">Descargar MP4</a>
                 ${renderCopyIgControl(buildIgCaption({ ...ssdItem, moduleId: mod.id, slot: state.selectedSlot, title: ssdItem?.title || mod.title, hook: ssdItem?.hook || scriptItem?.hook || "" }))}
                 ${f.mp3 ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.mp3.url}?download=1">MP3</a>` : ""}
-                ${f.srt ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.srt.url}?download=1">SRT</a>` : ""}
                 ${f.json ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.json.url}" target="_blank" rel="noopener">JSON</a>` : ""}
               </div>
             </div>
@@ -566,7 +558,6 @@
             ${f.mp4 ? `<a class="btn-primary btn-sm" href="${MINIPC_API}${f.mp4.url}?download=1">MP4 (${formatBytes(f.mp4.size)})</a>` : ""}
             ${renderCopyIgControl(buildIgCaption(it))}
             ${f.mp3 ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.mp3.url}?download=1">MP3</a>` : ""}
-            ${f.srt ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.srt.url}?download=1">SRT</a>` : ""}
             <button class="btn-secondary btn-sm" type="button" data-gal-edit="${escapeHtml(it.moduleId)}" data-gal-slot="${escapeHtml(String(it.slot))}">Editar</button>
             <button class="btn-danger btn-sm" type="button" data-gal-del="${escapeHtml(it.key)}">Eliminar</button>
           </div>
@@ -888,11 +879,11 @@
       await postJson("/api/render", {
         moduleId: state.selectedModuleId,
         slot: state.selectedSlot,
-        engine: elEngine.value,
-        fps: Number(elFps.value),
-        rate: elRate.value
+        engine: "hyperframes",
+        fps: 60,
+        rate: "+0%"
       });
-      showToast(`🎬 Renderizando ${state.selectedModuleId} R${state.selectedSlot} (${elEngine.value})`);
+      showToast(`🎬 Renderizando ${state.selectedModuleId} R${state.selectedSlot} (HyperFrames · 60fps · Dalia)`);
       await syncFromMiniPC(false);
     } catch (err) {
       showToast(`Error: ${err.message}`);

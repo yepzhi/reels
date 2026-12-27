@@ -1,0 +1,181 @@
+{
+  "module_id": "5.2",
+  "title": "Compiladores vs Intérpretes",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "command-line"
+      ],
+      "title": "Compiladores vs Intérpretes",
+      "subtitle": "Traducir el pensamiento a la máquina",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "un compilador analiza",
+      "type": "before_after",
+      "title": "Dos Filosofías de Código",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "engineering",
+        "title": "Compilador",
+        "subtitle": "Binario nativo veloz"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Intérprete",
+        "subtitle": "Paso a paso en vivo"
+      }
+    },
+    {
+      "trigger": "extremo opuesto de",
+      "type": "device_grid",
+      "title": "Ventajas del Intérprete",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Ciclos REPL"
+        ],
+        [
+          "flat-color-icons",
+          "multiple-devices",
+          "Portabilidad"
+        ],
+        [
+          "flat-color-icons",
+          "clock",
+          "Cero compilación"
+        ],
+        [
+          "flat-color-icons",
+          "questions",
+          "Depuración ágil"
+        ]
+      ]
+    },
+    {
+      "trigger": "armonizar la portabilidad",
+      "type": "equation_triad",
+      "title": "Puente con Bytecode",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Código Fuente",
+          "subtitle": "Java, .NET, Python"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Bytecode",
+          "subtitle": ".class o .pyc"
+        },
+        {
+          "pack": "noto",
+          "icon": "laptop",
+          "title": "Máquina Virtual",
+          "subtitle": "JVM, CLR, CPython"
+        }
+      ]
+    },
+    {
+      "trigger": "cumbre técnica de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Compilación JIT",
+      "subtitle": "Optimiza zonas calientes en tiempo real",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "eficiencia computacional",
+      "type": "before_after",
+      "title": "Balance de Ingeniería",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "AOT · C++ / Rust",
+        "subtitle": "Tiempo real crítico"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "JIT / Interpretado",
+        "subtitle": "Agilidad web y datos"
+      }
+    },
+    {
+      "trigger": "motor v8 en",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "10×",
+      "title": "Motor V8 de Chrome · 2008",
+      "subtitle": "Decuplicó JS e impulsó Node.js y Docs",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "ingeniería de compiladores",
+      "type": "device_grid",
+      "title": "Ecosistema Industrial",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "LLVM y GCC"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "CPython y PyPy"
+        ],
+        [
+          "flat-color-icons",
+          "automatic",
+          "JVM y YJIT"
+        ],
+        [
+          "flat-color-icons",
+          "bullish",
+          "Ahorro en Cloud"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.2",
+      "subtitle": "Compilador, Intérprete, Bytecode y JIT",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

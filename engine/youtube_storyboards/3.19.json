@@ -1,0 +1,177 @@
+{
+  "module_id": "3.19",
+  "title": "WiFi 6 y 6E",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "WiFi 6 y 6E (802.11ax)",
+      "subtitle": "Orden y eficiencia en el espectro saturado",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "estándar wifi 6",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "4×",
+      "title": "Rendimiento en Alta Densidad",
+      "subtitle": "Red sincronizada para decenas de dispositivos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "coloración de bss",
+      "type": "before_after",
+      "title": "Coloración de BSS",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Sin Coloración",
+        "subtitle": "Espera innecesaria por vecinos"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "artist-palette",
+        "title": "BSS Coloring",
+        "subtitle": "Ignora señales lejanas y transmite"
+      }
+    },
+    {
+      "trigger": "banda de 6 ghz",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "1,200 MHz",
+      "title": "Wi-Fi 6E · Autopista Virgen",
+      "subtitle": "Canales limpios de 160 y 320 MHz (>2 Gbps)",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "introdujo el twt",
+      "type": "equation_triad",
+      "title": "Target Wake Time (TWT)",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Cita Pactada",
+          "subtitle": "Calendario del router"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Reposo Profundo",
+          "subtitle": "Radio apagada"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Ahorro IoT",
+          "subtitle": "Baterías por años"
+        }
+      ]
+    },
+    {
+      "trigger": "modulación extrema",
+      "type": "before_after",
+      "title": "256-QAM vs. 1024-QAM",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "Wi-Fi 5 (256-QAM)",
+        "subtitle": "8 bits por símbolo"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "combo-chart",
+        "title": "Wi-Fi 6 (1024-QAM)",
+        "subtitle": "10 bits por símbolo (+25%)"
+      }
+    },
+    {
+      "trigger": "dallas cowboys",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "stat": "10 TB",
+      "title": "AT&T Stadium · 80k Asistentes",
+      "subtitle": "1,500 puntos Wi-Fi 6 sin saturación en vivo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería Wi-Fi 6 / 6E",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Optim. WLAN"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Filtros 6 GHz"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Planif. QoS"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "WPA3 Enterprise"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "BSS Coloring, banda de 6 GHz y TWT",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.19",
+      "subtitle": "5 pilares de WiFi 6 y 6E",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

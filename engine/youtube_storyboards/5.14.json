@@ -1,0 +1,157 @@
+{
+  "module_id": "5.14",
+  "title": "CSS: El Estilo",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "artist-palette"
+      ],
+      "title": "CSS: El Estilo",
+      "subtitle": "Geometría, color y diseño web · 1996",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "separación de preocupaciones",
+      "type": "before_after",
+      "title": "Separación Limpia",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "document",
+        "title": "HTML",
+        "subtitle": "Estructura semántica"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "artist-palette",
+        "title": "CSS",
+        "subtitle": "Presentación visual"
+      }
+    },
+    {
+      "trigger": "decisiones del lenguaje",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "La Cascada del W3C",
+      "subtitle": "Ordena estilos de lo general a lo local",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "árbitro matemático",
+      "type": "equation_triad",
+      "title": "Tupla de Especificidad",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "A · IDs",
+          "subtitle": "Mayor peso"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "B · Clases",
+          "subtitle": "Atributos y estados"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "C · Etiquetas",
+          "subtitle": "Peso base"
+        }
+      ]
+    },
+    {
+      "trigger": "modelo de caja",
+      "type": "device_grid",
+      "title": "Anatomía del Box Model",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "document",
+          "Contenido"
+        ],
+        [
+          "flat-color-icons",
+          "template",
+          "Relleno (Padding)"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Borde (Border)"
+        ],
+        [
+          "flat-color-icons",
+          "multiple-devices",
+          "Margen (Margin)"
+        ]
+      ]
+    },
+    {
+      "trigger": "diseño responsivo",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "title": "Diseño Responsivo",
+      "subtitle": "Rejillas fluidas y consultas @media",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "css zen garden",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "stat": "2003",
+      "title": "CSS Zen Garden",
+      "subtitle": "1 solo HTML · Cientos de diseños visuales",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "briefcase"
+      ],
+      "title": "CSS en la Industria",
+      "subtitle": "UI escalable, ventas móviles y velocidad",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.14",
+      "subtitle": "Cascada, Especificidad y Box Model",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

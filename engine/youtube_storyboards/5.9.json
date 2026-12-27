@@ -1,0 +1,158 @@
+{
+  "module_id": "5.9",
+  "title": "Paradigma Estructurado",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "Paradigma Estructurado",
+      "subtitle": "El orden frente al caos del código",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "figura central de",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "document"
+      ],
+      "stat": "1968",
+      "title": "Edsger W. Dijkstra",
+      "subtitle": "'Go To Statement Considered Harmful'",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "teorema del programa",
+      "type": "equation_triad",
+      "title": "Tres Pilares Universales",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Secuencia",
+          "subtitle": "Orden lineal"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "mind-map",
+          "title": "Selección",
+          "subtitle": "Condición if/else"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Iteración",
+          "subtitle": "Bucles while/for"
+        }
+      ]
+    },
+    {
+      "trigger": "principio de modularidad",
+      "type": "before_after",
+      "title": "Modularidad vs Monolito",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Código Espagueti",
+        "subtitle": "Saltos GOTO ciegos"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "puzzle-piece",
+        "title": "Caja Negra",
+        "subtitle": "Funciones independientes"
+      }
+    },
+    {
+      "trigger": "simplificó radicalmente",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Depuración Sistemática",
+      "subtitle": "Un punto de entrada y pila de llamadas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "manifestación visual más",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "template"
+      ],
+      "title": "Indentación Estructural",
+      "subtitle": "Jerarquía lógica visible en Pascal, C y Python",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "misión apollo 11",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "stat": "1969",
+      "title": "Apollo 11 y Modularidad",
+      "subtitle": "Aisló tareas y evitó abortar el descenso",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Uso en Industria Moderna",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Embebidos en C"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "SRE y Cloud"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "SonarQube"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "ESLint"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.9",
+      "subtitle": "Modularidad, Böhm-Jacopini e Indentación",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

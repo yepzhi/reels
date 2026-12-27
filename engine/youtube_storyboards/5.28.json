@@ -1,0 +1,131 @@
+{
+  "module_id": "5.28",
+  "title": "Rust: Seguridad de Memoria",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "privacy"],
+      "title": "Rust: Seguridad de Memoria",
+      "subtitle": "La nueva frontera del software de sistemas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "setenta por ciento",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bar-chart"],
+      "stat": ">70%",
+      "title": "Vulnerabilidades de Memoria",
+      "subtitle": "Fallos críticos en Windows y Chromium",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "tres reglas algebraicas",
+      "type": "equation_triad",
+      "title": "Modelo de Ownership",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "1 Dueño",
+          "subtitle": "Cada valor tiene dueño"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Exclusivo",
+          "subtitle": "Solo uno a la vez"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Auto-Drop",
+          "subtitle": "Libera al salir del scope"
+        }
+      ]
+    },
+    {
+      "trigger": "verificador de préstamos",
+      "type": "before_after",
+      "title": "Borrow Checker Estricto",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "reading",
+        "title": "Múltiples Lectores",
+        "subtitle": "Referencias &T seguras"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "engineering",
+        "title": "1 Único Escritor",
+        "subtitle": "&mut T sin carreras"
+      }
+    },
+    {
+      "trigger": "código de máquina",
+      "type": "device_grid",
+      "title": "Zero-Cost Abstractions",
+      "accent": "#34d399",
+      "items": [
+        ["flat-color-icons", "workflow", "Iteradores"],
+        ["flat-color-icons", "mind-map", "Pattern Matching"],
+        ["flat-color-icons", "command-line", "Closures"],
+        ["flat-color-icons", "flash-on", "Velocidad Nativa"]
+      ]
+    },
+    {
+      "trigger": "dialecto seguro de",
+      "type": "before_after",
+      "title": "Seguridad sin Puntero Nulo",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "Safe Rust",
+        "subtitle": "Option<T>, cero desbordes"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Bloque unsafe",
+        "subtitle": "Hardware aislado y auditable"
+      }
+    },
+    {
+      "trigger": "diciembre de 2022",
+      "type": "stat_card",
+      "icon": ["noto", "rocket"],
+      "stat": "Linux 6.1",
+      "title": "Rust Entra al Kernel Linux",
+      "subtitle": "Segundo lenguaje oficial para drivers",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "infraestructura en la",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "Nube, Autos y Criptografía",
+      "subtitle": "AWS Firecracker, ISO 26262 y ciberseguridad",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.28",
+      "subtitle": "Ownership, Borrow Checker y Memory Safety",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

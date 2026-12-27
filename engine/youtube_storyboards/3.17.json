@@ -1,0 +1,169 @@
+{
+  "module_id": "3.17",
+  "title": "mmWave vs Sub-6GHz",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "mmWave vs Sub-6GHz",
+      "subtitle": "El dilema espectral de la quinta generación",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "ondas milimétricas",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "10 Gbps",
+      "title": "Ondas mmWave (24–100 GHz)",
+      "subtitle": "Canales de 400–800 MHz pero muy corto alcance",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "bandas medias",
+      "type": "before_after",
+      "title": "Sub-6GHz vs. mmWave",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Sub-6GHz (3.5 GHz)",
+        "subtitle": "Kilómetros · Atraviesa muros"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "mmWave (>24 GHz)",
+        "subtitle": "Cientos de metros · Multi-Gbps"
+      }
+    },
+    {
+      "trigger": "pérdida por propagación",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "calculator"
+      ],
+      "title": "Ecuación de Friis (1/f²)",
+      "subtitle": "A 28 GHz, follaje o una mano frenan la señal",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "celdas pequeñas",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "Celdas Pequeñas Urbanas",
+      "subtitle": "Antenas cada 100–200 m en postes y semáforos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "red de acceso radioeléctrico",
+      "type": "equation_triad",
+      "title": "Arquitectura RAN Heterogénea",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Capa Sub-6GHz",
+          "subtitle": "Cobertura base"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Capa mmWave",
+          "subtitle": "Zonas densas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "Traspaso Fluido",
+          "subtitle": "Caudal + Alcance"
+        }
+      ]
+    },
+    {
+      "trigger": "super bowl lv",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "stat": ">2 Gbps",
+      "title": "Super Bowl LV · Tampa 2021",
+      "subtitle": "Celdas mmWave en tribunas + Sub-6GHz afuera",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Alta Frecuencia",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Chips RFIC GaN"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Despliegue Urbano"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Propagación RF"
+        ],
+        [
+          "flat-color-icons",
+          "call-transfer",
+          "Algoritmos Handover"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Friis, equidad rural y redes heterogéneas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.17",
+      "subtitle": "5 claves de mmWave vs Sub-6GHz",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

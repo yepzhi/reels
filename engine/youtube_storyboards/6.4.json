@@ -1,0 +1,185 @@
+{
+  "module_id": "6.4",
+  "title": "MetaLenses: Óptica Plana",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "title": "MetaLenses: Óptica Plana",
+      "subtitle": "Revolución nanotecnológica de la luz",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "superficie plana estructurada",
+      "type": "before_after",
+      "title": "Lente Curvo vs. Metalens",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "camera",
+        "title": "3–8 Lentes Curvos",
+        "subtitle": "Vidrio grueso y protuberante"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Metalens Plana",
+        "subtitle": "Nanopilares de 50–400 nm"
+      }
+    },
+    {
+      "trigger": "disciplina de los metamateriales",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Metamateriales Ópticos",
+      "subtitle": "Geometría sublongitud moldea ondas de luz",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "aberración cromática",
+      "type": "equation_triad",
+      "title": "Sin Aberración Cromática",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "artist-palette",
+          "title": "RGB Sincrónico",
+          "subtitle": "Rojo, verde y azul"
+        },
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Nanopilares",
+          "subtitle": "Resonancia afinada"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Foco Único",
+          "subtitle": "Sin halos de color"
+        }
+      ]
+    },
+    {
+      "trigger": "efectúa mediante nanolitografía",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "factory"
+      ],
+      "title": "Nanolitografía EUV",
+      "subtitle": "Lentes fabricados como microchips en obleas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "miniaturización extrema",
+      "type": "device_grid",
+      "title": "Aplicaciones Submilimétricas",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "iphone",
+          "Cámaras Planas"
+        ],
+        [
+          "flat-color-icons",
+          "multiple-devices",
+          "Gafas AR Ligeras"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Sensores 3D"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Endoscopios Finos"
+        ]
+      ]
+    },
+    {
+      "trigger": "módulo óptico plano",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "-90%",
+      "title": "MIT y Metalenz · 500 µm",
+      "subtitle": "Menor volumen en sensores biométricos 3D",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Industria Nanofotónica",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "calculator",
+          "Diseño FDTD"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "ASML y Silicio"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "Visión Comput."
+        ],
+        [
+          "noto",
+          "microscope",
+          "Ciencia Materiales"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Fase óptica, costos litográficos y medicina",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 6.4",
+      "subtitle": "5 conceptos clave de la óptica plana",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

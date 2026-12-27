@@ -1,0 +1,170 @@
+{
+  "module_id": "1.13",
+  "title": "Universo Observable",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "title": "Universo Observable",
+      "subtitle": "Los límites de lo que podemos ver",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "su radio actual",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "stat": "46.5B al",
+      "title": "Radio Observable",
+      "subtitle": "Mayor a 13.8B años por expansión espacial",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "candelas estándar tipo ia",
+      "type": "equation_triad",
+      "title": "Supernovas Tipo Ia",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Enana Blanca",
+          "subtitle": "Alcanza 1.4 masas solares"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Brillo Calibrado",
+          "subtitle": "Vela estándar cósmica"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bullish",
+          "title": "Aceleración (1998)",
+          "subtitle": "Reveló expansión rápida"
+        }
+      ]
+    },
+    {
+      "trigger": "radiación cósmica de microondas",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "Fósil de 380,000 Años",
+      "subtitle": "Enfriada de 3,000 K a 2.725 K hoy",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "horizonte de eventos cósmico",
+      "type": "before_after",
+      "title": "Dentro vs. Fuera del Horizonte",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "telescope",
+        "title": "Zona Accesible",
+        "subtitle": "Su luz aún nos alcanza"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Más Allá del Límite",
+        "subtitle": "Se aleja más rápido que c"
+      }
+    },
+    {
+      "trigger": "principio cosmológico",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "stat": "3M+ Gal.",
+      "title": "Homogéneo e Isótropo",
+      "subtitle": "SDSS confirma uniformidad sin centro",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "mapa del universo bebé",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "stat": "68 / 27 / 5%",
+      "title": "Censo del Satélite Planck",
+      "subtitle": "Energía oscura, materia oscura y ordinaria",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "cosmología observacional",
+      "type": "device_grid",
+      "title": "Profesiones del Cosmos",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "telescope",
+          "Cosmología"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Supernovas"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Bolómetros"
+        ],
+        [
+          "noto",
+          "satellite",
+          "Misiones espaciales"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión del Horizonte",
+      "subtitle": "Radio de 46.5B al y Observatorio Rubin",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.13",
+      "subtitle": "Universo observable, Tipo Ia y principio",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

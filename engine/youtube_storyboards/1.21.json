@@ -1,0 +1,130 @@
+{
+  "module_id": "1.21",
+  "title": "Baricentros",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "milky-way"],
+      "title": "Baricentros",
+      "subtitle": "El punto invisible donde bailan los astros",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sol contiene el",
+      "type": "stat_card",
+      "icon": ["noto", "glowing-star"],
+      "stat": "99.86%",
+      "title": "Masa del Sistema Solar",
+      "subtitle": "Baricentro Sol-Tierra a 449 km del centro",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "la mecánica celeste",
+      "type": "before_after",
+      "title": "Mecánica Celeste",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "calculator",
+        "title": "Dos Cuerpos",
+        "subtitle": "Solución analítica exacta"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "laptop",
+        "title": "Tres Cuerpos",
+        "subtitle": "Caos y cálculo numérico"
+      }
+    },
+    {
+      "trigger": "bahía de fundy",
+      "type": "stat_card",
+      "icon": ["noto", "globe-showing-americas"],
+      "stat": "16.3 m",
+      "title": "Mareas de Fundy",
+      "subtitle": "Atracción diferencial de Luna y Sol",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "binarias eclipsantes",
+      "type": "spotlight",
+      "icon": ["noto", "telescope"],
+      "title": "Binarias Eclipsantes",
+      "subtitle": "Algol y caídas de brillo del 0.01%",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "tercera ley de kepler",
+      "type": "equation_triad",
+      "title": "Tercera Ley de Kepler",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Período T²",
+          "subtitle": "Tiempo de cada órbita"
+        },
+        {
+          "pack": "noto",
+          "icon": "compass",
+          "title": "Semieje a³",
+          "subtitle": "Distancia al baricentro"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Masa Total M",
+          "subtitle": "Calculada sin visitar"
+        }
+      ]
+    },
+    {
+      "trigger": "velocidad radial",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "radar-plot"],
+      "stat": "59 m/s",
+      "title": "51 Pegasi b · 1995",
+      "subtitle": "+900 exoplanetas hallados por bamboleo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Campos Profesionales",
+      "accent": "#38bdf8",
+      "items": [
+        ["noto", "rocket", "Mecánica Orbital"],
+        ["noto", "telescope", "Astrofísica Estelar"],
+        ["noto", "globe-showing-americas", "Oceanografía"],
+        ["noto", "satellite", "Sondas Espaciales"]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "questions"],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Mareas dobles, masas y enanas marrones",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.21",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

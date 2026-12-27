@@ -1,0 +1,168 @@
+{
+  "module_id": "3.20",
+  "title": "OFDMA y MU-MIMO",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "title": "OFDMA y MU-MIMO",
+      "subtitle": "Compartir el aire con precisión matemática",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "estándar ofdma",
+      "type": "before_after",
+      "title": "OFDM Clásico vs. OFDMA",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Camión Solitario",
+        "subtitle": "Un solo cliente por turno"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Convoy OFDMA",
+        "subtitle": "Varios dispositivos en un ciclo"
+      }
+    },
+    {
+      "trigger": "subportadoras rus",
+      "type": "equation_triad",
+      "title": "Resource Units (RUs)",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "iphone",
+          "title": "26 Subport.",
+          "subtitle": "Datos breves / juegos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "242 Subport.",
+          "subtitle": "Video 4K continuo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Cero Desperdicio",
+          "subtitle": "Cada Hz optimizado"
+        }
+      ]
+    },
+    {
+      "trigger": "haces espaciales independientes",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "MU-MIMO Multi-Antena",
+      "subtitle": "Flujos espaciales simultáneos en una banda",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conformación de haces",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Conformación de Haces",
+      "subtitle": "Interferencia constructiva directa al receptor",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "eficiencia espectral",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "title": "Eficiencia Espectral (bps/Hz)",
+      "subtitle": "Máximo caudal sin colapsar el espectro finito",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "convenciones en seúl",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "12 ms",
+      "title": "COEX Seúl · 800 Clientes/AP",
+      "subtitle": "OFDMA redujo la latencia de 180 ms a 12 ms",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Alta Densidad",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Algoritmos RU"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "DSP Beamforming"
+        ],
+        [
+          "flat-color-icons",
+          "bar-chart",
+          "Eficiencia RF"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Estándares IEEE"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "RUs, interferencia constructiva y eficiencia",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.20",
+      "subtitle": "5 pilares de OFDMA y MU-MIMO",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

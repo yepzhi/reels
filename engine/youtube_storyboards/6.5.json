@@ -1,0 +1,169 @@
+{
+  "module_id": "6.5",
+  "title": "Magnetic Cooling",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Refrigeración Magnética",
+      "subtitle": "El fin de los gases térmicos contaminantes",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "tecnología emergente se denomina",
+      "type": "before_after",
+      "title": "Adiós a Gases Fluorados",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Compresor CFC/HFC",
+        "subtitle": "Gases nocivos y pistones ruidosos"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "herb",
+        "title": "Estado Sólido",
+        "subtitle": "Sólido magnético + agua limpia"
+      }
+    },
+    {
+      "trigger": "principio termodinámico que motoriza",
+      "type": "equation_triad",
+      "title": "Ciclo Magnetocalórico",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Magnetizar",
+          "subtitle": "Alinea dipolos · calienta"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Disipar Calor",
+          "subtitle": "Cede calor al agua"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Desmagnetizar",
+          "subtitle": "Absorbe calor · enfría"
+        }
+      ]
+    },
+    {
+      "trigger": "temperatura ambiental es el",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "alembic"
+      ],
+      "stat": "293 K",
+      "title": "Gadolinio a 20 °C",
+      "subtitle": "Oscila 3–5 °C con 7 electrones 4f",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "entropía magnética",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "title": "Entropía Magnética",
+      "subtitle": "Ordenar espines eleva vibración de la red",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "refrigeración criogénica",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "<120 K",
+      "title": "Criogenia Ultrafría ADR",
+      "subtitle": "Enfría cúbits y sensores hasta milikelvins",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "refrigerador rotativo continuo",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "gear"
+      ],
+      "title": "Caso Astronautics · 2001",
+      "subtitle": "Rueda de gadolinio iguala ciclo de Carnot",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Climatización Ecológica",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Ing. Térmica"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Magnetismo"
+        ],
+        [
+          "noto",
+          "globe-showing-americas",
+          "Protocolo Kigali"
+        ],
+        [
+          "flat-color-icons",
+          "briefcase",
+          "Cleantech"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Entropía, gadolinio y retos mecánicos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 6.5",
+      "subtitle": "5 fundamentos del enfriamiento magnético",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

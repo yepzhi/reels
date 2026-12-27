@@ -1,0 +1,158 @@
+{
+  "module_id": "2.5",
+  "title": "El Ascenso del Homo",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "title": "El Ascenso del Homo",
+      "subtitle": "Del Valle del Rift al planeta entero",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "aparición del género",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "2.8M",
+      "title": "Años · Género Homo",
+      "subtitle": "Ledi-Geraru y mayor capacidad craneal",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "cimiento biomecánico primordial",
+      "type": "before_after",
+      "title": "Salto al Bipedismo",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "herb",
+        "title": "Selvas Densas",
+        "subtitle": "Locomoción arbórea"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "compass",
+        "title": "Marcha Erguida",
+        "subtitle": "Huellas de Laetoli · Manos libres"
+      }
+    },
+    {
+      "trigger": "destreza manual cobró",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
+      "title": "Homo habilis · Modo 1",
+      "subtitle": "Herramientas líticas Olduvayense",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "consolidación fisiológica del",
+      "type": "equation_triad",
+      "title": "Revolución de Homo erectus",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Fuego",
+          "subtitle": "Cocción y abrigo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "Achelense",
+          "subtitle": "Hachas bifaces"
+        },
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "Migración",
+          "subtitle": "Salida de África"
+        }
+      ]
+    },
+    {
+      "trigger": "nuestra propia especie",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "stat": "1,400 cc",
+      "title": "Cerebro de Homo sapiens",
+      "subtitle": "Lenguaje, arte y cooperación · 300k años",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "paleogenómica de atapuerca",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "dna"
+      ],
+      "title": "Atapuerca y Denisova",
+      "subtitle": "ADN antiguo de hasta 400,000 años",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Ciencias del Pasado",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "books",
+          "Paleoantropología"
+        ],
+        [
+          "noto",
+          "dna",
+          "Paleogenética"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "Microtomografía"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Isótopos Dentales"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.5",
+      "subtitle": "Bipedismo, habilis, erectus y sapiens",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

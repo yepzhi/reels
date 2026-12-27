@@ -1,0 +1,122 @@
+{
+  "module_id": "2.36",
+  "title": "Wearables y Salud (EKG)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "stethoscope"],
+      "title": "Wearables y Salud (EKG)",
+      "subtitle": "La medicina que llevas en la muñeca",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "quinientos millones de relojes",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "multiple-devices"],
+      "stat": "500M+",
+      "title": "Dispositivos Vestibles",
+      "subtitle": "Bioseñales continuas en tiempo real",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "sensibilidad clínica superior",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "combo-chart"],
+      "stat": ">98%",
+      "title": "ECG en tu Muñeca",
+      "subtitle": "Detecta fibrilación auricular (P-QRS-T)",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "implementan la fotopletismografía",
+      "type": "spotlight",
+      "icon": ["noto", "light-bulb"],
+      "title": "Fotopletismografía (PPG)",
+      "subtitle": "Luz LED verde (530 nm) mide pulso 24/7",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "procesamiento digital de señales",
+      "type": "equation_triad",
+      "title": "Pipeline DSP Cardíaco",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Filtro 0.5–40 Hz",
+          "subtitle": "Quita deriva y 60 Hz"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Acelerómetro",
+          "subtitle": "Cancela movimiento"
+        },
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Red Neuronal",
+          "subtitle": "Clasifica arritmias"
+        }
+      ]
+    },
+    {
+      "trigger": "medicina proactiva",
+      "type": "before_after",
+      "title": "Cambio de Paradigma",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Medicina Reactiva",
+        "subtitle": "Consulta tras los síntomas"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "stethoscope",
+        "title": "Medicina Proactiva",
+        "subtitle": "Alerta días antes por HRV"
+      }
+    },
+    {
+      "trigger": "apple heart study",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "approval"],
+      "stat": "84%",
+      "title": "Apple Heart Study",
+      "subtitle": "Alertas confirmadas en 419k voluntarios",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ingenieros biomédicos",
+      "type": "device_grid",
+      "title": "Carreras en Salud Digital",
+      "accent": "#c4b5fd",
+      "items": [
+        ["flat-color-icons", "electronics", "Sensores Ópticos"],
+        ["flat-color-icons", "combo-chart", "Datos Clínicos IA"],
+        ["flat-color-icons", "command-line", "APIs Médicas"],
+        ["flat-color-icons", "privacy", "Ciberseguridad"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Wearables",
+      "subtitle": "ECG, PPG, DSP y medicina proactiva",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

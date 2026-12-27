@@ -1,0 +1,185 @@
+{
+  "module_id": "3.14",
+  "title": "El impacto cultural del 4G",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "title": "Impacto Cultural del 4G",
+      "subtitle": "La sociedad hiperconectada y nómada",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "redes lte y 4g",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "title": "Internet Ambiental Ubicuo",
+      "subtitle": "La red acompaña cada paso en tiempo real",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "agregación de portadoras",
+      "type": "before_after",
+      "title": "TV Lineal vs. Streaming Móvil",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "TV Tradicional",
+        "subtitle": "Horarios fijos y espera"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Video HD Móvil",
+        "subtitle": "Bajo demanda sin pausas"
+      }
+    },
+    {
+      "trigger": "economía de las aplicaciones",
+      "type": "device_grid",
+      "title": "Economía de las Apps",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "globe",
+          "Transporte"
+        ],
+        [
+          "flat-color-icons",
+          "briefcase",
+          "Entregas"
+        ],
+        [
+          "flat-color-icons",
+          "bullish",
+          "Pagos Móviles"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "Video Corto"
+        ]
+      ]
+    },
+    {
+      "trigger": "latencia en movilidad",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "<40 ms",
+      "title": "Latencia en Tiempo Real",
+      "subtitle": "Bajo el umbral humano: videollamadas naturales",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "circuitos analógicos",
+      "type": "equation_triad",
+      "title": "Democratización All-IP",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Solo Paquetes",
+          "subtitle": "Sin circuitos viejos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Devs Libres",
+          "subtitle": "Innovación abierta"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Escala Global",
+          "subtitle": "Apps para millones"
+        }
+      ]
+    },
+    {
+      "trigger": "operativa de uber",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Caso Uber (2012–2015)",
+      "subtitle": "GPS continuo, rutas en nube y cobros en vivo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Profesiones de la Era 4G",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Backend Nube"
+        ],
+        [
+          "flat-color-icons",
+          "template",
+          "Mobile UX"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Geolocalización"
+        ],
+        [
+          "flat-color-icons",
+          "bullish",
+          "Economía Digital"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Psicología instantánea y brecha rural",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.14",
+      "subtitle": "5 pilares culturales de las redes 4G",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

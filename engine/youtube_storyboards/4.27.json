@@ -1,0 +1,165 @@
+{
+  "module_id": "4.27",
+  "title": "Ley de Moore",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "Ley de Moore",
+      "subtitle": "Profecía de silicio y escalado exponencial",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "duplicación periódica del número",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "2x / 24m",
+      "title": "Duplicación de Transistores",
+      "subtitle": "De 1 a 64 en 1965 · hoja de ruta global",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "crecimiento exponencial",
+      "type": "equation_triad",
+      "title": "Anomalía Microelectrónica",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Más Veloz",
+          "subtitle": "Menor distancia"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Menos Energía",
+          "subtitle": "Compuertas eficientes"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bullish",
+          "title": "Menor Costo",
+          "subtitle": "Doble por oblea"
+        }
+      ]
+    },
+    {
+      "trigger": "escalado de dennard",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "4 GHz",
+      "title": "Escalado de Dennard (1974)",
+      "subtitle": "Densidad de potencia constante en MOSFET",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "límites de la ley",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Muro Cuántico y Térmico",
+      "subtitle": "Aislante de 1 nm · tunelamiento y fugas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "densidad de transistores",
+      "type": "before_after",
+      "title": "Salto de Densidad Real",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Intel 4004 (1971)",
+        "subtitle": "2,300 transistores en 12 mm²"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "mind-map",
+        "title": "Nodos de 2 nm",
+        "subtitle": "+200 millones por mm²"
+      }
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "before_after",
+      "title": "Giro Industrial (2005)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Pentium 4 · 10 GHz",
+        "subtitle": "Cancelado por muro térmico"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "Arquitectura Core",
+        "subtitle": "Múltiples núcleos paralelos"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Semiconductores",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Diseño VLSI"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Litografía EUV"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Chips CPU/GPU/NPU"
+        ],
+        [
+          "flat-color-icons",
+          "factory",
+          "Fabs TSMC e Intel"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.27",
+      "subtitle": "Moore, Dennard, límites y chiplets 3D",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

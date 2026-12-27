@@ -1,0 +1,130 @@
+{
+  "module_id": "5.29",
+  "title": "Motores de Navegador (V8)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "flash-on"],
+      "title": "Motores de Navegador (V8)",
+      "subtitle": "La revolución de velocidad en la Web",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "lars bak",
+      "type": "before_after",
+      "title": "JavaScript: Antes vs V8",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Intérprete AST",
+        "subtitle": "100x más lento que C++"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Motor V8 (2008)",
+        "subtitle": "Velocidad nativa en Chrome"
+      }
+    },
+    {
+      "trigger": "arquitectura moderna de",
+      "type": "equation_triad",
+      "title": "Compilación JIT en V8",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Ignition",
+          "subtitle": "Bytecode de inicio rápido"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Profiler",
+          "subtitle": "Detecta código caliente"
+        },
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "TurboFan",
+          "subtitle": "Ensamblador x86 / ARM"
+        }
+      ]
+    },
+    {
+      "trigger": "clase oculta",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "mind-map"],
+      "title": "Hidden Classes e Inline Cache",
+      "subtitle": "Acceso en memoria tan rápido como C++",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "recolector generacional",
+      "type": "before_after",
+      "title": "Recolección de Basura Orinoco",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Nueva Generación",
+        "subtitle": "Objetos de vida efímera"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "library",
+        "title": "Vieja Generación",
+        "subtitle": "Compactación sin congelar UI"
+      }
+    },
+    {
+      "trigger": "ryan dahl tomó",
+      "type": "device_grid",
+      "title": "Node.js Fuera del Navegador",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "flash-on", "Motor V8"],
+        ["flat-color-icons", "workflow", "libuv Asíncrona"],
+        ["flat-color-icons", "automatic", "Event Loop"],
+        ["flat-color-icons", "globe", "JS en Servidor"]
+      ]
+    },
+    {
+      "trigger": "tiempos de inicio",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "positive-dynamic"],
+      "stat": "40m → <1m",
+      "title": "Caso Netflix con Node.js",
+      "subtitle": "Arranque en frío 40x más rápido para 200M+",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "volcados de memoria",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "engineering"],
+      "title": "Performance y Serverless",
+      "subtitle": "DevTools, Cloudflare Workers y AWS Lambda",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.29",
+      "subtitle": "V8, JIT, Hidden Classes, GC y Node.js",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

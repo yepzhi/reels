@@ -1,0 +1,158 @@
+{
+  "module_id": "4.22",
+  "title": "ENIAC: El Origen",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "ENIAC: El Origen (1945)",
+      "subtitle": "Nacimiento de la computación electrónica",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "válvulas de vacío",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "17,468",
+      "title": "Válvulas de Vacío · 27 t",
+      "subtitle": "150 kW · 5,000 sumas/s · Mauchly y Eckert",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "trayectoria de artillería",
+      "type": "before_after",
+      "title": "Cálculo Humano vs ENIAC",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "calculator",
+        "title": "Calculadoras Mecánicas",
+        "subtitle": "20 minutos por trayectoria"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "ENIAC Electrónico",
+        "subtitle": "30 segundos · más rápido"
+      }
+    },
+    {
+      "trigger": "tiempo medio entre fallos",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "2 días",
+      "title": "Métrica MTBF en ENIAC",
+      "subtitle": "Una válvula se fundía cada 48 horas promedio",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "programación por cableado",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "Programación por Cables",
+      "subtitle": "6 matemáticas recableaban 3,000 interruptores",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "cálculo balístico",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Máquina Universal (1945)",
+      "subtitle": "Von Neumann y Metropolis: > 1M tarjetas IBM",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "arquitectura von neumann",
+      "type": "equation_triad",
+      "title": "Salto hacia EDVAC (1945)",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Sin Recablear",
+          "subtitle": "Fin de los plugboards"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Memoria Común",
+          "subtitle": "Código + datos juntos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Base Moderna",
+          "subtitle": "Origen de toda CPU"
+        }
+      ]
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Legado en Supercómputo",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Ingeniería SRE"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Clústeres HPC"
+        ],
+        [
+          "flat-color-icons",
+          "approval",
+          "Tolerancia a Fallos"
+        ],
+        [
+          "noto",
+          "milky-way",
+          "Simulación Científica"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves del ENIAC",
+      "subtitle": "17,468 válvulas, MTBF, cables y Von Neumann",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

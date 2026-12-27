@@ -1,0 +1,175 @@
+{
+  "module_id": "2.9",
+  "title": "Modelo Estándar",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Modelo Estándar",
+      "subtitle": "Mapa de la realidad subatómica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "inventario de la",
+      "type": "before_after",
+      "title": "Fermiones vs. Bosones",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "puzzle-piece",
+        "title": "Fermiones (½ℏ)",
+        "subtitle": "Materia · Exclusión Pauli"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Bosones (Entero)",
+        "subtitle": "Fuerzas y radiación"
+      }
+    },
+    {
+      "trigger": "interacciones que vinculan",
+      "type": "device_grid",
+      "title": "Bosones Mensajeros",
+      "accent": "#facc15",
+      "items": [
+        [
+          "noto",
+          "light-bulb",
+          "Fotón (EM)"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "Bosones W y Z"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "8 Gluones"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Higgs (125 GeV)"
+        ]
+      ]
+    },
+    {
+      "trigger": "esquivos e intrigantes",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "100T/s",
+      "title": "Neutrinos por Segundo",
+      "subtitle": "Atraviesan tu cuerpo sin colisionar",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "mediadores directos de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "Gluones y Fuerza Fuerte",
+      "subtitle": "8 bosones con carga color-anticolor",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "concordancia experimental de",
+      "type": "equation_triad",
+      "title": "Enigmas Pendientes",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "Gravedad",
+          "subtitle": "Fuera del modelo"
+        },
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "Materia Oscura",
+          "subtitle": "Sin candidato aún"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "questions",
+          "title": "Antimateria",
+          "subtitle": "Asimetría cósmica"
+        }
+      ]
+    },
+    {
+      "trigger": "descubrimiento del bosón",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "stat": "5 σ",
+      "title": "Hallazgo del Higgs · 2012",
+      "subtitle": "ATLAS y CMS confirman 125 GeV/c²",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Carreras Subatómicas",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "books",
+          "Física Teórica"
+        ],
+        [
+          "flat-color-icons",
+          "bar-chart",
+          "Macrodatos"
+        ],
+        [
+          "flat-color-icons",
+          "multiple-devices",
+          "Grid Computing"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Detectores DUNE"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.9",
+      "subtitle": "Fermiones, bosones, neutrinos y gluones",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

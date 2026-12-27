@@ -1,0 +1,140 @@
+{
+  "module_id": "1.29",
+  "title": "Ciclo C-N-O",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "glowing-star"],
+      "title": "Ciclo C-N-O",
+      "subtitle": "El motor nuclear de las estrellas masivas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "estrellas con más",
+      "type": "equation_triad",
+      "title": "Ciclo C-N-O · Bethe 1938",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Carbono-12",
+          "subtitle": "Actúa como andamio"
+        },
+        {
+          "pack": "noto",
+          "icon": "alembic",
+          "title": "Nitrógeno",
+          "subtitle": "N-13, N-14 y N-15"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Oxígeno-15",
+          "subtitle": "Libera Helio-4 neto"
+        }
+      ]
+    },
+    {
+      "trigger": "catalizador estelar",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bullish"],
+      "stat": "T¹⁶",
+      "title": "Sensibilidad Térmica",
+      "subtitle": "99% en estrellas calientes · 1.7% en el Sol",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "alternativa más simple",
+      "type": "before_after",
+      "title": "Dos Motores Estelares",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "glowing-star",
+        "title": "Cadena pp",
+        "subtitle": "Escala T⁴ · Domina Sol"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Ciclo C-N-O",
+        "subtitle": "Escala T¹⁶ · >1.3 M☉"
+      }
+    },
+    {
+      "trigger": "millones de toneladas",
+      "type": "stat_card",
+      "icon": ["noto", "atom-symbol"],
+      "stat": "4.26 M t/s",
+      "title": "Helio-4 en el Sol",
+      "subtitle": "Masa convertida en energía cada segundo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "generaciones estelares",
+      "type": "equation_triad",
+      "title": "Generaciones Estelares",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Población III",
+          "subtitle": "H y He primordiales"
+        },
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "Población II",
+          "subtitle": "Primeros metales"
+        },
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Población I",
+          "subtitle": "Nuestro Sol rico"
+        }
+      ]
+    },
+    {
+      "trigger": "detector borexino",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "radar-plot"],
+      "stat": "1,400 m",
+      "title": "Experimento Borexino",
+      "subtitle": "Confirmó neutrinos solares C-N-O en 2020",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Campos Profesionales",
+      "accent": "#34d399",
+      "items": [
+        ["noto", "laptop", "Códigos MESA"],
+        ["noto", "atom-symbol", "Física Neutrinos"],
+        ["noto", "telescope", "Espectroscopía"],
+        ["flat-color-icons", "bar-chart", "Metalicidad"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.29",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

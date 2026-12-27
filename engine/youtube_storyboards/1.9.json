@@ -1,0 +1,169 @@
+{
+  "module_id": "1.9",
+  "title": "La Red Espacio-Tiempo",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "title": "La Red Espacio-Tiempo",
+      "subtitle": "El tejido elástico del universo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "física de newton",
+      "type": "before_after",
+      "title": "Newton vs. Einstein",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "rules",
+        "title": "Fuerza a Distancia",
+        "subtitle": "Acción instantánea (1687)"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Geometría Curva",
+        "subtitle": "Relatividad General (1915)"
+      }
+    },
+    {
+      "trigger": "arthur eddington fotografió",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "1.75″",
+      "title": "Eclipse de Eddington · 1919",
+      "subtitle": "Desviación estelar confirmó a Einstein",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "experimento mental",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "title": "Principio de Equivalencia",
+      "subtitle": "Gravedad y aceleración son indistinguibles",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "curvatura del espacio-tiempo",
+      "type": "equation_triad",
+      "title": "Efectos de la Curvatura",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Masa Curva",
+          "subtitle": "El Sol deforma el tejido"
+        },
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "Geodésicas",
+          "subtitle": "Órbitas sin cuerdas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "45 µs/día GPS",
+          "subtitle": "Tiempo depende de altura"
+        }
+      ]
+    },
+    {
+      "trigger": "lente gravitacional",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "title": "Lentes Gravitacionales",
+      "subtitle": "Cúmulos como SMACS 0723 amplifican luz",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "ondas gravitacionales",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "1/10,000",
+      "title": "Detección LIGO · 2015",
+      "subtitle": "Ondas comprimieron 1/10,000 de un protón",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ingeniería de interferometría láser",
+      "type": "device_grid",
+      "title": "Frontera Gravitacional",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "calculator",
+          "Física teórica"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "LIGO y LISA"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Simulación fusiones"
+        ],
+        [
+          "noto",
+          "telescope",
+          "Lentes cósmicas"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Relativista",
+      "subtitle": "Newton, velocidad de la gravedad y lentes",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.9",
+      "subtitle": "Espacio-tiempo, curvatura y lentes",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

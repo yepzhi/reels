@@ -1,0 +1,157 @@
+{
+  "module_id": "5.54",
+  "title": "IA en tu Cámara",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "title": "IA en tu Cámara",
+      "subtitle": "Visión artificial y silicio en tu bolsillo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "capas convolucionales deslizan matrices",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "title": "Redes Convolucionales CNN",
+      "subtitle": "Filtros extraen bordes, texturas y rostros",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "aceleradores de silicio dedicados",
+      "type": "before_after",
+      "title": "CPU vs Motores Neuronales",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "CPU Clásica",
+        "subtitle": "Agota batería en minutos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Chip NPU",
+        "subtitle": "Billones de MACs por vatio"
+      }
+    },
+    {
+      "trigger": "búfer circular en memoria",
+      "type": "equation_triad",
+      "title": "Fotografía Computacional",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "camera",
+          "title": "Multi-Captura",
+          "subtitle": "Varias exposiciones"
+        },
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Fusión IA",
+          "subtitle": "Alineación óptica"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "HDR Limpio",
+          "subtitle": "Sin ruido ni quemado"
+        }
+      ]
+    },
+    {
+      "trigger": "transforma la lente en",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "reading"
+      ],
+      "title": "OCR en Vivo y Privado",
+      "subtitle": "Copia y traduce texto sin salir del teléfono",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "fusiona hasta quince exposiciones",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "glowing-star"
+      ],
+      "stat": "15",
+      "title": "Exposiciones · Night Sight",
+      "subtitle": "Google Pixel reconstruye color en penumbra",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "fronteras de mayor crecimiento",
+      "type": "device_grid",
+      "title": "Industria Edge AI Visual",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "iphone",
+          "CoreML y TFLite"
+        ],
+        [
+          "noto",
+          "robot",
+          "Autos autónomos"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "Realidad aumentada"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Diseño de NPUs"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "HDR, eficiencia NPU y privacidad local",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Visión IA",
+      "subtitle": "CNNs, NPUs, HDR computacional y OCR vivo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

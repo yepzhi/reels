@@ -1,0 +1,130 @@
+{
+  "module_id": "5.35",
+  "title": "TypeScript: JS Escalable",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "command-line"],
+      "title": "TypeScript: JS Escalable",
+      "subtitle": "Profesionalización del desarrollo web",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "octubre de 2012",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "approval"],
+      "stat": "2012",
+      "title": "Origen de TypeScript",
+      "subtitle": "Superconjunto tipado de Anders Hejlsberg",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "tipado estático estructural",
+      "type": "before_after",
+      "title": "Tipado Dinámico vs Estático",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "JS Dinámico",
+        "subtitle": "Errores explotan al usuario"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "Compilador tsc",
+        "subtitle": "Valida contratos al escribir"
+      }
+    },
+    {
+      "trigger": "borra por completo",
+      "type": "equation_triad",
+      "title": "Transpilación y Type Erasure",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Archivos .ts",
+          "subtitle": "Código con tipos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "Type Erasure",
+          "subtitle": "0 bytes de sobrecosto"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Salida .js",
+          "subtitle": "Corre en todo navegador"
+        }
+      ]
+    },
+    {
+      "trigger": "autocompletado inteligente",
+      "type": "device_grid",
+      "title": "IntelliSense y LSP",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "idea", "Autocompletado"],
+        ["flat-color-icons", "workflow", "Refactor Masivo"],
+        ["noto", "compass", "Ir a Definición"],
+        ["flat-color-icons", "approval", "Cero Typos"]
+      ]
+    },
+    {
+      "trigger": "documentación autogenerada",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "rules"],
+      "title": "Código Autodocumentado",
+      "subtitle": "Interfaces vivas blindan datos bancarios",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "código de slack",
+      "type": "before_after",
+      "title": "Caso Slack (2017)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "JS sin Tipos",
+        "subtitle": "Referencias nulas en producción"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Migración a TS",
+        "subtitle": "Menos caídas y onboarding ágil"
+      }
+    },
+    {
+      "trigger": "sistemas de diseño",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "Estándar en Frontend y Node",
+      "subtitle": "Fintech, salud digital y Design Systems",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.35",
+      "subtitle": "TS, tipado, transpilación e IntelliSense",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

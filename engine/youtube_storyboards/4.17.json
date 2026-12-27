@@ -1,0 +1,164 @@
+{
+  "module_id": "4.17",
+  "title": "ISO y Sensibilidad",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "title": "ISO y Sensibilidad",
+      "subtitle": "Amplificación electrónica de la luz digital",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sensibilidad iso",
+      "type": "before_after",
+      "title": "Película ASA vs ISO Digital",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "alembic",
+        "title": "Haluros de Plata",
+        "subtitle": "Grano físico inmutable"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Sensor Silicio",
+        "subtitle": "Ganancia electrónica PGA"
+      }
+    },
+    {
+      "trigger": "ganancia analógica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "title": "Ganancia Analógica (PGA)",
+      "subtitle": "Multiplica microvoltios antes del paso A/D",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "relación señal",
+      "type": "equation_triad",
+      "title": "Fuentes de Ruido Fotónico",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Shot Noise",
+          "subtitle": "Fluctuación de Poisson"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Ruido Térmico",
+          "subtitle": "Johnson-Nyquist"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Lectura Silicio",
+          "subtitle": "Imperfecciones del chip"
+        }
+      ]
+    },
+    {
+      "trigger": "ruido digital",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Ruido Digital en Penumbra",
+      "subtitle": "Granulado de luminancia y motas de color",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "compresión de rango dinámico",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
+      "stat": "14 pasos",
+      "title": "Costo del ISO Extremo",
+      "subtitle": "Cada paso ISO reduce el techo de saturación",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "iso nativo dual",
+      "type": "before_after",
+      "title": "Dual Native ISO (Sony)",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "Base ISO 500",
+        "subtitle": "Circuito para luz diurna"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Base ISO 2,500",
+        "subtitle": "Reinicia ruido en noche"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Dominio de la Baja Luz",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "camera",
+          "Cine Digital"
+        ],
+        [
+          "noto",
+          "telescope",
+          "Cámaras a -70 °C"
+        ],
+        [
+          "flat-color-icons",
+          "iphone",
+          "Modo Noche Móvil"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Sensores Biomédicos"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de ISO Digital",
+      "subtitle": "Ganancia PGA, SNR, ruido y doble ISO nativo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

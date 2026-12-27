@@ -1,0 +1,130 @@
+{
+  "module_id": "5.27",
+  "title": "Arduino: Hardware Libre",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "electronics"],
+      "title": "Arduino: Hardware Libre",
+      "subtitle": "Democratización del cómputo físico",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "instituto de diseño",
+      "type": "before_after",
+      "title": "Ivrea, Italia · 2005",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Hardware Cerrado",
+        "subtitle": "Licencias caras y complejas"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "idea",
+        "title": "Placa Arduino",
+        "subtitle": "Simple, económica y abierta"
+      }
+    },
+    {
+      "trigger": "una sola pastilla",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "electronics"],
+      "stat": "16 MHz",
+      "title": "Microcontrolador ATmega328P",
+      "subtitle": "32 KB Flash · 2 KB SRAM · CPU y ADC en 1 chip",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "esquemáticos electrónicos",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "collaboration"],
+      "title": "Filosofía Open-Source",
+      "subtitle": "Esquemas PCB, BOM y bootloader abiertos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "dos bloques fundamentales",
+      "type": "equation_triad",
+      "title": "Ciclo Entrada → Salida",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Sensores",
+          "subtitle": "Leen voltaje analógico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "setup() / loop()",
+          "subtitle": "Procesa lógica continua"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Actuadores",
+          "subtitle": "Motores y LEDs PWM"
+        }
+      ]
+    },
+    {
+      "trigger": "entorno de programación",
+      "type": "device_grid",
+      "title": "El IDE de Arduino",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "document", "Editor Sketch"],
+        ["flat-color-icons", "engineering", "Compila C/C++"],
+        ["flat-color-icons", "call-transfer", "Carga por USB"],
+        ["noto", "light-bulb", "LED en minutos"]
+      ]
+    },
+    {
+      "trigger": "monitoreo sísmico y",
+      "type": "spotlight",
+      "icon": ["noto", "globe-showing-americas"],
+      "title": "Alertas Sísmicas en LATAM",
+      "subtitle": "Arduino + LoRa + solar salvan vidas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "automatización fabril",
+      "type": "before_after",
+      "title": "Del Prototipo al Espacio",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "PLCs Industriales",
+        "subtitle": "Líneas automatizadas"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "satellite",
+        "title": "CubeSats",
+        "subtitle": "Telemetría en órbita baja"
+      }
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.27",
+      "subtitle": "Arduino, MCU, Open-Source, loop e IDE",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "module_id": "5.46",
+  "title": "Seguridad Defensiva",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Seguridad Defensiva",
+      "subtitle": "El escudo criptográfico del Blue Team",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "barrera fundamental de protección",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "Encriptación AES y TLS",
+      "subtitle": "Confidencialidad en reposo y en tránsito",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "centinela entre la red",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Firewall Perimetral",
+      "subtitle": "Filtra paquetes IP, puertos y capa de app",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "verificar al menos dos",
+      "type": "equation_triad",
+      "title": "Autenticación MFA",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "questions",
+          "title": "Lo que sabes",
+          "subtitle": "Contraseña o PIN"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "iphone",
+          "title": "Lo que tienes",
+          "subtitle": "FIDO2 o código TOTP"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Lo que eres",
+          "subtitle": "Huella o iris"
+        }
+      ]
+    },
+    {
+      "trigger": "neutraliza más del 99",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "stat": "99%+",
+      "title": "Ataques Bloqueados con MFA",
+      "subtitle": "Detiene robos automatizados de cuentas",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "motores como snort",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Detección de Intrusos IDS",
+      "subtitle": "Alertas en tiempo real y bloqueo IPS",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "modelo tradicional de perímetro",
+      "type": "before_after",
+      "title": "De Perímetro a Zero Trust",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Perímetro Clásico",
+        "subtitle": "Confianza implícita interna"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "BeyondCorp",
+        "subtitle": "Verificación continua real"
+      }
+    },
+    {
+      "trigger": "centros de operaciones de",
+      "type": "device_grid",
+      "title": "Carreras en Ciberseguridad",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Analista SOC"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Cloud Security"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "MITRE ATT&CK"
+        ],
+        [
+          "flat-color-icons",
+          "document",
+          "ISO/IEC 27001"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Defensivo",
+      "subtitle": "Cifrado, Firewall, MFA e IDS continuo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

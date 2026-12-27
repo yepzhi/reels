@@ -1,0 +1,164 @@
+{
+  "module_id": "4.28",
+  "title": "FinFET: Transistores 3D",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "FinFET: Transistores 3D",
+      "subtitle": "El rescate vertical del escalado de silicio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "fuga de corriente",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Fuga por Efecto Túnel",
+      "subtitle": "Electrones escapan en canales < 20 nm",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "control multipuerta",
+      "type": "before_after",
+      "title": "De 2D Plano a Aleta 3D",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "template",
+        "title": "MOSFET Plano",
+        "subtitle": "1 cara · pierde control < 22 nm"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Aleta FinFET",
+        "subtitle": "3 caras · frena fugas cuánticas"
+      }
+    },
+    {
+      "trigger": "escalado vertical",
+      "type": "equation_triad",
+      "title": "Ventajas del FinFET",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "Más Altura",
+          "subtitle": "Mayor corriente motriz"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Misma Área",
+          "subtitle": "Sin ocupar oblea extra"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Menor Voltaje",
+          "subtitle": "Conmutación eficiente"
+        }
+      ]
+    },
+    {
+      "trigger": "evolución arquitectónica final",
+      "type": "before_after",
+      "title": "El Paso a 3 y 2 nm",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "FinFET (3 lados)",
+        "subtitle": "Límite en aletas de 3-5 nm"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "GAAFET (4 lados)",
+        "subtitle": "Nanoláminas apiladas totales"
+      }
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "-50%",
+      "title": "Intel Ivy Bridge (22 nm)",
+      "subtitle": "Menos consumo o +37% rendimiento · Tri-Gate",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Nanoláminas",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "atom-symbol",
+          "Física Semiconductores"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "Modelado TCAD"
+        ],
+        [
+          "noto",
+          "test-tube",
+          "Deposición ALD"
+        ],
+        [
+          "flat-color-icons",
+          "factory",
+          "TSMC · Samsung · Intel"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Técnica",
+      "subtitle": "Confinamiento electrostático a escala atómica",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.28",
+      "subtitle": "FinFET, multipuerta, escalado 3D y GAAFET",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

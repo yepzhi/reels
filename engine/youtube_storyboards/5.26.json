@@ -1,0 +1,121 @@
+{
+  "module_id": "5.26",
+  "title": "C y C++: Los Cimientos",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "electronics"],
+      "title": "C y C++: Los Cimientos",
+      "subtitle": "Software de alto rendimiento y sistemas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "dennis ritchie diseñó",
+      "type": "before_after",
+      "title": "De Ensamblador a C (1972)",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Ensamblador",
+        "subtitle": "Atado a una sola CPU"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "command-line",
+        "title": "Lenguaje C",
+        "subtitle": "Unix portable en 1973"
+      }
+    },
+    {
+      "trigger": "control total",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "engineering"],
+      "title": "Control Total de Memoria",
+      "subtitle": "Punteros físicos, malloc/free y cero pausas",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "abstracción sin costo",
+      "type": "equation_triad",
+      "title": "C++: Zero-Cost (1983)",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Templates",
+          "subtitle": "Polimorfismo compilado"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "RAII",
+          "subtitle": "Recursos sin fugas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Velocidad",
+          "subtitle": "Nivel ensamblador"
+        }
+      ]
+    },
+    {
+      "trigger": "núcleo monolítico de",
+      "type": "device_grid",
+      "title": "Núcleos Escritos en C/C++",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "command-line", "Kernel Linux"],
+        ["noto", "laptop", "Windows NT"],
+        ["flat-color-icons", "iphone", "macOS e iOS"],
+        ["flat-color-icons", "electronics", "Supercomputadoras"]
+      ]
+    },
+    {
+      "trigger": "120 cuadros por",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "clock"],
+      "stat": "8.3 ms",
+      "title": "Videojuegos AAA a 120 FPS",
+      "subtitle": "IA, física y GPU en Unreal Engine con C++",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "rover curiosity",
+      "type": "stat_card",
+      "icon": ["noto", "rocket"],
+      "stat": "2.5M",
+      "title": "Curiosity en Marte (2012)",
+      "subtitle": "Líneas en C sobre VxWorks · Power of 10",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "comercio bursátil de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "bullish"],
+      "title": "Aeroespacial, Autos y HFT",
+      "subtitle": "ISO 26262, MISRA C y trading en nanosegundos",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.26",
+      "subtitle": "C, control total, C++, kernels y AAA",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,50 +1,88 @@
 {
   "module_id": "0.1",
   "title": "¿Por qué estudiar carreras STEM?",
-  "version": "v8",
+  "version": "v9-neon-medium",
   "scenes": [
     {
       "trigger": "",
       "type": "spotlight",
-      "icon": ["noto", "light-bulb"],
+      "icon": [
+        "noto",
+        "light-bulb"
+      ],
       "title": "¿Por qué estudiar STEM?",
       "subtitle": "El fundamento de nuestro futuro",
       "accent": "#facc15"
     },
     {
-      "trigger": "tel[eé]fonos inteligentes|microchips",
+      "trigger": "teléfonos inteligentes y",
       "type": "device_grid",
       "title": "Tecnología en tu vida diaria",
       "accent": "#38bdf8",
       "items": [
-        ["flat-color-icons", "iphone", "Smartphones"],
-        ["flat-color-icons", "electronics", "Microchips"],
-        ["flat-color-icons", "camera", "Cámaras"],
-        ["flat-color-icons", "radar-plot", "Sensores"]
+        [
+          "flat-color-icons",
+          "iphone",
+          "Smartphones"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Microchips"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "Cámaras"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Sensores"
+        ]
       ]
     },
     {
-      "trigger": "innovaci[oó]n.*no es exclusiva|nadie nace siendo",
+      "trigger": "no es exclusiva",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "idea"],
+      "icon": [
+        "flat-color-icons",
+        "idea"
+      ],
       "title": "Innovación Universal",
       "subtitle": "Basada en conocimiento científico previo",
       "accent": "#facc15"
     },
     {
-      "trigger": "automatizaci[oó]n y la rob[oó]tica",
+      "trigger": "automatización y la robótica",
       "type": "device_grid",
       "title": "Automatización e IA Global",
       "accent": "#c4b5fd",
       "items": [
-        ["noto", "robot", "Robótica"],
-        ["noto", "brain", "Inteligencia IA"],
-        ["flat-color-icons", "automatic", "Automatización"],
-        ["flat-color-icons", "workflow", "Cadenas de valor"]
+        [
+          "noto",
+          "robot",
+          "Robótica"
+        ],
+        [
+          "noto",
+          "brain",
+          "Inteligencia IA"
+        ],
+        [
+          "flat-color-icons",
+          "automatic",
+          "Automatización"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Cadenas de valor"
+        ]
       ]
     },
     {
-      "trigger": "escala planetaria|calentamiento global",
+      "trigger": "a escala planetaria",
       "type": "before_after",
       "title": "Reto Planetario",
       "accent": "#34d399",
@@ -62,9 +100,12 @@
       }
     },
     {
-      "trigger": "modelo stem",
+      "trigger": "el modelo stem",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "bullish"],
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
       "title": "Modelo STEM",
       "subtitle": "Riqueza nacional e inventiva propia",
       "accent": "#34d399"
@@ -96,19 +137,35 @@
       ]
     },
     {
-      "trigger": "wi-fi|est[aá]ndares de consenso",
+      "trigger": "estándares de consenso",
       "type": "device_grid",
       "title": "Estándares e I+D Global",
       "accent": "#38bdf8",
       "items": [
-        ["noto", "satellite-antenna", "Wi-Fi y 5G"],
-        ["flat-color-icons", "rules", "Estándares UIT"],
-        ["flat-color-icons", "library", "Universidades"],
-        ["flat-color-icons", "engineering", "Inversión I+D"]
+        [
+          "noto",
+          "satellite-antenna",
+          "Wi-Fi y 5G"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Estándares UIT"
+        ],
+        [
+          "flat-color-icons",
+          "library",
+          "Universidades"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Inversión I+D"
+        ]
       ]
     },
     {
-      "trigger": "cl[uú]sters tecnol[oó]gicos",
+      "trigger": "clústers tecnológicos de",
       "type": "equation_triad",
       "title": "3 Clústers de Vanguardia",
       "accent": "#facc15",
@@ -134,26 +191,32 @@
       ]
     },
     {
-      "trigger": "375 millones|reentrenamiento laboral",
+      "trigger": "375 millones de",
       "type": "stat_card",
-      "icon": ["flat-color-icons", "briefcase"],
+      "icon": [
+        "flat-color-icons",
+        "briefcase"
+      ],
       "stat": "375M",
-      "title": "Reentrenamiento Laboral · 2030",
-      "subtitle": "Trabajadores cambiarán de categoría · McKinsey",
+      "title": "Reentrenamiento · 2030",
+      "subtitle": "Cambiarán de ocupación · McKinsey",
       "accent": "#facc15"
     },
     {
-      "trigger": "paradoja|antoni brey",
+      "trigger": "la paradoja planteada",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "questions"],
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
       "title": "La Paradoja STEM",
       "subtitle": "Tecnología invisible vs. menos vocaciones",
       "accent": "#c4b5fd"
     },
     {
-      "trigger": "caso de estudio|maquiladora",
+      "trigger": "transición de maquiladora",
       "type": "before_after",
-      "title": "Caso de Estudio",
+      "title": "Caso: Maquila a Potencia",
       "accent": "#34d399",
       "left": {
         "pack": "flat-color-icons",
@@ -169,25 +232,23 @@
       }
     },
     {
-      "trigger": "preguntas de reflexi[oó]n",
+      "trigger": "resumen rápido de",
       "type": "spotlight",
-      "icon": ["noto", "compass"],
-      "title": "Reflexión y Análisis",
-      "subtitle": "Piensa como creador de tecnología",
-      "accent": "#38bdf8"
-    },
-    {
-      "trigger": "resumen r[aá]pido",
-      "type": "spotlight",
-      "icon": ["flat-color-icons", "approval"],
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
       "title": "Resumen de Conceptos",
-      "subtitle": "5 pilares evaluados del Módulo 0.1",
+      "subtitle": "5 pilares clave del Módulo 0.1",
       "accent": "#34d399"
     },
     {
       "trigger": "valida lo que aprendiste|certif[ií]cate como",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "diploma-2"],
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
       "title": "Certifícate en JovenSTEM",
       "subtitle": "Tutor de IA gratis · jovenesstem.com",
       "accent": "#facc15"

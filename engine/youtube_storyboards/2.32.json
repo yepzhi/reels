@@ -1,0 +1,129 @@
+{
+  "module_id": "2.32",
+  "title": "Biología: Conos y Bastones",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "light-bulb"],
+      "title": "Conos y Bastones",
+      "subtitle": "Biología de la visión en la retina",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "130 millones de fotorreceptores",
+      "type": "stat_card",
+      "icon": ["noto", "microscope"],
+      "stat": "130M",
+      "title": "Fotorreceptores en Retina",
+      "subtitle": "6M de conos y >120M de bastones",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "teoría tricromática",
+      "type": "equation_triad",
+      "title": "Visión Tricromática",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Conos S (Azul)",
+          "subtitle": "Pico en 420 nm"
+        },
+        {
+          "pack": "noto",
+          "icon": "herb",
+          "title": "Conos M (Verde)",
+          "subtitle": "Pico en 530 nm"
+        },
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Conos L (Rojo)",
+          "subtitle": "Pico en 560 nm"
+        }
+      ]
+    },
+    {
+      "trigger": "más de 120 millones",
+      "type": "before_after",
+      "title": "Conos vs. Bastones",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "artist-palette",
+        "title": "Conos (Fóvea)",
+        "subtitle": "Color vibrante y nitidez"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Bastones (Periferia)",
+        "subtitle": "Detectan hasta 1 fotón"
+      }
+    },
+    {
+      "trigger": "adaptación a la oscuridad",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "clock"],
+      "title": "Adaptación a la Oscuridad",
+      "subtitle": "Regenerar rodopsina tarda 20–30 min",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "persistencia retiniana",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "camera"],
+      "title": "Persistencia Retiniana",
+      "subtitle": "Latencia de 40–100 ms da fluidez al cine",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "agudeza visual",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "radar-plot"],
+      "stat": "20/20",
+      "title": "Agudeza Visual Foveal",
+      "subtitle": "Hasta 200,000 conos por mm² en la fóvea",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "cromosoma x",
+      "type": "spotlight",
+      "icon": ["noto", "dna"],
+      "title": "Genética del Daltonismo",
+      "subtitle": "8% en varones (XY) vs. <0.5% en mujeres",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "ingenieros de display",
+      "type": "device_grid",
+      "title": "Carreras en Visión y Óptica",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "multiple-devices", "Pantallas microLED"],
+        ["noto", "stethoscope", "Oftalmología OCT"],
+        ["flat-color-icons", "camera", "Cámaras Bioinspiradas"],
+        ["noto", "brain", "Neurociencia Visual"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen de la Visión",
+      "subtitle": "Conos, bastones, rodopsina y agudeza",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

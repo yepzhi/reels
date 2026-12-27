@@ -1,0 +1,147 @@
+{
+  "module_id": "2.13",
+  "title": "Iones y Baterías",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Iones y Baterías",
+      "subtitle": "Química que alimenta al mundo digital",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "baterías de iones",
+      "type": "equation_triad",
+      "title": "Intercalación de Litio",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Cátodo NMC",
+          "subtitle": "Libera iones Li⁺"
+        },
+        {
+          "pack": "noto",
+          "icon": "test-tube",
+          "title": "Electrolito",
+          "subtitle": "Puente iónico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Ánodo Grafito",
+          "subtitle": "Aloja el litio"
+        }
+      ]
+    },
+    {
+      "trigger": "energía específica gravimétrica",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "300 Wh/kg",
+      "title": "Densidad del Ion-Litio",
+      "subtitle": "6× más que plomo · Estado sólido: 500",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "economía circular",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "stat": ">95%",
+      "title": "Metales Recuperados",
+      "subtitle": "Reciclaje hidrometalúrgico de baterías",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "recurren a los",
+      "type": "before_after",
+      "title": "Batería vs. Supercapacitor",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Ion-Litio",
+        "subtitle": "Alta energía · 300 Wh/kg"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "automatic",
+        "title": "Supercapacitor",
+        "subtitle": "Carga instantánea · Millones"
+      }
+    },
+    {
+      "trigger": "crisis de dendritas",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
+      "title": "Caso Boeing 787 (2013)",
+      "subtitle": "Dendritas y paso al estado sólido",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Industria Electroquímica",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "alembic",
+          "Cátodos LFP"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Gestión BMS"
+        ],
+        [
+          "noto",
+          "brain",
+          "IA de Voltaje"
+        ],
+        [
+          "flat-color-icons",
+          "factory",
+          "CATL y Tesla"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.13",
+      "subtitle": "Iones, litio, reciclaje y supercapacitores",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "module_id": "1.1",
+  "title": "El Gran Amanecer (Big Bang)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "El Gran Amanecer",
+      "subtitle": "Primeros 20 minutos del universo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "13,787 millones de años",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "stat": "13.78B",
+      "title": "Edad del Universo",
+      "subtitle": "Expansión métrica desde el Big Bang",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "detonación química o nuclear",
+      "type": "before_after",
+      "title": "Mito vs. Relatividad",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "No es explosión",
+        "subtitle": "Fragmentos en espacio fijo"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Expansión Métrica",
+        "subtitle": "Crece el tejido espacial"
+      }
+    },
+    {
+      "trigger": "época de planck",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "stat": "10⁻⁴³ s",
+      "title": "Época de Planck",
+      "subtitle": "Gravedad cuántica a > 10³² kelvin",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "inflación cósmica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "title": "Inflación Cósmica",
+      "subtitle": "Volumen crece 10⁷⁸ veces en 10⁻³² s",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "nucleosíntesis primordial",
+      "type": "equation_triad",
+      "title": "Primeros 20 Minutos",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Hidrógeno 75%",
+          "subtitle": "Protones primordiales"
+        },
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Helio-4 25%",
+          "subtitle": "Fusión nuclear inicial"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Trazas Ligeras",
+          "subtitle": "Deuterio y litio-7"
+        }
+      ]
+    },
+    {
+      "trigger": "sondas wmap y planck",
+      "type": "device_grid",
+      "title": "Misiones WMAP y Planck",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "satellite",
+          "Sonda WMAP"
+        ],
+        [
+          "noto",
+          "telescope",
+          "Misión Planck"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Microkelvin CMB"
+        ],
+        [
+          "flat-color-icons",
+          "approval",
+          "Geometría plana"
+        ]
+      ]
+    },
+    {
+      "trigger": "cosmólogos observacionales",
+      "type": "device_grid",
+      "title": "Carreras en Cosmología",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Supercómputo MCMC"
+        ],
+        [
+          "noto",
+          "telescope",
+          "DESI y Euclid"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Criogenia espacial"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Bolómetros"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Cosmológica",
+      "subtitle": "Horizonte, métrica y límites nucleares",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.1",
+      "subtitle": "5 pilares del origen del universo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "module_id": "2.23",
+  "title": "Radiación Electromagnética",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "flash-on"],
+      "title": "Radiación Electromagnética",
+      "subtitle": "Energía en tránsito a velocidad c",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "james clerk maxwell",
+      "type": "equation_triad",
+      "title": "Unificación de Maxwell",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Campo Eléctrico",
+          "subtitle": "Oscilación variable"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Campo Magnético",
+          "subtitle": "Ortogonal y acoplado"
+        },
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Vacío Puro",
+          "subtitle": "Sin éter luminífero"
+        }
+      ]
+    },
+    {
+      "trigger": "siete regiones",
+      "type": "device_grid",
+      "title": "Bandas de Frecuencia EM",
+      "accent": "#38bdf8",
+      "items": [
+        ["noto", "satellite-antenna", "Radio y Microondas"],
+        ["noto", "light-bulb", "IR y Luz Visible"],
+        ["flat-color-icons", "flash-on", "Ultravioleta"],
+        ["noto", "atom-symbol", "Rayos X y Gamma"]
+      ]
+    },
+    {
+      "trigger": "radiación no ionizante",
+      "type": "before_after",
+      "title": "Dos Regímenes Biofísicos",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "No Ionizante (<12 eV)",
+        "subtitle": "Solo vibración y calor"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "dna",
+        "title": "Ionizante (>12 eV)",
+        "subtitle": "Rompe enlaces del ADN"
+      }
+    },
+    {
+      "trigger": "tasa de absorción específica",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "iphone"],
+      "stat": "1.6–2.0 W/kg",
+      "title": "Límite Térmico SAR",
+      "subtitle": "Calentamiento inocuo en dispositivos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "umbral fotónico ionizante",
+      "type": "spotlight",
+      "icon": ["noto", "dna"],
+      "title": "Umbral Ionizante (>12 eV)",
+      "subtitle": "Rayos X y gamma exigen blindaje",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "heinrich hertz construyó",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "electronics"],
+      "title": "Experimento de Hertz (1887)",
+      "subtitle": "Chispas inalámbricas confirman a Maxwell",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ingenieros de compatibilidad",
+      "type": "equation_triad",
+      "title": "Perfiles Profesionales",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Ingeniería EMC",
+          "subtitle": "Certificación SAR"
+        },
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Física Médica",
+          "subtitle": "Tomógrafos y rayos X"
+        },
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Biofísica",
+          "subtitle": "Ondas en tejidos"
+        }
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen del Módulo 2.23",
+      "subtitle": "Ondas EM, bandas, SAR y umbral ionizante",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

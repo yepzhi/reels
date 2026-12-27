@@ -1,0 +1,159 @@
+{
+  "module_id": "4.51",
+  "title": "SQD-Mini LED y Paneles WHVA: Super Quantum Dots y Brillo Extremo",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "title": "SQD-Mini LED y WHVA 2.0",
+      "subtitle": "Super Quantum Dots y brillo extremo HDR",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "super quantum dots",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "artist-palette"
+      ],
+      "stat": "100% BT.2020",
+      "title": "Super Quantum Dots (SQD)",
+      "subtitle": "Nanocristales de 2–10 nm + UltraColor Filter",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "atenuación local de miles",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "stat": "4,032 zonas",
+      "title": "Control Local Anti-Blooming",
+      "subtitle": "Microlentes concentran luz y apagan halos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "brillo extremo de hasta",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "light-bulb"
+      ],
+      "stat": "6,000 nits",
+      "title": "Luminancia HDR (Curva PQ)",
+      "subtitle": "Reserva fotométrica para destellos sin recorte",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "paneles whva",
+      "type": "before_after",
+      "title": "VA Clásico vs WHVA 2.0",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "template",
+        "title": "Panel VA Tradicional",
+        "subtitle": "5,000:1 · pierde color de lado"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "multiple-devices",
+        "title": "WHVA 2.0 Ultra",
+        "subtitle": "Negros profundos + ángulo amplio"
+      }
+    },
+    {
+      "trigger": "procesamiento por ia",
+      "type": "equation_triad",
+      "title": "Cómputo y Conectividad",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "TSR AI Pro",
+          "subtitle": "Predice corriente"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "HDMI 2.1 48G",
+          "subtitle": "4 puertos nativos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "144 Hz VRR",
+          "subtitle": "Hasta 288 Hz gaming"
+        }
+      ]
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "title": "Serie TCL QM8L (2026)",
+      "subtitle": "6,000 nits, WHVA 2.0, BT.2020 y Bang & Olufsen",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Pantallas",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "microscope",
+          "Óptica y Fotónica"
+        ],
+        [
+          "noto",
+          "artist-palette",
+          "Colorimetría Industrial"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Firmware IA en Vivo"
+        ],
+        [
+          "flat-color-icons",
+          "factory",
+          "Recubrimientos Ópticos"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Fotónica",
+      "subtitle": "Espectro SQD, 6,000 nits y ángulos WHVA",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

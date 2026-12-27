@@ -1,0 +1,164 @@
+{
+  "module_id": "2.18",
+  "title": "ADN y Radiación",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "dna"
+      ],
+      "title": "ADN y Radiación",
+      "subtitle": "Cómo la energía daña y repara genes",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "expone a la",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Radiación Ionizante",
+      "subtitle": "Radiólisis hídrica y radicales OH•",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "mutación genética",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "stethoscope"
+      ],
+      "stat": "4–5 Sv",
+      "title": "Dosis Aguda Letal (DL50)",
+      "subtitle": "Rotura de doble cadena (DSB) en ADN",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "mecanismos de reparación",
+      "type": "before_after",
+      "title": "Reparación Celular",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "dna",
+        "title": "Ruta HR (Fiel)",
+        "subtitle": "Usa cromátida · BRCA1/2"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "automatic",
+        "title": "Ruta NHEJ (Rápida)",
+        "subtitle": "Liga extremos · Ku70/80"
+      }
+    },
+    {
+      "trigger": "radioterapia de protones",
+      "type": "before_after",
+      "title": "Pico de Bragg en Oncología",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "Rayos X",
+        "subtitle": "Irradian todo el trayecto"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "stethoscope",
+        "title": "Protones",
+        "subtitle": "Dosis de salida nula"
+      }
+    },
+    {
+      "trigger": "rayos cósmicos galácticos",
+      "type": "equation_triad",
+      "title": "Peligro Interplanetario",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "87% Protones",
+          "subtitle": "Origen en supernovas"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Núcleos HZE",
+          "subtitle": "Hierro-56 destructivo"
+        },
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "> 1 Sv Marte",
+          "subtitle": "Reto de blindaje"
+        }
+      ]
+    },
+    {
+      "trigger": "liquidadores de chernóbil",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
+      "title": "Chernóbil y Curvas LNT",
+      "subtitle": "Estándares modernos de radioprotección",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Biofísica y Salud",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "stethoscope",
+          "Física Médica"
+        ],
+        [
+          "noto",
+          "dna",
+          "Radiobiología"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Blindaje Espacial"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "Dosimetría"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.18",
+      "subtitle": "Ionización, HR/NHEJ, protones y rayos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

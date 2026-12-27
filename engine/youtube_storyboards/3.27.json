@@ -1,0 +1,170 @@
+{
+  "module_id": "3.27",
+  "title": "Fibra Óptica",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "Fibra Óptica",
+      "subtitle": "Autopistas de vidrio del Internet global",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "es la fibra óptica",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "stat": ">99%",
+      "title": "Tráfico Intercontinental",
+      "subtitle": "Viaja en hilos de sílice por fosas oceánicas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "núcleo y recubrimiento",
+      "type": "equation_triad",
+      "title": "Confinamiento por Snell",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Núcleo n₁=1.48",
+          "subtitle": "Sílice + germanio"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Cladding n₂=1.46",
+          "subtitle": "Menor índice óptico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Reflexión Total",
+          "subtitle": "Cero fugas de luz"
+        }
+      ]
+    },
+    {
+      "trigger": "fibra monomodo y multimodo",
+      "type": "before_after",
+      "title": "Multimodo vs. Monomodo",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Multimodo (50 µm)",
+        "subtitle": "Cientos de m · Centros de datos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Monomodo (9 µm)",
+        "subtitle": "Sin dispersión · Miles de km"
+      }
+    },
+    {
+      "trigger": "atenuación óptica",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "stat": "0.18 dB/km",
+      "title": "Transparencia a 1,550 nm",
+      "subtitle": "La luz cruza >100 km de vidrio sin perderse",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "amplificador edfa",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Amplificador Óptico EDFA",
+      "subtitle": "Iones de erbio amplifican luz en el dominio",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "cable submarino transatlántico",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "stat": "5,848 km",
+      "title": "Cable TAT-8 · 1988 (280 Mbps)",
+      "subtitle": "Inició los 1.4M km de cables submarinos hoy",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería Fotónica Submarina",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "globe",
+          "Redes Submarinas"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Sistemas DWDM"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Fusión y OTDR"
+        ],
+        [
+          "noto",
+          "test-tube",
+          "Núcleo Hueco"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Snell, fibra monomodo y economía del EDFA",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.27",
+      "subtitle": "5 pilares de la fibra óptica",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

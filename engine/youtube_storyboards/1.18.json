@@ -1,0 +1,170 @@
+{
+  "module_id": "1.18",
+  "title": "Microgravedad (ISS)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "title": "Microgravedad (EEI)",
+      "subtitle": "Flotando en un laboratorio de caída libre",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "todavía el 89",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "stat": "89% G",
+      "title": "Caída Libre Orbital",
+      "subtitle": "A 408 km y 27,600 km/h · residual 10⁻⁶ g",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "cristales de proteínas",
+      "type": "before_after",
+      "title": "Cristales: Tierra vs. EEI",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "test-tube",
+        "title": "En la Tierra",
+        "subtitle": "Convección deforma cristales"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "dna",
+        "title": "En Microgravedad",
+        "subtitle": "1.2 Å para antivirales dengue"
+      }
+    },
+    {
+      "trigger": "redistribución de fluidos",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "stethoscope"
+      ],
+      "stat": "60%",
+      "title": "Síndrome SANS",
+      "subtitle": "5 L de sangre suben · afecta visión orbital",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "arrastre aerodinámico",
+      "type": "equation_triad",
+      "title": "Mantener la Órbita",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "radar-plot",
+          "title": "Arrastre Aéreo",
+          "subtitle": "Pierde 50–100 m por día"
+        },
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "Progress / Cygnus",
+          "subtitle": "Encienden 5–30 minutos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bullish",
+          "title": "Elevación 3–10 km",
+          "subtitle": "~6 maniobras al año"
+        }
+      ]
+    },
+    {
+      "trigger": "masa de 420 toneladas",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "stat": "16 Órbitas",
+      "title": "Estación Espacial (EEI)",
+      "subtitle": "420 t · 120 kW solares · habitada desde 2000",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "fibra óptica zblan",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Fibra Óptica ZBLAN",
+      "subtitle": "10× menor atenuación fabricada en órbita",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "medicina aeroespacial",
+      "type": "device_grid",
+      "title": "Ciencia en Órbita Baja",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "noto",
+          "stethoscope",
+          "Medicina espacial"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Nuevos materiales"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Mecánica orbital"
+        ],
+        [
+          "noto",
+          "dna",
+          "Cristalografía"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Orbital",
+      "subtitle": "89% gravedad, fármacos y altura de la EEI",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.18",
+      "subtitle": "Microgravedad, cristales, SANS y reboost",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

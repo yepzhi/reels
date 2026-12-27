@@ -1,0 +1,159 @@
+{
+  "module_id": "4.38",
+  "title": "Baterías de Estado Sólido",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Baterías de Estado Sólido",
+      "subtitle": "Máxima densidad energética y seguridad total",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "seguridad intrínseca",
+      "type": "before_after",
+      "title": "Electrolito Líquido vs Sólido",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "test-tube",
+        "title": "Solvente Líquido",
+        "subtitle": "Inflamable sobre 150 °C"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Cerámico / Sulfuro",
+        "subtitle": "No arde ni ante perforación"
+      }
+    },
+    {
+      "trigger": "ánodo de litio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "500+ Wh/kg",
+      "title": "Ánodo de Litio Metálico",
+      "subtitle": "Reemplaza grafito · supera 1,000 km de rango",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "resistencia interfacial",
+      "type": "equation_triad",
+      "title": "Retos de Estado Sólido",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "alembic",
+          "title": "Sulfuros y LLZO",
+          "subtitle": "Alta conductividad"
+        },
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Presión Mecánica",
+          "subtitle": "Contacto atómico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Bloqueo Dendritas",
+          "subtitle": "Barrera rígida"
+        }
+      ]
+    },
+    {
+      "trigger": "crecimiento de dendritas",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Freno a las Dendritas",
+      "subtitle": "Separador rígido detiene agujas de litio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "carga ultra-rápida",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "< 15 min",
+      "title": "Recarga al 80% (4C–6C)",
+      "subtitle": "Tan rápido como repostar combustible clásico",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "stat": "> 95%",
+      "title": "QuantumScape y VW (2024)",
+      "subtitle": "+1,000 ciclos · equivale a 500,000 km reales",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Frontera Energética",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "test-tube",
+          "Materiales Cerámicos"
+        ],
+        [
+          "flat-color-icons",
+          "factory",
+          "Salas Secas < 0.1%"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Toyota · CATL · VW"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Aviación eVTOL"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.38",
+      "subtitle": "Estado sólido, litio puro, dendritas y 15 min",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

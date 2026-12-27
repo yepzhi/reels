@@ -1,0 +1,130 @@
+{
+  "module_id": "1.28",
+  "title": "Fisión vs Fusión",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "atom-symbol"],
+      "title": "Fisión vs Fusión",
+      "subtitle": "Energía de enlace, Lawson y reactores",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "energía de enlace nuclear",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "combo-chart"],
+      "stat": "8.79 MeV",
+      "title": "Cima de Estabilidad",
+      "subtitle": "Máxima energía de enlace en Fe-56 y Ni-62",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "izquierda del hierro",
+      "type": "before_after",
+      "title": "Fusión vs. Fisión",
+      "accent": "#facc15",
+      "left": {
+        "pack": "noto",
+        "icon": "glowing-star",
+        "title": "Fusión D + T",
+        "subtitle": "17.6 MeV · Núcleos ligeros"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Fisión U-235",
+        "subtitle": "~200 MeV · Cadena k = 1"
+      }
+    },
+    {
+      "trigger": "defecto de masa",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "calculator"],
+      "stat": "338 TJ/kg",
+      "title": "Defecto de Masa ΔE = Δmc²",
+      "subtitle": "Fusión convierte 0.38% · Fisión 0.09%",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "criterio triple de",
+      "type": "equation_triad",
+      "title": "Criterio de Lawson",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Densidad n",
+          "subtitle": "Concentración iónica"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Temp. 15 keV",
+          "subtitle": "~150 millones °C"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Tiempo τ_E",
+          "subtitle": "Confinamiento estable"
+        }
+      ]
+    },
+    {
+      "trigger": "confinamiento magnético toroidal",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "engineering"],
+      "title": "Tokamak y Stellarator",
+      "subtitle": "Campos helicoidales y fuerza de Lorentz",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "reactor experimental iter",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bullish"],
+      "stat": "Q = 1.54",
+      "title": "ITER y Ganancia en NIF",
+      "subtitle": "NIF: 3.15 MJ con 2.05 MJ láser UV (2022)",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería Nuclear",
+      "accent": "#34d399",
+      "items": [
+        ["flat-color-icons", "command-line", "Monte Carlo"],
+        ["noto", "atom-symbol", "Reactores SMR"],
+        ["flat-color-icons", "engineering", "Divertor Tungsteno"],
+        ["flat-color-icons", "electronics", "Bobinas REBCO"]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "questions"],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Apagado pasivo y neutrones de 14.1 MeV",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.28",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

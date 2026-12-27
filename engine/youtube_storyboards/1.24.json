@@ -1,0 +1,130 @@
+{
+  "module_id": "1.24",
+  "title": "Presión Atmosférica",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "globe-showing-americas"],
+      "title": "Presión Atmosférica",
+      "subtitle": "El peso invisible del aire",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "presión atmosférica",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bar-chart"],
+      "stat": "10.3 t/m²",
+      "title": "Peso del Aire · 1 atm",
+      "subtitle": "101,325 pascales a nivel del mar",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "evangelista torricelli",
+      "type": "before_after",
+      "title": "Experimento de 1643",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "books",
+        "title": "Idea Aristotélica",
+        "subtitle": "La naturaleza odia vacío"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "test-tube",
+        "title": "Torricelli",
+        "subtitle": "760 mm de mercurio"
+      }
+    },
+    {
+      "trigger": "conoce como barómetro",
+      "type": "device_grid",
+      "title": "Evolución del Barómetro",
+      "accent": "#38bdf8",
+      "items": [
+        ["noto", "test-tube", "Mercurio 1643"],
+        ["noto", "gear", "Aneroide Sellado"],
+        ["flat-color-icons", "iphone", "Sensores MEMS"],
+        ["flat-color-icons", "radar-plot", "Altitud ±1 m"]
+      ]
+    },
+    {
+      "trigger": "estándar internacional de",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "calculator"],
+      "stat": "-12 Pa/m",
+      "title": "Unidad Pascal (Pa)",
+      "subtitle": "Mitad de presión a 5,500 m de altitud",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "atmósfera estándar",
+      "type": "equation_triad",
+      "title": "Atmósfera Estándar ICAO",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "15 °C Base",
+          "subtitle": "Gradiente -6.5 °C/km"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "101,325 Pa",
+          "subtitle": "Referencia nivel mar"
+        },
+        {
+          "pack": "noto",
+          "icon": "compass",
+          "title": "Ajuste QNH",
+          "subtitle": "Altímetros en vuelo"
+        }
+      ]
+    },
+    {
+      "trigger": "fisiología humana",
+      "type": "spotlight",
+      "icon": ["noto", "stethoscope"],
+      "title": "Fisiología en Altitud",
+      "subtitle": "Menor O₂ sobre 2,500 m · Altiplano andino",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "cabina presurizada",
+      "type": "stat_card",
+      "icon": ["noto", "rocket"],
+      "stat": "1,800 m",
+      "title": "Cabinas Presurizadas",
+      "subtitle": "Presión interna del 787 a 12,000 m",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "briefcase"],
+      "title": "Carreras y Aplicaciones",
+      "subtitle": "Meteorología, aeronáutica y medicina",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.24",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

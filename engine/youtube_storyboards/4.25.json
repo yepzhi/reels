@@ -1,0 +1,159 @@
+{
+  "module_id": "4.25",
+  "title": "CPU vs GPU",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "CPU vs GPU",
+      "subtitle": "Arquitecturas complementarias del cómputo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "procesamiento masivamente paralelo",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "template"
+      ],
+      "stat": "16,000",
+      "title": "Núcleos Paralelos GPU",
+      "subtitle": "Miles de operarios sobre matrices a la vez",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "procesamiento secuencial optimizado",
+      "type": "before_after",
+      "title": "Filosofía CPU vs GPU",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "brain",
+        "title": "CPU (4–16 Núcleos)",
+        "subtitle": "70% caché y predicción"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "workflow",
+        "title": "GPU (Miles Núcleos)",
+        "subtitle": "Cálculo masivo en paralelo"
+      }
+    },
+    {
+      "trigger": "arquitectura simd",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "command-line"
+      ],
+      "title": "Modelo SIMD / SIMT",
+      "subtitle": "1 instrucción aplicada a 32–64 datos a la vez",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "ancho de banda",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "3 TB/s",
+      "title": "Memoria GDDR6X / HBM3",
+      "subtitle": "Frente a 70–90 GB/s en DDR5 de CPU",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "cómputo heterogéneo",
+      "type": "equation_triad",
+      "title": "Colaboración Heterogénea",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "CPU Orquesta",
+          "subtitle": "Lógica y sistema"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "CUDA / Metal",
+          "subtitle": "Delega tensores"
+        },
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "100× Más Rápido",
+          "subtitle": "IA y ciencia pesada"
+        }
+      ]
+    },
+    {
+      "trigger": "la red alexnet",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "robot"
+      ],
+      "stat": "26% → 15%",
+      "title": "AlexNet en 2 GPUs · 2012",
+      "subtitle": "GTX 580 + CUDA detonaron el Deep Learning",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras CPU y GPU",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "robot",
+          "Ingeniería CUDA / IA"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "Shaders HLSL / GLSL"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "SoCs Unificados"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Motores 3D"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de CPU vs GPU",
+      "subtitle": "Secuencial, paralelo, SIMD, HBM y CUDA",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

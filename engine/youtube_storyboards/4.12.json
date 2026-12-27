@@ -1,0 +1,165 @@
+{
+  "module_id": "4.12",
+  "title": "Resolución: 4K y Píxeles",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "template"
+      ],
+      "title": "Resolución: 4K y Píxeles",
+      "subtitle": "Cuantificación espacial de la visión digital",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resolución 4k",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "stat": "8.29M px",
+      "title": "Ultra HD · 3840 × 2160",
+      "subtitle": "4× Full HD · casi 25 millones de subpíxeles",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "densidad de píxeles",
+      "type": "before_after",
+      "title": "Densidad PPI vs Distancia",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "iphone",
+        "title": "Móvil 6\" 4K",
+        "subtitle": "> 700 PPI · vista cercana"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "multiple-devices",
+        "title": "TV 65\" 4K",
+        "subtitle": "68 PPI · óptimo a 2 metros"
+      }
+    },
+    {
+      "trigger": "ancho de banda",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "48 Gbps",
+      "title": "Puerto HDMI 2.1",
+      "subtitle": "4K 60fps 10-bit bruto supera 18 Gbps",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "submuestreo de color",
+      "type": "equation_triad",
+      "title": "Compresión Perceptual 4:2:0",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "120M Bastones",
+          "subtitle": "Máxima sensibilidad luz"
+        },
+        {
+          "pack": "noto",
+          "icon": "artist-palette",
+          "title": "6M Conos",
+          "subtitle": "Menor detalle cromático"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bar-chart",
+          "title": "50% Menos Datos",
+          "subtitle": "Sin pérdida visible"
+        }
+      ]
+    },
+    {
+      "trigger": "upscaling por ia",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "robot"
+      ],
+      "title": "Upscaling por IA",
+      "subtitle": "Redes neuronales sintetizan píxeles faltantes",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "nvidia dlss",
+      "type": "before_after",
+      "title": "Caso NVIDIA DLSS",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Render 1080p",
+        "subtitle": "Menor carga de cómputo"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Salida 4K IA",
+        "subtitle": "Núcleos Tensor reconstruyen"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Campo Laboral de Video",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Códecs HEVC / AV1"
+        ],
+        [
+          "noto",
+          "robot",
+          "Superresolución IA"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Imagen Médica TC/RM"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Telecomunicaciones"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de 4K y Píxeles",
+      "subtitle": "UHD, PPI, HDMI 2.1, 4:2:0 y DLSS",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

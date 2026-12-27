@@ -1,0 +1,159 @@
+{
+  "module_id": "4.32",
+  "title": "HDD: Discos Magnéticos",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "gear"
+      ],
+      "title": "HDD: Discos Magnéticos",
+      "subtitle": "Ingeniería electromecánica del almacenamiento",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "disco duro magnético",
+      "type": "before_after",
+      "title": "7 Décadas de Evolución",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "IBM RAMAC (1956)",
+        "subtitle": "1 tonelada · solo 5 MB"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "HDD Moderno",
+        "subtitle": "3.5 pulgadas · +24 TB"
+      }
+    },
+    {
+      "trigger": "cabezal magnetorresistivo",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "stat": "5 nm",
+      "title": "Vuelo del Cabezal",
+      "subtitle": "Como un 747 volando a 0.5 mm del suelo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "densidad de área",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "1 Tbit/in²",
+      "title": "Densidad de Área Actual",
+      "subtitle": "Grabación perpendicular PMR desde 2,000 bits",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "latencia mecánica",
+      "type": "equation_triad",
+      "title": "El Límite de la Inercia",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "gear",
+          "title": "Búsqueda",
+          "subtitle": "4 a 8 ms del brazo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "Rotación",
+          "subtitle": "3 a 5 ms del plato"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bar-chart",
+          "title": "Límite IOPS",
+          "subtitle": "Física de Newton"
+        }
+      ]
+    },
+    {
+      "trigger": "grabación magnética asistida",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Tecnología HAMR (>30 TB)",
+      "subtitle": "Láser a 400 °C por 1 ns para grabar bits",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "-70%",
+      "title": "Discos con Helio (2013)",
+      "subtitle": "Menos turbulencia · hasta 10 platos sellados",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Almacenamiento Masivo",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "microscope",
+          "Nanomateriales DLC"
+        ],
+        [
+          "flat-color-icons",
+          "automatic",
+          "Servomecanismos"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Seagate y Toshiba"
+        ],
+        [
+          "flat-color-icons",
+          "library",
+          "Centros de Datos"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.32",
+      "subtitle": "HDD, cabezal, densidad PMR, latencia y HAMR",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

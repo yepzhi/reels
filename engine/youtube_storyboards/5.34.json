@@ -1,0 +1,131 @@
+{
+  "module_id": "5.34",
+  "title": "Golang: El Lenguaje de Google",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "rocket"],
+      "title": "Golang: Lenguaje de Google",
+      "subtitle": "Infraestructura concurrente masiva",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "robert griesemer",
+      "type": "before_after",
+      "title": "El Origen de Go (2007)",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "C++ y Java Pesados",
+        "subtitle": "Horas compilando en Google"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Golang",
+        "subtitle": "Compila en segundos, simple"
+      }
+    },
+    {
+      "trigger": "simplicidad de diseño",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Simplicidad Ortogonal",
+      "subtitle": "Sin herencia compleja; binarios autónomos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "apenas dos kilobytes",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "flash-on"],
+      "stat": "2 KB",
+      "title": "Goroutines Ultraligeras",
+      "subtitle": "Millones de tareas vs 1-2 MB por hilo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "comparte memoria comunicándote",
+      "type": "before_after",
+      "title": "Modelo de Concurrencia CSP",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "privacy",
+        "title": "Mutexes Manuales",
+        "subtitle": "Riesgo de deadlocks"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "call-transfer",
+        "title": "Canales Tipados",
+        "subtitle": "Comunicación segura en Go"
+      }
+    },
+    {
+      "trigger": "detención del mundo",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "clock"],
+      "stat": "< 1 ms",
+      "title": "GC de Baja Latencia",
+      "subtitle": "Algoritmo tricolor concurrente en red",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "docker y kubernetes",
+      "type": "equation_triad",
+      "title": "Caso Nube: Docker y K8s",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Docker (2013)",
+          "subtitle": "Contenedores en Go"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Kubernetes",
+          "subtitle": "Orquestación planetaria"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Binario Único",
+          "subtitle": "Sin dependencias externas"
+        }
+      ]
+    },
+    {
+      "trigger": "ingeniería de plataformas",
+      "type": "device_grid",
+      "title": "Industria y Carrera en Go",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "briefcase", "Backend y SRE"],
+        ["noto", "rocket", "Uber y Netflix"],
+        ["flat-color-icons", "call-transfer", "Traefik y Caddy"],
+        ["flat-color-icons", "privacy", "Auditoría de Red"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.34",
+      "subtitle": "Go, simplicidad, goroutines, CSP y GC",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

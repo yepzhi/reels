@@ -1,0 +1,186 @@
+{
+  "module_id": "3.2",
+  "title": "Sensores del Hogar",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Sensores del Hogar",
+      "subtitle": "Física de la vivienda automatizada",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "concepto de la domótica",
+      "type": "device_grid",
+      "title": "Domótica Sensorial",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Sensores PIR"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Efecto Hall"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Gestión Energía"
+        ],
+        [
+          "noto",
+          "gear",
+          "Actuadores"
+        ]
+      ]
+    },
+    {
+      "trigger": "automatización de lazo cerrado",
+      "type": "before_after",
+      "title": "Lazo Abierto vs. Cerrado",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Lazo Abierto",
+        "subtitle": "Temporizador ciego sin feedback"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "automatic",
+        "title": "Lazo Cerrado",
+        "subtitle": "Mide error y corrige al instante"
+      }
+    },
+    {
+      "trigger": "centro de control",
+      "type": "equation_triad",
+      "title": "Smart Home Hub",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "satellite-antenna",
+          "title": "Multi-Radio",
+          "subtitle": "Zigbee, BLE, Wi-Fi"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Lógica Local",
+          "subtitle": "Sin depender de red"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Seguridad",
+          "subtitle": "Latencia determinista"
+        }
+      ]
+    },
+    {
+      "trigger": "mediante una geocerca",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "Geocerca (Geofencing)",
+      "subtitle": "Frontera GPS que prepara tu hogar",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "climatización inteligente",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": ">40%",
+      "title": "Consumo en Climatización",
+      "subtitle": "El Smart HVAC optimiza la inercia térmica",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "termostato nest",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "stat": "90%",
+      "title": "Caso Nest Labs · 2011",
+      "subtitle": "De usuarios no calibraba su termostato",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Domótica",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Mecatrónica"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Eficiencia"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Ciberseguridad"
+        ],
+        [
+          "flat-color-icons",
+          "template",
+          "Diseño UX"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Resiliencia, privacidad y control local",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.2",
+      "subtitle": "5 pilares de los sensores del hogar",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

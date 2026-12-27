@@ -1,0 +1,173 @@
+{
+  "module_id": "5.49",
+  "title": "UI: User Interface",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "artist-palette"
+      ],
+      "title": "UI: User Interface",
+      "subtitle": "Estética funcional y arquitectura visual",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "escalas armónicas",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "reading"
+      ],
+      "title": "Jerarquía Tipográfica",
+      "subtitle": "Escalas, contraste y leyes de la Gestalt",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "paneles de vidrio esmerilado",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Glassmorphism y Capas",
+      "subtitle": "backdrop-filter y sombras dan profundidad",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "tokens de diseño",
+      "type": "equation_triad",
+      "title": "Sistemas de Diseño",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Tokens",
+          "subtitle": "Color y espaciado"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Componentes",
+          "subtitle": "React y Figma"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "Consistencia",
+          "subtitle": "Escala empresarial"
+        }
+      ]
+    },
+    {
+      "trigger": "cuadrículas geométricas rigurosas",
+      "type": "device_grid",
+      "title": "Iconografía Universal",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "template",
+          "Grillas 16/24/32px"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Sin idioma"
+        ],
+        [
+          "flat-color-icons",
+          "iphone",
+          "Alta densidad"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Respuesta rápida"
+        ]
+      ]
+    },
+    {
+      "trigger": "elevación virtual basada",
+      "type": "before_after",
+      "title": "Caso Material Design",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Apps Inconexas",
+        "subtitle": "Estilos sin coherencia"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "Material Design",
+        "subtitle": "Sombras, física y WCAG AA"
+      }
+    },
+    {
+      "trigger": "roles especializados como diseñadores",
+      "type": "device_grid",
+      "title": "Campo Laboral UI",
+      "accent": "#facc15",
+      "items": [
+        [
+          "noto",
+          "artist-palette",
+          "UI Designer"
+        ],
+        [
+          "flat-color-icons",
+          "template",
+          "Design Systems"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Creative Tech"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Figma y Motion"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Tipografía, deuda visual y accesibilidad",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen de UI",
+      "subtitle": "Tipografía, Glassmorphism, tokens e iconos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

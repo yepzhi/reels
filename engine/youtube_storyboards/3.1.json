@@ -1,0 +1,192 @@
+{
+  "module_id": "3.1",
+  "title": "Internet de las Cosas (IoT)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "Internet de las Cosas (IoT)",
+      "subtitle": "El tejido invisible del mundo sensible",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "internet de las cosas",
+      "type": "device_grid",
+      "title": "Malla Sensorial Planetaria",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Microchips"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Sensores"
+        ],
+        [
+          "noto",
+          "gear",
+          "Actuadores"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Telemetría"
+        ]
+      ]
+    },
+    {
+      "trigger": "interoperabilidad de protocolos",
+      "type": "equation_triad",
+      "title": "Interoperabilidad IoT",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "MQTT y CoAP",
+          "subtitle": "Idioma común"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Matter",
+          "subtitle": "Estándar abierto"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "Sin Islas",
+          "subtitle": "Redes unificadas"
+        }
+      ]
+    },
+    {
+      "trigger": "procesamiento en el borde",
+      "type": "before_after",
+      "title": "Nube vs. Borde (Edge)",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Solo Nube",
+        "subtitle": "300 ms · Cuello de botella"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Edge Computing",
+        "subtitle": "Respuesta en microsegundos"
+      }
+    },
+    {
+      "trigger": "arquitecturas de bajo consumo",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Redes LPWAN",
+      "subtitle": "LoRaWAN y Zigbee: años con una batería",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "gemelos digitales",
+      "type": "before_after",
+      "title": "Gemelos Digitales",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "engineering",
+        "title": "Objeto Físico",
+        "subtitle": "Turbina con telemetría real"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "brain",
+        "title": "Réplica Virtual",
+        "subtitle": "Predice fallas antes del daño"
+      }
+    },
+    {
+      "trigger": "viñedos en burdeos",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "herb"
+      ],
+      "stat": "42%",
+      "title": "Ahorro de Agua · Burdeos",
+      "subtitle": "Riego inteligente y alerta de mildiu",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en IoT",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Sist. Embebidos"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Protocolos"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Seguridad IoT"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Gemelos Digitales"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Soberanía, borde y ética sensorial",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.1",
+      "subtitle": "5 pilares del Internet de las Cosas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

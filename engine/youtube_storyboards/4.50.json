@@ -1,0 +1,169 @@
+{
+  "module_id": "4.50",
+  "title": "Maravillas de la Electricidad (Electricity Wonders)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Maravillas Eléctricas",
+      "subtitle": "Del rayo en la tormenta a tu propio cerebro",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "descarga atmosférica",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "stat": "30,000 °C",
+      "title": "El Rayo: 5x el Sol",
+      "subtitle": "30,000 A típicos · 3 MV/m rompen el aire",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "jaula de faraday",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "La Jaula de Faraday (1836)",
+      "subtitle": "El fuselaje metálico anula el campo interno",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "bobina de tesla",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Bobina de Tesla (1891)",
+      "subtitle": "Resonancia LC inspira la carga inalámbrica",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "piezoelectricidad y triboelectricidad",
+      "type": "before_after",
+      "title": "Presión vs Fricción",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Piezoelectricidad",
+        "subtitle": "Cuarzo vibra a 32,768 Hz"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Triboelectricidad",
+        "subtitle": "Carga por roce y nanogen."
+      }
+    },
+    {
+      "trigger": "potencial de acción",
+      "type": "equation_triad",
+      "title": "Bioelectricidad Viva",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Neurona 120 m/s",
+          "subtitle": "De −70 mV a +40 mV"
+        },
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Corazón ECG",
+          "subtitle": "Latido eléctrico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Anguila 860 V",
+          "subtitle": "Electrocitos en serie"
+        }
+      ]
+    },
+    {
+      "trigger": "miliamperes por el pecho",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "stethoscope"
+      ],
+      "stat": "100 mA",
+      "title": "Seguridad Eléctrica",
+      "subtitle": "Lo que lesiona es la corriente por el cuerpo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "iphone"
+      ],
+      "title": "Señal en un Elevador",
+      "subtitle": "Jaula de Faraday imperfecta bloquea ondas RF",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Campos de la Electricidad",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Compatibilidad EMC"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Protección vs Rayos"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Ingeniería Biomédica"
+        ],
+        [
+          "noto",
+          "brain",
+          "Neurociencia"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Científica",
+      "subtitle": "Faraday, cuarzo y pulsos bioeléctricos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

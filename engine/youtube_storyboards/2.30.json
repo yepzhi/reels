@@ -1,0 +1,121 @@
+{
+  "module_id": "2.30",
+  "title": "Ingeniería Proteica (Proteoma)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "gear"],
+      "title": "Ingeniería Proteica",
+      "subtitle": "Reprogramando las máquinas de la vida",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "proteoma es heterogéneo",
+      "type": "before_after",
+      "title": "Genoma vs. Proteoma",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "dna",
+        "title": "Genoma Estático",
+        "subtitle": "~20,000 genes codificantes"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "gear",
+        "title": "Proteoma Dinámico",
+        "subtitle": ">1 millón de proteoformas"
+      }
+    },
+    {
+      "trigger": "plegamiento de proteínas",
+      "type": "spotlight",
+      "icon": ["noto", "puzzle-piece"],
+      "title": "Paradoja de Levinthal",
+      "subtitle": "Embudos energéticos pliegan en milisegundos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "doscientos millones de proteínas",
+      "type": "stat_card",
+      "icon": ["noto", "brain"],
+      "stat": "200M+",
+      "title": "Revolución AlphaFold",
+      "subtitle": "Estructuras 3D con precisión atómica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "diseño de fármacos",
+      "type": "equation_triad",
+      "title": "Diseño Racional y De Novo",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "IA Estructural",
+          "subtitle": "AlphaFold y RFdiffusion"
+        },
+        {
+          "pack": "noto",
+          "icon": "puzzle-piece",
+          "title": "Acoplamiento",
+          "subtitle": "Ligandos en sitio activo"
+        },
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Fármacos",
+          "subtitle": "Ej. Imatinib dirigido"
+        }
+      ]
+    },
+    {
+      "trigger": "espectrometría de masas",
+      "type": "spotlight",
+      "icon": ["noto", "microscope"],
+      "title": "Proteómica Clínica",
+      "subtitle": "LC-MS/MS y cryo-EM guían oncología",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "apenas 48 horas",
+      "type": "stat_card",
+      "icon": ["noto", "herb"],
+      "stat": "48 h",
+      "title": "Enzima FAST-PETase",
+      "subtitle": "Recicla plástico PET a 50 °C",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "algoritmos generativos",
+      "type": "device_grid",
+      "title": "Campo Laboral Proteico",
+      "accent": "#38bdf8",
+      "items": [
+        ["noto", "brain", "IA Generativa"],
+        ["noto", "alembic", "Química In Silico"],
+        ["flat-color-icons", "factory", "Biorreactores"],
+        ["noto", "test-tube", "Anticuerpos"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen del Proteoma",
+      "subtitle": "Plegamiento, AlphaFold y proteómica",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

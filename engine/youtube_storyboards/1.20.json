@@ -1,0 +1,170 @@
+{
+  "module_id": "1.20",
+  "title": "Velocidad de Escape",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "Velocidad de Escape",
+      "subtitle": "De cohetes terrestres a agujeros negros",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "alcanzar 11.2 km/s",
+      "type": "before_after",
+      "title": "Escalas de Escape",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "globe-showing-americas",
+        "title": "Tierra: 11.2 km/s",
+        "subtitle": "Umbral para salir al espacio"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "milky-way",
+        "title": "Vía Láctea: 550 km/s",
+        "subtitle": "Disco de 100,000 años luz"
+      }
+    },
+    {
+      "trigger": "residen los agujeros negros",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "stat": "4M M☉",
+      "title": "Sagitario A* (Nobel 2020)",
+      "subtitle": "Estrellas orbitan a 7,650 km/s (2.55% c)",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "horizonte de sucesos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Horizonte de Sucesos",
+      "subtitle": "Radio 12M km · velocidad de escape = c",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "singularidad gravitacional central",
+      "type": "equation_triad",
+      "title": "El Límite de la Física",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "calculator",
+          "title": "Densidad Infinita",
+          "subtitle": "Predicción clásica RG"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Gravedad Cuántica",
+          "subtitle": "Falta unir RG + cuántica"
+        },
+        {
+          "pack": "noto",
+          "icon": "puzzle-piece",
+          "title": "Lazos y Cuerdas",
+          "subtitle": "Teorías sin verificar"
+        }
+      ]
+    },
+    {
+      "trigger": "evaporación cuántica del horizonte",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "stat": "60 nK",
+      "title": "Radiación de Hawking",
+      "subtitle": "Evaporación teórica en 10⁶⁷ años",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "5 petabytes de datos",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "5 PB",
+      "title": "Imagen de M87* (EHT)",
+      "subtitle": "8 telescopios en 6 continentes · 2 años",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "astrofísica relativista",
+      "type": "device_grid",
+      "title": "Frontera de Agujeros Negros",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Modelos relativistas"
+        ],
+        [
+          "noto",
+          "satellite-antenna",
+          "Redes EHT y ngEHT"
+        ],
+        [
+          "flat-color-icons",
+          "calculator",
+          "Gravedad cuántica"
+        ],
+        [
+          "noto",
+          "telescope",
+          "Interferometría"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Gravitacional",
+      "subtitle": "Horizonte, Hawking y paradoja de info",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Módulo 1.20",
+      "subtitle": "Galaxias, agujeros negros y Hawking",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

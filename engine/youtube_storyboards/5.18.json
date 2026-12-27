@@ -1,0 +1,158 @@
+{
+  "module_id": "5.18",
+  "title": "Unity: Motores de Juego",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "title": "Unity: Motores de Juego",
+      "subtitle": "Simulación interactiva en tiempo real · 2005",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "simulación de la física",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Física con PhysX",
+      "subtitle": "FixedUpdate, BVH y colisión continua CCD",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "arquitectura de componentes",
+      "type": "before_after",
+      "title": "Composición vs Herencia",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "mind-map",
+        "title": "Herencia Rígida",
+        "subtitle": "Árboles acoplados"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "puzzle-piece",
+        "title": "Componentes + ECS",
+        "subtitle": "Modular y veloz en caché"
+      }
+    },
+    {
+      "trigger": "desarrollo multiplataforma",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "multiple-devices"
+      ],
+      "stat": "25+",
+      "title": "Plataformas con IL2CPP",
+      "subtitle": "Metal, DirectX, Vulkan, consola y móvil",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "articuló la lógica",
+      "type": "equation_triad",
+      "title": "Ciclo de Vida en C#",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "idea",
+          "title": "Awake / Start",
+          "subtitle": "Inicialización"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "FixedUpdate",
+          "subtitle": "Física exacta"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Update",
+          "subtitle": "Cuadro a cuadro"
+        }
+      ]
+    },
+    {
+      "trigger": "hollow knight por",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "stat": "3",
+      "title": "Team Cherry · Hollow Knight",
+      "subtitle": "3 personas lanzaron un éxito global en Unity",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "dominio de unity",
+      "type": "device_grid",
+      "title": "Más Allá del Videojuego",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "robot",
+          "Autos BMW"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Cirugía Mixta"
+        ],
+        [
+          "flat-color-icons",
+          "factory",
+          "Gemelos 3D"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Simulación Sísmica"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión de Motores",
+      "subtitle": "Paso fijo, composición e IL2CPP",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.18",
+      "subtitle": "PhysX, Componentes, Multiplataforma y C#",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

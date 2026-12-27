@@ -1,0 +1,169 @@
+{
+  "module_id": "3.16",
+  "title": "Latencia del 5G",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "title": "La Latencia del 5G",
+      "subtitle": "Física de la inmediatez electromagnética",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conquista de la latencia",
+      "type": "equation_triad",
+      "title": "Evolución de la Latencia",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "3G (>100 ms)",
+          "subtitle": "Retardo perceptible"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "4G (~40 ms)",
+          "subtitle": "Web y video fluido"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "5G (<1 ms)",
+          "subtitle": "Reflejo instantáneo"
+        }
+      ]
+    },
+    {
+      "trigger": "cómputo multiacceso mec",
+      "type": "before_after",
+      "title": "Nube Lejana vs. MEC Local",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Nube Intercontinental",
+        "subtitle": "50 ms por límite de la luz"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "satellite-antenna",
+        "title": "Edge MEC en Antena",
+        "subtitle": "Cómputo a pocos kilómetros"
+      }
+    },
+    {
+      "trigger": "estructura de trama flexible",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "stat": "0.125 ms",
+      "title": "Ranuras Flexibles y Preemption",
+      "subtitle": "Prioriza paquetes críticos en el microsegundo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "carga de protocolo",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Transmisión Grant-Free",
+      "subtitle": "Elimina la burocracia previa de señalización",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "internet de las sensaciones",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "title": "Internet de las Sensaciones",
+      "subtitle": "Guantes hápticos: tacto a distancia real",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "camiones mineros",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "robot"
+      ],
+      "stat": "2.5 ms",
+      "title": "Mina Qinghai · 4,000 m Altitud",
+      "subtitle": "0 accidentes y +20% productividad vía 5G MEC",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería en Tiempo Real",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "clock",
+          "Tiempo Real"
+        ],
+        [
+          "noto",
+          "robot",
+          "Teleoperación"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "5G Privado"
+        ],
+        [
+          "flat-color-icons",
+          "approval",
+          "Auditoría SLA"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Límite de la luz, tramas y ética autónoma",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.16",
+      "subtitle": "5 pilares de la ultra-baja latencia 5G",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

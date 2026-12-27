@@ -1,0 +1,169 @@
+{
+  "module_id": "0.8",
+  "title": "English STEM Literacy",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "English STEM Literacy",
+      "subtitle": "Idioma de la civilización científica global",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "lograr una comunicación",
+      "type": "before_after",
+      "title": "Retórica vs. Precisión",
+      "accent": "#facc15",
+      "left": {
+        "pack": "noto",
+        "icon": "artist-palette",
+        "title": "Ambigüedad",
+        "subtitle": "Errores costosos en planos"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "rules",
+        "title": "Técnico Exacto",
+        "subtitle": "Definición estricta global"
+      }
+    },
+    {
+      "trigger": "la movilidad profesional",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "briefcase"
+      ],
+      "title": "Movilidad Global",
+      "subtitle": "Colabora de Guadalajara a Berlín o Singapur",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "lectura de documentación",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "document"
+      ],
+      "title": "Lectura de Documentación",
+      "subtitle": "Manuales oficiales y APIs en inglés",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "colaboración en código",
+      "type": "device_grid",
+      "title": "Código Abierto Global",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Repositorios"
+        ],
+        [
+          "noto",
+          "laptop",
+          "Núcleo Linux"
+        ],
+        [
+          "flat-color-icons",
+          "collaboration",
+          "Colaboración"
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "Acceso libre"
+        ]
+      ]
+    },
+    {
+      "trigger": "noventa por ciento",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "books"
+      ],
+      "stat": ">90%",
+      "title": "Literatura Científica",
+      "subtitle": "Artículos de física y medicina en inglés",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "creación del kernel",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "command-line"
+      ],
+      "stat": "100%",
+      "title": "Caso: Kernel de Linux",
+      "subtitle": "En todas las supercomputadoras (1991)",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "equation_triad",
+      "title": "Carreras Globales",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "laptop",
+          "title": "Software",
+          "subtitle": "Equipos en la nube"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Doc. Técnica",
+          "subtitle": "Manuales globales"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "collaboration",
+          "title": "Open Source",
+          "subtitle": "Comunidades Dev"
+        }
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Acceso sin Fronteras",
+      "subtitle": "Supera barreras de idioma en la ciencia",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "graduation-cap"
+      ],
+      "title": "Sistema Operativo STEM",
+      "subtitle": "Inglés técnico, docs y código abierto",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

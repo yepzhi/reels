@@ -1,0 +1,158 @@
+{
+  "module_id": "4.8",
+  "title": "Full Array & Local Dimming",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "title": "Full Array y Local Dimming",
+      "subtitle": "La frontera del contraste en paneles LCD",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "arquitectura fald",
+      "type": "equation_triad",
+      "title": "Arquitectura FALD",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Matriz Trasera",
+          "subtitle": "Cientos de zonas LED"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Zonas Oscuras",
+          "subtitle": "Corriente al mínimo"
+        },
+        {
+          "pack": "noto",
+          "icon": "glowing-star",
+          "title": "Picos 1,000 nits",
+          "subtitle": "Brillo selectivo local"
+        }
+      ]
+    },
+    {
+      "trigger": "efecto blooming",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "El Efecto Blooming",
+      "subtitle": "Halo parásito si el objeto es menor a la zona",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "diodos emisores submilimétricos",
+      "type": "before_after",
+      "title": "LED Clásico vs Mini-LED",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "LED > 1,000 µm",
+        "subtitle": "Zonas grandes, halo visible"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Mini-LED 100–200 µm",
+        "subtitle": "> 2,000 zonas precisas"
+      }
+    },
+    {
+      "trigger": "algoritmo de atenuación",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "8.3 ms",
+      "title": "Control PWM a 120 Hz",
+      "subtitle": "Filtros gaussianos y predicción temporal",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "contraste dinámico",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "bullish"
+      ],
+      "stat": "1,000,000:1",
+      "title": "Contraste Dinámico HDR",
+      "subtitle": "0 nits apagado vs 2,000 nits en HDR10/Dolby",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "sony bvm",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
+      "title": "Sony BVM-HX310 (Hollywood)",
+      "subtitle": "LCD doble capa: 0.001 nits y 1,000 nits fijos",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería FALD / HDR",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Diseño en FPGA"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Microlentes Mini-LED"
+        ],
+        [
+          "noto",
+          "artist-palette",
+          "Curvas EOTF PQ"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Control PWM"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves FALD y Mini-LED",
+      "subtitle": "Zonas activas, anti-blooming y contraste HDR",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

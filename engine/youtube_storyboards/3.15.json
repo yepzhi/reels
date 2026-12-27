@@ -1,0 +1,185 @@
+{
+  "module_id": "3.15",
+  "title": "Redes 5G",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "robot"
+      ],
+      "title": "Redes 5G: Control Real",
+      "subtitle": "Sustrato cibernético para robots e IoT",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "redes 5g",
+      "type": "equation_triad",
+      "title": "3 Pilares de 5G NR",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "positive-dynamic",
+          "title": "eMBB",
+          "subtitle": "Banda ancha extrema"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "mMTC",
+          "subtitle": "IoT masivo"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "URLLC",
+          "subtitle": "Ultra-baja latencia"
+        }
+      ]
+    },
+    {
+      "trigger": "espectro milimétrico fr2",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "20 Gbps",
+      "title": "Banda Milimétrica FR2",
+      "subtitle": "24 a 100 GHz: caudal gigante, corto alcance",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "recurren al beamforming",
+      "type": "before_after",
+      "title": "Antena 360° vs. Beamforming",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "satellite-antenna",
+        "title": "Señal Dispersa",
+        "subtitle": "Energía diluida en 360°"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Massive MIMO",
+        "subtitle": "Haz enfocado que sigue al móvil"
+      }
+    },
+    {
+      "trigger": "perfil urllc",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "stat": "99.999%",
+      "title": "Confiabilidad URLLC (<1 ms)",
+      "subtitle": "Frenado autónomo y cirugía con tacto háptico",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "fragmentación de red",
+      "type": "equation_triad",
+      "title": "Network Slicing (SDN/NFV)",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "stethoscope",
+          "title": "Slice Salud",
+          "subtitle": "Prioridad absoluta"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Slice IoT",
+          "subtitle": "Millones de sensores"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "iphone",
+          "title": "Slice Ocio",
+          "subtitle": "Video sin interferir"
+        }
+      ]
+    },
+    {
+      "trigger": "cirugía cerebral remota",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "stethoscope"
+      ],
+      "stat": "3,000 km",
+      "title": "Cirugía Remota 5G · 2019",
+      "subtitle": "Sanya a Pekín con solo 2 ms de latencia",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras de Vanguardia 5G",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "satellite-antenna",
+          "Massive MIMO"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Open RAN"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Seguridad OT"
+        ],
+        [
+          "noto",
+          "robot",
+          "Autos V2X"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Celdas densas, beamforming y gobernanza",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.15",
+      "subtitle": "5 pilares de las redes 5G",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

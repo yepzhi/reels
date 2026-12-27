@@ -493,17 +493,12 @@ class ReelsHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/render":
             mod_id = str(body.get("moduleId") or "").strip()
             slot = str(body.get("slot") or "1").strip()
-            engine = str(body.get("engine") or "hyperframes").strip().lower()
-            fps = int(body.get("fps") or 30)
-            rate = str(body.get("rate") or "+10%").strip()
+            # Locked Reel render settings (HyperFrames · 60fps · Normal +0% · Dalia MX)
+            engine = "hyperframes"
+            fps = 60
+            rate = "+0%"
             if not SAFE_MOD_RE.match(mod_id) or not SAFE_SLOT_RE.match(slot) or int(slot) > 20:
                 return self._json({"ok": False, "error": "Parámetros inválidos"}, 400)
-            if engine not in ("hyperframes", "ffmpeg"):
-                engine = "hyperframes"
-            if fps not in (24, 30, 60):
-                fps = 30
-            if not SAFE_RATE_RE.match(rate):
-                rate = "+10%"
             script_rel = f"exportar/{mod_id}_reel{slot}.json"
             if not (ROOT / script_rel).exists():
                 return self._json({"ok": False, "error": f"Primero genera o guarda el guion ({script_rel})"}, 400)

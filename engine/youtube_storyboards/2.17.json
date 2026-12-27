@@ -1,0 +1,158 @@
+{
+  "module_id": "2.17",
+  "title": "RTGs: Baterías Atómicas",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite"
+      ],
+      "title": "RTGs: Baterías Atómicas",
+      "subtitle": "Energía para el espacio profundo",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "baterías atómicas",
+      "type": "before_after",
+      "title": "Más Allá de Marte",
+      "accent": "#facc15",
+      "left": {
+        "pack": "noto",
+        "icon": "light-bulb",
+        "title": "Paneles Solares",
+        "subtitle": "< 1 % de luz en Saturno"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "Batería Atómica",
+        "subtitle": "Décadas sin piezas móviles"
+      }
+    },
+    {
+      "trigger": "manifestación tecnológica más",
+      "type": "equation_triad",
+      "title": "Arquitectura de un RTG",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Cápsula Iridio",
+          "subtitle": "Blindaje de grafito"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Termopares",
+          "subtitle": "Calor a electricidad"
+        },
+        {
+          "pack": "noto",
+          "icon": "satellite",
+          "title": "Alerones",
+          "subtitle": "Disipan al vacío"
+        }
+      ]
+    },
+    {
+      "trigger": "combustible predilecto para",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "clock"
+      ],
+      "stat": "87.7",
+      "title": "Años · Plutonio-238",
+      "subtitle": "Emisor alfa seguro · 0.57 W por gramo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "realiza mediante termopares",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "Efecto Seebeck",
+      "subtitle": "1,000 °C caliente vs. 200 °C frío",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "misiones voyager",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "stat": "20B km",
+      "title": "Voyager 1 y 2 · 1977",
+      "subtitle": "Aún transmiten con ~220 W desde el vacío",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "el generador mmrtg",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "robot"
+      ],
+      "title": "MMRTG en Marte",
+      "subtitle": "110 W eléctricos y 2,000 W térmicos",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "device_grid",
+      "title": "Propulsión y Potencia",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "rocket",
+          "Nuclear Espacial"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Radioquímica"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Termoeléctricos"
+        ],
+        [
+          "noto",
+          "satellite",
+          "Sistemas JPL"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 2.17",
+      "subtitle": "RTG, Pu-238, termopares y Voyager",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

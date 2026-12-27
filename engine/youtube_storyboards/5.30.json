@@ -1,0 +1,122 @@
+{
+  "module_id": "5.30",
+  "title": "Motores de Renderizado",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "template"],
+      "title": "Motores de Renderizado",
+      "subtitle": "Blink, WebKit y visualización del DOM",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "pipeline gráfico",
+      "type": "device_grid",
+      "title": "Pipeline Gráfico del Navegador",
+      "accent": "#facc15",
+      "items": [
+        ["flat-color-icons", "mind-map", "1. DOM + CSSOM"],
+        ["flat-color-icons", "template", "2. Render Tree"],
+        ["flat-color-icons", "calculator", "3. Layout"],
+        ["noto", "artist-palette", "4. Paint y Composite"]
+      ]
+    },
+    {
+      "trigger": "dieciséis milisegundos",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "clock"],
+      "stat": "16 ms",
+      "title": "El Cuello de Botella: Reflow",
+      "subtitle": "Recalcular geometría frena los 60 fps",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "aceleración por hardware",
+      "type": "before_after",
+      "title": "CPU vs Aceleración GPU",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Animar en CPU",
+        "subtitle": "Dispara reflow y redibujo"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "GPU + Tiling",
+        "subtitle": "transform y opacity fluidos"
+      }
+    },
+    {
+      "trigger": "estándares del w3c",
+      "type": "equation_triad",
+      "title": "Estándares W3C y WHATWG",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Grid y Flexbox",
+          "subtitle": "Diseño geométrico"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Modelo de Cajas",
+          "subtitle": "Reglas matemáticas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "Consistencia",
+          "subtitle": "Safari y Chrome iguales"
+        }
+      ]
+    },
+    {
+      "trigger": "renderizado de figma",
+      "type": "before_after",
+      "title": "Caso Figma en el Navegador",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "document",
+        "title": "DOM Convencional",
+        "subtitle": "Lento con miles de capas"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "C++ → Wasm + WebGL",
+        "subtitle": "Lienzo vectorial a 60 fps"
+      }
+    },
+    {
+      "trigger": "especialistas en optimización",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "combo-chart"],
+      "title": "Core Web Vitals y Electron",
+      "subtitle": "Auditar reflows, INP, Slack y VS Code",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Módulo 5.30",
+      "subtitle": "Blink, Pipeline, Reflow, GPU y W3C",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

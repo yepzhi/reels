@@ -1,0 +1,122 @@
+{
+  "module_id": "1.30",
+  "title": "Gigantes Rojas",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "glowing-star"],
+      "title": "Gigantes Rojas",
+      "subtitle": "Evolución post-secuencia principal",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "llama secuencia principal",
+      "type": "before_after",
+      "title": "Vida en Secuencia Principal",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "10 Masas Solares",
+        "subtitle": "Agota H en 20 M años"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "glowing-star",
+        "title": "Enana Roja 0.1 M☉",
+        "subtitle": "Dura billones de años"
+      }
+    },
+    {
+      "trigger": "convierte en una gigante",
+      "type": "stat_card",
+      "icon": ["noto", "milky-way"],
+      "stat": "200×",
+      "title": "Expansión de Gigante Roja",
+      "subtitle": "El Sol engullirá a Mercurio y Venus",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "flash de helio",
+      "type": "stat_card",
+      "icon": ["noto", "sparkles"],
+      "stat": "10¹¹ L☉",
+      "title": "El Flash de Helio",
+      "subtitle": "Más brillante que la Vía Láctea por segundos",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "nebulosa planetaria",
+      "type": "spotlight",
+      "icon": ["noto", "telescope"],
+      "title": "Nebulosa Planetaria",
+      "subtitle": "Capas de C, N y O expulsadas al cosmos",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "cadáver estelar",
+      "type": "stat_card",
+      "icon": ["noto", "atom-symbol"],
+      "stat": "5.5 t/cdta",
+      "title": "Enana Blanca · Sirio B",
+      "subtitle": "Sostenida por degeneración electrónica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "nebulosa del cangrejo",
+      "type": "before_after",
+      "title": "Dos Muertes Estelares",
+      "accent": "#facc15",
+      "left": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Nebulosa Planetaria",
+        "subtitle": "Expulsión suave · <8 M☉"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "Supernova 1054",
+        "subtitle": "1,500 km/s · Púlsar M1"
+      }
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Investigación Estelar",
+      "accent": "#38bdf8",
+      "items": [
+        ["noto", "laptop", "MESA y Geneva"],
+        ["noto", "telescope", "Espectroscopía"],
+        ["noto", "milky-way", "Velas Tipo Ia"],
+        ["flat-color-icons", "combo-chart", "Cosmología"]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "questions"],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Destino terrestre y degeneración cuántica",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.30",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

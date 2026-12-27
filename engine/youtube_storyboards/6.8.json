@@ -1,0 +1,168 @@
+{
+  "module_id": "6.8",
+  "title": "Ética STEM del Futuro",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
+      "title": "Ética STEM del Futuro",
+      "subtitle": "Compromiso moral de quienes crean tecnología",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "ética en inteligencia artificial",
+      "type": "equation_triad",
+      "title": "Pilares de la Ética en IA",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "reading",
+          "title": "Transparencia",
+          "subtitle": "Explicabilidad real"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Equidad",
+          "subtitle": "Sin sesgos ocultos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "privacy",
+          "title": "Seguridad",
+          "subtitle": "Auditoría continua"
+        }
+      ]
+    },
+    {
+      "trigger": "responsabilidad social del ingeniero",
+      "type": "before_after",
+      "title": "Ética del Ingeniero",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "bar-chart",
+        "title": "Solo Rentabilidad",
+        "subtitle": "Maximizar clics y polarización"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "collaboration",
+        "title": "Dignidad Humana",
+        "subtitle": "Mitigar daños sociales y ecológicos"
+      }
+    },
+    {
+      "trigger": "gobernanza precautoria tecnológica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "Gobernanza Precautoria",
+      "subtitle": "Probar inocuidad ante riesgos irreversibles",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "privacidad por diseño",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Privacidad por Diseño",
+      "subtitle": "GDPR, minimización y cifrado por defecto",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "economía circular en tecnología",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "seedling"
+      ],
+      "stat": "50M t",
+      "title": "Desechos Electrónicos/Año",
+      "subtitle": "Diseño modular para reciclar hasta el 95%",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "contratación de amazon",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Caso Amazon IA · 2018",
+      "subtitle": "Sesgo histórico obligó a cancelar el modelo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Ética Tech",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "approval",
+          "Auditoría IA"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Delegado DPO"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Cumplimiento"
+        ],
+        [
+          "noto",
+          "herb",
+          "Ecodiseño LCA"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Sesgo médico, autonomía y ecodiseño",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 6.8",
+      "subtitle": "5 principios de la ética STEM",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

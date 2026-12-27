@@ -1,0 +1,158 @@
+{
+  "module_id": "4.41",
+  "title": "Silicio y Semiconductores",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
+      "title": "Silicio y Semiconductores",
+      "subtitle": "El elemento maestro de la era digital",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "banda prohibida o bandgap",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "1.12 eV",
+      "title": "Bandgap del Silicio (Z=14)",
+      "subtitle": "Conductividad programable por luz o calor",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "dopaje de materiales",
+      "type": "before_after",
+      "title": "Dopaje Tipo N vs Tipo P",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "test-tube",
+        "title": "Fósforo (Tipo N)",
+        "subtitle": "5 electrones · carga negativa"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "alembic",
+        "title": "Boro (Tipo P)",
+        "subtitle": "3 electrones · huecos positivos"
+      }
+    },
+    {
+      "trigger": "oxidación térmica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "Dióxido de Silicio (SiO₂)",
+      "subtitle": "Aislante perfecto a 1,000 °C · vence al Ge",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "silicio de grado electrónico",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "stat": "99.999999999%",
+      "title": "Pureza Extrema (11 Nueves)",
+      "subtitle": "De arena de cuarzo a proceso Siemens EGS",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "obleas de silicio",
+      "type": "equation_triad",
+      "title": "De la Arena al Microchip",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "alembic",
+          "title": "Horno Czochralski",
+          "subtitle": "Lingote monocristal"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Oblea 300 mm",
+          "subtitle": "Corte con diamante"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Litografía EUV",
+          "subtitle": "Cientos de chips"
+        }
+      ]
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "idea"
+      ],
+      "title": "Proceso Planar (1959)",
+      "subtitle": "Jean Hoerni y Robert Noyce · Fairchild",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Industria del Silicio",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "factory",
+          "Fabs Clase 1"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Yield Engineers"
+        ],
+        [
+          "noto",
+          "atom-symbol",
+          "Física Condensada"
+        ],
+        [
+          "noto",
+          "light-bulb",
+          "Celdas Solares >24%"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.41",
+      "subtitle": "Semiconductores, dopaje, SiO₂, EGS y obleas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "module_id": "4.11",
+  "title": "MicroLED",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "glowing-star"
+      ],
+      "title": "MicroLED Inorgánico",
+      "subtitle": "Brillo extremo con control píxel a píxel",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "emisor inorgánico",
+      "type": "before_after",
+      "title": "Orgánico vs Inorgánico",
+      "accent": "#34d399",
+      "left": {
+        "pack": "noto",
+        "icon": "alembic",
+        "title": "OLED Orgánico",
+        "subtitle": "Sensible al calor y burn-in"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "atom-symbol",
+        "title": "MicroLED GaN",
+        "subtitle": "Cristal covalente ultrarrobusto"
+      }
+    },
+    {
+      "trigger": "quemado de pantalla",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "light-bulb"
+      ],
+      "stat": "10,000 nits",
+      "title": "Brillo Pico sin Burn-in",
+      "subtitle": "> 4,000 nits sostenidos bajo sol directo",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "transferencia masiva",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "24.88M",
+      "title": "Microchips en Panel 4K",
+      "subtitle": "Precisión submicrométrica por pulso láser",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "pantalla modular",
+      "type": "equation_triad",
+      "title": "Ensamble Modular Sin Bisel",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Módulos Pequeños",
+          "subtitle": "Alto rendimiento fab"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Unión Magnética",
+          "subtitle": "Marcos de aluminio"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "Escala Infinita",
+          "subtitle": "Calibración subpíxel"
+        }
+      ]
+    },
+    {
+      "trigger": "the wall de samsung",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
+      "title": "Samsung The Wall",
+      "subtitle": "Paso de 0.8 mm liberado con láser excímero UV",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en MicroLED",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "electronics",
+          "Semiconductores GaN"
+        ],
+        [
+          "noto",
+          "robot",
+          "Microrrobótica"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "Microdisplays AR"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Inspección Fotónica"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Claves de MicroLED",
+      "subtitle": "GaN, cero burn-in, transferencia y modularidad",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

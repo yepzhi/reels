@@ -1,0 +1,131 @@
+{
+  "module_id": "1.23",
+  "title": "Composición del Aire",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "globe-showing-americas"],
+      "title": "Composición del Aire",
+      "subtitle": "La mezcla invisible que sostiene la vida",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "sino el nitrógeno",
+      "type": "stat_card",
+      "icon": ["noto", "atom-symbol"],
+      "stat": "78.09%",
+      "title": "Nitrógeno Atmosférico",
+      "subtitle": "Triple enlace 945 kJ/mol · Haber-Bosch",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "el aire seco",
+      "type": "equation_triad",
+      "title": "Gases del Aire Seco",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Nitrógeno",
+          "subtitle": "78.09% de la mezcla"
+        },
+        {
+          "pack": "noto",
+          "icon": "herb",
+          "title": "Oxígeno O₂",
+          "subtitle": "20.95% respirable"
+        },
+        {
+          "pack": "noto",
+          "icon": "test-tube",
+          "title": "Argón y CO₂",
+          "subtitle": "0.93% + gases traza"
+        }
+      ]
+    },
+    {
+      "trigger": "efecto invernadero",
+      "type": "before_after",
+      "title": "Efecto Invernadero",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "globe",
+        "title": "Sin Atmósfera",
+        "subtitle": "-18 °C promedio global"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "glowing-star",
+        "title": "Con Gases GEI",
+        "subtitle": "+15 °C · +33 °C extra"
+      }
+    },
+    {
+      "trigger": "capa de ozono",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "privacy"],
+      "stat": "97–99%",
+      "title": "Escudo de Ozono O₃",
+      "subtitle": "Absorbe UV-B y UV-C protegiendo el ADN",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "protocolo de montreal",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "collaboration"],
+      "stat": "197",
+      "title": "Protocolo de Montreal",
+      "subtitle": "Países unidos · 99% CFC eliminados",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "cambio climático",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "combo-chart"],
+      "title": "Cambio Climático Actual",
+      "subtitle": "CO₂ de 280 a 421 ppm · +1.1 °C global",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "curva keeling",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bar-chart"],
+      "stat": "+2.5 ppm",
+      "title": "Curva Keeling · Mauna Loa",
+      "subtitle": "Aumento anual de CO₂ en los años 2020",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Impacto Profesional",
+      "accent": "#34d399",
+      "items": [
+        ["noto", "satellite", "Ciencia Atmosférica"],
+        ["flat-color-icons", "engineering", "Captura de Carbono"],
+        ["flat-color-icons", "globe", "Diplomacia"],
+        ["flat-color-icons", "rules", "Tratados Globales"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.23",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

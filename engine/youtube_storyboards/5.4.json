@@ -1,0 +1,165 @@
+{
+  "module_id": "5.4",
+  "title": "Babbage y la Máquina",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "gear"
+      ],
+      "title": "Babbage y la Máquina",
+      "subtitle": "Engranajes que soñaron con computar",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "máquina diferencial",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "calculator"
+      ],
+      "stat": "1822",
+      "title": "Máquina Diferencial",
+      "subtitle": "Tablas polinómicas por diferencias finitas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "molino y almacén",
+      "type": "before_after",
+      "title": "Arquitectura Analítica",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "gear",
+        "title": "Molino (CPU)",
+        "subtitle": "Operaciones mecánicas"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "library",
+        "title": "Almacén (RAM)",
+        "subtitle": "1,000 datos de 50 dígitos"
+      }
+    },
+    {
+      "trigger": "tarjetas perforadas",
+      "type": "equation_triad",
+      "title": "Programación con Cartón",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "template",
+          "title": "Telar Jacquard",
+          "subtitle": "Patrones en 1804"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "rules",
+          "title": "Operaciones",
+          "subtitle": "Acciones del Molino"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "document",
+          "title": "Variables",
+          "subtitle": "Lectura del Almacén"
+        }
+      ]
+    },
+    {
+      "trigger": "mecánica de precisión",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
+      "title": "Reto Metalúrgico",
+      "subtitle": "25,000 engranajes con tolerancia mínima",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "tabulación automática",
+      "type": "before_after",
+      "title": "Cero Errores de Imprenta",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "reading",
+        "title": "Cálculo Manual",
+        "subtitle": "Erratas y naufragios"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "Impresión Directa",
+        "subtitle": "Moldes 100% precisos"
+      }
+    },
+    {
+      "trigger": "construcción de la máquina",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "stat": "8,000",
+      "title": "Réplica Exitosa · 1991",
+      "subtitle": "5 toneladas en bronce en Londres",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Herencia en Ingeniería",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "robot",
+          "Robots Quirúrgicos"
+        ],
+        [
+          "noto",
+          "satellite",
+          "Actuadores"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Arquitectura CPU"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Mecatrónica"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.4",
+      "subtitle": "Diferencial, Molino/Almacén y Tarjetas",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

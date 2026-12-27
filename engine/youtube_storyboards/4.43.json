@@ -1,0 +1,159 @@
+{
+  "module_id": "4.43",
+  "title": "Nanotubos de Carbono",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "microscope"
+      ],
+      "title": "Nanotubos de Carbono",
+      "subtitle": "Arquitectura cilíndrica a escala molecular",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "geometría molecular y quiralidad",
+      "type": "before_after",
+      "title": "Quiralidad (n, m) del Tubo",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "(n − m) / 3 Entero",
+        "subtitle": "Conductor metálico puro"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "electronics",
+        "title": "Otra Combinación",
+        "subtitle": "Semiconductor con bandgap"
+      }
+    },
+    {
+      "trigger": "conductividad térmica y eléctrica",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "1,000x Cobre",
+      "title": "Transporte Balístico Axial",
+      "subtitle": "10⁹ A/cm² y 3,500 W/m·K · 10x más que acero",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "transistores de nanotubos",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "-70%",
+      "title": "CNTFET Gate-All-Around",
+      "subtitle": "Menos consumo de conmutación frente a FinFET",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "aplicaciones en materiales compuestos",
+      "type": "equation_triad",
+      "title": "Compuestos con 0.5–2% CNT",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "Fuselajes",
+          "subtitle": "Protección ante rayos"
+        },
+        {
+          "pack": "noto",
+          "icon": "herb",
+          "title": "Turbinas Eólicas",
+          "subtitle": "Palas ultraligeras"
+        },
+        {
+          "pack": "noto",
+          "icon": "satellite",
+          "title": "Satélites",
+          "subtitle": "Blindaje ligero EMI"
+        }
+      ]
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "command-line"
+      ],
+      "stat": "14,000+",
+      "title": "MIT RV16X-NANO (2019)",
+      "subtitle": "Chip RISC-V 16-bit de CNTFET · método DREAM",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Nanotubos",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "test-tube",
+          "Síntesis CVD Quiral"
+        ],
+        [
+          "flat-color-icons",
+          "electronics",
+          "Chips 3D CNTFET"
+        ],
+        [
+          "noto",
+          "dna",
+          "Fármacos Selectivos"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Sensores de Glucosa"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Molecular",
+      "subtitle": "Quiralidad, transporte balístico y chips CNT",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.43",
+      "subtitle": "CNT, quiralidad, balística, CNTFET y refuerzo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

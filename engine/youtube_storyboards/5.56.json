@@ -1,0 +1,180 @@
+{
+  "module_id": "5.56",
+  "title": "Vibe Coding: Desarrollo Asistido por IA",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
+      "title": "Vibe Coding con IA",
+      "subtitle": "Desarrollo guiado por lenguaje natural",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "traslada el centro de",
+      "type": "before_after",
+      "title": "Cambio de Paradigma",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "command-line",
+        "title": "Sintaxis Manual",
+        "subtitle": "Línea a línea y memorización"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Vibe Coding",
+        "subtitle": "Diseño y dirección conceptual"
+      }
+    },
+    {
+      "trigger": "diseño de instrucciones técnicas",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "document"
+      ],
+      "title": "Prompt Engineering",
+      "subtitle": "Contratos, esquemas y restricciones claras",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "agente planificador inspecciona",
+      "type": "device_grid",
+      "title": "Flujos de Trabajo Agénticos",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "mind-map",
+          "Planifica metas"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Edita código"
+        ],
+        [
+          "flat-color-icons",
+          "approval",
+          "Ejecuta pruebas"
+        ],
+        [
+          "noto",
+          "robot",
+          "Depura trazas"
+        ]
+      ]
+    },
+    {
+      "trigger": "nueva interfaz de compilación",
+      "type": "equation_triad",
+      "title": "Escala de Abstracción",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "Binario",
+          "subtitle": "Código máquina"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "command-line",
+          "title": "Alto Nivel",
+          "subtitle": "Lenguajes formales"
+        },
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Lenguaje Humano",
+          "subtitle": "Compilación con IA"
+        }
+      ]
+    },
+    {
+      "trigger": "postura de interrogación activa",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Revisión Socrática",
+      "subtitle": "Audita seguridad, complejidad y tipos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "migración de microservicios en",
+      "type": "before_after",
+      "title": "Caso Cursor y Cline",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "Migración Clásica",
+        "subtitle": "Varias semanas de trabajo"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "rocket",
+        "title": "Flujo Agéntico",
+        "subtitle": "Pocas jornadas con tests"
+      }
+    },
+    {
+      "trigger": "nuevos roles como arquitectos",
+      "type": "device_grid",
+      "title": "Nuevos Roles en IA",
+      "accent": "#38bdf8",
+      "items": [
+        [
+          "flat-color-icons",
+          "engineering",
+          "Arquitecto IA"
+        ],
+        [
+          "flat-color-icons",
+          "mind-map",
+          "Context Engineer"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Auditor de código"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Despliegue continuo"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido de conceptos",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen Vibe Coding",
+      "subtitle": "Prompts, agentes, lenguaje y revisión",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

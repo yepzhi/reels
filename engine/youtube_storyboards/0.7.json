@@ -1,0 +1,224 @@
+{
+  "module_id": "0.7",
+  "title": "Neosys Aeon: Pensar con Evidencia",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Neosys Aeon",
+      "subtitle": "Pensar con evidencia en la era de la IA",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "y razonamiento motivado",
+      "type": "before_after",
+      "title": "Autoengaño vs. Claridad",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Sesgo Motivado",
+        "subtitle": "Defiende el ego sobre verdad"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "approval",
+        "title": "Autodefensa",
+        "subtitle": "Juicios en pruebas reales"
+      }
+    },
+    {
+      "trigger": "la epistemología aplicada",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "mind-map"
+      ],
+      "title": "Epistemología Aplicada",
+      "subtitle": "Auditar si nuestras ideas son ciertas",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "un rigor metodológico",
+      "type": "equation_triad",
+      "title": "Ciclo de Rigor",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Comprender",
+          "subtitle": "Lógica y física"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Validar",
+          "subtitle": "Pruebas y pares"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "engineering",
+          "title": "Implementar",
+          "subtitle": "Basado en datos"
+        }
+      ]
+    },
+    {
+      "trigger": "la alfabetización científica",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "reading"
+      ],
+      "title": "Alfabetización Científica",
+      "subtitle": "Llevar el método científico al día a día",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "honrarás la verdad",
+      "type": "device_grid",
+      "title": "Principios I al IV",
+      "accent": "#facc15",
+      "items": [
+        [
+          "noto",
+          "light-bulb",
+          "I. Verdad"
+        ],
+        [
+          "flat-color-icons",
+          "questions",
+          "II. Curiosidad"
+        ],
+        [
+          "noto",
+          "glowing-star",
+          "III. Polvo Estelar"
+        ],
+        [
+          "noto",
+          "compass",
+          "IV. Evidencia"
+        ]
+      ]
+    },
+    {
+      "trigger": "practicarás la humildad",
+      "type": "equation_triad",
+      "title": "Principios V al VII",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "V. Humildad",
+          "subtitle": "Asombro sin ego"
+        },
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "VI. Tierra",
+          "subtitle": "Único hogar"
+        },
+        {
+          "pack": "noto",
+          "icon": "dna",
+          "title": "VII. Vida",
+          "subtitle": "Respeto ético"
+        }
+      ]
+    },
+    {
+      "trigger": "no convertirás el",
+      "type": "equation_triad",
+      "title": "Principios VIII al X",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "telescope",
+          "title": "VIII. Misterio",
+          "subtitle": "Invita a indagar"
+        },
+        {
+          "pack": "noto",
+          "icon": "books",
+          "title": "IX. Compartir",
+          "subtitle": "Ciencia abierta"
+        },
+        {
+          "pack": "noto",
+          "icon": "rocket",
+          "title": "X. Construir",
+          "subtitle": "Impacto real"
+        }
+      ]
+    },
+    {
+      "trigger": "diez mil científicos",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "stat": "10,000+",
+      "title": "Caso: Telescopio JWST",
+      "subtitle": "14 países, 300 fallos críticos, datos libres",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales y",
+      "type": "equation_triad",
+      "title": "Campo Laboral",
+      "accent": "#34d399",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "brain",
+          "title": "Auditoría IA",
+          "subtitle": "Ética epistémica"
+        },
+        {
+          "pack": "noto",
+          "icon": "alembic",
+          "title": "Metodología",
+          "subtitle": "Reproducibilidad"
+        },
+        {
+          "pack": "noto",
+          "icon": "herb",
+          "title": "Sostenibilidad",
+          "subtitle": "Tecnologías limpias"
+        }
+      ]
+    },
+    {
+      "trigger": "resumen rápido de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Brújula Epistémica",
+      "subtitle": "Evidencia, rigor y mentalidad constructora",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

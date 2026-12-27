@@ -1,0 +1,122 @@
+{
+  "module_id": "1.38",
+  "title": "Energía Oscura",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "milky-way"],
+      "title": "Energía Oscura",
+      "subtitle": "La fuerza que desgarra al universo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "constituye el 68",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "bullish"],
+      "stat": "68%",
+      "title": "Energía Oscura · Nobel 2011",
+      "subtitle": "Impulsa la expansión acelerada del cosmos",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "constante cosmológica",
+      "type": "before_after",
+      "title": "Constante Λ de Einstein",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "noto",
+        "icon": "books",
+        "title": "1917 · Mayor Error",
+        "subtitle": "Eliminada tras Hubble"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "1998 · Resucitada",
+        "subtitle": "Energía del vacío"
+      }
+    },
+    {
+      "trigger": "basó en la expansión",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "positive-dynamic"],
+      "title": "Expansión Acelerada",
+      "subtitle": "Dominó sobre la gravedad hace 5,000 M años",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "supernovas tipo ia",
+      "type": "stat_card",
+      "icon": ["noto", "glowing-star"],
+      "stat": "10⁹ L☉",
+      "title": "Velas Estándar Tipo Ia",
+      "subtitle": "Enanas blancas al límite de 1.4 M☉",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "gran desgarro",
+      "type": "equation_triad",
+      "title": "Escenario Big Rip",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "milky-way",
+          "title": "Cúmulos y Galaxias",
+          "subtitle": "Se separan primero"
+        },
+        {
+          "pack": "noto",
+          "icon": "globe-showing-americas",
+          "title": "Estrellas y Planetas",
+          "subtitle": "Pierden sus órbitas"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Átomos",
+          "subtitle": "Si w < -1 en 22,000 M a"
+        }
+      ]
+    },
+    {
+      "trigger": "misión euclid",
+      "type": "stat_card",
+      "icon": ["noto", "satellite"],
+      "stat": "1,500 M",
+      "title": "Misión Euclid · ESA 2023",
+      "subtitle": "Mapa 3D de galaxias en 10,000 M años",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Campos de Investigación",
+      "accent": "#34d399",
+      "items": [
+        ["flat-color-icons", "calculator", "Cosmología Teórica"],
+        ["noto", "telescope", "Vera Rubin"],
+        ["noto", "satellite", "Euclid ESA"],
+        ["flat-color-icons", "bar-chart", "Estadística Datos"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen Clave",
+      "subtitle": "5 conceptos esenciales del Módulo 1.38",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

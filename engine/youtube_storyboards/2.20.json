@@ -1,0 +1,121 @@
+{
+  "module_id": "2.20",
+  "title": "Fotones y Dualidad",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": ["noto", "light-bulb"],
+      "title": "Fotones y Dualidad",
+      "subtitle": "La luz como partícula y como onda",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "albert einstein propuso",
+      "type": "equation_triad",
+      "title": "El Fotón Cuántico",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "sparkles",
+          "title": "Sin Masa",
+          "subtitle": "Viaja a velocidad c"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "flash-on",
+          "title": "Energía E = h·f",
+          "subtitle": "Constante de Planck"
+        },
+        {
+          "pack": "noto",
+          "icon": "atom-symbol",
+          "title": "Bosón EM",
+          "subtitle": "Paquete discreto"
+        }
+      ]
+    },
+    {
+      "trigger": "pilares más revolucionarios",
+      "type": "before_after",
+      "title": "Dualidad Onda-Partícula",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "Como Onda",
+        "subtitle": "Se propaga y difracta"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "sparkles",
+        "title": "Como Partícula",
+        "subtitle": "Colapsa al detectarse"
+      }
+    },
+    {
+      "trigger": "efecto fotoeléctrico",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "flash-on"],
+      "title": "Efecto Fotoeléctrico",
+      "subtitle": "Un fotón con f > f₀ arranca electrones",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "interferencia cuántica",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "radar-plot"],
+      "title": "Interferencia Cuántica",
+      "subtitle": "Un solo fotón interfiere consigo mismo",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "límite de shockley",
+      "type": "stat_card",
+      "icon": ["flat-color-icons", "electronics"],
+      "stat": "33.7%",
+      "title": "Límite Shockley-Queisser",
+      "subtitle": "Eficiencia máxima de celda solar simple",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "interferómetros ligo",
+      "type": "stat_card",
+      "icon": ["noto", "telescope"],
+      "stat": "10⁻¹⁸ m",
+      "title": "Precisión en LIGO",
+      "subtitle": "Luz comprimida reduce ruido cuántico",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "ingenieros en fotónica",
+      "type": "device_grid",
+      "title": "Carreras en Fotónica",
+      "accent": "#38bdf8",
+      "items": [
+        ["flat-color-icons", "electronics", "Semiconductores"],
+        ["flat-color-icons", "flash-on", "Celdas Perovskita"],
+        ["flat-color-icons", "command-line", "Cómputo Cuántico"],
+        ["flat-color-icons", "privacy", "Criptografía"]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "approval"],
+      "title": "Resumen de Conceptos",
+      "subtitle": "Fotones, dualidad, interferencia y solar",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": ["flat-color-icons", "diploma-2"],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

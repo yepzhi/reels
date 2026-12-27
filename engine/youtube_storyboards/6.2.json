@@ -1,0 +1,175 @@
+{
+  "module_id": "6.2",
+  "title": "Next JWST Successor 2040",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "title": "Sucesor del JWST · 2040",
+      "subtitle": "Observatorio de Mundos Habitables (HWO)",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "óptica segmentada ultraestable",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "6 m",
+      "title": "Espejo a Escala Picómetro",
+      "subtitle": "1,000× más estable que el telescopio Webb",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "coronógrafo de alto contraste",
+      "type": "before_after",
+      "title": "Coronógrafo de Alto Contraste",
+      "accent": "#c4b5fd",
+      "left": {
+        "pack": "noto",
+        "icon": "glowing-star",
+        "title": "Luz Estelar",
+        "subtitle": "10,000M veces más brillante"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "globe-showing-americas",
+        "title": "Exoplaneta Visible",
+        "subtitle": "Contraste extremo de 10⁻¹⁰"
+      }
+    },
+    {
+      "trigger": "espectroscopía de biofirmas",
+      "type": "device_grid",
+      "title": "Huellas de Vida Atmosférica",
+      "accent": "#34d399",
+      "items": [
+        [
+          "noto",
+          "herb",
+          "Oxígeno (O₂)"
+        ],
+        [
+          "noto",
+          "sparkles",
+          "Ozono (O₃)"
+        ],
+        [
+          "noto",
+          "alembic",
+          "Metano (CH₄)"
+        ],
+        [
+          "noto",
+          "globe-showing-americas",
+          "Vapor de Agua"
+        ]
+      ]
+    },
+    {
+      "trigger": "mantenimiento robótico orbital",
+      "type": "equation_triad",
+      "title": "Servicio Robótico en L2",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "satellite",
+          "title": "Punto L2",
+          "subtitle": "A 1.5M km de la Tierra"
+        },
+        {
+          "pack": "noto",
+          "icon": "robot",
+          "title": "Sondas Autónomas",
+          "subtitle": "Cambian sensores"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "+50 Años",
+          "subtitle": "Vida útil extendida"
+        }
+      ]
+    },
+    {
+      "trigger": "academias nacionales de ciencias",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
+      "stat": "25+",
+      "title": "Decadal Survey · Meta HWO",
+      "subtitle": "Caracterizar al menos 25 mundos habitables",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Carreras en Astrofísica",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "noto",
+          "telescope",
+          "Óptica y Láser"
+        ],
+        [
+          "noto",
+          "microscope",
+          "Astrobiología"
+        ],
+        [
+          "noto",
+          "robot",
+          "Robótica Espacial"
+        ],
+        [
+          "noto",
+          "satellite",
+          "JPL y Goddard"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "Biofirmas, órbita L2 y servicio robótico",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 6.2",
+      "subtitle": "5 claves del sucesor del James Webb",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

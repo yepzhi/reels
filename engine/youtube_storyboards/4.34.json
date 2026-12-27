@@ -1,0 +1,159 @@
+{
+  "module_id": "4.34",
+  "title": "NVMe y PCIe Lanes",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "call-transfer"
+      ],
+      "title": "NVMe y PCIe Lanes",
+      "subtitle": "La autopista directa sin frenos mecánicos",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "protocolo nvme",
+      "type": "before_after",
+      "title": "SATA AHCI vs NVMe",
+      "accent": "#facc15",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "clock",
+        "title": "AHCI (SATA)",
+        "subtitle": "1 cola · 32 comandos · 600 MB/s"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "flash-on",
+        "title": "NVMe sobre PCIe",
+        "subtitle": "64,000 colas · < 10 µs"
+      }
+    },
+    {
+      "trigger": "carriles pci express",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "positive-dynamic"
+      ],
+      "stat": "14 GB/s",
+      "title": "PCIe 5.0 x4 Lanes",
+      "subtitle": "De 8 GB/s en PCIe 4.0 a 14 GB/s en 5.0",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "factor de forma",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "22 × 80 mm",
+      "title": "Factor de Forma M.2",
+      "subtitle": "Directo a la placa · cero cables SATA",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "búfer de memoria",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "workflow"
+      ],
+      "title": "Host Memory Buffer (HMB)",
+      "subtitle": "Usa 64-128 MB de RAM vía DMA en SSDs",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "carga de juegos",
+      "type": "equation_triad",
+      "title": "Arquitectura DirectStorage",
+      "accent": "#facc15",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "electronics",
+          "title": "SSD NVMe",
+          "subtitle": "Bloques comprimidos"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "call-transfer",
+          "title": "Carriles PCIe",
+          "subtitle": "Sin saturar la CPU"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "multiple-devices",
+          "title": "GPU Directa",
+          "subtitle": "Descompresión real"
+        }
+      ]
+    },
+    {
+      "trigger": "caso de estudio",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "rocket"
+      ],
+      "stat": "9 GB/s",
+      "title": "PlayStation 5 (2020)",
+      "subtitle": "NVMe 12 canales + Kraken · carga instantánea",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería NVMe y Nube",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "command-line",
+          "Drivers de Kernel"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Circuitos Alta Veloc."
+        ],
+        [
+          "flat-color-icons",
+          "globe",
+          "NVMe-oF en la Nube"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "AWS y Google Cloud"
+        ]
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen · Módulo 4.34",
+      "subtitle": "NVMe, baja latencia, M.2, HMB y DirectStorage",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

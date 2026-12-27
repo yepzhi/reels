@@ -1,0 +1,169 @@
+{
+  "module_id": "3.8",
+  "title": "Redes 2G: La Era Digital (GSM)",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "title": "Redes 2G: La Era Digital",
+      "subtitle": "Digitalización móvil y estándar GSM",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "mediante las redes 2g",
+      "type": "before_after",
+      "title": "Salto Analógico a Digital",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "radar-plot",
+        "title": "1G Analógico",
+        "subtitle": "Ruido, saturación y clonación"
+      },
+      "right": {
+        "pack": "flat-color-icons",
+        "icon": "command-line",
+        "title": "2G Digital",
+        "subtitle": "Voz en bits cifrados y limpios"
+      }
+    },
+    {
+      "trigger": "estándar europeo gsm",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "Estándar GSM (900 MHz)",
+      "subtitle": "Unificación europea y roaming internacional",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "multiplexación espectral gsm",
+      "type": "equation_triad",
+      "title": "Eficiencia FDMA + TDMA",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "bar-chart",
+          "title": "Canal 200 kHz",
+          "subtitle": "Banda compartida"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "clock",
+          "title": "8 Ranuras TDMA",
+          "subtitle": "Turnos en microseg."
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "bullish",
+          "title": "4× Capacidad",
+          "subtitle": "Más llamadas sin choque"
+        }
+      ]
+    },
+    {
+      "trigger": "introdujo la tarjeta sim",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Tarjeta SIM Criptográfica",
+      "subtitle": "Separa tu identidad (IMSI/Ki) del teléfono",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "emergió el sms",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "document"
+      ],
+      "stat": "160 chars",
+      "title": "Revolución del SMS",
+      "subtitle": "Mensajes cortos sobre el canal de control SS7",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "red de radiolinja",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "trophy"
+      ],
+      "stat": "1991",
+      "title": "Primera Llamada GSM · Helsinki",
+      "subtitle": "Harri Holkeri inaugura la voz digital europea",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería Celular Digital",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "privacy",
+          "Criptografía A5"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Núcleo HLR/VLR"
+        ],
+        [
+          "flat-color-icons",
+          "call-transfer",
+          "Pasarelas SMS"
+        ],
+        [
+          "noto",
+          "satellite-antenna",
+          "Migración 5G"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "TDMA, estándares abiertos y auge del SMS",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.8",
+      "subtitle": "5 pilares de las redes 2G y GSM",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

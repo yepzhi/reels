@@ -1,0 +1,169 @@
+{
+  "module_id": "3.18",
+  "title": "WiFi Architecture",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "satellite-antenna"
+      ],
+      "title": "WiFi Architecture",
+      "subtitle": "Liberación inalámbrica de la red doméstica",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "nombre de wifi",
+      "type": "before_after",
+      "title": "Del Cobre al Estándar 802.11",
+      "accent": "#34d399",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "factory",
+        "title": "Cables Ethernet",
+        "subtitle": "Equipos atados al escritorio"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "satellite-antenna",
+        "title": "Wi-Fi (2.4 y 5 GHz)",
+        "subtitle": "Bandas libres con modulación QAM"
+      }
+    },
+    {
+      "trigger": "punto de acceso",
+      "type": "equation_triad",
+      "title": "Punto de Acceso (Router)",
+      "accent": "#c4b5fd",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "satellite-antenna",
+          "title": "Radio 802.11",
+          "subtitle": "Emite paquetes al aire"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Puente Bridge",
+          "subtitle": "Traduce a Ethernet"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "globe",
+          "title": "Enrutamiento",
+          "subtitle": "Salida a Internet"
+        }
+      ]
+    },
+    {
+      "trigger": "mediante el ssid",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
+      "stat": "100 ms",
+      "title": "Balizas SSID (Beacon Frames)",
+      "subtitle": "El router anuncia su nombre cada 100 ms",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "escucha el canal",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "rules"
+      ],
+      "title": "Protocolo CSMA/CA",
+      "subtitle": "Escuchar antes de hablar evita colisiones",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "dirección mac",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "electronics"
+      ],
+      "stat": "48 bits",
+      "title": "Dirección MAC Única",
+      "subtitle": "24 bits fabricante (OUI) + 24 bits de serie",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "patente de csiro",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "telescope"
+      ],
+      "title": "Origen Astronómico · CSIRO",
+      "subtitle": "FFT para agujeros negros dio vida al Wi-Fi",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Ingeniería de Redes WLAN",
+      "accent": "#facc15",
+      "items": [
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Mapas de Calor"
+        ],
+        [
+          "noto",
+          "satellite-antenna",
+          "Antenas Router"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Seguridad WPA3"
+        ],
+        [
+          "flat-color-icons",
+          "command-line",
+          "Firmware Linux"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión y Análisis",
+      "subtitle": "CSMA/CA, transformada FFT y privacidad MAC",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 3.18",
+      "subtitle": "5 pilares de la arquitectura WiFi",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "module_id": "5.3",
+  "title": "Lógica Algorítmica",
+  "version": "v9-neon-medium",
+  "scenes": [
+    {
+      "trigger": "",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "brain"
+      ],
+      "title": "Lógica Algorítmica",
+      "subtitle": "Geometría del razonamiento computacional",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "principio cardinal para",
+      "type": "before_after",
+      "title": "Divide y Vencerás",
+      "accent": "#38bdf8",
+      "left": {
+        "pack": "flat-color-icons",
+        "icon": "questions",
+        "title": "Masa Monolítica",
+        "subtitle": "Difícil de abordar"
+      },
+      "right": {
+        "pack": "noto",
+        "icon": "puzzle-piece",
+        "title": "Subproblemas",
+        "subtitle": "Módulos independientes"
+      }
+    },
+    {
+      "trigger": "complejidad algorítmica",
+      "type": "device_grid",
+      "title": "Curvas de Notación Big O",
+      "accent": "#facc15",
+      "items": [
+        [
+          "flat-color-icons",
+          "flash-on",
+          "O(1) Constante"
+        ],
+        [
+          "flat-color-icons",
+          "positive-dynamic",
+          "O(log N) Rápido"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "O(N) Lineal"
+        ],
+        [
+          "flat-color-icons",
+          "bar-chart",
+          "O(2^N) Intratable"
+        ]
+      ]
+    },
+    {
+      "trigger": "sintaxis rígida de",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "document"
+      ],
+      "title": "Pseudocódigo Universal",
+      "subtitle": "Puente claro entre humanos y lenguajes",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "estructuras de control",
+      "type": "equation_triad",
+      "title": "Teorema Böhm-Jacopini",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "flat-color-icons",
+          "icon": "workflow",
+          "title": "Secuencia",
+          "subtitle": "Paso tras paso"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "mind-map",
+          "title": "Selección",
+          "subtitle": "Ramas if / else"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "automatic",
+          "title": "Iteración",
+          "subtitle": "Ciclos while / for"
+        }
+      ]
+    },
+    {
+      "trigger": "algoritmo pagerank",
+      "type": "stat_card",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "stat": "1998",
+      "title": "PageRank en Stanford",
+      "subtitle": "Grafos y Markov para ordenar la Web",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "conexiones profesionales",
+      "type": "device_grid",
+      "title": "Impacto Profesional",
+      "accent": "#34d399",
+      "items": [
+        [
+          "flat-color-icons",
+          "globe",
+          "Rutas Logísticas"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Búsqueda Geo"
+        ],
+        [
+          "flat-color-icons",
+          "camera",
+          "Compresión Video"
+        ],
+        [
+          "noto",
+          "dna",
+          "Bioinformática"
+        ]
+      ]
+    },
+    {
+      "trigger": "preguntas de reflexión",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "compass"
+      ],
+      "title": "Reflexión Algorítmica",
+      "subtitle": "Balance entre tiempo de CPU y RAM",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "resumen rápido",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
+      "title": "Resumen del Módulo 5.3",
+      "subtitle": "Descomposición, Big O y Control de Flujo",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
+      "title": "Certifícate en JovenSTEM",
+      "subtitle": "Tutor de IA gratis · jovenesstem.com",
+      "accent": "#facc15"
+    }
+  ]
+}
