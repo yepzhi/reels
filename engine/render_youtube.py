@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Renderizador YouTube 1080p (1920×1080, 16:9) de la LECTURA COMPLETA de un módulo JSweb.
+Renderizador YouTube 1080p (1920×1080, 16:9) de la LECTURA COMPLETA de un módulo JSweb (v3).
 - Lee el texto íntegro (fullText + keyPoints) desde ~/reels/data/modules_full.json
   (fallback local: /Users/yepz/yepzDev/JSweb/data/modules.json)
-- Limpia markdown/símbolos para una narración fluida con Edge TTS (--write-subtitles exacto, cero errores Whisper)
-- Divide en párrafos si la lectura es muy larga para evitar timeouts de Edge TTS
-- Construye overlay .ass 1920×1080:
-    * Pill amarillo superior JÓVENESSTEM · MÓDULO <id> + Capítulo
-    * Título del módulo
-    * 5 tarjetas rotativas de Puntos Clave a lo largo de toda la clase
-    * Subtítulos de 2 líneas blanco + palabra clave en amarillo #facc15
+- Pronunciación limpia: usa prepare_tts_text() para separar 'Jóvenes STEM.com'
+  y normalize_subtitle_text() para mostrar 'jovenesstem.com' exacto en pantalla.
+- Fondo animado HyperFrames 1920×1080 en loop infinito (30s sin costura):
+    * 2 monitos SVG expresivos (Profe STEM izquierda + Bot Tutor IA derecha)
+    * 4 objetos STEM SVG animados (Átomo orbital, </>, Cohete, Molécula)
+    * Ventana glassmorphic estilo macOS al centro con tarjetas de Puntos Clave limpias
+    * Ecualizador animado de 16 barras + barra amarilla superior de progreso 0%→100%
     * Pie visual: jovenesstem.com · creado por yepzhi.com (nunca hablado)
 - Renderiza exportar/<id>_youtube.mp4 + exportar/<id>_youtube_meta.json (título, descripción SEO, tags)
 """
@@ -22,8 +22,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+from hyperframes_builder import _pick_palette
+from tts_utils import normalize_subtitle_text, prepare_tts_text
+from youtube_hyperframes_builder import build_youtube_studio_project
+
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT_DIR = ROOT / "exportar"
+CACHE_DIR = EXPORT_DIR / "_cache"
 DATA_CANDIDATES = [
     ROOT / "data" / "modules_full.json",
     Path("/Users/yepz/yepzDev/JSweb/data/modules.json"),
@@ -45,16 +50,10 @@ def load_module(mod_id: str) -> tuple[dict, str]:
 
 def clean_for_tts(text: str) -> str:
     t = str(text or "")
-    # Remove markdown links keeping label
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
-    # Remove bold/italic/code markers
     t = re.sub(r"[*_`#>]+", " ", t)
-    # Remove forbidden brand references if any appear
-    t = re.sub(r"\b(stemos\.org|stemos|yepzhi\.com)\b", "", t, flags=re.IGNORECASE)
-    # Clean bullets and excessive whitespace
     t = re.sub(r"^\s*[-•]\s+", "", t, flags=re.MULTILINE)
-    t = re.sub(r"\s+", " ", t).strip()
-    return t
+    return prepare_tts_text(t)
 
 
 def split_chunks_for_tts(text: str, max_chars: int = 2400) -> list[str]:
@@ -98,7 +97,7 @@ def parse_vtt_entries(vtt_path: Path, offset_sec: float = 0.0) -> list[tuple[flo
         if not tline:
             continue
         idx = lines.index(tline)
-        txt = " ".join(lines[idx + 1:]).strip()
+        txt = normalize_subtitle_text(" ".join(lines[idx + 1:]).strip())
         if not txt:
             continue
         m = re.match(r"(\d{2}:\d{2}:\d{2}[.,]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[.,]\d{3})", tline)
@@ -149,7 +148,7 @@ def highlight_line(words: list[str]) -> str:
     return " ".join(out)
 
 
-def wrap_ass_text(text: str, max_chars: int = 58) -> str:
+def wrap_ass_text(text: str, max_chars: int = 50) -> str:
     words = text.split()
     lines, cur = [], ""
     for w in words:
@@ -161,7 +160,38 @@ def wrap_ass_text(text: str, max_chars: int = 58) -> str:
             cur = w
     if cur:
         lines.append(cur)
-    return r"\N".join(esc_ass(ln) for ln in lines[:3])
+    return r"\N".join(esc_ass(ln) for ln in lines[:4])
+
+
+def ensure_studio_loop(pal: dict, fps: int = 30) -> Path | None:
+    """Renderiza (y cachea en SSD) el studio loop animado de 30s en HyperFrames 1920×1080."""
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    loop_mp4 = CACHE_DIR / f"yt_studio_v3_{pal['name']}_{fps}fps.mp4"
+    if loop_mp4.exists() and loop_mp4.stat().st_size > 150_000:
+        print(f"==> Usando studio loop animado en caché: {loop_mp4.name}", flush=True)
+        return loop_mp4
+
+    proj_dir = CACHE_DIR / f"_hf_yt_studio_{pal['name']}"
+    print(f"==> Construyendo studio HyperFrames 1080p ({pal['name']}) en {proj_dir}...", flush=True)
+    build_youtube_studio_project(proj_dir, pal, loop_dur=30.0)
+
+    hf_env = os.environ.copy()
+    hf_env.setdefault("CHROME_PATH", "/usr/bin/google-chrome")
+    hf_env.setdefault("HYPERFRAMES_BROWSER_PATH", "/usr/bin/google-chrome")
+    hf_cmd = [
+        "npx", "--yes", "hyperframes", "render", str(proj_dir),
+        "-o", str(loop_mp4),
+        "-f", str(fps),
+        "-q", "standard",
+    ]
+    print(f"==> Ejecutando HyperFrames studio loop: {' '.join(hf_cmd)}", flush=True)
+    proc = subprocess.run(hf_cmd, env=hf_env)
+    if proc.returncode == 0 and loop_mp4.exists() and loop_mp4.stat().st_size > 100_000:
+        print(f"==> Studio loop listo: {loop_mp4} ({loop_mp4.stat().st_size // 1024} KB)", flush=True)
+        return loop_mp4
+
+    print(f"==> AVISO: HyperFrames studio loop salió con código {proc.returncode}; usando fondo FFmpeg.", flush=True)
+    return None
 
 
 def build_srt_and_ass(
@@ -171,6 +201,7 @@ def build_srt_and_ass(
     mod: dict,
     chapter_title: str,
     total_dur: float,
+    use_studio_bg: bool = True,
 ):
     # SRT
     srt_lines = []
@@ -178,15 +209,15 @@ def build_srt_and_ass(
         srt_lines.append(f"{i}\n{fmt_srt_time(s)} --> {fmt_srt_time(e)}\n{txt}\n")
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
 
-    # Break long entries into readable ~9-word subtitle beats
+    # Readable ~9-word subtitle beats
     chunks = []
     for s, e, txt in entries:
         words = txt.split()
-        if len(words) <= 10:
+        if len(words) <= 9:
             chunks.append((s, e, words))
         else:
             dur = max(0.4, e - s)
-            groups = [words[i:i + 9] for i in range(0, len(words), 9)]
+            groups = [words[i:i + 8] for i in range(0, len(words), 8)]
             cur = s
             for g in groups:
                 gd = dur * (len(g) / len(words))
@@ -195,8 +226,8 @@ def build_srt_and_ass(
 
     mod_id = esc_ass(mod.get("id", ""))
     title = esc_ass(mod.get("title", "JóvenesSTEM"))
-    clean_ch = esc_ass(re.sub(r"\s+", " ", chapter_title)[:68])
-    key_points = [clean_for_tts(k) for k in (mod.get("keyPoints") or []) if str(k).strip()][:5]
+    clean_ch = esc_ass(re.sub(r"\s+", " ", chapter_title)[:64])
+    key_points = [normalize_subtitle_text(clean_for_tts(k)) for k in (mod.get("keyPoints") or []) if str(k).strip()][:5]
     end_ass = fmt_ass_time(total_dur)
 
     ass = [
@@ -208,38 +239,42 @@ def build_srt_and_ass(
         "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Pill,Noto Sans,28,&H00090D16,&H00090D16,&H0015CCFA,&H0015CCFA,-1,0,0,0,100,100,1.5,0,3,14,0,7,96,96,62,1",
-        "Style: Chapter,Noto Sans,24,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,9,96,96,72,1",
-        "Style: Title,Noto Sans,56,&H00FFFFFF,&H00FFFFFF,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,100,100,136,1",
-        "Style: CardLabel,Noto Sans,26,&H0015CCFA,&H0015CCFA,&H00090D16,&H00000000,-1,0,0,0,100,100,1.5,0,1,2,0,8,120,120,310,1",
-        "Style: Card,Noto Sans,40,&H00F1F5F9,&H00F1F5F9,&H001E293B,&HD80F172A,-1,0,0,0,100,100,0,0,3,26,0,5,180,180,0,1",
-        "Style: Caption,Noto Sans,44,&H00FFFFFF,&H00FFFFFF,&H00090D16,&H99000000,-1,0,0,0,100,100,0,0,1,4,2,2,120,120,115,1",
-        "Style: Brand,Noto Sans,24,&H00CBD5E1,&H00CBD5E1,&H00090D16,&H00000000,0,0,0,0,100,100,1.2,0,1,2,0,1,96,96,42,1",
-        "Style: CTA,Noto Sans,24,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,3,96,96,42,1",
+        "Style: Pill,Noto Sans,26,&H00090D16,&H00090D16,&H0015CCFA,&H0015CCFA,-1,0,0,0,100,100,1.4,0,3,13,0,7,96,96,46,1",
+        "Style: Chapter,Noto Sans,23,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,9,96,96,54,1",
+        "Style: Title,Noto Sans,50,&H00FFFFFF,&H00FFFFFF,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,120,120,116,1",
+        "Style: CardLabel,Noto Sans,26,&H0015CCFA,&H0015CCFA,&H00090D16,&H00000000,-1,0,0,0,100,100,2.2,0,1,2,0,5,360,360,0,1",
+        "Style: Card,Noto Sans,40,&H00F8FAFC,&H00F8FAFC,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,3,2,5,360,360,0,1",
+        "Style: Caption,Noto Sans,42,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HB0000000,-1,0,0,0,100,100,0,0,1,4,2,2,340,340,170,1",
+        "Style: Brand,Noto Sans,24,&H00CBD5E1,&H00CBD5E1,&H00090D16,&H00000000,0,0,0,0,100,100,1.2,0,1,2,0,1,96,96,34,1",
+        "Style: CTA,Noto Sans,24,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,3,96,96,34,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
         f"Dialogue: 2,0:00:00.00,{end_ass},Pill,,0,0,0,,  JÓVENESSTEM · MÓDULO {mod_id}  ",
         f"Dialogue: 2,0:00:00.00,{end_ass},Chapter,,0,0,0,,{clean_ch}",
-        f"Dialogue: 2,0:00:00.00,{end_ass},Title,,0,0,0,,{wrap_ass_text(title, 52)}",
-        f"Dialogue: 1,0:00:00.00,{end_ass},Brand,,0,0,0,,jovenesstem.com  ·  creado por yepzhi.com",
-        f"Dialogue: 1,0:00:00.00,{end_ass},CTA,,0,0,0,,Regístrate gratis · @jovenesstem",
+        f"Dialogue: 2,0:00:00.00,{end_ass},Title,,0,0,0,,{wrap_ass_text(title, 54)}",
     ]
 
-    # Rotating 5 Key-Point cards evenly distributed across full lecture
+    if not use_studio_bg:
+        ass.append(f"Dialogue: 1,0:00:00.00,{end_ass},Brand,,0,0,0,,jovenesstem.com  ·  creado por yepzhi.com")
+        ass.append(f"Dialogue: 1,0:00:00.00,{end_ass},CTA,,0,0,0,,Regístrate gratis · @jovenesstem")
+
+    # Rotating 5 Key-Point cards positioned cleanly inside the macOS stage window (y=275..700)
     if key_points:
         seg = total_dur / len(key_points)
         for idx, kp in enumerate(key_points):
             st = idx * seg
             en = min(total_dur, (idx + 1) * seg)
             ass.append(
-                f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},CardLabel,,0,0,0,,{{\\fad(250,250)}}IDEA CLAVE {idx + 1} DE {len(key_points)}"
+                f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},CardLabel,,0,0,0,,"
+                f"{{\\pos(960,340)\\fad(320,300)}}IDEA CLAVE {idx + 1} DE {len(key_points)}"
             )
             ass.append(
-                f"Dialogue: 1,{fmt_ass_time(st)},{fmt_ass_time(en)},Card,,0,0,0,,{{\\fad(250,250)}}{wrap_ass_text(kp, 54)}"
+                f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},Card,,0,0,0,,"
+                f"{{\\pos(960,505)\\fad(320,300)}}{wrap_ass_text(kp, 46)}"
             )
 
-    # Synchronized captions
+    # Synchronized captions centered clear of monitos & equalizer
     for st, en, words in chunks:
         if en <= st:
             en = st + 0.35
@@ -266,13 +301,13 @@ def main():
         print(f"El módulo {mod_id} no tiene contenido.", file=sys.stderr)
         sys.exit(1)
 
-    intro = f"Bienvenido a JóvenesSTEM. Módulo {mod_id}: {title}."
+    intro = f"Bienvenido a Jóvenes STEM. Módulo {mod_id}: {title}."
     outro = (
-        "Gracias por escuchar este módulo completo de JóvenesSTEM. "
+        "Gracias por escuchar este módulo completo de Jóvenes STEM. "
         "Regístrate gratis en jovenesstem.com para practicar con tu tutor con inteligencia artificial "
         "y seguir tu camino de aprendizaje."
     )
-    narration = f"{intro} {full_text} {outro}"
+    narration = prepare_tts_text(f"{intro} {full_text} {outro}")
     chunks = split_chunks_for_tts(narration, max_chars=2400)
     print(f"==> Módulo {mod_id} ({title}): {len(narration.split())} palabras en {len(chunks)} segmento(s) TTS", flush=True)
 
@@ -321,38 +356,60 @@ def main():
     total_dur = get_duration(audio_mp3)
     print(f"==> Audio completo: {total_dur:.2f}s ({total_dur/60:.1f} min)", flush=True)
 
-    build_srt_and_ass(all_entries, srt_file, ass_file, mod, ch_title, total_dur)
+    pal = _pick_palette(mod_id, 0)
+    studio_loop = ensure_studio_loop(pal, fps=args.fps)
+    use_studio = studio_loop is not None
 
-    # Render 1920×1080 dark tech-grid + animated yellow progress bar + glowing accent bars + ASS overlay
+    build_srt_and_ass(all_entries, srt_file, ass_file, mod, ch_title, total_dur, use_studio_bg=use_studio)
+
     dur_safe = max(1.0, total_dur)
-    vf = (
-        "drawgrid=w=80:h=80:t=1:c=0x1e293b@0.55,"
-        "drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.9:t=fill,"
-        f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
-        f"drawbox=x='160+120*sin(t*0.35)':y=275:w=1600:h=4:color=0x38bdf8@0.35:t=fill,"
-        f"drawbox=x='160-120*sin(t*0.35)':y=805:w=1600:h=4:color=0x6366f1@0.35:t=fill,"
-        "vignette=angle=PI/4,"
-        f"ass={ass_file}"
-    )
-
-    print(f"==> Renderizando YouTube 1080p (1920×1080 @ {args.fps}fps) con FFmpeg...", flush=True)
-    subprocess.run(
-        [
-            "ffmpeg", "-y",
-            "-f", "lavfi", "-i", f"color=c=#090d16:s=1920x1080:r={args.fps}:d={dur_safe:.2f}",
-            "-i", str(audio_mp3),
-            "-vf", vf,
-            "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "128k",
-            "-shortest",
-            str(out_mp4),
-        ],
-        check=True,
-    )
+    if use_studio:
+        vf = (
+            "drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
+            f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
+            f"ass={ass_file}"
+        )
+        print(f"==> Componiendo YouTube 1080p animado ({pal['name']} + 2 monitos) con FFmpeg...", flush=True)
+        subprocess.run(
+            [
+                "ffmpeg", "-y",
+                "-stream_loop", "-1", "-i", str(studio_loop),
+                "-i", str(audio_mp3),
+                "-t", f"{dur_safe:.2f}",
+                "-vf", vf,
+                "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "128k",
+                "-shortest",
+                str(out_mp4),
+            ],
+            check=True,
+        )
+    else:
+        vf = (
+            "drawgrid=w=80:h=80:t=1:c=0x1e293b@0.55,"
+            "drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.9:t=fill,"
+            f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
+            "vignette=angle=PI/4,"
+            f"ass={ass_file}"
+        )
+        print(f"==> Renderizando YouTube 1080p (fallback FFmpeg @ {args.fps}fps)...", flush=True)
+        subprocess.run(
+            [
+                "ffmpeg", "-y",
+                "-f", "lavfi", "-i", f"color=c=#090d16:s=1920x1080:r={args.fps}:d={dur_safe:.2f}",
+                "-i", str(audio_mp3),
+                "-vf", vf,
+                "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "128k",
+                "-shortest",
+                str(out_mp4),
+            ],
+            check=True,
+        )
 
     # Save YouTube SEO metadata
     clean_ch = re.sub(r"\s+", " ", ch_title)
-    kp_bullets = "\n".join(f"• {clean_for_tts(k)}" for k in (mod.get("keyPoints") or [])[:5])
+    kp_bullets = "\n".join(f"• {normalize_subtitle_text(clean_for_tts(k))}" for k in (mod.get("keyPoints") or [])[:5])
     meta = {
         "module_id": mod_id,
         "slot": "youtube",
@@ -371,6 +428,7 @@ def main():
         "words": len(narration.split()),
         "resolution": "1920x1080",
         "fps": args.fps,
+        "studioLoop": pal["name"] if use_studio else "ffmpeg-fallback",
     }
     meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"LISTO (YouTube 1080p): {out_mp4} ({meta_file.name})", flush=True)

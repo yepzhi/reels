@@ -23,6 +23,8 @@ import re
 import shutil
 from pathlib import Path
 
+from tts_utils import normalize_subtitle_text
+
 PALETTES = [
     {"name": "cyber-sky", "g1": "#2563eb", "g2": "#7c3aed", "g3": "#0ea5e9", "accent": "#facc15", "accent_ink": "#090d16", "sub": "#38bdf8", "border": "rgba(56,189,248,0.45)"},
     {"name": "emerald-cyan", "g1": "#059669", "g2": "#0284c7", "g3": "#14b8a6", "accent": "#facc15", "accent_ink": "#090d16", "sub": "#34d399", "border": "rgba(52,211,153,0.45)"},
@@ -53,7 +55,7 @@ def parse_vtt_chunks(vtt_path: Path, group_size: int = 4) -> list[dict]:
         if not tline:
             continue
         idx = lines.index(tline)
-        txt = " ".join(lines[idx + 1:]).strip()
+        txt = normalize_subtitle_text(" ".join(lines[idx + 1:]).strip())
         if not txt:
             continue
         m = re.match(r"(\d{2}:\d{2}:\d{2}[.,]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[.,]\d{3})", tline)
@@ -183,6 +185,48 @@ def build_hyperframes_project(
         mascot_tweens.append(f'tl.to("#mascot-eyes", {{ scaleY: 0.08, duration: 0.07 }}, {b:.2f});')
         mascot_tweens.append(f'tl.to("#mascot-eyes", {{ scaleY: 1, duration: 0.09 }}, {b + 0.07:.2f});')
         b += 3.5
+
+    # 2nd monito: Bot Tutor IA (bottom-left above waveform)
+    bot_tweens = [
+        'tl.fromTo("#bot-mascot", { y: 90, opacity: 0, scale: 0.72 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)" }, 0.35);'
+    ]
+    bs = 1.0
+    b_idx = 0
+    while bs + 2.0 <= dur:
+        btilt = 5 if b_idx % 2 == 0 else -5
+        bot_tweens.append(f'tl.to("#bot-mascot", {{ y: -14, rotation: {btilt}, duration: 1.0, ease: "sine.inOut" }}, {bs:.2f});')
+        bot_tweens.append(f'tl.to("#bot-mascot", {{ y: 0, rotation: 0, duration: 1.0, ease: "sine.inOut" }}, {bs + 1.0:.2f});')
+        bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 24, duration: 0.5, ease: "sine.inOut" }}, {bs:.2f});')
+        bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: -8, duration: 0.5, ease: "sine.inOut" }}, {bs + 0.5:.2f});')
+        bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 16, duration: 0.5, ease: "sine.inOut" }}, {bs + 1.0:.2f});')
+        bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 0, duration: 0.5, ease: "sine.inOut" }}, {bs + 1.5:.2f});')
+        bot_tweens.append(f'tl.to("#bot-beacon", {{ scale: 1.38, opacity: 1, duration: 0.5, ease: "sine.inOut" }}, {bs:.2f});')
+        bot_tweens.append(f'tl.to("#bot-beacon", {{ scale: 0.9, opacity: 0.55, duration: 0.5, ease: "sine.inOut" }}, {bs + 0.5:.2f});')
+        bs += 2.0
+        b_idx += 1
+    bb = 3.2
+    while bb + 0.2 < dur:
+        bot_tweens.append(f'tl.to("#bot-eyes", {{ scaleY: 0.1, duration: 0.07 }}, {bb:.2f});')
+        bot_tweens.append(f'tl.to("#bot-eyes", {{ scaleY: 1, duration: 0.09 }}, {bb + 0.07:.2f});')
+        bb += 4.2
+
+    # 3 floating STEM SVG props (atom, code badge, rocket)
+    prop_tweens = [
+        f'tl.fromTo("#rprop-atom", {{ rotation: 0 }}, {{ rotation: 360, duration: {dur}, ease: "none" }}, 0);',
+    ]
+    pt = 0.0
+    pstep = 0
+    while pt + 3.0 <= dur + 0.5:
+        if pstep % 2 == 0:
+            prop_tweens.append(f'tl.to("#rprop-atom", {{ y: -18, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
+            prop_tweens.append(f'tl.to("#rprop-code", {{ y: -16, rotation: -8, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
+            prop_tweens.append(f'tl.to("#rprop-rocket", {{ y: -24, x: 10, rotation: 8, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
+        else:
+            prop_tweens.append(f'tl.to("#rprop-atom", {{ y: 0, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
+            prop_tweens.append(f'tl.to("#rprop-code", {{ y: 0, rotation: 6, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
+            prop_tweens.append(f'tl.to("#rprop-rocket", {{ y: 0, x: 0, rotation: -6, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
+        pt += 3.0
+        pstep += 1
 
     # Floating ambient particles (6 geometric orbs)
     particle_defs = [
@@ -395,6 +439,11 @@ def build_hyperframes_project(
     background: linear-gradient(90deg, {pal["accent"]}, {pal["sub"]});
     transform-origin: left center; transform: scaleX(0);
   }}
+  .net-link-v {{
+    position: absolute; width: 8px; border-radius: 999px;
+    background: linear-gradient(180deg, {pal["accent"]}, {pal["sub"]});
+    transform-origin: top center; transform: scaleY(0);
+  }}
 
   /* Scene 4: 3 Staggered Kinetic Cards */
   .cards-stack {{ width: 920px; display: flex; flex-direction: column; gap: 22px; }}
@@ -455,13 +504,31 @@ def build_hyperframes_project(
     margin-top: 22px; font-size: 28px; font-weight: 700; color: #ffffff;
   }}
 
-  /* Mascot */
+  /* Mascot 1: Profe STEM (Right) */
   .mascot {{
     position: absolute; right: 24px; bottom: 20px; width: 320px; height: 360px;
     z-index: 25; pointer-events: none; opacity: 0;
   }}
   #mascot-arm {{ transform-origin: 58px 232px; }}
   #mascot-eyes {{ transform-origin: 130px 142px; }}
+
+  /* Mascot 2: Bot Tutor IA (Left, above waveform) */
+  .bot-mascot {{
+    position: absolute; left: 32px; bottom: 184px; width: 175px; height: 200px;
+    z-index: 25; pointer-events: none; opacity: 0; transform-origin: 88px 160px;
+  }}
+  #bot-arm {{ transform-origin: 184px 190px; }}
+  #bot-beacon {{ transform-origin: 120px 30px; }}
+  #bot-eyes {{ transform-origin: 120px 128px; }}
+
+  /* Floating background SVG STEM props */
+  .rprop {{
+    position: absolute; z-index: 5; pointer-events: none;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45));
+  }}
+  #rprop-atom {{ left: 38px; top: 372px; width: 92px; height: 92px; }}
+  #rprop-code {{ right: 40px; top: 388px; width: 108px; height: 66px; }}
+  #rprop-rocket {{ left: 54px; top: 1235px; width: 82px; height: 98px; }}
 
   /* Waveform visualizer */
   .wave-wrap {{
@@ -505,6 +572,31 @@ def build_hyperframes_project(
   <div class="glow glow-2" id="glow-2"></div>
   <div class="glow glow-3" id="glow-3"></div>
   {"".join(particle_nodes)}
+
+  <!-- Floating STEM SVG Props -->
+  <div class="rprop" id="rprop-atom">
+    <svg viewBox="0 0 140 140" width="92" height="92">
+      <ellipse cx="70" cy="70" rx="56" ry="22" fill="none" stroke="{pal["sub"]}" stroke-width="5.5" opacity="0.88"/>
+      <ellipse cx="70" cy="70" rx="56" ry="22" fill="none" stroke="{pal["accent"]}" stroke-width="5.5" opacity="0.82" transform="rotate(60 70 70)"/>
+      <ellipse cx="70" cy="70" rx="56" ry="22" fill="none" stroke="{pal["g2"]}" stroke-width="5.5" opacity="0.82" transform="rotate(-60 70 70)"/>
+      <circle cx="70" cy="70" r="12" fill="{pal["accent"]}"/>
+    </svg>
+  </div>
+  <div class="rprop" id="rprop-code">
+    <svg viewBox="0 0 156 96" width="108" height="66">
+      <rect x="4" y="4" width="148" height="88" rx="18" fill="rgba(15,23,42,0.88)" stroke="{pal["sub"]}" stroke-width="5"/>
+      <text x="78" y="61" text-anchor="middle" font-family="monospace" font-size="42" font-weight="900" fill="{pal["accent"]}">&lt;/&gt;</text>
+    </svg>
+  </div>
+  <div class="rprop" id="rprop-rocket">
+    <svg viewBox="0 0 120 145" width="82" height="98">
+      <path d="M60 12 C86 38, 92 78, 86 102 L34 102 C28 78, 34 38, 60 12 Z" fill="#f8fafc" stroke="{pal["sub"]}" stroke-width="4.5"/>
+      <circle cx="60" cy="58" r="14" fill="{pal["sub"]}" stroke="#0f172a" stroke-width="4"/>
+      <path d="M34 84 L12 110 L36 104 Z" fill="{pal["accent"]}"/>
+      <path d="M86 84 L108 110 L84 104 Z" fill="{pal["accent"]}"/>
+      <path d="M46 104 L60 136 L74 104 Z" fill="#f97316"/>
+    </svg>
+  </div>
 
   <div class="top-bar"><div class="top-bar-fill" id="progress-fill"></div></div>
 
@@ -557,10 +649,10 @@ def build_hyperframes_project(
     <div class="scene" id="scene-3">
       <div class="net-panel">
         <div class="net-title">TRINOMIO DEL FUTURO STEM</div>
-        <div class="net-link" id="nlink-1" style="left:295px;top:210px;width:330px;"></div>
-        <div class="net-link" id="nlink-2" style="left:295px;top:445px;width:330px;"></div>
-        <div class="net-link" id="nlink-3" style="left:195px;top:280px;width:130px;transform:rotate(90deg) scaleX(0);"></div>
-        <div class="net-link" id="nlink-4" style="left:725px;top:280px;width:130px;transform:rotate(90deg) scaleX(0);"></div>
+        <div class="net-link" id="nlink-1" style="left:305px;top:211px;width:310px;"></div>
+        <div class="net-link" id="nlink-2" style="left:305px;top:446px;width:310px;"></div>
+        <div class="net-link-v" id="nlink-3" style="left:191px;top:285px;height:95px;"></div>
+        <div class="net-link-v" id="nlink-4" style="left:721px;top:285px;height:95px;"></div>
 
         <div class="net-node" id="node-1" style="left:85px;top:145px;"><span class="ico">&#x1F52C;</span><span>Ciencia</span></div>
         <div class="net-node" id="node-2" style="right:85px;top:145px;"><span class="ico">&#x26A1;</span><span>Tecnología</span></div>
@@ -619,7 +711,37 @@ def build_hyperframes_project(
   <!-- Animated Audio Waveform -->
   <div class="wave-wrap">{"".join(wave_nodes)}</div>
 
-  <!-- Animated SVG Mascot -->
+  <!-- Animated SVG Mascot 2: Bot Tutor IA (Left) -->
+  <div class="bot-mascot" id="bot-mascot">
+    <svg viewBox="0 0 240 280" width="175" height="200">
+      <ellipse cx="120" cy="256" rx="54" ry="11" fill="{pal["sub"]}" opacity="0.28"/>
+      <line x1="120" y1="36" x2="120" y2="70" stroke="{pal["sub"]}" stroke-width="7" stroke-linecap="round"/>
+      <circle id="bot-beacon" cx="120" cy="30" r="12" fill="{pal["accent"]}"/>
+      <rect x="66" y="176" width="108" height="72" rx="28" fill="#1e293b" stroke="{pal["sub"]}" stroke-width="4"/>
+      <rect x="96" y="198" width="48" height="24" rx="8" fill="#0f172a" stroke="{pal["accent"]}" stroke-width="2.5"/>
+      <circle cx="110" cy="210" r="4" fill="{pal["accent"]}"/>
+      <circle cx="124" cy="210" r="4" fill="{pal["sub"]}"/>
+      <circle cx="138" cy="210" r="4" fill="#34d399"/>
+      <path d="M66 196 C44 204, 38 220, 48 232" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
+      <g id="bot-arm">
+        <path d="M178 194 C202 182, 212 154, 204 128" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
+        <circle cx="203" cy="122" r="12" fill="{pal["accent"]}"/>
+      </g>
+      <rect x="52" y="68" width="136" height="106" rx="34" fill="#f8fafc" stroke="{pal["sub"]}" stroke-width="5"/>
+      <rect x="34" y="106" width="18" height="36" rx="9" fill="{pal["g1"]}"/>
+      <rect x="188" y="106" width="18" height="36" rx="9" fill="{pal["g1"]}"/>
+      <rect x="68" y="94" width="104" height="58" rx="18" fill="#0f172a"/>
+      <g id="bot-eyes">
+        <circle cx="96" cy="122" r="10" fill="{pal["sub"]}"/>
+        <circle cx="144" cy="122" r="10" fill="{pal["sub"]}"/>
+        <circle cx="99" cy="119" r="3" fill="#ffffff"/>
+        <circle cx="147" cy="119" r="3" fill="#ffffff"/>
+      </g>
+      <path d="M104 140 Q120 150 136 140" fill="none" stroke="{pal["accent"]}" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Animated SVG Mascot 1: Profe STEM (Right) -->
   <div class="mascot" id="mascot">
     <svg viewBox="0 0 260 300" width="320" height="360">
       <path d="M55 295 C55 215, 205 215, 205 295 Z" fill="#1e293b" stroke="{pal["sub"]}" stroke-width="4"/>
@@ -667,8 +789,10 @@ def build_hyperframes_project(
   // Countdown numbers
   {chr(10).join("  " + ln for ln in timer_tweens)}
 
-  // Expressive mascot
+  // Expressive mascots & floating STEM props
   {chr(10).join("  " + ln for ln in mascot_tweens)}
+  {chr(10).join("  " + ln for ln in bot_tweens)}
+  {chr(10).join("  " + ln for ln in prop_tweens)}
 
   // SCENE 1 (0 -> {t1}s): Impact Slam
   tl.fromTo("#scene-1", {{ opacity: 0, scale: 0.82, y: 50 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.48, ease: "back.out(1.8)" }}, 0.12);
@@ -685,8 +809,8 @@ def build_hyperframes_project(
   tl.fromTo("#node-1", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {t2 + 0.15:.2f});
   tl.fromTo("#nlink-1", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.4, ease: "power2.out" }}, {t2 + 0.45:.2f});
   tl.fromTo("#node-2", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {t2 + 0.6:.2f});
-  tl.fromTo("#nlink-3", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.35 }}, {t2 + 0.9:.2f});
-  tl.fromTo("#nlink-4", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.35 }}, {t2 + 0.95:.2f});
+  tl.fromTo("#nlink-3", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.35 }}, {t2 + 0.9:.2f});
+  tl.fromTo("#nlink-4", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.35 }}, {t2 + 0.95:.2f});
   tl.fromTo("#node-3", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {t2 + 1.05:.2f});
   tl.fromTo("#nlink-2", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.4 }}, {t2 + 1.3:.2f});
   tl.fromTo("#node-4", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {t2 + 1.45:.2f});

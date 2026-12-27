@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 from hyperframes_builder import build_hyperframes_project
+from tts_utils import normalize_subtitle_text, prepare_tts_text
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT_DIR = ROOT / "exportar"
@@ -41,7 +42,7 @@ def vtt_to_srt_and_ass(vtt_path: Path, srt_path: Path, ass_path: Path, data: dic
         if not tline:
             continue
         idx = lines.index(tline)
-        txt = " ".join(lines[idx + 1:]).strip()
+        txt = normalize_subtitle_text(" ".join(lines[idx + 1:]).strip())
         if not txt:
             continue
         m = re.match(r"(\d{2}:\d{2}:\d{2}[.,]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[.,]\d{3})", tline)
@@ -218,13 +219,15 @@ def main():
     venv_edge = ROOT / ".venv" / "bin" / "edge-tts"
     edge_tts_bin = str(venv_edge) if venv_edge.exists() else "edge-tts"
 
+    tts_text = prepare_tts_text(text)
+
     # 1. Edge TTS con subtítulos EXACTOS del guion (cero errores fonéticos de Whisper base)
     run(
         [
             edge_tts_bin,
             "--voice", voice,
             f"--rate={args.rate}",
-            "--text", text,
+            "--text", tts_text,
             "--write-media", str(audio_mp3),
             "--write-subtitles", str(vtt_file),
         ],
