@@ -487,7 +487,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
             mod_id = str(body.get("moduleId") or "").strip()
             voice = str(body.get("voice") or "es-MX-DaliaNeural").strip()
             rate = str(body.get("rate") or "+6%").strip()
-            fps = int(body.get("fps") or 30)
+            fps = int(body.get("fps") or 60)
             if not SAFE_MOD_RE.match(mod_id):
                 return self._json({"ok": False, "error": "moduleId inválido (ej. 0.1)"}, 400)
             if fps not in (24, 30, 60):

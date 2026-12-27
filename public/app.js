@@ -792,7 +792,7 @@
         moduleId: state.selectedModuleId,
         voice: document.getElementById("yt-voice").value,
         rate: document.getElementById("yt-rate").value,
-        fps: 30
+        fps: 60
       });
       showToast(`📺 Renderizando clase de YouTube (${state.selectedModuleId})`);
       await syncFromMiniPC(false);

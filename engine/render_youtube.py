@@ -134,7 +134,7 @@ def esc_ass(s: str) -> str:
     return str(s or "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
-def highlight_line(words: list[str]) -> str:
+def highlight_two_lines(words: list[str]) -> str:
     if not words:
         return ""
     best_i = len(words) - 1
@@ -144,11 +144,14 @@ def highlight_line(words: list[str]) -> str:
         if len(clean) >= best_len and len(clean) >= 5:
             best_len = len(clean)
             best_i = i
-    out = []
+    styled = []
     for i, w in enumerate(words):
         ew = esc_ass(w)
-        out.append(r"{\c&H0015CCFA&\b1}" + ew + r"{\c&H00FFFFFF&}" if i == best_i else ew)
-    return " ".join(out)
+        styled.append(r"{\c&H0015CCFA&\b1}" + ew + r"{\c&H00FFFFFF&}" if i == best_i else ew)
+    if len(styled) <= 3:
+        return " ".join(styled)
+    mid = (len(styled) + 1) // 2
+    return " ".join(styled[:mid]) + r"\N" + " ".join(styled[mid:])
 
 
 def wrap_ass_text(text: str, max_chars: int = 50) -> str:
@@ -166,17 +169,17 @@ def wrap_ass_text(text: str, max_chars: int = 50) -> str:
     return r"\N".join(esc_ass(ln) for ln in lines[:6])
 
 
-def ensure_studio_loop(pal: dict, theme: dict, fps: int = 30) -> Path | None:
-    """Renderiza (y cachea en SSD) el studio loop animado de 30s en HyperFrames 1920×1080."""
+def ensure_studio_loop(pal: dict, theme: dict, fps: int = 60) -> Path | None:
+    """Renderiza (y cachea en SSD) el studio loop animado de 15s en HyperFrames 1920×1080."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    loop_mp4 = CACHE_DIR / f"yt_studio_v6_{theme['key']}_{pal['name']}_{fps}fps.mp4"
+    loop_mp4 = CACHE_DIR / f"yt_studio_v7_{theme['key']}_{pal['name']}_{fps}fps.mp4"
     if loop_mp4.exists() and loop_mp4.stat().st_size > 150_000:
         print(f"==> Usando studio loop animado en caché: {loop_mp4.name}", flush=True)
         return loop_mp4
 
-    proj_dir = CACHE_DIR / f"_hf_yt_studio_{theme['key']}_{pal['name']}"
-    print(f"==> Construyendo studio HyperFrames 1080p ({theme['key']} · {pal['name']}) en {proj_dir}...", flush=True)
-    build_youtube_studio_project(proj_dir, pal, theme=theme, loop_dur=30.0)
+    proj_dir = CACHE_DIR / f"_hf_yt_studio_v7_{theme['key']}_{pal['name']}"
+    print(f"==> Construyendo studio HyperFrames ({theme['key']} · {pal['name']} @ {fps}fps) en {proj_dir}...", flush=True)
+    build_youtube_studio_project(proj_dir, pal, theme=theme, loop_dur=15.0)
 
     hf_env = os.environ.copy()
     hf_env.setdefault("CHROME_PATH", "/usr/bin/google-chrome")
@@ -212,15 +215,15 @@ def build_srt_and_ass(
         srt_lines.append(f"{i}\n{fmt_srt_time(s)} --> {fmt_srt_time(e)}\n{txt}\n")
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
 
-    # Readable ~9-word subtitle beats
+    # Readable ~7-word subtitle beats rendered in 2 balanced lines (+50% font size = 63px)
     chunks = []
     for s, e, txt in entries:
         words = txt.split()
-        if len(words) <= 9:
+        if len(words) <= 7:
             chunks.append((s, e, words))
         else:
             dur = max(0.4, e - s)
-            groups = [words[i:i + 8] for i in range(0, len(words), 8)]
+            groups = [words[i:i + 7] for i in range(0, len(words), 7)]
             cur = s
             for g in groups:
                 gd = dur * (len(g) / len(words))
@@ -242,12 +245,12 @@ def build_srt_and_ass(
         "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Pill,Noto Sans,26,&H00090D16,&H00090D16,&H0015CCFA,&H0015CCFA,-1,0,0,0,100,100,1.4,0,3,13,0,7,96,96,46,1",
-        "Style: Chapter,Noto Sans,23,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,9,96,96,54,1",
-        "Style: Title,Noto Sans,50,&H00FFFFFF,&H00FFFFFF,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,120,120,116,1",
+        "Style: Pill,Noto Sans,26,&H00090D16,&H00090D16,&H0015CCFA,&H0015CCFA,-1,0,0,0,100,100,1.4,0,3,13,0,7,96,96,42,1",
+        "Style: Chapter,Noto Sans,23,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,9,96,96,48,1",
+        "Style: Title,Noto Sans,48,&H00FFFFFF,&H00FFFFFF,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,120,120,96,1",
         "Style: CardLabel,Noto Sans,24,&H0015CCFA,&H0015CCFA,&H00090D16,&H00000000,-1,0,0,0,100,100,2.2,0,1,2,0,5,100,100,0,1",
         "Style: Card,Noto Sans,34,&H00F8FAFC,&H00F8FAFC,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,3,2,5,100,100,0,1",
-        "Style: Caption,Noto Sans,42,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HB0000000,-1,0,0,0,100,100,0,0,1,4,2,2,340,340,170,1",
+        "Style: Caption,Noto Sans,63,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HC0000000,-1,0,0,0,100,100,0,0,1,5,3,2,390,390,175,1",
         "Style: Brand,Noto Sans,24,&H00CBD5E1,&H00CBD5E1,&H00090D16,&H00000000,0,0,0,0,100,100,1.2,0,1,2,0,1,96,96,34,1",
         "Style: CTA,Noto Sans,24,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,3,96,96,34,1",
         "",
@@ -262,7 +265,7 @@ def build_srt_and_ass(
         ass.append(f"Dialogue: 1,0:00:00.00,{end_ass},Brand,,0,0,0,,jovenesstem.com  ·  creado por yepzhi.com")
         ass.append(f"Dialogue: 1,0:00:00.00,{end_ass},CTA,,0,0,0,,Regístrate gratis · @jovenesstem")
 
-    # Rotating 5 Key-Point cards positioned cleanly inside the LEFT window (x=64..884, center=474)
+    # Rotating 5 Key-Point cards positioned cleanly inside the LEFT window (y=176..646, center=474)
     if key_points:
         seg = total_dur / len(key_points)
         for idx, kp in enumerate(key_points):
@@ -270,19 +273,19 @@ def build_srt_and_ass(
             en = min(total_dur, (idx + 1) * seg)
             ass.append(
                 f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},CardLabel,,0,0,0,,"
-                f"{{\\pos(474,340)\\fad(320,300)}}IDEA CLAVE {idx + 1} DE {len(key_points)}"
+                f"{{\\pos(474,296)\\fad(320,300)}}IDEA CLAVE {idx + 1} DE {len(key_points)}"
             )
             ass.append(
                 f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},Card,,0,0,0,,"
-                f"{{\\pos(474,505)\\fad(320,300)}}{wrap_ass_text(kp, 32)}"
+                f"{{\\pos(474,458)\\fad(320,300)}}{wrap_ass_text(kp, 32)}"
             )
 
-    # Synchronized captions centered clear of monitos & equalizer
+    # Synchronized 2-line 63px captions centered clear of the 4 monitos & equalizer
     for st, en, words in chunks:
         if en <= st:
             en = st + 0.35
         ass.append(
-            f"Dialogue: 3,{fmt_ass_time(st)},{fmt_ass_time(en)},Caption,,0,0,0,,{{\\fad(50,50)}}{highlight_line(words)}"
+            f"Dialogue: 3,{fmt_ass_time(st)},{fmt_ass_time(en)},Caption,,0,0,0,,{{\\fad(50,50)}}{highlight_two_lines(words)}"
         )
 
     ass_path.write_text("\n".join(ass) + "\n", encoding="utf-8")
@@ -293,7 +296,7 @@ def main():
     parser.add_argument("--module", required=True, help="ID del módulo JSweb, ej. 0.1")
     parser.add_argument("--voice", default="es-MX-DaliaNeural", help="Voz Edge TTS")
     parser.add_argument("--rate", default="+6%", help="Velocidad Edge TTS")
-    parser.add_argument("--fps", type=int, default=30, help="FPS de salida (30 default)")
+    parser.add_argument("--fps", type=int, default=60, help="FPS de salida (60 default)")
     args = parser.parse_args()
 
     mod, ch_title = load_module(args.module)
@@ -371,12 +374,12 @@ def main():
         vis_concat = build_synced_visual_stream(all_entries, total_dur, vis_dir, pal, theme)
         if vis_concat is not None:
             fc = (
-                "[0:v][1:v]overlay=x=971:y='276+6*sin(t*1.6)':shortest=0[bg];"
+                "[0:v][1:v]overlay=x=971:y='247+5*sin(t*1.6)':shortest=0[bg];"
                 "[bg]drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
                 f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
                 f"ass={ass_file}[vout]"
             )
-            print(f"==> Componiendo YouTube split-screen ({pal['name']} + ilustraciones sincronizadas) con FFmpeg...", flush=True)
+            print(f"==> Componiendo YouTube split-screen @ {args.fps}fps ({pal['name']} + mapas conceptuales) con FFmpeg...", flush=True)
             subprocess.run(
                 [
                     "ffmpeg", "-y",
@@ -385,6 +388,7 @@ def main():
                     "-i", str(audio_mp3),
                     "-filter_complex", fc,
                     "-map", "[vout]", "-map", "2:a",
+                    "-r", str(args.fps),
                     "-t", f"{dur_safe:.2f}",
                     "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "128k",
