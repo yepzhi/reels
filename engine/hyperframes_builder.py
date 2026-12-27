@@ -707,8 +707,8 @@ def build_hyperframes_project(
     <!-- SCENE 6: CTA Finale -->
     <div class="scene" id="scene-6">
       <div class="cta-box" id="cta-box">
-        <h2>Domínalo paso a paso</h2>
-        <p>Clase completa en YouTube · 234 lecturas + tutor IA gratis</p>
+        <h2>Certifícate como JovenSTEM</h2>
+        <p>Valida lo que aprendiste hoy con el tutor de IA gratis</p>
         <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
         <div class="ig-tag">Síguenos en Instagram · @jovenesstem</div>
       </div>

@@ -13,12 +13,20 @@ _STANDALONE_BRAND_RE = re.compile(
     r"\b(j[oó]venes)(?:stem)\b(?!\.com)",
     re.IGNORECASE,
 )
+_SINGULAR_BRAND_RE = re.compile(
+    r"\bjoven\s*stem\b(?!\.com)",
+    re.IGNORECASE,
+)
 _SUB_DOMAIN_RE = re.compile(
     r"\bj[oó]venes\s+stem\s*(?:\.\s*com|punto\s+com)\b",
     re.IGNORECASE,
 )
 _SUB_BRAND_RE = re.compile(
     r"\bj[oó]venes\s+stem\b(?!\.com)",
+    re.IGNORECASE,
+)
+_SUB_SINGULAR_RE = re.compile(
+    r"\bjoven\s+stem\b(?!\.com)",
     re.IGNORECASE,
 )
 
@@ -35,6 +43,7 @@ def prepare_tts_text(text: str) -> str:
     t = _FORBIDDEN_BRAND_RE.sub("", t)
     t = _DOMAIN_VARIANTS_RE.sub("Jóvenes STEM.com", t)
     t = _STANDALONE_BRAND_RE.sub("Jóvenes STEM", t)
+    t = _SINGULAR_BRAND_RE.sub("Joven STEM", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t
 
@@ -47,4 +56,5 @@ def normalize_subtitle_text(text: str) -> str:
     t = str(text or "")
     t = _SUB_DOMAIN_RE.sub("jovenesstem.com", t)
     t = _SUB_BRAND_RE.sub("JóvenesSTEM", t)
+    t = _SUB_SINGULAR_RE.sub("JovenSTEM", t)
     return t

@@ -25,6 +25,7 @@ from pathlib import Path
 from hyperframes_builder import _pick_palette
 from topic_themes import get_chapter_theme
 from tts_utils import normalize_subtitle_text, prepare_tts_text
+from visual_scene_matcher import build_synced_visual_stream
 from youtube_hyperframes_builder import build_youtube_studio_project
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -168,7 +169,7 @@ def wrap_ass_text(text: str, max_chars: int = 50) -> str:
 def ensure_studio_loop(pal: dict, theme: dict, fps: int = 30) -> Path | None:
     """Renderiza (y cachea en SSD) el studio loop animado de 30s en HyperFrames 1920×1080."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    loop_mp4 = CACHE_DIR / f"yt_studio_v5_{theme['key']}_{pal['name']}_{fps}fps.mp4"
+    loop_mp4 = CACHE_DIR / f"yt_studio_v6_{theme['key']}_{pal['name']}_{fps}fps.mp4"
     if loop_mp4.exists() and loop_mp4.stat().st_size > 150_000:
         print(f"==> Usando studio loop animado en caché: {loop_mp4.name}", flush=True)
         return loop_mp4
@@ -244,8 +245,8 @@ def build_srt_and_ass(
         "Style: Pill,Noto Sans,26,&H00090D16,&H00090D16,&H0015CCFA,&H0015CCFA,-1,0,0,0,100,100,1.4,0,3,13,0,7,96,96,46,1",
         "Style: Chapter,Noto Sans,23,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,9,96,96,54,1",
         "Style: Title,Noto Sans,50,&H00FFFFFF,&H00FFFFFF,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,120,120,116,1",
-        "Style: CardLabel,Noto Sans,26,&H0015CCFA,&H0015CCFA,&H00090D16,&H00000000,-1,0,0,0,100,100,2.2,0,1,2,0,5,540,540,0,1",
-        "Style: Card,Noto Sans,38,&H00F8FAFC,&H00F8FAFC,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,3,2,5,540,540,0,1",
+        "Style: CardLabel,Noto Sans,24,&H0015CCFA,&H0015CCFA,&H00090D16,&H00000000,-1,0,0,0,100,100,2.2,0,1,2,0,5,100,100,0,1",
+        "Style: Card,Noto Sans,36,&H00F8FAFC,&H00F8FAFC,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,3,2,5,100,100,0,1",
         "Style: Caption,Noto Sans,42,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HB0000000,-1,0,0,0,100,100,0,0,1,4,2,2,340,340,170,1",
         "Style: Brand,Noto Sans,24,&H00CBD5E1,&H00CBD5E1,&H00090D16,&H00000000,0,0,0,0,100,100,1.2,0,1,2,0,1,96,96,34,1",
         "Style: CTA,Noto Sans,24,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,3,96,96,34,1",
@@ -261,7 +262,7 @@ def build_srt_and_ass(
         ass.append(f"Dialogue: 1,0:00:00.00,{end_ass},Brand,,0,0,0,,jovenesstem.com  ·  creado por yepzhi.com")
         ass.append(f"Dialogue: 1,0:00:00.00,{end_ass},CTA,,0,0,0,,Regístrate gratis · @jovenesstem")
 
-    # Rotating 5 Key-Point cards positioned cleanly inside the macOS stage window (y=275..700)
+    # Rotating 5 Key-Point cards positioned cleanly inside the LEFT window (x=64..884, center=474)
     if key_points:
         seg = total_dur / len(key_points)
         for idx, kp in enumerate(key_points):
@@ -269,11 +270,11 @@ def build_srt_and_ass(
             en = min(total_dur, (idx + 1) * seg)
             ass.append(
                 f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},CardLabel,,0,0,0,,"
-                f"{{\\pos(960,340)\\fad(320,300)}}IDEA CLAVE {idx + 1} DE {len(key_points)}"
+                f"{{\\pos(474,340)\\fad(320,300)}}IDEA CLAVE {idx + 1} DE {len(key_points)}"
             )
             ass.append(
                 f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},Card,,0,0,0,,"
-                f"{{\\pos(960,505)\\fad(320,300)}}{wrap_ass_text(kp, 38)}"
+                f"{{\\pos(474,500)\\fad(320,300)}}{wrap_ass_text(kp, 32)}"
             )
 
     # Synchronized captions centered clear of monitos & equalizer
@@ -306,8 +307,7 @@ def main():
     intro = f"Bienvenido a Jóvenes STEM. Módulo {mod_id}: {title}."
     outro = (
         "Gracias por escuchar este módulo completo de Jóvenes STEM. "
-        "Regístrate gratis en jovenesstem.com para practicar con tu tutor con inteligencia artificial "
-        "y seguir tu camino de aprendizaje."
+        "Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com."
     )
     narration = prepare_tts_text(f"{intro} {full_text} {outro}")
     chunks = split_chunks_for_tts(narration, max_chars=2400)
@@ -367,26 +367,53 @@ def main():
 
     dur_safe = max(1.0, total_dur)
     if use_studio:
-        vf = (
-            "drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
-            f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
-            f"ass={ass_file}"
-        )
-        print(f"==> Componiendo YouTube 1080p animado ({pal['name']} + 2 monitos) con FFmpeg...", flush=True)
-        subprocess.run(
-            [
-                "ffmpeg", "-y",
-                "-stream_loop", "-1", "-i", str(studio_loop),
-                "-i", str(audio_mp3),
-                "-t", f"{dur_safe:.2f}",
-                "-vf", vf,
-                "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-b:a", "128k",
-                "-shortest",
-                str(out_mp4),
-            ],
-            check=True,
-        )
+        vis_dir = CACHE_DIR / f"_vis_{mod_id}"
+        vis_concat = build_synced_visual_stream(all_entries, total_dur, vis_dir, pal, theme)
+        if vis_concat is not None:
+            fc = (
+                "[0:v][1:v]overlay=x=971:y='276+6*sin(t*1.6)':shortest=0[bg];"
+                "[bg]drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
+                f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
+                f"ass={ass_file}[vout]"
+            )
+            print(f"==> Componiendo YouTube split-screen ({pal['name']} + ilustraciones sincronizadas) con FFmpeg...", flush=True)
+            subprocess.run(
+                [
+                    "ffmpeg", "-y",
+                    "-stream_loop", "-1", "-i", str(studio_loop),
+                    "-f", "concat", "-safe", "0", "-i", str(vis_concat),
+                    "-i", str(audio_mp3),
+                    "-filter_complex", fc,
+                    "-map", "[vout]", "-map", "2:a",
+                    "-t", f"{dur_safe:.2f}",
+                    "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "128k",
+                    "-shortest",
+                    str(out_mp4),
+                ],
+                check=True,
+            )
+        else:
+            vf = (
+                "drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
+                f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
+                f"ass={ass_file}"
+            )
+            print(f"==> Componiendo YouTube animado ({pal['name']} + 2 monitos) con FFmpeg...", flush=True)
+            subprocess.run(
+                [
+                    "ffmpeg", "-y",
+                    "-stream_loop", "-1", "-i", str(studio_loop),
+                    "-i", str(audio_mp3),
+                    "-t", f"{dur_safe:.2f}",
+                    "-vf", vf,
+                    "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "128k",
+                    "-shortest",
+                    str(out_mp4),
+                ],
+                check=True,
+            )
     else:
         vf = (
             "drawgrid=w=80:h=80:t=1:c=0x1e293b@0.55,"
@@ -420,7 +447,7 @@ def main():
         "description": (
             f"Escucha la lectura completa del Módulo {mod_id}: {title} ({clean_ch}).\n\n"
             f"Puntos clave que aprenderás:\n{kp_bullets}\n\n"
-            f"🚀 Regístrate 100% gratis y sigue tu camino de aprendizaje con tutor IA en:\n"
+            f"🚀 Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en:\n"
             f"https://jovenesstem.com\n\n"
             f"📸 Síguenos en Instagram: https://www.instagram.com/jovenesstem/\n\n"
             f"#JóvenesSTEM #STEM #Ciencia #Tecnología #Educación #Ingeniería"
@@ -434,7 +461,7 @@ def main():
         "studioLoop": pal["name"] if use_studio else "ffmpeg-fallback",
     }
     meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"LISTO (YouTube 1080p): {out_mp4} ({meta_file.name})", flush=True)
+    print(f"LISTO (YouTube): {out_mp4} ({meta_file.name})", flush=True)
 
 
 if __name__ == "__main__":

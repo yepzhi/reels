@@ -96,7 +96,7 @@
     if (lead.length > 135) lead = lead.slice(0, 135).replace(/\s+\S*$/, "") + "…";
     const isYt = String(item?.slot) === "youtube";
     const cta = isYt
-      ? "📺 Clase completa 1080p en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com"
+      ? "📺 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com"
       : "🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com";
     const tags = ["#JovenesSTEM", "#STEM", ...chTags].slice(0, 5).join(" ");
     return `${emoji} ${lead}\n\n${cta}\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n${tags}`;
@@ -340,7 +340,7 @@
         return `<button class="reel-tab ${active}" data-slot="${n}" type="button"><span>${slotLabel(n)}</span><span class="mini-pill ${st}">${lbl[st]}</span></button>`;
       }),
       `<button class="reel-tab add-slot" id="btn-add-slot" type="button" title="Agregar otro reel para este módulo">+ Reel</button>`,
-      `<button class="reel-tab ${isYt ? "active" : ""}" data-slot="youtube" type="button"><span>📺 YouTube 1080p</span><span class="mini-pill ${kyt === "mp4" ? "yt" : ""}">${kyt === "mp4" ? "1080p" : "—"}</span></button>`,
+      `<button class="reel-tab ${isYt ? "active" : ""}" data-slot="youtube" type="button"><span>📺 YouTube</span><span class="mini-pill ${kyt === "mp4" ? "yt" : ""}">${kyt === "mp4" ? "Listo" : "—"}</span></button>`,
     ].join("");
 
     switchEl.querySelectorAll("[data-slot]").forEach(btn => {
@@ -385,7 +385,7 @@
       const words = mod.fullWords || 0;
       const mins = mod.estMin || Math.max(1, Math.round(words / 145));
       document.getElementById("yt-lecture-stats").textContent =
-        `Lectura completa original: ${words.toLocaleString("es-MX")} palabras · ~${mins} min en 1920×1080 (16:9)`;
+        `Lectura completa original: ${words.toLocaleString("es-MX")} palabras · ~${mins} min (formato horizontal 16:9)`;
 
       const ytKey = reelKey(mod.id, "youtube");
       const ytJob = state.jobs.find(j => j.status === "running" && j.target === ytKey);
@@ -393,7 +393,7 @@
       if (ytJob) {
         ytProg.hidden = false;
         document.getElementById("yt-prog-fill").style.width = `${ytJob.progress || 10}%`;
-        document.getElementById("yt-prog-text").textContent = `YouTube 1080p · ${ytJob.stage || "procesando"} (${ytJob.progress || 0}%)`;
+        document.getElementById("yt-prog-text").textContent = `YouTube · ${ytJob.stage || "procesando"} (${ytJob.progress || 0}%)`;
       } else {
         ytProg.hidden = true;
       }
@@ -423,7 +423,7 @@
           `;
           bindCopyIgButtons(ytPreview);
         } else {
-          ytPreview.innerHTML = `<p class="muted">Todavía no hay video YouTube 1080p para este módulo. Pulsa <strong>🎬 Renderizar YouTube 1080p</strong>.</p>`;
+          ytPreview.innerHTML = `<p class="muted">Todavía no hay video de YouTube para este módulo. Pulsa <strong>🎬 Renderizar YouTube</strong>.</p>`;
         }
       }
       return;
@@ -541,8 +541,8 @@
       return `
         <article class="gen-card">
           <div class="mod-top">
-            <span class="mod-id">${escapeHtml(it.moduleId)} · ${isYt ? "YouTube 1080p" : `Reel ${it.slot}`}</span>
-            <span class="mini-pill ${mp4 ? (isYt ? "yt" : "mp4") : "json"}">${mp4 ? (isYt ? "YT 1080p" : "MP4 listo") : "Solo guion"}</span>
+            <span class="mod-id">${escapeHtml(it.moduleId)} · ${isYt ? "YouTube" : `Reel ${it.slot}`}</span>
+            <span class="mini-pill ${mp4 ? (isYt ? "yt" : "mp4") : "json"}">${mp4 ? (isYt ? "YouTube" : "MP4 listo") : "Solo guion"}</span>
           </div>
           <div class="mod-title">${escapeHtml(it.title || it.key)}</div>
           ${mp4
@@ -821,7 +821,7 @@
         rate: document.getElementById("yt-rate").value,
         fps: 30
       });
-      showToast(`📺 Renderizando clase YouTube 1080p (${state.selectedModuleId})`);
+      showToast(`📺 Renderizando clase de YouTube (${state.selectedModuleId})`);
       await syncFromMiniPC(false);
     } catch (err) {
       showToast(`Error: ${err.message}`);

@@ -122,9 +122,9 @@ def _run_job(job: dict, cmd: list[str]):
                 with JOBS_LOCK:
                     job["stage"] = "hyperframes"
                     job["progress"] = max(job["progress"], 15)
-            elif "==> Renderizando reel viral" in clean or "==> Renderizando YouTube 1080p" in clean:
+            elif "==> Renderizando reel viral" in clean or "==> Componiendo YouTube" in clean or "==> Renderizando YouTube" in clean:
                 with JOBS_LOCK:
-                    job["stage"] = "ffmpeg-1080p" if "YouTube" in clean else "ffmpeg"
+                    job["stage"] = "youtube-compose" if "YouTube" in clean else "ffmpeg"
                     job["progress"] = max(job["progress"], 45)
             append_log(clean)
         rc = proc.wait()

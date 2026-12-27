@@ -35,3 +35,4 @@ node_modules/
 .wrangler/
 .DS_Store
 data/
+engine/icons/

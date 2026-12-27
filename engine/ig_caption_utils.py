@@ -73,7 +73,7 @@ def build_ig_caption(
     lead = _shorten(hook or title or f"Módulo {module_id}", max_len=135)
     is_yt = str(slot) == "youtube"
     cta = (
-        "📺 Clase completa 1080p en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com"
+        "📺 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com"
         if is_yt
         else "🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com"
     )
