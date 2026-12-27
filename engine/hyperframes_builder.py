@@ -22,6 +22,7 @@ import html
 import json
 import re
 import shutil
+import unicodedata
 from pathlib import Path
 
 from topic_themes import build_reel_visual_spec, get_chapter_theme
@@ -133,8 +134,8 @@ def parse_vtt_sentences(vtt_path: Path) -> list[tuple[float, float, str]]:
     cur_start, cur_end, cur_parts = raw_cues[0][0], raw_cues[0][1], [raw_cues[0][2]]
     for st, en, txt in raw_cues[1:]:
         prev_joined = " ".join(cur_parts).strip()
-        # Flush only when previous cue clearly ends a sentence (not domains like jovenesstem.com)
-        if re.search(r"[.!?][\"»)]?$", prev_joined) and not re.search(r"\b(?:com|org|net|edu|ej|dr|sr|p\.?\s?ej)\.$", prev_joined, re.IGNORECASE):
+        # Flush only when previous cue clearly ends a sentence (not domains like jovenesstem.com, Node.js or decimals)
+        if re.search(r"[.!?][\"»)]?$", prev_joined) and not re.search(r"(?:\b(?:com|org|net|edu|ej|dr|sr|js|p\.?\s?ej)|\d)\.$", prev_joined, re.IGNORECASE):
             sentences.append((round(cur_start, 3), round(cur_end, 3), prev_joined))
             cur_start, cur_end, cur_parts = st, en, [txt]
         else:
@@ -145,11 +146,19 @@ def parse_vtt_sentences(vtt_path: Path) -> list[tuple[float, float, str]]:
     return sentences
 
 
-def _trim_sentence_clean(sent: str, max_chars: int = 108) -> str:
-    s = re.sub(r"\s+", " ", str(sent or "")).strip()
+def _clean_cut(text: str, max_chars: int) -> str:
+    """Recorta texto en límite de palabra sin cortar letras ni unidades a la mitad."""
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
     if len(s) <= max_chars:
         return s
-    return s[:max_chars - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    cut = s[:max_chars - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(",;:-·(") + "…"
+
+
+def _trim_sentence_clean(sent: str, max_chars: int = 108) -> str:
+    return _clean_cut(sent, max_chars)
 
 
 def _highlight_words_html(words: list[str]) -> str:
@@ -210,6 +219,27 @@ def _scene_text_blob(sc: dict) -> str:
     return " ".join(parts).lower()
 
 
+_TECH_SHORT_TOKENS = {
+    "ia", "adn", "arn", "led", "lcd", "cpu", "gpu", "ram", "ssd", "usb",
+    "ccd", "cmos", "oled", "5g", "4g", "3g", "wifi", "http", "tcp", "dns",
+    "api", "sql",
+}
+
+
+def _norm_match_text(text: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", str(text or "").lower())
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+
+
+def _extract_match_tokens(text: str) -> set[str]:
+    norm = _norm_match_text(text)
+    out = set()
+    for tok in re.findall(r"[a-z0-9]{2,}", norm):
+        if tok in _TECH_SHORT_TOKENS or (len(tok) >= 4 and tok not in _SB_STOP):
+            out.add(tok)
+    return out
+
+
 def _pick_best_sb_scene(
     seg_text: str,
     sb_scenes: list[dict],
@@ -217,10 +247,8 @@ def _pick_best_sb_scene(
     seg_idx: int,
 ) -> tuple[int | None, dict | None]:
     low = seg_text.lower()
-    seg_words = {
-        w for w in re.findall(r"[a-záéíóúñ]{4,}", low)
-        if w not in _SB_STOP
-    }
+    low_norm = _norm_match_text(seg_text)
+    seg_words = _extract_match_tokens(seg_text)
     best_i, best_sc, best_score = None, None, 0
     for i, sc in enumerate(sb_scenes):
         if i in used_indices:
@@ -231,14 +259,15 @@ def _pick_best_sb_scene(
             continue
         score = 0
         if trig:
+            trig_norm = _norm_match_text(trig)
             try:
-                if re.search(trig, low, re.IGNORECASE):
+                if re.search(trig, low, re.IGNORECASE) or (trig_norm and trig_norm in low_norm):
                     score += 10
             except re.error:
-                if trig.lower() in low:
+                if trig_norm in low_norm:
                     score += 10
         blob = _scene_text_blob(sc)
-        blob_words = {w for w in re.findall(r"[a-záéíóúñ]{4,}", blob) if w not in _SB_STOP}
+        blob_words = _extract_match_tokens(blob)
         overlap = len(seg_words & blob_words)
         score += overlap
         if score == 0 and seg_idx == 0 and i == 0:
@@ -260,20 +289,22 @@ def _render_reel_sb_scene_html(
 ) -> str:
     stype = str(sc.get("type") or "spotlight").strip().lower()
     acc = str(sc.get("accent") or pal["accent"])
-    title_txt = html.escape(str(sc.get("title") or "")[:36])
-    sub_txt = html.escape(str(sc.get("subtitle") or "")[:64])
+    title_txt = html.escape(_clean_cut(str(sc.get("title") or ""), 42))
+    sub_txt = html.escape(_clean_cut(str(sc.get("subtitle") or ""), 72))
 
     if stype == "stat_card":
         ico = sc.get("icon") or ["flat-color-icons", "bullish"]
         svg, pk = inline_icon_svg("", size=112, force=(str(ico[0]), str(ico[1])))
         used_icons.add(pk)
-        stat = html.escape(str(sc.get("stat") or "")[:10])
+        stat_raw = _clean_cut(str(sc.get("stat") or ""), 16)
+        stat_fs = 112 if len(stat_raw) <= 7 else (86 if len(stat_raw) <= 11 else 68)
+        stat = html.escape(stat_raw)
         return f"""
       <div class="sbv-card" style="border-color:{acc};">
         <div class="sbv-ico-ring" style="border-color:{acc};width:152px;height:152px;">{svg}</div>
-        <div class="sbv-stat" style="color:{acc};">{stat}</div>
+        <div class="sbv-stat" style="color:{acc};font-size:{stat_fs}px;">{stat}</div>
         <h2 class="sbv-title">{title_txt}</h2>
-        <div class="sbv-pill" style="border-color:{acc};color:{acc};">{sub_txt or html.escape(seg_snippet[:58])}</div>
+        <div class="sbv-pill" style="border-color:{acc};color:{acc};">{sub_txt or html.escape(_trim_sentence_clean(seg_snippet, 72))}</div>
       </div>"""
 
     if stype == "equation_triad":
@@ -283,8 +314,8 @@ def _render_reel_sb_scene_html(
             pk_nm = (str(nd.get("pack") or "flat-color-icons"), str(nd.get("icon") or "idea"))
             svg, _ = inline_icon_svg("", size=58, force=pk_nm)
             used_icons.add(pk_nm)
-            nt = html.escape(str(nd.get("title") or "")[:24])
-            ns = html.escape(str(nd.get("subtitle") or "")[:38])
+            nt = html.escape(_clean_cut(str(nd.get("title") or ""), 28))
+            ns = html.escape(_clean_cut(str(nd.get("subtitle") or ""), 44))
             rows.append(
                 f'<div class="sbv-row" style="border-color:{acc if idx != 1 else pal["accent"]};">'
                 f'<div class="sbv-row-ico">{svg}</div>'
@@ -311,17 +342,17 @@ def _render_reel_sb_scene_html(
         <div class="sbv-ba-row">
           <div class="sbv-ba-box old">
             {l_svg}
-            <strong>{html.escape(str(left.get("title", ""))[:20])}</strong>
-            <span>{html.escape(str(left.get("subtitle", ""))[:30])}</span>
+            <strong>{html.escape(_clean_cut(str(left.get("title", "")), 26))}</strong>
+            <span>{html.escape(_clean_cut(str(left.get("subtitle", "")), 38))}</span>
           </div>
           <div class="sbv-arrow" style="color:{acc};border-color:{acc};">→</div>
           <div class="sbv-ba-box new" style="border-color:{acc};">
             {r_svg}
-            <strong>{html.escape(str(right.get("title", ""))[:20])}</strong>
-            <span style="color:{acc};">{html.escape(str(right.get("subtitle", ""))[:30])}</span>
+            <strong>{html.escape(_clean_cut(str(right.get("title", "")), 26))}</strong>
+            <span style="color:{acc};">{html.escape(_clean_cut(str(right.get("subtitle", "")), 38))}</span>
           </div>
         </div>
-        <div class="sbv-caption">{html.escape(seg_snippet[:86])}</div>
+        <div class="sbv-caption">{html.escape(_trim_sentence_clean(seg_snippet, 92))}</div>
       </div>"""
 
     if stype == "device_grid":
@@ -335,7 +366,7 @@ def _render_reel_sb_scene_html(
             svg, _ = inline_icon_svg("", size=80, force=pk_nm)
             used_icons.add(pk_nm)
             tiles.append(
-                f'<div class="sbv-tile" style="border-color:{acc};">{svg}<span>{html.escape(lbl[:18])}</span></div>'
+                f'<div class="sbv-tile" style="border-color:{acc};">{svg}<span>{html.escape(_clean_cut(lbl, 24))}</span></div>'
             )
         return f"""
       <div class="sbv-panel" style="border-color:{acc};">
@@ -352,7 +383,7 @@ def _render_reel_sb_scene_html(
         <div class="sbv-ico-ring" style="border-color:{acc};">{svg}</div>
         <h2 class="sbv-title">{title_txt}</h2>
         {f'<div class="sbv-pill" style="border-color:{acc};color:{acc};">{sub_txt}</div>' if sub_txt else ''}
-        <p class="sbv-caption">{html.escape(seg_snippet[:92])}</p>
+        <p class="sbv-caption">{html.escape(_trim_sentence_clean(seg_snippet, 96))}</p>
       </div>"""
 
 
@@ -424,47 +455,6 @@ def build_hyperframes_project(
     matched_rules = _match_all_rules(f"{title_raw} {hook_raw} {' '.join(content_sentences)}")
     theme = build_reel_visual_spec(mod_id_raw, slot_num, title_raw, hook_raw, " ".join(content_sentences), matched_rules)
     p1_svg, p2_svg, p3_svg = theme["floating_props_svg"](pal)
-
-    def _pick_sent(idx: int, fallback: str) -> str:
-        if not content_sentences:
-            return html.escape(fallback[:82])
-        s_txt = content_sentences[min(idx, len(content_sentences) - 1)]
-        return html.escape(s_txt[:88] + ("…" if len(s_txt) > 88 else ""))
-
-    card1 = _pick_sent(0, title_raw)
-    card2 = _pick_sent(max(1, len(content_sentences) // 2), "Descubre cómo funciona paso a paso.")
-    card3 = _pick_sent(len(content_sentences) - 1, "La ciencia real explicada de forma clara.")
-
-    n1_pk, n1_nm, n1_lbl = theme["nodes"][0]
-    n2_pk, n2_nm, n2_lbl = theme["nodes"][1]
-    n3_pk, n3_nm, n3_lbl = theme["nodes"][2]
-    n4_pk, n4_nm, n4_lbl = theme["nodes"][3]
-    cmp_no, cmp_yes = theme["compare"]
-    bar1_lbl, bar2_lbl, bar3_lbl = theme["bars"]
-
-    # Crisp full-color Iconify vector illustrations matched to this reel's exact words
-    hook_ico_svg, _ = inline_icon_svg(f"{title_raw} {hook}", size=132, fallback=("flat-color-icons", "idea"))
-    n1_svg, _ = inline_icon_svg(n1_lbl, size=56, force=(n1_pk, n1_nm))
-    n2_svg, _ = inline_icon_svg(n2_lbl, size=56, force=(n2_pk, n2_nm))
-    n3_svg, _ = inline_icon_svg(n3_lbl, size=56, force=(n3_pk, n3_nm))
-    n4_svg, _ = inline_icon_svg(n4_lbl, size=56, force=(n4_pk, n4_nm))
-
-    # Dynamic card labels derived directly from each sentence's matched topic
-    def _card_label(idx: int, sent_txt: str, fb: str) -> str:
-        hits = _match_all_rules(sent_txt)
-        if hits:
-            short = re.split(r"\s+y\s+|\s*·\s*", hits[0][2])[0].strip()
-            return f"0{idx} · {short[:20]}"
-        return fb
-
-    cl1 = _card_label(1, html.unescape(card1), theme["card_labels"][0])
-    cl2 = _card_label(2, html.unescape(card2), theme["card_labels"][1])
-    cl3 = _card_label(3, html.unescape(card3), theme["card_labels"][2])
-
-    used_card_icos: set[tuple[str, str]] = set()
-    c1_svg, k_c1 = inline_icon_svg(card1, size=54, fallback=("flat-color-icons", "idea"), avoid=used_card_icos); used_card_icos.add(k_c1)
-    c2_svg, k_c2 = inline_icon_svg(card2, size=54, fallback=("noto", "microscope"), avoid=used_card_icos); used_card_icos.add(k_c2)
-    c3_svg, _ = inline_icon_svg(card3, size=54, fallback=("noto", "rocket"), avoid=used_card_icos)
     cta_diploma_svg, _ = inline_icon_svg("diploma", size=96, force=("flat-color-icons", "diploma-2"))
 
     # Whole-sentence audio-synced scene boundaries (NEVER splits a sentence mid-phrase!)
@@ -553,8 +543,6 @@ def build_hyperframes_project(
         scene_tweens.append(
             f'tl.to("#scene-{s_idx + 1}", {{ opacity: 0, {out_to}, duration: 0.22 }}, {t_out:.2f});'
         )
-
-    hero_html, hero_tweens = "", []
 
     # Copy audio into project dir
     audio_rel = audio_mp3.name
@@ -842,7 +830,7 @@ def build_hyperframes_project(
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
     background: rgba(30, 41, 59, 0.86); border: 2.5px solid {pal["sub"]};
   }}
-  .sbv-tile span {{ font-size: 24px; font-weight: 800; color: #f8fafc; }}
+  .sbv-tile span {{ font-size: 22px; font-weight: 800; color: #f8fafc; line-height: 1.18; }}
   .scene {{
     position: absolute; inset: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
