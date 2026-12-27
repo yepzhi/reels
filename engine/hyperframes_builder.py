@@ -24,9 +24,9 @@ import re
 import shutil
 from pathlib import Path
 
-from topic_themes import get_chapter_theme
+from topic_themes import build_reel_visual_spec, get_chapter_theme
 from tts_utils import normalize_subtitle_text
-from visual_scene_matcher import inline_icon_svg
+from visual_scene_matcher import _match_all_rules, inline_icon_svg
 
 PALETTES = [
     {"name": "cyber-sky", "g1": "#2563eb", "g2": "#7c3aed", "g3": "#0ea5e9", "accent": "#facc15", "accent_ink": "#090d16", "sub": "#38bdf8", "border": "rgba(56,189,248,0.45)"},
@@ -136,8 +136,6 @@ def build_hyperframes_project(
     mod_id_raw = str(data.get("module_id") or "0.1")
     slot_num = int(data.get("slot") or 1)
     pal = _pick_palette(mod_id_raw, slot_num)
-    theme = get_chapter_theme(mod_id_raw)
-    p1_svg, p2_svg, p3_svg = theme["floating_props_svg"](pal)
 
     mod_id = html.escape(mod_id_raw)
     title_raw = str(data.get("title") or "JóvenesSTEM").strip()
@@ -147,6 +145,10 @@ def build_hyperframes_project(
     subtitle_raw = title_raw if title_raw and title_raw.lower() != official_title_raw.lower() else hook_raw
     hook = html.escape(subtitle_raw)
     script_text = str(data.get("script") or "")
+
+    matched_rules = _match_all_rules(f"{title_raw} {hook_raw} {script_text}")
+    theme = build_reel_visual_spec(mod_id_raw, slot_num, title_raw, hook_raw, script_text, matched_rules)
+    p1_svg, p2_svg, p3_svg = theme["floating_props_svg"](pal)
     # Exclude final CTA sentence from concept cards (split only on punctuation followed by whitespace so domains like jovenesstem.com never split!)
     raw_sentences = [s.strip().rstrip(".!?") for s in re.split(r"(?<=[.!?])\s+", script_text.strip()) if len(s.strip()) > 14]
     content_sentences = [
@@ -164,21 +166,31 @@ def build_hyperframes_project(
     card2 = _pick_sent(max(1, len(content_sentences) // 2), "Descubre cómo funciona paso a paso.")
     card3 = _pick_sent(len(content_sentences) - 1, "La ciencia real explicada de forma clara.")
 
-    n1_ico, n1_lbl = theme["nodes"][0]
-    n2_ico, n2_lbl = theme["nodes"][1]
-    n3_ico, n3_lbl = theme["nodes"][2]
-    n4_ico, n4_lbl = theme["nodes"][3]
-    cl1, cl2, cl3 = theme["card_labels"]
+    n1_pk, n1_nm, n1_lbl = theme["nodes"][0]
+    n2_pk, n2_nm, n2_lbl = theme["nodes"][1]
+    n3_pk, n3_nm, n3_lbl = theme["nodes"][2]
+    n4_pk, n4_nm, n4_lbl = theme["nodes"][3]
     cmp_no, cmp_yes = theme["compare"]
     bar1_lbl, bar2_lbl, bar3_lbl = theme["bars"]
 
     # Crisp full-color Iconify vector illustrations matched to this reel's exact words
     hook_ico_svg, _ = inline_icon_svg(f"{title_raw} {hook}", size=132, fallback=("flat-color-icons", "idea"))
-    used_node_icos: set[tuple[str, str]] = set()
-    n1_svg, k_n1 = inline_icon_svg(n1_lbl, size=56, fallback=("noto", "microscope"), avoid=used_node_icos); used_node_icos.add(k_n1)
-    n2_svg, k_n2 = inline_icon_svg(n2_lbl, size=56, fallback=("flat-color-icons", "flash-on"), avoid=used_node_icos); used_node_icos.add(k_n2)
-    n3_svg, k_n3 = inline_icon_svg(n3_lbl, size=56, fallback=("flat-color-icons", "command-line"), avoid=used_node_icos); used_node_icos.add(k_n3)
-    n4_svg, _ = inline_icon_svg(n4_lbl, size=56, fallback=("noto", "rocket"), avoid=used_node_icos)
+    n1_svg, _ = inline_icon_svg(n1_lbl, size=56, force=(n1_pk, n1_nm))
+    n2_svg, _ = inline_icon_svg(n2_lbl, size=56, force=(n2_pk, n2_nm))
+    n3_svg, _ = inline_icon_svg(n3_lbl, size=56, force=(n3_pk, n3_nm))
+    n4_svg, _ = inline_icon_svg(n4_lbl, size=56, force=(n4_pk, n4_nm))
+
+    # Dynamic card labels derived directly from each sentence's matched topic
+    def _card_label(idx: int, sent_txt: str, fb: str) -> str:
+        hits = _match_all_rules(sent_txt)
+        if hits:
+            short = re.split(r"\s+y\s+|\s*·\s*", hits[0][2])[0].strip()
+            return f"0{idx} · {short[:20]}"
+        return fb
+
+    cl1 = _card_label(1, html.unescape(card1), theme["card_labels"][0])
+    cl2 = _card_label(2, html.unescape(card2), theme["card_labels"][1])
+    cl3 = _card_label(3, html.unescape(card3), theme["card_labels"][2])
 
     used_card_icos: set[tuple[str, str]] = set()
     c1_svg, k_c1 = inline_icon_svg(card1, size=54, fallback=("flat-color-icons", "idea"), avoid=used_card_icos); used_card_icos.add(k_c1)
@@ -384,9 +396,9 @@ def build_hyperframes_project(
     background: linear-gradient(90deg, {pal["accent"]}, {pal["sub"]});
   }}
 
-  /* Header */
+  /* Header (moved down into vertical safe zone) */
   .header {{
-    position: absolute; top: 82px; left: 60px; right: 60px;
+    position: absolute; top: 230px; left: 60px; right: 60px;
     display: flex; align-items: center; justify-content: space-between; z-index: 20;
   }}
   .pill {{
@@ -396,7 +408,7 @@ def build_hyperframes_project(
     box-shadow: 0 14px 36px rgba(250,204,21,0.34);
   }}
   .timer-wrap {{
-    position: relative; width: 118px; height: 118px;
+    position: relative; width: 104px; height: 104px;
     display: flex; align-items: center; justify-content: center;
   }}
   .timer-wrap svg {{ position: absolute; inset: 0; transform: rotate(-90deg); }}
@@ -406,20 +418,20 @@ def build_hyperframes_project(
 
   /* Headline */
   .headline {{
-    position: absolute; top: 232px; left: 60px; right: 60px;
+    position: absolute; top: 356px; left: 60px; right: 60px;
     text-align: center; z-index: 15;
   }}
   .headline h1 {{
-    font-size: 58px; font-weight: 900; line-height: 1.08; letter-spacing: -0.025em;
+    font-size: 52px; font-weight: 900; line-height: 1.08; letter-spacing: -0.025em;
     text-shadow: 0 10px 30px rgba(0,0,0,0.5);
   }}
   .headline .sub {{
-    margin-top: 14px; padding: 0 36px; font-size: 27px; color: {pal["sub"]}; font-style: italic; font-weight: 600; line-height: 1.28;
+    margin-top: 10px; padding: 0 36px; font-size: 25px; color: {pal["sub"]}; font-style: italic; font-weight: 600; line-height: 1.28;
   }}
 
-  /* Stage for 6 kinetic scenes */
+  /* Stage for 6 kinetic scenes (compact vertical safe zone) */
   .stage {{
-    position: absolute; top: 478px; left: 60px; right: 60px; height: 790px; z-index: 12;
+    position: absolute; top: 530px; left: 60px; right: 60px; height: 690px; z-index: 12;
   }}
   .scene {{
     position: absolute; inset: 0;
@@ -447,7 +459,7 @@ def build_hyperframes_project(
     box-shadow: 0 18px 46px rgba(0,0,0,0.45);
   }}
   .cta-diploma {{
-    width: 106px; height: 106px; margin: 0 auto 14px;
+    width: 96px; height: 96px; margin: 0 auto 10px;
     border-radius: 999px;
     display: flex; align-items: center; justify-content: center;
     background: radial-gradient(circle, rgba(250,204,21,0.28), rgba(56,189,248,0.08));
@@ -513,12 +525,12 @@ def build_hyperframes_project(
 
   /* Scene 3: Animated STEM Network Diagram */
   .net-panel {{
-    width: 920px; height: 640px; position: relative;
+    width: 920px; height: 585px; position: relative;
     background: rgba(15,23,42,0.88); border: 2px solid {pal["border"]};
     border-radius: 30px; box-shadow: 0 30px 75px rgba(0,0,0,0.55);
   }}
   .net-title {{
-    position: absolute; top: 34px; left: 0; right: 0; text-align: center;
+    position: absolute; top: 26px; left: 0; right: 0; text-align: center;
     font-size: 30px; font-weight: 800; color: {pal["accent"]}; letter-spacing: 0.04em;
   }}
   .net-node {{
@@ -577,7 +589,7 @@ def build_hyperframes_project(
   .badge-yes {{ background: rgba(34,197,94,0.22); border: 2px solid #22c55e; color: #86efac; }}
   .bars {{
     display: flex; align-items: flex-end; justify-content: space-around;
-    height: 320px; padding-top: 24px; border-bottom: 2px solid rgba(148,163,184,0.28);
+    height: 280px; padding-top: 24px; border-bottom: 2px solid rgba(148,163,184,0.28);
   }}
   .bar-col {{ display: flex; flex-direction: column; align-items: center; gap: 14px; width: 170px; }}
   .bar {{ width: 112px; height: 0px; border-radius: 18px 18px 4px 4px; background: linear-gradient(180deg, #38bdf8, #6366f1); }}
@@ -587,7 +599,7 @@ def build_hyperframes_project(
 
   /* Scene 6: CTA Finale */
   .cta-box {{
-    width: 900px; text-align: center; padding: 38px 36px; border-radius: 34px;
+    width: 900px; text-align: center; padding: 32px 34px; border-radius: 34px;
     background: linear-gradient(145deg, rgba(14,165,233,0.25), rgba(99,102,241,0.32));
     border: 2px solid {pal["sub"]};
     box-shadow: 0 36px 90px rgba(14,165,233,0.28);
@@ -643,18 +655,18 @@ def build_hyperframes_project(
     box-shadow: 0 0 24px rgba(56, 189, 248, 0.28);
   }}
 
-  /* Mascot 1: Profe STEM (Right) */
+  /* Mascot 1: Profe STEM (Right, raised into safe zone) */
   .mascot {{
-    position: absolute; right: 24px; bottom: 20px; width: 320px; height: 360px;
+    position: absolute; right: 26px; bottom: 235px; width: 265px; height: 298px;
     z-index: 25; pointer-events: none; opacity: 0;
   }}
   #mascot-arm {{ transform-origin: 58px 232px; }}
   #mascot-eyes {{ transform-origin: 130px 142px; }}
 
-  /* Mascot 2: Bot Tutor IA (Left, above waveform) */
+  /* Mascot 2: Bot Tutor IA (Left, raised above waveform in safe zone) */
   .bot-mascot {{
-    position: absolute; left: 32px; bottom: 184px; width: 175px; height: 200px;
-    z-index: 25; pointer-events: none; opacity: 0; transform-origin: 88px 160px;
+    position: absolute; left: 40px; bottom: 355px; width: 155px; height: 178px;
+    z-index: 25; pointer-events: none; opacity: 0; transform-origin: 78px 142px;
   }}
   #bot-arm {{ transform-origin: 184px 190px; }}
   #bot-beacon {{ transform-origin: 120px 30px; }}
@@ -665,30 +677,30 @@ def build_hyperframes_project(
     position: absolute; z-index: 5; pointer-events: none;
     filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45));
   }}
-  #rprop-atom {{ left: 26px; top: 432px; width: 78px; height: 78px; }}
-  #rprop-atom svg {{ width: 78px; height: 78px; }}
-  #rprop-code {{ right: 26px; top: 436px; width: 92px; height: 58px; }}
-  #rprop-code svg {{ width: 92px; height: 58px; }}
-  #rprop-rocket {{ left: 54px; top: 1235px; width: 82px; height: 98px; }}
+  #rprop-atom {{ left: 26px; top: 506px; width: 72px; height: 72px; }}
+  #rprop-atom svg {{ width: 72px; height: 72px; }}
+  #rprop-code {{ right: 26px; top: 510px; width: 86px; height: 54px; }}
+  #rprop-code svg {{ width: 86px; height: 54px; }}
+  #rprop-rocket {{ left: 54px; top: 1210px; width: 82px; height: 98px; }}
 
   /* Waveform visualizer */
   .wave-wrap {{
-    position: absolute; left: 60px; bottom: 108px; height: 64px;
+    position: absolute; left: 60px; bottom: 292px; height: 54px;
     display: flex; align-items: flex-end; gap: 10px; z-index: 24;
   }}
   .wbar {{
-    width: 11px; height: 58px; border-radius: 999px;
+    width: 11px; height: 50px; border-radius: 999px;
     background: linear-gradient(180deg, {pal["accent"]}, {pal["sub"]});
     transform-origin: center bottom; transform: scaleY(0.3);
   }}
 
   /* Punchy kinetic captions with clean stroke */
   .captions-box {{
-    position: absolute; left: 52px; right: 52px; bottom: 396px; height: 170px; z-index: 28;
+    position: absolute; left: 52px; right: 52px; bottom: 515px; height: 145px; z-index: 28;
   }}
   .caption-text {{
     position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-    text-align: center; font-size: 54px; font-weight: 900; line-height: 1.2;
+    text-align: center; font-size: 52px; font-weight: 900; line-height: 1.2;
     color: #ffffff;
     paint-order: stroke fill;
     -webkit-text-stroke: 4px #070b14;
@@ -698,7 +710,7 @@ def build_hyperframes_project(
   .caption-text .hi {{ color: {pal["accent"]}; }}
 
   .footer-brand {{
-    position: absolute; left: 60px; bottom: 48px;
+    position: absolute; left: 60px; bottom: 235px;
     font-size: 25px; font-weight: 700; color: #cbd5e1; letter-spacing: 0.03em;
     z-index: 24;
   }}
@@ -764,15 +776,15 @@ def build_hyperframes_project(
     <div class="scene" id="scene-3">
       <div class="net-panel">
         <div class="net-title">{html.escape(theme["flow_title"])}</div>
-        <div class="net-link" id="nlink-1" style="left:305px;top:211px;width:310px;"></div>
-        <div class="net-link" id="nlink-2" style="left:305px;top:446px;width:310px;"></div>
-        <div class="net-link-v" id="nlink-3" style="left:191px;top:285px;height:95px;"></div>
-        <div class="net-link-v" id="nlink-4" style="left:721px;top:285px;height:95px;"></div>
+        <div class="net-link" id="nlink-1" style="left:305px;top:191px;width:310px;"></div>
+        <div class="net-link" id="nlink-2" style="left:305px;top:416px;width:310px;"></div>
+        <div class="net-link-v" id="nlink-3" style="left:191px;top:265px;height:85px;"></div>
+        <div class="net-link-v" id="nlink-4" style="left:721px;top:265px;height:85px;"></div>
 
-        <div class="net-node" id="node-1" style="left:85px;top:145px;">{n1_svg}<span>{html.escape(n1_lbl)}</span></div>
-        <div class="net-node" id="node-2" style="right:85px;top:145px;">{n2_svg}<span>{html.escape(n2_lbl)}</span></div>
-        <div class="net-node" id="node-3" style="left:85px;top:380px;">{n3_svg}<span>{html.escape(n3_lbl)}</span></div>
-        <div class="net-node" id="node-4" style="right:85px;top:380px;border-color:{pal["accent"]};">{n4_svg}<span>{html.escape(n4_lbl)}</span></div>
+        <div class="net-node" id="node-1" style="left:85px;top:125px;">{n1_svg}<span>{html.escape(n1_lbl)}</span></div>
+        <div class="net-node" id="node-2" style="right:85px;top:125px;">{n2_svg}<span>{html.escape(n2_lbl)}</span></div>
+        <div class="net-node" id="node-3" style="left:85px;top:350px;">{n3_svg}<span>{html.escape(n3_lbl)}</span></div>
+        <div class="net-node" id="node-4" style="right:85px;top:350px;border-color:{pal["accent"]};">{n4_svg}<span>{html.escape(n4_lbl)}</span></div>
       </div>
     </div>
 
@@ -839,7 +851,7 @@ def build_hyperframes_project(
 
   <!-- Animated SVG Mascot 2: Bot Tutor IA (Left) -->
   <div class="bot-mascot" id="bot-mascot">
-    <svg viewBox="0 0 240 280" width="175" height="200">
+    <svg viewBox="0 0 240 280" width="155" height="178">
       <ellipse cx="120" cy="256" rx="54" ry="11" fill="{pal["sub"]}" opacity="0.28"/>
       <line x1="120" y1="36" x2="120" y2="70" stroke="{pal["sub"]}" stroke-width="7" stroke-linecap="round"/>
       <circle id="bot-beacon" cx="120" cy="30" r="12" fill="{pal["accent"]}"/>
@@ -869,7 +881,7 @@ def build_hyperframes_project(
 
   <!-- Animated SVG Mascot 1: Profe STEM (Right) -->
   <div class="mascot" id="mascot">
-    <svg viewBox="0 0 260 300" width="320" height="360">
+    <svg viewBox="0 0 260 300" width="265" height="298">
       <path d="M55 295 C55 215, 205 215, 205 295 Z" fill="#1e293b" stroke="{pal["sub"]}" stroke-width="4"/>
       <path d="M105 225 L130 275 L155 225 Z" fill="#f8fafc"/>
       <g id="mascot-arm">
@@ -952,9 +964,9 @@ def build_hyperframes_project(
 
   // SCENE 5 ({t4} -> {t5}s): Comparison + Rising Bars
   tl.fromTo("#scene-5", {{ opacity: 0, y: 36 }}, {{ opacity: 1, y: 0, duration: 0.4 }}, {t4:.2f});
-  tl.fromTo("#bar-1", {{ height: 0 }}, {{ height: 175, duration: 0.85, ease: "back.out(1.3)" }}, {t4 + 0.25:.2f});
-  tl.fromTo("#bar-2", {{ height: 0 }}, {{ height: 245, duration: 0.85, ease: "back.out(1.3)" }}, {t4 + 0.48:.2f});
-  tl.fromTo("#bar-3", {{ height: 0 }}, {{ height: 305, duration: 0.95, ease: "back.out(1.5)" }}, {t4 + 0.72:.2f});
+  tl.fromTo("#bar-1", {{ height: 0 }}, {{ height: 150, duration: 0.85, ease: "back.out(1.3)" }}, {t4 + 0.25:.2f});
+  tl.fromTo("#bar-2", {{ height: 0 }}, {{ height: 210, duration: 0.85, ease: "back.out(1.3)" }}, {t4 + 0.48:.2f});
+  tl.fromTo("#bar-3", {{ height: 0 }}, {{ height: 265, duration: 0.95, ease: "back.out(1.5)" }}, {t4 + 0.72:.2f});
   tl.to("#scene-5", {{ opacity: 0, y: -32, duration: 0.35 }}, {max(t4 + 1.9, t5 - 0.38):.2f});
 
   // SCENE 6 ({t5} -> {dur}s): Pulsing CTA Finale
