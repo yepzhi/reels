@@ -23,6 +23,7 @@ from ig_caption_utils import build_ig_caption
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT_DIR = ROOT / "exportar"
+STORYBOARDS_DIR = ROOT / "engine" / "youtube_storyboards"
 STYLE_PATH = ROOT / "ESTILO.md"
 CATALOG_PATH = ROOT / "public" / "jsweb_catalog.json"
 VENV_PY = ROOT / ".venv" / "bin" / "python3"
@@ -309,6 +310,21 @@ class ReelsHandler(BaseHTTPRequestHandler):
             updated_at = STYLE_PATH.stat().st_mtime if STYLE_PATH.exists() else None
             return self._json({"ok": True, "content": content, "updatedAt": updated_at})
 
+        if path.startswith("/api/storyboard/"):
+            mod_id = unquote(path[len("/api/storyboard/"):]).strip()
+            if not SAFE_MOD_RE.match(mod_id):
+                return self._json({"ok": False, "error": "moduleId inválido"}, 400)
+            sb_path = (STORYBOARDS_DIR / f"{mod_id}.json").resolve()
+            if sb_path.parent != STORYBOARDS_DIR.resolve():
+                return self._json({"ok": False, "error": "Ruta inválida"}, 400)
+            if sb_path.exists():
+                try:
+                    sb = json.loads(sb_path.read_text(encoding="utf-8"))
+                    return self._json({"ok": True, "moduleId": mod_id, "exists": True, "storyboard": sb})
+                except Exception as exc:
+                    return self._json({"ok": False, "error": f"JSON inválido en disco: {exc}"}, 500)
+            return self._json({"ok": True, "moduleId": mod_id, "exists": False, "storyboard": {"module_id": mod_id, "scenes": []}})
+
         if path.startswith("/api/file/"):
             fname = unquote(path[len("/api/file/"):])
             if not SAFE_NAME_RE.match(fname):
@@ -405,6 +421,25 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 return self._json({"ok": False, "error": "ESTILO.md demasiado corto"}, 400)
             STYLE_PATH.write_text(content.rstrip() + "\n", encoding="utf-8")
             return self._json({"ok": True, "updatedAt": STYLE_PATH.stat().st_mtime})
+
+        if parsed.path == "/api/storyboard":
+            mod_id = str(body.get("moduleId") or "").strip()
+            if not SAFE_MOD_RE.match(mod_id):
+                return self._json({"ok": False, "error": "moduleId inválido"}, 400)
+            sb = body.get("storyboard")
+            if not isinstance(sb, dict) or not isinstance(sb.get("scenes"), list):
+                return self._json({"ok": False, "error": "storyboard debe ser un objeto con lista 'scenes'"}, 400)
+            sb_clean = dict(sb)
+            sb_clean["module_id"] = mod_id
+            STORYBOARDS_DIR.mkdir(parents=True, exist_ok=True)
+            sb_path = (STORYBOARDS_DIR / f"{mod_id}.json").resolve()
+            if sb_path.parent != STORYBOARDS_DIR.resolve():
+                return self._json({"ok": False, "error": "Ruta inválida"}, 400)
+            sb_path.write_text(json.dumps(sb_clean, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            vis_cache = (EXPORT_DIR / "_cache" / f"_vis_{mod_id}").resolve()
+            if vis_cache.exists() and vis_cache.is_dir() and vis_cache.parent == (EXPORT_DIR / "_cache").resolve():
+                shutil.rmtree(vis_cache, ignore_errors=True)
+            return self._json({"ok": True, "moduleId": mod_id, "sceneCount": len(sb_clean["scenes"])})
 
         if parsed.path == "/api/analyze":
             return self._json({

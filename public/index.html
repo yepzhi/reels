@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2.4">
+  <link rel="stylesheet" href="./styles.css?v=2.5">
 </head>
 <body class="supaste-theme">
   <div class="app-shell">
@@ -267,6 +267,26 @@
                   <p class="muted" style="margin-top:6px;">Incluye: intro, lectura íntegra limpia, 5 tarjetas rotativas de Puntos Clave, subtítulos exactos blanco/amarillo y pie visual <code>jovenesstem.com · creado por yepzhi.com</code>.</p>
                 </div>
 
+                <div class="ws-block">
+                  <div class="ws-head">
+                    <span class="step-pill">Guion Gráfico</span>
+                    <h3>Guion Gráfico del Video</h3>
+                    <span class="chip muted" id="yt-sb-badge">Cargando…</span>
+                  </div>
+                  <p class="muted" style="margin-bottom:10px;">El renderizador sigue estas escenas al pie de la letra según las frases narradas en la voz de Dalia.</p>
+                  <div id="yt-sb-preview" class="sb-list">
+                    <p class="muted">Cargando guion gráfico…</p>
+                  </div>
+                  <details class="notes-details" style="margin-top:10px;">
+                    <summary>Editar JSON del Guion Gráfico</summary>
+                    <textarea id="yt-storyboard-json" class="textarea" rows="12" spellcheck="false" style="margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;" placeholder='{"module_id": "0.1", "scenes": []}'></textarea>
+                    <div class="field-meta" style="margin-top:8px;">
+                      <span class="muted">Plantillas: <code>spotlight</code>, <code>stat_card</code>, <code>equation_triad</code>, <code>before_after</code>, <code>device_grid</code></span>
+                      <button class="btn-secondary btn-sm" id="btn-save-storyboard" type="button">💾 Guardar guion gráfico en Mini PC</button>
+                    </div>
+                  </details>
+                </div>
+
                 <div class="ws-block final">
                   <div class="ws-head">
                     <span class="step-pill emerald">Video y SEO</span>
@@ -391,6 +411,6 @@
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=2.7" defer></script>
+  <script src="./app.js?v=2.8" defer></script>
 </body>
 </html>

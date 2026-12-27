@@ -18,6 +18,8 @@
     gallerySig: "",    // smart DOM diff signature so polling never interrupts <video>
     previewSig: "",    // smart DOM diff signature for inline preview video
     ytPreviewSig: "",
+    ytSbModId: "",     // moduleId currently loaded in storyboard panel
+    ytSbDirty: false,
     styleLoaded: false,
     prefs: (() => {
       try { return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"); } catch { return {}; }
@@ -394,6 +396,10 @@
       document.getElementById("yt-lecture-stats").textContent =
         `Lectura completa original: ${words.toLocaleString("es-MX")} palabras · ~${mins} min (formato horizontal 16:9)`;
 
+      if (forceFields || state.ytSbModId !== mod.id) {
+        loadStoryboardForModule(mod.id);
+      }
+
       const ytKey = reelKey(mod.id, "youtube");
       const ytJob = state.jobs.find(j => j.status === "running" && j.target === ytKey);
       const ytProg = document.getElementById("yt-inline-progress");
@@ -697,6 +703,100 @@
       schedulePoll(false);
     }
   }
+
+  function renderStoryboardPreview(sb) {
+    const badge = document.getElementById("yt-sb-badge");
+    const listEl = document.getElementById("yt-sb-preview");
+    const scenes = Array.isArray(sb?.scenes) ? sb.scenes : [];
+    if (!badge || !listEl) return;
+    if (!scenes.length) {
+      badge.className = "chip muted";
+      badge.textContent = "Fallback spotlight";
+      listEl.innerHTML = `<p class="muted">Sin guion gráfico personalizado aún. Se usarán tarjetas <code>spotlight</code> estrictas. Edita el JSON abajo para definir cada escena.</p>`;
+      return;
+    }
+    badge.className = "chip emerald";
+    badge.textContent = `${scenes.length} escena(s)`;
+    const typeLabels = {
+      spotlight: "Spotlight",
+      stat_card: "Cifra clave",
+      equation_triad: "Tríada",
+      before_after: "Antes → Después",
+      device_grid: "Cuadrícula 4×",
+    };
+    listEl.innerHTML = scenes.map((sc, i) => {
+      const tp = String(sc.type || "spotlight").toLowerCase();
+      const trig = sc.trigger ? `Disparador: "${escapeHtml(sc.trigger)}"` : "Inicio (t = 0s)";
+      const extra = sc.stat ? `${escapeHtml(sc.stat)} · ` : "";
+      const sub = sc.subtitle ? ` — ${escapeHtml(sc.subtitle)}` : "";
+      return `
+        <div class="sb-row">
+          <span class="sb-num">${i + 1}</span>
+          <span class="sb-type ${escapeHtml(tp)}">${escapeHtml(typeLabels[tp] || tp)}</span>
+          <div class="sb-body">
+            <strong>${extra}${escapeHtml(sc.title || "(Sin título)")}${sub ? `<span style="font-weight:400;color:#475569;">${sub}</span>` : ""}</strong>
+            <small class="sb-trig">${trig}</small>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function loadStoryboardForModule(modId) {
+    state.ytSbModId = modId;
+    state.ytSbDirty = false;
+    const badge = document.getElementById("yt-sb-badge");
+    const ta = document.getElementById("yt-storyboard-json");
+    const listEl = document.getElementById("yt-sb-preview");
+    if (badge) { badge.className = "chip muted"; badge.textContent = "Cargando…"; }
+    if (listEl) listEl.innerHTML = `<p class="muted">Cargando guion gráfico desde la Mini PC…</p>`;
+    try {
+      const res = await fetch(`${MINIPC_API}/api/storyboard/${encodeURIComponent(modId)}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (state.ytSbModId !== modId) return;
+      const sb = data.storyboard || { module_id: modId, scenes: [] };
+      renderStoryboardPreview(sb);
+      if (ta && !state.ytSbDirty) ta.value = JSON.stringify(sb, null, 2);
+    } catch {
+      if (state.ytSbModId !== modId) return;
+      if (badge) { badge.className = "chip muted"; badge.textContent = "Sin conexión"; }
+      if (listEl) listEl.innerHTML = `<p class="muted">No se pudo leer el guion gráfico desde la Mini PC.</p>`;
+    }
+  }
+
+  document.getElementById("yt-storyboard-json")?.addEventListener("input", () => {
+    state.ytSbDirty = true;
+  });
+
+  document.getElementById("btn-save-storyboard")?.addEventListener("click", async () => {
+    if (!state.selectedModuleId) return;
+    const ta = document.getElementById("yt-storyboard-json");
+    let parsed;
+    try {
+      parsed = JSON.parse(ta.value);
+    } catch (err) {
+      showToast(`JSON inválido: ${err.message}`);
+      return;
+    }
+    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.scenes)) {
+      showToast("El JSON debe tener un arreglo 'scenes'");
+      return;
+    }
+    try {
+      const res = await postJson("/api/storyboard", {
+        moduleId: state.selectedModuleId,
+        storyboard: parsed,
+      });
+      state.ytSbDirty = false;
+      parsed.module_id = state.selectedModuleId;
+      renderStoryboardPreview(parsed);
+      ta.value = JSON.stringify(parsed, null, 2);
+      showToast(`Guion gráfico guardado (${res.sceneCount} escenas) en Mini PC`);
+    } catch (err) {
+      showToast(`Error guardando guion gráfico: ${err.message}`);
+    }
+  });
 
   async function loadStyleFromMiniPC() {
     try {
