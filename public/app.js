@@ -940,6 +940,15 @@
   ["btn-sync-now", "btn-refresh-gallery", "btn-refresh-verbose"].forEach(id => {
     document.getElementById(id)?.addEventListener("click", () => syncFromMiniPC(false));
   });
+  document.getElementById("btn-copy-local-ssh")?.addEventListener("click", async () => {
+    const cmd = "scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/";
+    try {
+      await navigator.clipboard.writeText(cmd);
+      showToast("Comando SSH/SCP copiado (solo red local)");
+    } catch {
+      showToast(cmd);
+    }
+  });
   ["search-modules", "filter-chapter", "filter-status"].forEach(id => {
     document.getElementById(id).addEventListener("input", renderModuleList);
     document.getElementById(id).addEventListener("change", renderModuleList);

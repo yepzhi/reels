@@ -6,6 +6,7 @@ y lanza generación (Qwen), análisis de referencias y render (HyperFrames/FFmpe
 en segundo plano con telemetría y progreso @hf-progress en vivo.
 Sin dependencias externas (solo librería estándar de Python 3).
 """
+import html
 import json
 import mimetypes
 import os
@@ -29,7 +30,7 @@ CATALOG_PATH = ROOT / "public" / "jsweb_catalog.json"
 VENV_PY = ROOT / ".venv" / "bin" / "python3"
 PYTHON_BIN = str(VENV_PY) if VENV_PY.exists() else "python3"
 
-HOST = os.environ.get("REELS_HOST", "127.0.0.1")
+HOST = os.environ.get("REELS_HOST", "0.0.0.0")
 PORT = int(os.environ.get("REELS_PORT", "8790"))
 API_TOKEN = os.environ.get("REELS_API_TOKEN", "").strip()
 
@@ -234,6 +235,103 @@ def _list_generated() -> list[dict]:
     return items
 
 
+def _render_local_repo_html() -> bytes:
+    """Página local LAN/Tailscale para descargar MP4/MP3 directo de la SSD sin pasar por Cloudflare."""
+    EXPORT_DIR.mkdir(exist_ok=True)
+    files = []
+    for p in EXPORT_DIR.iterdir():
+        if p.is_file() and p.suffix.lower() in (".mp4", ".mp3") and SAFE_NAME_RE.match(p.name):
+            st = p.stat()
+            files.append((st.st_mtime, p.name, st.st_size, p.suffix.lower()))
+    files.sort(key=lambda x: x[0], reverse=True)
+
+    cards = []
+    for mtime, name, size, ext in files:
+        mb = f"{size / (1024 * 1024):.2f} MB"
+        ts = time.strftime("%Y-%m-%d %H:%M", time.localtime(mtime))
+        enc = html.escape(name)
+        is_yt = "_youtube" in name
+        preview = (
+            f'<video class="vid{" yt" if is_yt else ""}" controls preload="metadata" src="/api/file/{enc}"></video>'
+            if ext == ".mp4"
+            else f'<audio controls preload="metadata" src="/api/file/{enc}" style="width:100%;margin:8px 0;"></audio>'
+        )
+        cards.append(f"""
+        <article class="card">
+          <div class="row">
+            <strong>{enc}</strong>
+            <span class="badge">{mb} · {ts}</span>
+          </div>
+          {preview}
+          <div class="actions">
+            <a class="btn" href="/api/file/{enc}?download=1">Descargar directo ({ext[1:].upper()})</a>
+            <button class="btn ghost" type="button" onclick="copyTxt('scp yzai-local:~/reels/exportar/{enc} ~/Downloads/', this)">Copiar SCP</button>
+          </div>
+        </article>""")
+
+    body_cards = "".join(cards) or '<p class="muted">No hay archivos MP4/MP3 aún en ~/reels/exportar/.</p>'
+    page = f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repo local · Yepzhi Reels SSD (LAN)</title>
+<style>
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #070b14; color: #f8fafc; padding: 24px; }}
+  .wrap {{ max-width: 1120px; margin: 0 auto; }}
+  .top {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }}
+  .pill {{ display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(52,211,153,0.16); border: 1px solid rgba(52,211,153,0.5); color: #6ee7b7; font-size: 13px; font-weight: 700; }}
+  .cmd-bar {{ background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.35); border-radius: 14px; padding: 14px 16px; margin-bottom: 20px; display: grid; gap: 10px; }}
+  .cmd-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }}
+  code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #7dd3fc; word-break: break-all; }}
+  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }}
+  .card {{ background: rgba(15,23,42,0.88); border: 1px solid rgba(148,163,184,0.22); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }}
+  .row {{ display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }}
+  .badge {{ font-size: 12px; color: #94a3b8; }}
+  .vid {{ width: 100%; max-height: 360px; border-radius: 10px; background: #000; }}
+  .vid.yt {{ max-height: 220px; }}
+  .actions {{ display: flex; gap: 8px; flex-wrap: wrap; }}
+  .btn {{ text-decoration: none; cursor: pointer; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; background: #38bdf8; color: #090d16; }}
+  .btn.ghost {{ background: rgba(148,163,184,0.16); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.3); }}
+  .muted {{ color: #94a3b8; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 style="margin:0 0 6px;font-size:26px;">Repo local · Mini PC yzai SSD</h1>
+      <div class="muted">Descargas directas de <code>~/reels/exportar/</code> ({len(files)} archivos)</div>
+    </div>
+    <span class="pill">● Conexión directa LAN · 0 datos por Cloudflare</span>
+  </div>
+  <div class="cmd-bar">
+    <div class="cmd-row">
+      <span><strong>SCP (todos los MP4):</strong> <code>scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/</code></span>
+      <button class="btn ghost" type="button" onclick="copyTxt('scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/', this)">Copiar</button>
+    </div>
+    <div class="cmd-row">
+      <span><strong>SFTP (Finder / Cyberduck):</strong> <code>sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar</code></span>
+      <button class="btn ghost" type="button" onclick="copyTxt('sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar', this)">Copiar</button>
+    </div>
+  </div>
+  <div class="grid">{body_cards}</div>
+</div>
+<script>
+  function copyTxt(t, btn) {{
+    navigator.clipboard?.writeText(t).then(() => {{
+      const prev = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => btn.textContent = prev, 1500);
+    }});
+  }}
+</script>
+</body>
+</html>"""
+    return page.encode("utf-8")
+
+
 class ReelsHandler(BaseHTTPRequestHandler):
     def _cors(self):
         origin = self.headers.get("Origin", "")
@@ -273,6 +371,16 @@ class ReelsHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
         path = parsed.path
+
+        if path in ("/local", "/local/"):
+            raw = _render_local_repo_html()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+            return
 
         if path == "/api/health":
             disk = shutil.disk_usage(ROOT)

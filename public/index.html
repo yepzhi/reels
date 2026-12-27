@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2.5">
+  <link rel="stylesheet" href="./styles.css?v=2.6">
 </head>
 <body class="supaste-theme">
   <div class="app-shell">
@@ -46,6 +46,13 @@
       </nav>
 
       <div class="sidebar-footer">
+        <div class="local-repo-box">
+          <a class="local-repo-btn" href="http://yzai.local:8790/local" target="_blank" rel="noopener" title="Descarga directa por LAN en casa (sin usar Cloudflare)">
+            <span>📂 Repo local</span>
+            <small>LAN · 0 MB CF</small>
+          </a>
+          <button class="local-ssh-btn" id="btn-copy-local-ssh" type="button" title="Copiar comando scp para bajar todos los MP4 por SSH">Copiar SCP</button>
+        </div>
         <div class="node-badge" id="sidebar-node">
           <span class="dot live" id="sidebar-dot" aria-hidden="true"></span>
           <div class="node-copy">
@@ -407,6 +414,6 @@
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=2.9" defer></script>
+  <script src="./app.js?v=2.10" defer></script>
 </body>
 </html>
