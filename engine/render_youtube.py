@@ -23,6 +23,7 @@ import tempfile
 from pathlib import Path
 
 from hyperframes_builder import _pick_palette
+from topic_themes import get_chapter_theme
 from tts_utils import normalize_subtitle_text, prepare_tts_text
 from youtube_hyperframes_builder import build_youtube_studio_project
 
@@ -52,6 +53,7 @@ def clean_for_tts(text: str) -> str:
     t = str(text or "")
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
     t = re.sub(r"[*_`#>]+", " ", t)
+    t = re.sub(r"[\U00010000-\U0010FFFF]", "", t)
     t = re.sub(r"^\s*[-•]\s+", "", t, flags=re.MULTILINE)
     return prepare_tts_text(t)
 
@@ -163,17 +165,17 @@ def wrap_ass_text(text: str, max_chars: int = 50) -> str:
     return r"\N".join(esc_ass(ln) for ln in lines[:4])
 
 
-def ensure_studio_loop(pal: dict, fps: int = 30) -> Path | None:
+def ensure_studio_loop(pal: dict, theme: dict, fps: int = 30) -> Path | None:
     """Renderiza (y cachea en SSD) el studio loop animado de 30s en HyperFrames 1920×1080."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    loop_mp4 = CACHE_DIR / f"yt_studio_v3_{pal['name']}_{fps}fps.mp4"
+    loop_mp4 = CACHE_DIR / f"yt_studio_v4_{theme['key']}_{pal['name']}_{fps}fps.mp4"
     if loop_mp4.exists() and loop_mp4.stat().st_size > 150_000:
         print(f"==> Usando studio loop animado en caché: {loop_mp4.name}", flush=True)
         return loop_mp4
 
-    proj_dir = CACHE_DIR / f"_hf_yt_studio_{pal['name']}"
-    print(f"==> Construyendo studio HyperFrames 1080p ({pal['name']}) en {proj_dir}...", flush=True)
-    build_youtube_studio_project(proj_dir, pal, loop_dur=30.0)
+    proj_dir = CACHE_DIR / f"_hf_yt_studio_{theme['key']}_{pal['name']}"
+    print(f"==> Construyendo studio HyperFrames 1080p ({theme['key']} · {pal['name']}) en {proj_dir}...", flush=True)
+    build_youtube_studio_project(proj_dir, pal, theme=theme, loop_dur=30.0)
 
     hf_env = os.environ.copy()
     hf_env.setdefault("CHROME_PATH", "/usr/bin/google-chrome")
@@ -357,7 +359,8 @@ def main():
     print(f"==> Audio completo: {total_dur:.2f}s ({total_dur/60:.1f} min)", flush=True)
 
     pal = _pick_palette(mod_id, 0)
-    studio_loop = ensure_studio_loop(pal, fps=args.fps)
+    theme = get_chapter_theme(mod_id)
+    studio_loop = ensure_studio_loop(pal, theme, fps=args.fps)
     use_studio = studio_loop is not None
 
     build_srt_and_ass(all_entries, srt_file, ass_file, mod, ch_title, total_dur, use_studio_bg=use_studio)

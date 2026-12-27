@@ -20,6 +20,7 @@ from pathlib import Path
 def build_youtube_studio_project(
     project_dir: Path,
     pal: dict,
+    theme: dict | None = None,
     loop_dur: float = 30.0,
 ) -> Path:
     if project_dir.exists():
@@ -33,6 +34,7 @@ def build_youtube_studio_project(
     g2 = pal.get("g2", "#7c3aed")
     g3 = pal.get("g3", "#0ea5e9")
     border = pal.get("border", "rgba(56,189,248,0.45)")
+    win_tag = html.escape((theme or {}).get("tag", "MINDSET STEM · CLASE COMPLETA"))
 
     # 10 ambient floating orbs (3 full 10s cycles = exact return at 30s)
     orb_defs = [
@@ -342,7 +344,7 @@ def build_youtube_studio_project(
     <div class="win-chrome">
       <span class="wdot r"></span><span class="wdot y"></span><span class="wdot g"></span>
       <span class="win-url">jovenesstem.com · clase completa 1080p</span>
-      <span class="win-tag">CIENCIA · TECNOLOGÍA · CÓDIGO</span>
+      <span class="win-tag">{win_tag}</span>
       <div class="win-shimmer" id="win-shimmer"></div>
     </div>
     <div class="win-accent-bar"></div>

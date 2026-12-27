@@ -23,6 +23,7 @@ import re
 import shutil
 from pathlib import Path
 
+from topic_themes import get_chapter_theme
 from tts_utils import normalize_subtitle_text
 
 PALETTES = [
@@ -112,16 +113,38 @@ def build_hyperframes_project(
     mod_id_raw = str(data.get("module_id") or "0.1")
     slot_num = int(data.get("slot") or 1)
     pal = _pick_palette(mod_id_raw, slot_num)
+    theme = get_chapter_theme(mod_id_raw)
+    p1_svg, p2_svg, p3_svg = theme["floating_props_svg"](pal)
 
     mod_id = html.escape(mod_id_raw)
-    title = html.escape(str(data.get("title") or "JóvenesSTEM"))
+    title_raw = str(data.get("title") or "JóvenesSTEM")
+    title = html.escape(title_raw)
     hook = html.escape(str(data.get("hook") or ""))
     script_text = str(data.get("script") or "")
-    sentences = [s.strip() for s in re.split(r"[.!?]+", script_text) if len(s.strip()) > 14]
+    # Exclude final CTA sentence from concept cards so every card shows real topic content
+    raw_sentences = [s.strip() for s in re.split(r"[.!?]+", script_text) if len(s.strip()) > 14]
+    content_sentences = [
+        s for s in raw_sentences
+        if not re.search(r"(escucha este m[oó]dulo|reg[ií]strate gratis|jovenesstem\.com)", s, re.IGNORECASE)
+    ] or raw_sentences
 
-    card1 = html.escape((sentences[0] if len(sentences) > 0 else title)[:82])
-    card2 = html.escape((sentences[2] if len(sentences) > 2 else "Ciencia, Tecnología y Código conectados.")[:82])
-    card3 = html.escape((sentences[4] if len(sentences) > 4 else "Aprende gratis en español e inglés.")[:82])
+    def _pick_sent(idx: int, fallback: str) -> str:
+        if not content_sentences:
+            return html.escape(fallback[:82])
+        s_txt = content_sentences[min(idx, len(content_sentences) - 1)]
+        return html.escape(s_txt[:88] + ("…" if len(s_txt) > 88 else ""))
+
+    card1 = _pick_sent(0, title_raw)
+    card2 = _pick_sent(max(1, len(content_sentences) // 2), "Descubre cómo funciona paso a paso.")
+    card3 = _pick_sent(len(content_sentences) - 1, "La ciencia real explicada de forma clara.")
+
+    n1_ico, n1_lbl = theme["nodes"][0]
+    n2_ico, n2_lbl = theme["nodes"][1]
+    n3_ico, n3_lbl = theme["nodes"][2]
+    n4_ico, n4_lbl = theme["nodes"][3]
+    cl1, cl2, cl3 = theme["card_labels"]
+    cmp_no, cmp_yes = theme["compare"]
+    bar1_lbl, bar2_lbl, bar3_lbl = theme["bars"]
 
     # 6 fast-paced scene boundaries
     t1 = round(dur * 0.15, 2)
@@ -129,6 +152,8 @@ def build_hyperframes_project(
     t3 = round(dur * 0.49, 2)
     t4 = round(dur * 0.67, 2)
     t5 = round(dur * 0.85, 2)
+
+    hero_html, hero_tweens = theme["hero_svg"](pal, mod_id_raw, title_raw, t1, card_summary=content_sentences[0][:82] if content_sentences else title_raw)
 
     # Copy audio into project dir
     audio_rel = audio_mp3.name
@@ -380,6 +405,22 @@ def build_hyperframes_project(
     transform-origin: left center; transform: scaleX(0);
   }}
 
+  /* Chapter-themed Hero Visual Card (Scene 2) */
+  .hero-card {{
+    width: 920px; border-radius: 30px; padding: 28px 30px 30px;
+    background: rgba(15, 23, 42, 0.90);
+    border: 2px solid {pal["border"]};
+    box-shadow: 0 36px 90px rgba(0,0,0,0.58);
+    text-align: center;
+  }}
+  .hero-tag {{
+    font-size: 26px; font-weight: 900; letter-spacing: 0.06em;
+    color: {pal["accent"]}; margin-bottom: 12px;
+  }}
+  .hero-caption {{
+    margin-top: 14px; font-size: 26px; font-weight: 700; color: #e2e8f0; line-height: 1.28;
+  }}
+
   /* Scene 2: macOS Browser Window + Loading Bar */
   .browser {{
     width: 920px; border-radius: 28px; overflow: hidden;
@@ -573,30 +614,10 @@ def build_hyperframes_project(
   <div class="glow glow-3" id="glow-3"></div>
   {"".join(particle_nodes)}
 
-  <!-- Floating STEM SVG Props -->
-  <div class="rprop" id="rprop-atom">
-    <svg viewBox="0 0 140 140" width="92" height="92">
-      <ellipse cx="70" cy="70" rx="56" ry="22" fill="none" stroke="{pal["sub"]}" stroke-width="5.5" opacity="0.88"/>
-      <ellipse cx="70" cy="70" rx="56" ry="22" fill="none" stroke="{pal["accent"]}" stroke-width="5.5" opacity="0.82" transform="rotate(60 70 70)"/>
-      <ellipse cx="70" cy="70" rx="56" ry="22" fill="none" stroke="{pal["g2"]}" stroke-width="5.5" opacity="0.82" transform="rotate(-60 70 70)"/>
-      <circle cx="70" cy="70" r="12" fill="{pal["accent"]}"/>
-    </svg>
-  </div>
-  <div class="rprop" id="rprop-code">
-    <svg viewBox="0 0 156 96" width="108" height="66">
-      <rect x="4" y="4" width="148" height="88" rx="18" fill="rgba(15,23,42,0.88)" stroke="{pal["sub"]}" stroke-width="5"/>
-      <text x="78" y="61" text-anchor="middle" font-family="monospace" font-size="42" font-weight="900" fill="{pal["accent"]}">&lt;/&gt;</text>
-    </svg>
-  </div>
-  <div class="rprop" id="rprop-rocket">
-    <svg viewBox="0 0 120 145" width="82" height="98">
-      <path d="M60 12 C86 38, 92 78, 86 102 L34 102 C28 78, 34 38, 60 12 Z" fill="#f8fafc" stroke="{pal["sub"]}" stroke-width="4.5"/>
-      <circle cx="60" cy="58" r="14" fill="{pal["sub"]}" stroke="#0f172a" stroke-width="4"/>
-      <path d="M34 84 L12 110 L36 104 Z" fill="{pal["accent"]}"/>
-      <path d="M86 84 L108 110 L84 104 Z" fill="{pal["accent"]}"/>
-      <path d="M46 104 L60 136 L74 104 Z" fill="#f97316"/>
-    </svg>
-  </div>
+  <!-- Floating Chapter-Themed STEM SVG Props -->
+  <div class="rprop" id="rprop-atom">{p1_svg}</div>
+  <div class="rprop" id="rprop-code">{p2_svg}</div>
+  <div class="rprop" id="rprop-rocket">{p3_svg}</div>
 
   <div class="top-bar"><div class="top-bar-fill" id="progress-fill"></div></div>
 
@@ -629,67 +650,56 @@ def build_hyperframes_project(
       </div>
     </div>
 
-    <!-- SCENE 2: macOS Browser Window + animated loading bar -->
+    <!-- SCENE 2: Topic-Specific Animated Hero Visual -->
     <div class="scene" id="scene-2">
-      <div class="browser">
-        <div class="browser-top">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <div class="url-bar">jovenesstem.com/modulo/{mod_id}</div>
-        </div>
-        <div class="load-strip"><div class="load-fill" id="load-fill"></div></div>
-        <div class="browser-body">
-          <div class="step-bubble">1</div>
-          <h2>{card1}</h2>
-          <div class="code-chip">&gt; start_module({mod_id}) ✓</div>
-        </div>
-      </div>
+      {hero_html}
     </div>
 
-    <!-- SCENE 3: Animated STEM Network Diagram -->
+    <!-- SCENE 3: Topic-Specific Animated Flow Diagram -->
     <div class="scene" id="scene-3">
       <div class="net-panel">
-        <div class="net-title">TRINOMIO DEL FUTURO STEM</div>
+        <div class="net-title">{html.escape(theme["flow_title"])}</div>
         <div class="net-link" id="nlink-1" style="left:305px;top:211px;width:310px;"></div>
         <div class="net-link" id="nlink-2" style="left:305px;top:446px;width:310px;"></div>
         <div class="net-link-v" id="nlink-3" style="left:191px;top:285px;height:95px;"></div>
         <div class="net-link-v" id="nlink-4" style="left:721px;top:285px;height:95px;"></div>
 
-        <div class="net-node" id="node-1" style="left:85px;top:145px;"><span class="ico">&#x1F52C;</span><span>Ciencia</span></div>
-        <div class="net-node" id="node-2" style="right:85px;top:145px;"><span class="ico">&#x26A1;</span><span>Tecnología</span></div>
-        <div class="net-node" id="node-3" style="left:85px;top:380px;"><span class="ico">&#x1F4BB;</span><span>Código</span></div>
-        <div class="net-node" id="node-4" style="right:85px;top:380px;border-color:{pal["accent"]};"><span class="ico">&#x1F680;</span><span>Futuro</span></div>
+        <div class="net-node" id="node-1" style="left:85px;top:145px;"><span class="ico">{n1_ico}</span><span>{html.escape(n1_lbl)}</span></div>
+        <div class="net-node" id="node-2" style="right:85px;top:145px;"><span class="ico">{n2_ico}</span><span>{html.escape(n2_lbl)}</span></div>
+        <div class="net-node" id="node-3" style="left:85px;top:380px;"><span class="ico">{n3_ico}</span><span>{html.escape(n3_lbl)}</span></div>
+        <div class="net-node" id="node-4" style="right:85px;top:380px;border-color:{pal["accent"]};"><span class="ico">{n4_ico}</span><span>{html.escape(n4_lbl)}</span></div>
       </div>
     </div>
 
-    <!-- SCENE 4: 3 Staggered Kinetic Cards -->
+    <!-- SCENE 4: 3 Staggered Script-Driven Concept Cards -->
     <div class="scene" id="scene-4">
       <div class="cards-stack">
         <div class="concept-card" id="c-card-1">
-          <div class="concept-icon">&#x1F52C;</div>
-          <div><h3>Ciencia</h3><p>{card1}</p></div>
+          <div class="concept-icon">{n1_ico}</div>
+          <div><h3>{html.escape(cl1)}</h3><p>{card1}</p></div>
         </div>
         <div class="concept-card" id="c-card-2">
-          <div class="concept-icon">&#x26A1;</div>
-          <div><h3>Tecnología</h3><p>{card2}</p></div>
+          <div class="concept-icon">{n2_ico}</div>
+          <div><h3>{html.escape(cl2)}</h3><p>{card2}</p></div>
         </div>
         <div class="concept-card" id="c-card-3">
-          <div class="concept-icon">&#x1F4BB;</div>
-          <div><h3>Código e Innovación</h3><p>{card3}</p></div>
+          <div class="concept-icon">{n4_ico}</div>
+          <div><h3>{html.escape(cl3)}</h3><p>{card3}</p></div>
         </div>
       </div>
     </div>
 
-    <!-- SCENE 5: Comparison & Rising Bars -->
+    <!-- SCENE 5: Topic-Specific Comparison & Rising Bars -->
     <div class="scene" id="scene-5">
       <div class="chart-panel">
         <div class="compare-row">
-          <div class="badge-no">Memorizar ✕</div>
-          <div class="badge-yes">Crear con STEM ✓</div>
+          <div class="badge-no">{html.escape(cmp_no)}</div>
+          <div class="badge-yes">{html.escape(cmp_yes)}</div>
         </div>
         <div class="bars">
-          <div class="bar-col"><div class="bar" id="bar-1"></div><span class="bar-lbl">Ciencia</span></div>
-          <div class="bar-col"><div class="bar green" id="bar-2"></div><span class="bar-lbl">Código</span></div>
-          <div class="bar-col"><div class="bar gold" id="bar-3"></div><span class="bar-lbl">IA &amp; Futuro</span></div>
+          <div class="bar-col"><div class="bar" id="bar-1"></div><span class="bar-lbl">{html.escape(bar1_lbl)}</span></div>
+          <div class="bar-col"><div class="bar green" id="bar-2"></div><span class="bar-lbl">{html.escape(bar2_lbl)}</span></div>
+          <div class="bar-col"><div class="bar gold" id="bar-3"></div><span class="bar-lbl">{html.escape(bar3_lbl)}</span></div>
         </div>
       </div>
     </div>
@@ -698,7 +708,7 @@ def build_hyperframes_project(
     <div class="scene" id="scene-6">
       <div class="cta-box" id="cta-box">
         <h2>Domínalo paso a paso</h2>
-        <p>234 lecturas bilingües + tutor socrático IA 100% gratis</p>
+        <p>Clase completa en YouTube · 234 lecturas + tutor IA gratis</p>
         <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
         <div class="ig-tag">Síguenos en Instagram · @jovenesstem</div>
       </div>
@@ -799,9 +809,9 @@ def build_hyperframes_project(
   tl.fromTo("#impact-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.9, ease: "power3.out" }}, 0.45);
   tl.to("#scene-1", {{ opacity: 0, scale: 1.08, y: -30, duration: 0.35 }}, {max(0.8, t1 - 0.38):.2f});
 
-  // SCENE 2 ({t1} -> {t2}s): Browser + Loading Bar
+  // SCENE 2 ({t1} -> {t2}s): Topic-Specific Animated Hero Visual
   tl.fromTo("#scene-2", {{ opacity: 0, y: 60, scale: 0.92 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }}, {t1:.2f});
-  tl.fromTo("#load-fill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 2.2, ease: "power2.out" }}, {t1 + 0.2:.2f});
+  {chr(10).join("  " + ln for ln in hero_tweens)}
   tl.to("#scene-2", {{ opacity: 0, x: -70, duration: 0.35 }}, {max(t1 + 1.4, t2 - 0.38):.2f});
 
   // SCENE 3 ({t2} -> {t3}s): Animated STEM Network Diagram
