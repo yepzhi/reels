@@ -50,6 +50,19 @@ def load_module(mod_id: str) -> tuple[dict, str]:
     raise KeyError(f"Módulo '{mod_id}' no encontrado en {data_path}")
 
 
+def strip_standards_footer(raw_text: str) -> str:
+    """Elimina el pie técnico Bluebook/NGSS/CONOCER detallado antes de narrar."""
+    t = str(raw_text or "")
+    t = re.split(r"\r?\n\s*---+\s*\r?\n", t, maxsplit=1)[0]
+    cleaned_lines = []
+    for ln in t.splitlines():
+        s = ln.strip()
+        if re.match(r"^(?:[🔖📐📋💡]\s*\*{0,2})?(?:Bluebook|NGSS|Competencia\s*:|Est[aá]ndares\s+Evaluados\s*:)", s, re.IGNORECASE):
+            continue
+        cleaned_lines.append(ln)
+    return "\n".join(cleaned_lines).strip()
+
+
 def clean_for_tts(text: str) -> str:
     t = str(text or "")
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
@@ -336,14 +349,14 @@ def main():
     mod, ch_title = load_module(args.module)
     mod_id = str(mod.get("id"))
     title = str(mod.get("title") or "").strip()
-    full_text = clean_for_tts(mod.get("fullText") or mod.get("content") or "")
+    full_text = clean_for_tts(strip_standards_footer(mod.get("fullText") or mod.get("content") or ""))
     if not full_text:
         print(f"El módulo {mod_id} no tiene contenido.", file=sys.stderr)
         sys.exit(1)
 
     intro = f"Bienvenido a Jóvenes STEM. Módulo {mod_id}: {title}."
     outro = (
-        "Gracias por escuchar este módulo completo de Jóvenes STEM. "
+        "Este módulo está basado en el Bluebook de Alberto Yépiz y alineado a los estándares NGSS, CSTA y SEP CONOCER. "
         "Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com."
     )
     narration = prepare_tts_text(f"{intro} {full_text} {outro}")

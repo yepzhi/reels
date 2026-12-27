@@ -447,7 +447,7 @@ def build_hyperframes_project(
     box-shadow: 0 18px 46px rgba(0,0,0,0.45);
   }}
   .cta-diploma {{
-    width: 120px; height: 120px; margin: 0 auto 18px;
+    width: 106px; height: 106px; margin: 0 auto 14px;
     border-radius: 999px;
     display: flex; align-items: center; justify-content: center;
     background: radial-gradient(circle, rgba(250,204,21,0.28), rgba(56,189,248,0.08));
@@ -587,23 +587,36 @@ def build_hyperframes_project(
 
   /* Scene 6: CTA Finale */
   .cta-box {{
-    width: 900px; text-align: center; padding: 54px 42px; border-radius: 34px;
+    width: 900px; text-align: center; padding: 38px 36px; border-radius: 34px;
     background: linear-gradient(145deg, rgba(14,165,233,0.25), rgba(99,102,241,0.32));
     border: 2px solid {pal["sub"]};
     box-shadow: 0 36px 90px rgba(14,165,233,0.28);
   }}
-  .cta-box h2 {{ font-size: 56px; font-weight: 900; margin-bottom: 18px; }}
-  .cta-box p {{ font-size: 30px; color: #cbd5e1; margin-bottom: 30px; line-height: 1.3; }}
+  .cta-box h2 {{ font-size: 50px; font-weight: 900; margin-bottom: 12px; }}
+  .cta-box p {{ font-size: 27px; color: #cbd5e1; margin-bottom: 22px; line-height: 1.3; }}
   .cta-pill {{
     display: inline-block; background: {pal["accent"]}; color: {pal["accent_ink"]};
-    font-size: 36px; font-weight: 900; padding: 20px 44px; border-radius: 20px;
+    font-size: 34px; font-weight: 900; padding: 17px 40px; border-radius: 20px;
     box-shadow: 0 18px 40px rgba(250,204,21,0.35);
   }}
   .ig-tag {{
-    margin-top: 22px; font-size: 28px; font-weight: 700; color: #ffffff;
+    margin-top: 16px; font-size: 25px; font-weight: 700; color: #ffffff;
   }}
+  .cta-align {{
+    margin-top: 16px; padding: 11px 22px; border-radius: 14px;
+    background: rgba(15, 23, 42, 0.76);
+    border: 1.5px solid rgba(56, 189, 248, 0.42);
+    font-size: 21px; font-weight: 600; color: #e2e8f0; line-height: 1.35;
+  }}
+  .cta-align strong {{ color: #facc15; font-weight: 800; }}
   .cta-credit {{
-    margin-top: 14px; font-size: 24px; font-weight: 700; color: #cbd5e1; letter-spacing: 0.04em;
+    margin-top: 16px; display: inline-block; padding: 8px 24px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1.5px solid rgba(96, 239, 255, 0.7);
+    font-size: 27px; font-weight: 800; letter-spacing: 0.04em;
+    color: #60efff;
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.85), 0 2px 10px rgba(0,0,0,0.75);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.28);
   }}
 
   /* Mascot 1: Profe STEM (Right) */
@@ -664,6 +677,10 @@ def build_hyperframes_project(
     position: absolute; left: 60px; bottom: 48px;
     font-size: 25px; font-weight: 700; color: #cbd5e1; letter-spacing: 0.03em;
     z-index: 24;
+  }}
+  .footer-yepzhi {{
+    color: #60efff; font-weight: 800;
+    text-shadow: 0 0 14px rgba(56, 189, 248, 0.78);
   }}
 </style>
 </head>
@@ -776,6 +793,7 @@ def build_hyperframes_project(
         <p>Valida lo que aprendiste hoy con el tutor de IA gratis</p>
         <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
         <div class="ig-tag">Síguenos en Instagram · @jovenesstem</div>
+        <div class="cta-align">Basado en <strong>Bluebook</strong> (Alberto Yépiz) · Alineado a <strong>NGSS · CSTA · SEP CONOCER</strong></div>
         <div class="cta-credit">Creado por yepzhi.com</div>
       </div>
     </div>
@@ -843,7 +861,7 @@ def build_hyperframes_project(
     </svg>
   </div>
 
-  <div class="footer-brand">jovenesstem.com · creado por yepzhi.com</div>
+  <div class="footer-brand">jovenesstem.com · <span class="footer-yepzhi">creado por yepzhi.com</span></div>
 </div>
 
 <script>
