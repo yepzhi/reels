@@ -374,19 +374,22 @@
       return;
     }
 
-    const filteredList = state.ssdList.filter(it => {
-      if (state.galleryFilter === "youtube") return it.slot === "youtube";
-      if (state.galleryFilter === "reel") return it.slot !== "youtube";
-      return true;
-    });
+    const filteredList = state.ssdList
+      .filter(it => {
+        if (!Boolean(it.files?.mp4)) return false;
+        if (state.galleryFilter === "youtube") return it.slot === "youtube";
+        if (state.galleryFilter === "reel") return it.slot !== "youtube";
+        return true;
+      })
+      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
-    statusEl.textContent = `● Conectado a Mini PC yzai SSD · ${filteredList.length} elemento(s) mostrados`;
+    statusEl.textContent = `● Conectado a Mini PC yzai SSD · ${filteredList.length} archivo(s) de video en SSD`;
     const sig = `${state.galleryFilter}|` + (filteredList.map(it => `${it.key}:${Math.floor(it.updatedAt)}:${Object.keys(it.files || {}).join(",")}`).join("|") || "empty");
     if (sig === state.gallerySig) return;
     state.gallerySig = sig;
 
     if (!filteredList.length) {
-      galleryEl.innerHTML = `<div class="empty-state">No hay elementos en este filtro todavía.</div>`;
+      galleryEl.innerHTML = `<div class="empty-state">Todavía no hay videos renderizados en este filtro. Genera o renderiza uno desde "Crear Reels".</div>`;
       return;
     }
 
