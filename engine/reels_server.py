@@ -19,6 +19,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from ig_caption_utils import build_ig_caption
+
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT_DIR = ROOT / "exportar"
 STYLE_PATH = ROOT / "ESTILO.md"
@@ -39,7 +41,8 @@ ALLOWED_ORIGINS = {
 
 SAFE_NAME_RE = re.compile(r"^[a-zA-Z0-9._-]+$")
 SAFE_MOD_RE = re.compile(r"^[0-9]+(\.[0-9]+)?$")
-SAFE_KEY_RE = re.compile(r"^[0-9]+(\.[0-9]+)?_(reel[12]|youtube)$")
+SAFE_KEY_RE = re.compile(r"^[0-9]+(\.[0-9]+)?_(reel[1-9]\d*|youtube)$")
+SAFE_SLOT_RE = re.compile(r"^[1-9]\d*$")
 SAFE_RATE_RE = re.compile(r"^[+-]\d{1,2}%$")
 HF_PROGRESS_RE = re.compile(r"@hf-progress\s+(\{.*\})")
 
@@ -171,7 +174,7 @@ def _list_generated() -> list[dict]:
         if not p.is_file() or p.name.startswith("."):
             continue
         m_yt = re.match(r"^(.+)_youtube(?:_meta)?\.(mp4|mp3|srt|json)$", p.name)
-        m_r = re.match(r"^(.+)_reel([12])\.(mp4|mp3|srt|json)$", p.name)
+        m_r = re.match(r"^(.+)_reel([1-9]\d*)\.(mp4|mp3|srt|json)$", p.name)
         if m_yt:
             mod_id, slot_val, ext = m_yt.group(1), "youtube", m_yt.group(2)
             key = f"{mod_id}_youtube"
@@ -196,6 +199,7 @@ def _list_generated() -> list[dict]:
             "durationSec": None,
             "voice": "es-MX-DaliaNeural",
             "angle": "",
+            "igCaption": "",
             "files": {},
             "updatedAt": st.st_mtime,
         })
@@ -218,9 +222,13 @@ def _list_generated() -> list[dict]:
                 entry["durationSec"] = j.get("durationSec")
                 entry["voice"] = str(j.get("voice", "es-MX-DaliaNeural") or "es-MX-DaliaNeural")
                 entry["angle"] = str(j.get("angle", "") or "")
+                entry["igCaption"] = str(j.get("ig_caption") or j.get("igCaption") or "").strip()
             except Exception:
                 pass
     items = list(grouped.values())
+    for it in items:
+        if not it.get("igCaption"):
+            it["igCaption"] = build_ig_caption(it["moduleId"], it["title"], it["hook"], it["slot"])
     items.sort(key=lambda x: x["updatedAt"], reverse=True)
     return items
 
@@ -407,22 +415,28 @@ class ReelsHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/script":
             mod_id = str(body.get("moduleId") or "").strip()
             slot = str(body.get("slot") or "1").strip()
-            if not SAFE_MOD_RE.match(mod_id) or slot not in ("1", "2"):
-                return self._json({"ok": False, "error": "moduleId o slot inválido"}, 400)
+            if not SAFE_MOD_RE.match(mod_id) or not SAFE_SLOT_RE.match(slot) or int(slot) > 20:
+                return self._json({"ok": False, "error": "moduleId o slot inválido (1..20)"}, 400)
             script_text = str(body.get("script") or "").strip()
             if not script_text:
                 return self._json({"ok": False, "error": "El guion no puede estar vacío"}, 400)
             EXPORT_DIR.mkdir(exist_ok=True)
             out_file = EXPORT_DIR / f"{mod_id}_reel{slot}.json"
+            s_title = str(body.get("title") or "").strip()
+            s_hook = str(body.get("hook") or "").strip()
+            s_ig = str(body.get("igCaption") or body.get("ig_caption") or "").strip()
+            if not s_ig:
+                s_ig = build_ig_caption(mod_id, s_title, s_hook, int(slot))
             payload = {
                 "module_id": mod_id,
                 "slot": int(slot),
-                "title": str(body.get("title") or "").strip(),
+                "title": s_title,
                 "voice": str(body.get("voice") or "es-MX-DaliaNeural").strip(),
-                "hook": str(body.get("hook") or "").strip(),
+                "hook": s_hook,
                 "script": script_text,
                 "visuals": str(body.get("visuals") or "").strip(),
-                "angle": "gancho_conceptual" if slot == "1" else "aplicacion_dato",
+                "angle": "gancho_conceptual" if slot == "1" else ("aplicacion_dato" if slot == "2" else "dato_extra"),
+                "ig_caption": s_ig,
             }
             out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
             return self._json({"ok": True, "file": out_file.name, "data": payload})
@@ -438,10 +452,18 @@ class ReelsHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/generate":
             mod_id = str(body.get("moduleId") or "").strip()
             voice = str(body.get("voice") or "es-MX-DaliaNeural").strip()
+            raw_slot = body.get("slot")
             if not SAFE_MOD_RE.match(mod_id):
                 return self._json({"ok": False, "error": "moduleId inválido (ej. 0.1)"}, 400)
             cmd = [PYTHON_BIN, str(ROOT / "engine" / "generate_reel_script.py"), "--module", mod_id, "--voice", voice]
-            job = _record_job("generate", mod_id, cmd)
+            target = mod_id
+            if raw_slot is not None and str(raw_slot).strip() != "":
+                s_str = str(raw_slot).strip()
+                if not SAFE_SLOT_RE.match(s_str) or int(s_str) > 20:
+                    return self._json({"ok": False, "error": "slot inválido (1..20)"}, 400)
+                cmd.extend(["--slot", s_str])
+                target = f"{mod_id}_reel{s_str}"
+            job = _record_job("generate", target, cmd)
             threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
             return self._json({"ok": True, "job": job}, 202)
 
@@ -451,7 +473,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
             engine = str(body.get("engine") or "hyperframes").strip().lower()
             fps = int(body.get("fps") or 30)
             rate = str(body.get("rate") or "+10%").strip()
-            if not SAFE_MOD_RE.match(mod_id) or slot not in ("1", "2"):
+            if not SAFE_MOD_RE.match(mod_id) or not SAFE_SLOT_RE.match(slot) or int(slot) > 20:
                 return self._json({"ok": False, "error": "Parámetros inválidos"}, 400)
             if engine not in ("hyperframes", "ffmpeg"):
                 engine = "hyperframes"

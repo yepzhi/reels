@@ -5,6 +5,7 @@
   const state = {
     catalog: null,
     prefilled: {},     // key ("0.1_reel1") -> bespoke script object
+    extraSlots: {},    // moduleId -> [3, 4, ...]
     selectedModuleId: null,
     selectedSlot: "1",
     galleryFilter: "all",
@@ -52,6 +53,107 @@
 
   function reelKey(moduleId, slot) {
     return slot === "youtube" ? `${moduleId}_youtube` : `${moduleId}_reel${slot}`;
+  }
+
+  function getModuleSlots(moduleId) {
+    const set = new Set([1, 2]);
+    const prefix = `${moduleId}_reel`;
+    for (const k of Object.keys(state.prefilled)) {
+      if (k.startsWith(prefix)) {
+        const n = Number(k.slice(prefix.length));
+        if (Number.isInteger(n) && n >= 1) set.add(n);
+      }
+    }
+    for (const k of Object.keys(state.ssdItems)) {
+      if (k.startsWith(prefix)) {
+        const n = Number(k.slice(prefix.length));
+        if (Number.isInteger(n) && n >= 1) set.add(n);
+      }
+    }
+    for (const n of state.extraSlots[moduleId] || []) {
+      if (Number.isInteger(n) && n >= 1) set.add(n);
+    }
+    return Array.from(set).sort((a, b) => a - b);
+  }
+
+  const IG_CH_META = {
+    0: ["⚡", ["#EducacionSTEM", "#FuturoSTEM", "#CienciaYTecnologia"]],
+    1: ["🌌", ["#Astrofisica", "#Universo", "#Cosmos"]],
+    2: ["⚛️", ["#Fisica", "#Quimica", "#Biologia"]],
+    3: ["📡", ["#Redes", "#Telecomunicaciones", "#Tecnologia"]],
+    4: ["🔌", ["#Electronica", "#Hardware", "#Ingenieria"]],
+    5: ["💻", ["#Programacion", "#InteligenciaArtificial", "#Codigo"]],
+    6: ["🚀", ["#NuevasTecnologias", "#Innovacion", "#Futuro"]],
+  };
+
+  function buildIgCaption(item) {
+    const existing = String(item?.igCaption || item?.ig_caption || "").trim();
+    if (existing && !/stemos/i.test(existing)) return existing;
+    const modId = String(item?.moduleId || item?.module_id || "0.1");
+    const chNum = parseInt(modId.split(".")[0], 10) || 0;
+    const [emoji, chTags] = IG_CH_META[chNum] || IG_CH_META[0];
+    let lead = String(item?.hook || item?.title || `Módulo ${modId}`).replace(/\s+/g, " ").replace(/\bstemos(\.org)?\b/gi, "").trim();
+    if (lead.length > 135) lead = lead.slice(0, 135).replace(/\s+\S*$/, "") + "…";
+    const isYt = String(item?.slot) === "youtube";
+    const cta = isYt
+      ? "📺 Clase completa 1080p en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com"
+      : "🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com";
+    const tags = ["#JovenesSTEM", "#STEM", ...chTags].slice(0, 5).join(" ");
+    return `${emoji} ${lead}\n\n${cta}\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n${tags}`;
+  }
+
+  async function copyTextToClipboard(text) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  function renderCopyIgControl(caption) {
+    const encoded = encodeURIComponent(caption);
+    return `
+      <span class="copy-ig-wrap">
+        <button class="btn-secondary btn-sm copy-ig-btn" type="button" data-copy-ig="${encoded}">Copy</button>
+        <span class="copy-ig-tooltip" role="tooltip">${escapeHtml(caption)}</span>
+      </span>
+    `;
+  }
+
+  function bindCopyIgButtons(container) {
+    if (!container) return;
+    container.querySelectorAll("[data-copy-ig]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const text = decodeURIComponent(btn.dataset.copyIg || "");
+        const ok = await copyTextToClipboard(text);
+        if (ok) {
+          const prev = btn.textContent;
+          btn.textContent = "✓ Copiado";
+          btn.classList.add("copied");
+          showToast("Caption de Instagram copiado");
+          setTimeout(() => {
+            btn.textContent = prev || "Copy";
+            btn.classList.remove("copied");
+          }, 1600);
+        } else {
+          showToast("No se pudo copiar");
+        }
+      });
+    });
   }
 
   function getScriptItem(moduleId, slot) {
@@ -148,10 +250,10 @@
       if (ch !== "all" && String(m.chapterId) !== ch) return false;
       if (q && !`${m.id} ${m.title} ${m.sectionTitle} ${m.excerpt}`.toLowerCase().includes(q)) return false;
       if (st !== "all") {
-        const s1 = getSlotState(m.id, "1");
-        const s2 = getSlotState(m.id, "2");
-        if (st === "pendiente") return s1 === "pendiente" && s2 === "pendiente";
-        if (s1 !== st && s2 !== st) return false;
+        const slots = getModuleSlots(m.id).map(String);
+        const states = slots.map(sl => getSlotState(m.id, sl));
+        if (st === "pendiente") return states.every(x => x === "pendiente");
+        if (!states.includes(st)) return false;
       }
       return true;
     });
@@ -166,17 +268,17 @@
     }
     const labelMap = { mp4: "MP4", json: "Guion", pendiente: "—" };
     list.innerHTML = items.map(m => {
-      const s1 = getSlotState(m.id, "1");
-      const s2 = getSlotState(m.id, "2");
+      const slots = getModuleSlots(m.id);
       const active = m.id === state.selectedModuleId ? "active" : "";
+      const pillsHtml = slots.map(sl => {
+        const st = getSlotState(m.id, String(sl));
+        return `<span class="mini-pill ${st}">R${sl} ${labelMap[st]}</span>`;
+      }).join("");
       return `
         <button class="mod-item ${active}" type="button" data-mod-id="${escapeHtml(m.id)}">
           <div class="mod-top">
             <span class="mod-id">${escapeHtml(m.id)}</span>
-            <div class="status-pills">
-              <span class="mini-pill ${s1}">R1 ${labelMap[s1]}</span>
-              <span class="mini-pill ${s2}">R2 ${labelMap[s2]}</span>
-            </div>
+            <div class="status-pills">${pillsHtml}</div>
           </div>
           <div class="mod-title">${escapeHtml(m.title)}</div>
           <div class="mod-sub">${escapeHtml(m.sectionTitle || m.chapterTitle)}</div>
@@ -207,11 +309,13 @@
     empty.hidden = true;
     content.hidden = false;
 
-    const k1 = getSlotState(mod.id, "1");
-    const k2 = getSlotState(mod.id, "2");
+    const slots = getModuleSlots(mod.id);
+    if (state.selectedSlot !== "youtube" && !slots.includes(Number(state.selectedSlot))) {
+      state.selectedSlot = "1";
+    }
     const kyt = getSlotState(mod.id, "youtube");
     const isYt = state.selectedSlot === "youtube";
-    const curState = isYt ? kyt : (state.selectedSlot === "1" ? k1 : k2);
+    const curState = isYt ? kyt : getSlotState(mod.id, state.selectedSlot);
     const ssdItem = state.ssdItems[reelKey(mod.id, state.selectedSlot)];
     const scriptItem = isYt ? ssdItem : getScriptItem(mod.id, state.selectedSlot);
 
@@ -226,16 +330,48 @@
     document.getElementById("ed-keypoints").innerHTML =
       (mod.keyPoints || []).map(k => `<li>${escapeHtml(k)}</li>`).join("") || "<li>Sin puntos clave.</li>";
 
-    document.querySelectorAll(".reel-tab").forEach(b => b.classList.toggle("active", b.dataset.slot === state.selectedSlot));
     const lbl = { mp4: "MP4", json: "Guion", pendiente: "—" };
-    const tb1 = document.getElementById("tab-badge-1");
-    const tb2 = document.getElementById("tab-badge-2");
-    const tbyt = document.getElementById("tab-badge-yt");
-    tb1.className = `mini-pill ${k1}`; tb1.textContent = lbl[k1];
-    tb2.className = `mini-pill ${k2}`; tb2.textContent = lbl[k2];
-    if (tbyt) {
-      tbyt.className = `mini-pill ${kyt === "mp4" ? "yt" : ""}`;
-      tbyt.textContent = kyt === "mp4" ? "1080p" : "—";
+    const slotLabel = n => (n === 1 ? "Reel 1 · Gancho" : n === 2 ? "Reel 2 · Dato" : `Reel ${n} · Extra`);
+    const switchEl = document.getElementById("reel-switch");
+    switchEl.innerHTML = [
+      ...slots.map(n => {
+        const st = getSlotState(mod.id, String(n));
+        const active = !isYt && Number(state.selectedSlot) === n ? "active" : "";
+        return `<button class="reel-tab ${active}" data-slot="${n}" type="button"><span>${slotLabel(n)}</span><span class="mini-pill ${st}">${lbl[st]}</span></button>`;
+      }),
+      `<button class="reel-tab add-slot" id="btn-add-slot" type="button" title="Agregar otro reel para este módulo">+ Reel</button>`,
+      `<button class="reel-tab ${isYt ? "active" : ""}" data-slot="youtube" type="button"><span>📺 YouTube 1080p</span><span class="mini-pill ${kyt === "mp4" ? "yt" : ""}">${kyt === "mp4" ? "1080p" : "—"}</span></button>`,
+    ].join("");
+
+    switchEl.querySelectorAll("[data-slot]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedSlot = btn.dataset.slot;
+        state.dirtyForm = false;
+        state.previewSig = "";
+        state.ytPreviewSig = "";
+        renderEditor(true);
+      });
+    });
+    switchEl.querySelector("#btn-add-slot")?.addEventListener("click", () => {
+      const nextSlot = Math.max(...slots, 2) + 1;
+      if (nextSlot > 20) {
+        showToast("Máximo 20 reels por módulo");
+        return;
+      }
+      state.extraSlots[mod.id] = [...(state.extraSlots[mod.id] || []), nextSlot];
+      state.selectedSlot = String(nextSlot);
+      state.dirtyForm = false;
+      state.previewSig = "";
+      renderModuleList();
+      renderEditor(true);
+      showToast(`Listo: Reel ${nextSlot} agregado. Pulsa 'Generar Reel ${nextSlot} (Qwen)'`);
+    });
+
+    const genBtn = document.getElementById("btn-gen-qwen");
+    if (genBtn && !isYt) {
+      genBtn.textContent = Number(state.selectedSlot) >= 3
+        ? `⚡ Generar Reel ${state.selectedSlot} (Qwen)`
+        : "⚡ Generar R1+R2 (Qwen)";
     }
 
     const reelPane = document.getElementById("reel-pane");
@@ -278,12 +414,14 @@
               <video class="gen-video yt" controls preload="metadata" src="${MINIPC_API}${yf.mp4.url}?t=${bust}"></video>
               <div class="gen-links">
                 <a class="btn-primary btn-sm" href="${MINIPC_API}${yf.mp4.url}?download=1">Descargar YouTube MP4 (${formatBytes(yf.mp4.size)})</a>
+                ${renderCopyIgControl(buildIgCaption({ ...ytItem, moduleId: mod.id, slot: "youtube", title: ytItem?.title || mod.title }))}
                 ${yf.mp3 ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${yf.mp3.url}?download=1">Audio MP3</a>` : ""}
                 ${yf.srt ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${yf.srt.url}?download=1">Subtítulos SRT</a>` : ""}
               </div>
               ${ytItem.description ? `<div class="yt-seo-box"><strong>${escapeHtml(ytItem.title)}</strong>\n\n${escapeHtml(ytItem.description)}</div>` : ""}
             </div>
           `;
+          bindCopyIgButtons(ytPreview);
         } else {
           ytPreview.innerHTML = `<p class="muted">Todavía no hay video YouTube 1080p para este módulo. Pulsa <strong>🎬 Renderizar YouTube 1080p</strong>.</p>`;
         }
@@ -329,6 +467,7 @@
               <p class="muted">Guardado en <code>~/reels/exportar/${escapeHtml(f.mp4.name)}</code></p>
               <div class="gen-links">
                 <a class="btn-primary btn-sm" href="${MINIPC_API}${f.mp4.url}?download=1">Descargar MP4</a>
+                ${renderCopyIgControl(buildIgCaption({ ...ssdItem, moduleId: mod.id, slot: state.selectedSlot, title: ssdItem?.title || mod.title, hook: ssdItem?.hook || scriptItem?.hook || "" }))}
                 ${f.mp3 ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.mp3.url}?download=1">MP3</a>` : ""}
                 ${f.srt ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.srt.url}?download=1">SRT</a>` : ""}
                 ${f.json ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.json.url}" target="_blank" rel="noopener">JSON</a>` : ""}
@@ -336,6 +475,7 @@
             </div>
           </div>
         `;
+        bindCopyIgButtons(previewEl);
       } else {
         previewEl.innerHTML = `<p class="muted">${f.json ? "Guion listo en SSD. Pulsa <strong>Renderizar MP4</strong> para crear el video." : "Todavía no hay MP4 para este reel. Empieza con <strong>⚡ Generar R1+R2 (Qwen)</strong>."}</p>`;
       }
@@ -411,6 +551,7 @@
           }
           <div class="gen-links">
             ${f.mp4 ? `<a class="btn-primary btn-sm" href="${MINIPC_API}${f.mp4.url}?download=1">MP4 (${formatBytes(f.mp4.size)})</a>` : ""}
+            ${renderCopyIgControl(buildIgCaption(it))}
             ${f.mp3 ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.mp3.url}?download=1">MP3</a>` : ""}
             ${f.srt ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.srt.url}?download=1">SRT</a>` : ""}
             <button class="btn-secondary btn-sm" type="button" data-gal-edit="${escapeHtml(it.moduleId)}" data-gal-slot="${escapeHtml(String(it.slot))}">Editar</button>
@@ -419,6 +560,8 @@
         </article>
       `;
     }).join("");
+
+    bindCopyIgButtons(galleryEl);
 
     galleryEl.querySelectorAll("[data-gal-edit]").forEach(b => {
       b.addEventListener("click", () => {
@@ -597,14 +740,18 @@
 
   document.getElementById("btn-gen-qwen").addEventListener("click", async () => {
     if (!state.selectedModuleId) return;
+    const slotNum = Number(state.selectedSlot);
+    const isExtra = Number.isInteger(slotNum) && slotNum >= 3;
     try {
       showToast("Enviando lectura a Qwen en Mini PC…");
-      await postJson("/api/generate", {
+      const payload = {
         moduleId: state.selectedModuleId,
-        voice: document.getElementById("ed-voice").value
-      });
+        voice: document.getElementById("ed-voice").value,
+      };
+      if (isExtra) payload.slot = slotNum;
+      await postJson("/api/generate", payload);
       state.dirtyForm = false;
-      showToast(`✓ Qwen generando R1 + R2 (${state.selectedModuleId})`);
+      showToast(isExtra ? `✓ Qwen generando Reel ${slotNum} (${state.selectedModuleId})` : `✓ Qwen generando R1 + R2 (${state.selectedModuleId})`);
       await syncFromMiniPC(true);
     } catch (err) {
       showToast(`Error: ${err.message}`);

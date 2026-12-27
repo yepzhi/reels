@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2.1">
+  <link rel="stylesheet" href="./styles.css?v=2.3">
 </head>
 <body class="supaste-theme">
   <div class="app-shell">
@@ -154,20 +154,7 @@
                 <ul id="ed-keypoints" class="kp-list"></ul>
               </details>
 
-              <div class="reel-switch three-col" role="tablist" aria-label="Variante de video">
-                <button class="reel-tab active" data-slot="1" type="button">
-                  <span>Reel 1 · Gancho</span>
-                  <span class="mini-pill" id="tab-badge-1">—</span>
-                </button>
-                <button class="reel-tab" data-slot="2" type="button">
-                  <span>Reel 2 · Aplicación</span>
-                  <span class="mini-pill" id="tab-badge-2">—</span>
-                </button>
-                <button class="reel-tab" data-slot="youtube" type="button">
-                  <span>📺 YouTube 1080p</span>
-                  <span class="mini-pill" id="tab-badge-yt">—</span>
-                </button>
-              </div>
+              <div class="reel-switch dynamic" id="reel-switch" role="tablist" aria-label="Variantes de video"></div>
 
               <!-- REEL 1 / REEL 2 WORKSPACE -->
               <div id="reel-pane">
@@ -410,6 +397,6 @@
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=2.2" defer></script>
+  <script src="./app.js?v=2.3" defer></script>
 </body>
 </html>

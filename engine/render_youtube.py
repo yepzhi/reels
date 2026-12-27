@@ -168,7 +168,7 @@ def wrap_ass_text(text: str, max_chars: int = 50) -> str:
 def ensure_studio_loop(pal: dict, theme: dict, fps: int = 30) -> Path | None:
     """Renderiza (y cachea en SSD) el studio loop animado de 30s en HyperFrames 1920×1080."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    loop_mp4 = CACHE_DIR / f"yt_studio_v4_{theme['key']}_{pal['name']}_{fps}fps.mp4"
+    loop_mp4 = CACHE_DIR / f"yt_studio_v5_{theme['key']}_{pal['name']}_{fps}fps.mp4"
     if loop_mp4.exists() and loop_mp4.stat().st_size > 150_000:
         print(f"==> Usando studio loop animado en caché: {loop_mp4.name}", flush=True)
         return loop_mp4
@@ -244,8 +244,8 @@ def build_srt_and_ass(
         "Style: Pill,Noto Sans,26,&H00090D16,&H00090D16,&H0015CCFA,&H0015CCFA,-1,0,0,0,100,100,1.4,0,3,13,0,7,96,96,46,1",
         "Style: Chapter,Noto Sans,23,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,9,96,96,54,1",
         "Style: Title,Noto Sans,50,&H00FFFFFF,&H00FFFFFF,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,120,120,116,1",
-        "Style: CardLabel,Noto Sans,26,&H0015CCFA,&H0015CCFA,&H00090D16,&H00000000,-1,0,0,0,100,100,2.2,0,1,2,0,5,360,360,0,1",
-        "Style: Card,Noto Sans,40,&H00F8FAFC,&H00F8FAFC,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,3,2,5,360,360,0,1",
+        "Style: CardLabel,Noto Sans,26,&H0015CCFA,&H0015CCFA,&H00090D16,&H00000000,-1,0,0,0,100,100,2.2,0,1,2,0,5,540,540,0,1",
+        "Style: Card,Noto Sans,38,&H00F8FAFC,&H00F8FAFC,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,3,2,5,540,540,0,1",
         "Style: Caption,Noto Sans,42,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HB0000000,-1,0,0,0,100,100,0,0,1,4,2,2,340,340,170,1",
         "Style: Brand,Noto Sans,24,&H00CBD5E1,&H00CBD5E1,&H00090D16,&H00000000,0,0,0,0,100,100,1.2,0,1,2,0,1,96,96,34,1",
         "Style: CTA,Noto Sans,24,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,3,96,96,34,1",
@@ -273,7 +273,7 @@ def build_srt_and_ass(
             )
             ass.append(
                 f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},Card,,0,0,0,,"
-                f"{{\\pos(960,505)\\fad(320,300)}}{wrap_ass_text(kp, 46)}"
+                f"{{\\pos(960,505)\\fad(320,300)}}{wrap_ass_text(kp, 38)}"
             )
 
     # Synchronized captions centered clear of monitos & equalizer
