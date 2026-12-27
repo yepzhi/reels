@@ -236,11 +236,11 @@ def _list_generated() -> list[dict]:
 
 
 def _render_local_repo_html() -> bytes:
-    """Página local LAN/Tailscale para descargar MP4/MP3 directo de la SSD sin pasar por Cloudflare."""
+    """Página local LAN/Tailscale para descargar MP4 directo de la SSD sin pasar por Cloudflare."""
     EXPORT_DIR.mkdir(exist_ok=True)
     files = []
     for p in EXPORT_DIR.iterdir():
-        if p.is_file() and p.suffix.lower() in (".mp4", ".mp3") and SAFE_NAME_RE.match(p.name):
+        if p.is_file() and p.suffix.lower() == ".mp4" and SAFE_NAME_RE.match(p.name):
             st = p.stat()
             files.append((st.st_mtime, p.name, st.st_size, p.suffix.lower()))
     files.sort(key=lambda x: x[0], reverse=True)
@@ -251,11 +251,7 @@ def _render_local_repo_html() -> bytes:
         ts = time.strftime("%Y-%m-%d %H:%M", time.localtime(mtime))
         enc = html.escape(name)
         is_yt = "_youtube" in name
-        preview = (
-            f'<video class="vid{" yt" if is_yt else ""}" controls preload="metadata" src="/api/file/{enc}"></video>'
-            if ext == ".mp4"
-            else f'<audio controls preload="metadata" src="/api/file/{enc}" style="width:100%;margin:8px 0;"></audio>'
-        )
+        preview = f'<video class="vid{" yt" if is_yt else ""}" controls preload="metadata" src="/api/file/{enc}"></video>'
         cards.append(f"""
         <article class="card">
           <div class="row">
@@ -264,12 +260,12 @@ def _render_local_repo_html() -> bytes:
           </div>
           {preview}
           <div class="actions">
-            <a class="btn" href="/api/file/{enc}?download=1">Descargar directo ({ext[1:].upper()})</a>
+            <a class="btn" href="/api/file/{enc}?download=1">Descargar directo (MP4)</a>
             <button class="btn ghost" type="button" onclick="copyTxt('scp yzai-local:~/reels/exportar/{enc} ~/Downloads/', this)">Copiar SCP</button>
           </div>
         </article>""")
 
-    body_cards = "".join(cards) or '<p class="muted">No hay archivos MP4/MP3 aún en ~/reels/exportar/.</p>'
+    body_cards = "".join(cards) or '<p class="muted">No hay archivos MP4 aún en ~/reels/exportar/.</p>'
     page = f"""<!doctype html>
 <html lang="es">
 <head>
