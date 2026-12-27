@@ -94,6 +94,39 @@ def _resolve_icon_svg(pack: str, name: str, fallback_pack: str = "flat-color-ico
     return '<circle cx="24" cy="24" r="18" fill="#38bdf8"/>', 48, 48
 
 
+def inline_icon_svg(
+    text: str,
+    size: int = 64,
+    fallback: tuple[str, str] = ("flat-color-icons", "idea"),
+    avoid: set[tuple[str, str]] | None = None,
+    force: tuple[str, str] | None = None,
+) -> tuple[str, tuple[str, str]]:
+    """
+    Devuelve (svg_html, (pack, name)) listo para incrustar inline en HyperFrames.
+    Si 'avoid' contiene íconos ya usados, prioriza otra regla coincidente distinta.
+    """
+    chosen: tuple[str, str] | None = force
+    if chosen is None:
+        low = str(text or "").lower()
+        matches = []
+        for pat, pack, name, _label, _acc in VISUAL_RULES:
+            if re.search(pat, low, re.IGNORECASE):
+                pk, nm = ("noto", "herb") if name == "biohazard" else (pack, name)
+                if (pk, nm) not in matches:
+                    matches.append((pk, nm))
+        for m in matches:
+            if not avoid or m not in avoid:
+                chosen = m
+                break
+        if chosen is None and matches:
+            chosen = matches[0]
+        if chosen is None:
+            chosen = fallback
+    body, iw, ih = _resolve_icon_svg(chosen[0], chosen[1], fallback[0], fallback[1])
+    svg = f'<svg viewBox="0 0 {iw} {ih}" width="{size}" height="{size}" style="display:block;flex-shrink:0;">{body}</svg>'
+    return svg, chosen
+
+
 def _match_rule(text: str) -> tuple[str, str, str, str] | None:
     low = str(text or "").lower()
     for pat, pack, name, label, acc in VISUAL_RULES:

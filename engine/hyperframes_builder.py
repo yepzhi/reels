@@ -25,6 +25,7 @@ from pathlib import Path
 
 from topic_themes import get_chapter_theme
 from tts_utils import normalize_subtitle_text
+from visual_scene_matcher import inline_icon_svg
 
 PALETTES = [
     {"name": "cyber-sky", "g1": "#2563eb", "g2": "#7c3aed", "g3": "#0ea5e9", "accent": "#facc15", "accent_ink": "#090d16", "sub": "#38bdf8", "border": "rgba(56,189,248,0.45)"},
@@ -145,6 +146,20 @@ def build_hyperframes_project(
     cl1, cl2, cl3 = theme["card_labels"]
     cmp_no, cmp_yes = theme["compare"]
     bar1_lbl, bar2_lbl, bar3_lbl = theme["bars"]
+
+    # Crisp full-color Iconify vector illustrations matched to this reel's exact words
+    hook_ico_svg, _ = inline_icon_svg(f"{title_raw} {hook}", size=132, fallback=("flat-color-icons", "idea"))
+    used_node_icos: set[tuple[str, str]] = set()
+    n1_svg, k_n1 = inline_icon_svg(n1_lbl, size=56, fallback=("noto", "microscope"), avoid=used_node_icos); used_node_icos.add(k_n1)
+    n2_svg, k_n2 = inline_icon_svg(n2_lbl, size=56, fallback=("flat-color-icons", "flash-on"), avoid=used_node_icos); used_node_icos.add(k_n2)
+    n3_svg, k_n3 = inline_icon_svg(n3_lbl, size=56, fallback=("flat-color-icons", "command-line"), avoid=used_node_icos); used_node_icos.add(k_n3)
+    n4_svg, _ = inline_icon_svg(n4_lbl, size=56, fallback=("noto", "rocket"), avoid=used_node_icos)
+
+    used_card_icos: set[tuple[str, str]] = set()
+    c1_svg, k_c1 = inline_icon_svg(card1, size=54, fallback=("flat-color-icons", "idea"), avoid=used_card_icos); used_card_icos.add(k_c1)
+    c2_svg, k_c2 = inline_icon_svg(card2, size=54, fallback=("noto", "microscope"), avoid=used_card_icos); used_card_icos.add(k_c2)
+    c3_svg, _ = inline_icon_svg(card3, size=54, fallback=("noto", "rocket"), avoid=used_card_icos)
+    cta_diploma_svg, _ = inline_icon_svg("diploma", size=96, force=("flat-color-icons", "diploma-2"))
 
     # 6 fast-paced scene boundaries
     t1 = round(dur * 0.15, 2)
@@ -398,7 +413,23 @@ def build_hyperframes_project(
     display: inline-block; font-size: 26px; font-weight: 900; letter-spacing: 0.08em;
     color: {pal["accent"]}; margin-bottom: 20px; text-transform: uppercase;
   }}
-  .impact-card h2 {{ font-size: 54px; font-weight: 900; line-height: 1.15; margin-bottom: 24px; }}
+  .impact-ico {{
+    width: 158px; height: 158px; margin: 0 auto 22px;
+    border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(250,204,21,0.22), rgba(56,189,248,0.10));
+    border: 2px solid {pal["border"]};
+    box-shadow: 0 18px 46px rgba(0,0,0,0.45);
+  }}
+  .cta-diploma {{
+    width: 120px; height: 120px; margin: 0 auto 18px;
+    border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(250,204,21,0.28), rgba(56,189,248,0.08));
+    border: 2px solid {pal["accent"]};
+    box-shadow: 0 16px 38px rgba(250,204,21,0.25);
+  }}
+  .impact-card h2 {{ font-size: 52px; font-weight: 900; line-height: 1.15; margin-bottom: 24px; }}
   .impact-line {{
     height: 10px; width: 420px; margin: 0 auto; border-radius: 999px;
     background: linear-gradient(90deg, {pal["accent"]}, {pal["sub"]});
@@ -498,7 +529,9 @@ def build_hyperframes_project(
   .concept-icon {{
     width: 82px; height: 82px; border-radius: 20px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center; font-size: 42px;
-    background: linear-gradient(135deg, {pal["g1"]}, {pal["g2"]});
+    background: rgba(30, 41, 59, 0.92);
+    border: 2px solid {pal["border"]};
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
   }}
   .concept-card h3 {{ font-size: 30px; color: {pal["accent"]}; margin-bottom: 6px; }}
   .concept-card p {{ font-size: 26px; color: #e2e8f0; line-height: 1.3; }}
@@ -641,9 +674,10 @@ def build_hyperframes_project(
   </div>
 
   <div class="stage">
-    <!-- SCENE 1: Hook Impact Slam -->
+    <!-- SCENE 1: Hook Impact Slam with full-color vector illustration -->
     <div class="scene" id="scene-1">
       <div class="impact-card">
+        <div class="impact-ico" id="impact-ico">{hook_ico_svg}</div>
         <div class="impact-tag">&#x26A1; Dato clave en {int(round(dur))}s</div>
         <h2>{card1}</h2>
         <div class="impact-line" id="impact-line"></div>
@@ -664,10 +698,10 @@ def build_hyperframes_project(
         <div class="net-link-v" id="nlink-3" style="left:191px;top:285px;height:95px;"></div>
         <div class="net-link-v" id="nlink-4" style="left:721px;top:285px;height:95px;"></div>
 
-        <div class="net-node" id="node-1" style="left:85px;top:145px;"><span class="ico">{n1_ico}</span><span>{html.escape(n1_lbl)}</span></div>
-        <div class="net-node" id="node-2" style="right:85px;top:145px;"><span class="ico">{n2_ico}</span><span>{html.escape(n2_lbl)}</span></div>
-        <div class="net-node" id="node-3" style="left:85px;top:380px;"><span class="ico">{n3_ico}</span><span>{html.escape(n3_lbl)}</span></div>
-        <div class="net-node" id="node-4" style="right:85px;top:380px;border-color:{pal["accent"]};"><span class="ico">{n4_ico}</span><span>{html.escape(n4_lbl)}</span></div>
+        <div class="net-node" id="node-1" style="left:85px;top:145px;">{n1_svg}<span>{html.escape(n1_lbl)}</span></div>
+        <div class="net-node" id="node-2" style="right:85px;top:145px;">{n2_svg}<span>{html.escape(n2_lbl)}</span></div>
+        <div class="net-node" id="node-3" style="left:85px;top:380px;">{n3_svg}<span>{html.escape(n3_lbl)}</span></div>
+        <div class="net-node" id="node-4" style="right:85px;top:380px;border-color:{pal["accent"]};">{n4_svg}<span>{html.escape(n4_lbl)}</span></div>
       </div>
     </div>
 
@@ -675,15 +709,15 @@ def build_hyperframes_project(
     <div class="scene" id="scene-4">
       <div class="cards-stack">
         <div class="concept-card" id="c-card-1">
-          <div class="concept-icon">{n1_ico}</div>
+          <div class="concept-icon">{c1_svg}</div>
           <div><h3>{html.escape(cl1)}</h3><p>{card1}</p></div>
         </div>
         <div class="concept-card" id="c-card-2">
-          <div class="concept-icon">{n2_ico}</div>
+          <div class="concept-icon">{c2_svg}</div>
           <div><h3>{html.escape(cl2)}</h3><p>{card2}</p></div>
         </div>
         <div class="concept-card" id="c-card-3">
-          <div class="concept-icon">{n4_ico}</div>
+          <div class="concept-icon">{c3_svg}</div>
           <div><h3>{html.escape(cl3)}</h3><p>{card3}</p></div>
         </div>
       </div>
@@ -707,6 +741,7 @@ def build_hyperframes_project(
     <!-- SCENE 6: CTA Finale -->
     <div class="scene" id="scene-6">
       <div class="cta-box" id="cta-box">
+        <div class="cta-diploma" id="cta-diploma">{cta_diploma_svg}</div>
         <h2>Certifícate como JovenSTEM</h2>
         <p>Valida lo que aprendiste hoy con el tutor de IA gratis</p>
         <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
@@ -806,6 +841,7 @@ def build_hyperframes_project(
 
   // SCENE 1 (0 -> {t1}s): Impact Slam
   tl.fromTo("#scene-1", {{ opacity: 0, scale: 0.82, y: 50 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.48, ease: "back.out(1.8)" }}, 0.12);
+  tl.fromTo("#impact-ico", {{ scale: 0.35, rotation: -14 }}, {{ scale: 1, rotation: 0, duration: 0.65, ease: "back.out(2.0)" }}, 0.25);
   tl.fromTo("#impact-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.9, ease: "power3.out" }}, 0.45);
   tl.to("#scene-1", {{ opacity: 0, scale: 1.08, y: -30, duration: 0.35 }}, {max(0.8, t1 - 0.38):.2f});
 
@@ -842,6 +878,7 @@ def build_hyperframes_project(
 
   // SCENE 6 ({t5} -> {dur}s): Pulsing CTA Finale
   tl.fromTo("#scene-6", {{ opacity: 0, scale: 0.84, y: 40 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" }}, {t5:.2f});
+  tl.fromTo("#cta-diploma", {{ scale: 0.3, rotation: -12 }}, {{ scale: 1, rotation: 0, duration: 0.65, ease: "back.out(2.0)" }}, {t5 + 0.18:.2f});
   tl.to("#cta-pill", {{ scale: 1.07, duration: 0.55, ease: "sine.inOut" }}, {t5 + 0.6:.2f});
   tl.to("#cta-pill", {{ scale: 1.0, duration: 0.55, ease: "sine.inOut" }}, {t5 + 1.15:.2f});
   tl.to("#cta-pill", {{ scale: 1.07, duration: 0.55, ease: "sine.inOut" }}, {t5 + 1.7:.2f});
