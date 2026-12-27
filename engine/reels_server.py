@@ -24,6 +24,9 @@ from ig_caption_utils import build_ig_caption
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT_DIR = ROOT / "exportar"
+PUBLISHED_PATH = EXPORT_DIR / "_published.json"
+VALID_PLATFORMS = ("ig", "yt", "tk")
+PUBLISHED_LOCK = threading.Lock()
 STORYBOARDS_DIR = ROOT / "engine" / "youtube_storyboards"
 STYLE_PATH = ROOT / "ESTILO.md"
 CATALOG_PATH = ROOT / "public" / "jsweb_catalog.json"
@@ -169,6 +172,23 @@ def _delete_reel_files(key: str) -> list[str]:
     return removed
 
 
+def _load_published() -> dict:
+    if not PUBLISHED_PATH.exists():
+        return {}
+    try:
+        raw = json.loads(PUBLISHED_PATH.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_published(data: dict):
+    EXPORT_DIR.mkdir(exist_ok=True)
+    tmp = PUBLISHED_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(PUBLISHED_PATH)
+
+
 def _list_generated() -> list[dict]:
     EXPORT_DIR.mkdir(exist_ok=True)
     grouped = {}
@@ -228,9 +248,12 @@ def _list_generated() -> list[dict]:
             except Exception:
                 pass
     items = list(grouped.values())
+    pub_map = _load_published()
     for it in items:
         if not it.get("igCaption"):
             it["igCaption"] = build_ig_caption(it["moduleId"], it["title"], it["hook"], it["slot"])
+        p = pub_map.get(it["key"], {}) if isinstance(pub_map.get(it["key"]), dict) else {}
+        it["published"] = {plat: bool(p.get(plat)) for plat in VALID_PLATFORMS}
     items.sort(key=lambda x: x["updatedAt"], reverse=True)
     return items
 
@@ -697,6 +720,23 @@ class ReelsHandler(BaseHTTPRequestHandler):
             }
             out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
             return self._json({"ok": True, "file": out_file.name, "data": payload})
+
+        if parsed.path == "/api/published":
+            key = str(body.get("key") or "").strip()
+            platform = str(body.get("platform") or "").strip().lower()
+            val = bool(body.get("published"))
+            if not SAFE_KEY_RE.match(key):
+                return self._json({"ok": False, "error": "key inválido (ej. 0.1_reel1 o 0.1_youtube)"}, 400)
+            if platform not in VALID_PLATFORMS:
+                return self._json({"ok": False, "error": "platform inválido (ig, yt, tk)"}, 400)
+            with PUBLISHED_LOCK:
+                data = _load_published()
+                cur = data.get(key) if isinstance(data.get(key), dict) else {}
+                entry = {plat: bool(cur.get(plat)) for plat in VALID_PLATFORMS}
+                entry[platform] = val
+                data[key] = entry
+                _save_published(data)
+            return self._json({"ok": True, "key": key, "published": entry})
 
         if parsed.path == "/api/reel/delete":
             key = str(body.get("key") or "").strip()

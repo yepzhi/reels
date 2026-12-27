@@ -413,6 +413,73 @@ body.supaste-theme {
   border: 1px dashed rgba(14, 165, 233, 0.35);
   padding: 26px 12px; text-align: center; font-size: 13px; color: var(--text-soft);
 }
+.pub-group {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pub-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.pub-pill:hover {
+  border-color: rgba(15, 23, 42, 0.28);
+  color: #0f172a;
+}
+.pub-pill.active[data-pub-plat="ig"] {
+  color: #be185d;
+  background: rgba(236, 72, 153, 0.16);
+  border-color: rgba(236, 72, 153, 0.45);
+}
+.pub-pill.active[data-pub-plat="yt"] {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+.pub-pill.active[data-pub-plat="tk"] {
+  color: #0f766e;
+  background: rgba(20, 184, 166, 0.16);
+  border-color: rgba(20, 184, 166, 0.48);
+}
+.generated-gallery.compact {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.generated-gallery.compact .gen-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+.generated-gallery.compact .gen-video,
+.generated-gallery.compact .gen-placeholder {
+  display: none;
+}
+.generated-gallery.compact .gen-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 190px;
+  flex: 1;
+}
+.generated-gallery.compact .mod-top {
+  justify-content: flex-start;
+  gap: 8px;
+}
+.generated-gallery.compact .gen-links {
+  justify-content: flex-end;
+}
 .empty-state { padding: 28px 16px; text-align: center; color: var(--text-muted); font-size: 13.5px; }
 
 /* Extra reel remove chip */
@@ -524,6 +591,10 @@ body.supaste-theme {
   .workspace-grid, .settings-grid, .inline-video-wrap { grid-template-columns: 1fr; }
   .module-list { max-height: 250px; }
   .toast { left: 16px; right: 16px; bottom: 84px; text-align: center; }
+}
+@media (max-width: 680px) {
+  .generated-gallery.compact .gen-card { flex-direction: column; align-items: stretch; }
+  .generated-gallery.compact .gen-links { justify-content: flex-start; }
 }
 @media (max-width: 520px) {
   .ssd-strip, .filter-row { grid-template-columns: 1fr; }

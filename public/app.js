@@ -537,6 +537,16 @@
     });
   });
 
+  function applyGalleryView(compact) {
+    const galleryEl = document.getElementById("generated-gallery");
+    const btn = document.getElementById("btn-toggle-gallery-view");
+    const isCompact = Boolean(compact);
+    if (galleryEl) galleryEl.classList.toggle("compact", isCompact);
+    if (btn) btn.textContent = isCompact ? "Vista tarjetas" : "Vista compacta";
+    state.prefs.galleryCompact = isCompact;
+    savePrefs();
+  }
+
   // Smart Gallery Rendering (diff signature prevents killing <video> during polling)
   function renderGallery() {
     const galleryEl = document.getElementById("generated-gallery");
@@ -560,7 +570,10 @@
       .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
     statusEl.textContent = `● Conectado a Mini PC yzai SSD · ${filteredList.length} archivo(s) de video en SSD`;
-    const sig = `${state.galleryFilter}|` + (filteredList.map(it => `${it.key}:${Math.floor(it.updatedAt)}:${Object.keys(it.files || {}).join(",")}`).join("|") || "empty");
+    const sig = `${state.galleryFilter}|` + (filteredList.map(it => {
+      const p = it.published || {};
+      return `${it.key}:${Math.floor(it.updatedAt)}:${Object.keys(it.files || {}).join(",")}:${p.ig ? 1 : 0}${p.yt ? 1 : 0}${p.tk ? 1 : 0}`;
+    }).join("|") || "empty");
     if (sig === state.gallerySig) return;
     state.gallerySig = sig;
 
@@ -574,17 +587,29 @@
       const isYt = it.slot === "youtube";
       const bust = Math.floor(it.updatedAt || Date.now() / 1000);
       const mp4 = f.mp4 ? `${MINIPC_API}${f.mp4.url}?t=${bust}` : "";
+      const pub = it.published || {};
+      const pubBtn = (plat, label) => {
+        const active = Boolean(pub[plat]);
+        return `<button class="pub-pill${active ? " active" : ""}" type="button" aria-pressed="${active}" data-pub-key="${escapeHtml(it.key)}" data-pub-plat="${plat}" title="Marcar como publicado en ${label}">${active ? "✓ " : ""}${label}</button>`;
+      };
       return `
         <article class="gen-card">
-          <div class="mod-top">
-            <span class="mod-id">${escapeHtml(it.moduleId)} · ${isYt ? "YouTube" : `Reel ${it.slot}`}</span>
-            <span class="mini-pill ${mp4 ? (isYt ? "yt" : "mp4") : "json"}">${mp4 ? (isYt ? "YouTube" : "MP4 listo") : "Solo guion"}</span>
+          <div class="gen-card-info">
+            <div class="mod-top">
+              <span class="mod-id">${escapeHtml(it.moduleId)} · ${isYt ? "YouTube" : `Reel ${it.slot}`}</span>
+              <span class="mini-pill ${mp4 ? (isYt ? "yt" : "mp4") : "json"}">${mp4 ? (isYt ? "YouTube" : "MP4 listo") : "Solo guion"}</span>
+            </div>
+            <div class="mod-title">${escapeHtml(it.title || it.key)}</div>
           </div>
-          <div class="mod-title">${escapeHtml(it.title || it.key)}</div>
           ${mp4
             ? `<video class="gen-video ${isYt ? "yt" : ""}" controls preload="metadata" src="${mp4}"></video>`
             : `<div class="gen-placeholder">Guion JSON listo en SSD.</div>`
           }
+          <div class="pub-group" role="group" aria-label="Estado de publicación">
+            ${pubBtn("ig", "IG")}
+            ${pubBtn("yt", "YT")}
+            ${pubBtn("tk", "TK")}
+          </div>
           <div class="gen-links">
             ${f.mp4 ? `<a class="btn-primary btn-sm" href="${MINIPC_API}${f.mp4.url}?download=1">MP4 (${formatBytes(f.mp4.size)})</a>` : ""}
             ${renderCopyIgControl(buildIgCaption(it))}
@@ -597,6 +622,38 @@
     }).join("");
 
     bindCopyIgButtons(galleryEl);
+
+    galleryEl.querySelectorAll("[data-pub-key][data-pub-plat]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const key = btn.dataset.pubKey;
+        const platform = btn.dataset.pubPlat;
+        const label = platform.toUpperCase();
+        const prevVal = btn.getAttribute("aria-pressed") === "true";
+        const nextVal = !prevVal;
+        const applyBtn = val => {
+          btn.classList.toggle("active", val);
+          btn.setAttribute("aria-pressed", String(val));
+          btn.textContent = val ? `✓ ${label}` : label;
+        };
+        applyBtn(nextVal);
+        if (state.ssdItems[key]) {
+          state.ssdItems[key].published = { ...(state.ssdItems[key].published || {}), [platform]: nextVal };
+        }
+        try {
+          const res = await postJson("/api/published", { key, platform, published: nextVal });
+          if (state.ssdItems[key] && res?.published) {
+            state.ssdItems[key].published = res.published;
+          }
+          showToast(`${key}: ${label} ${nextVal ? "marcado como publicado" : "desmarcado"}`);
+        } catch (err) {
+          applyBtn(prevVal);
+          if (state.ssdItems[key]) {
+            state.ssdItems[key].published = { ...(state.ssdItems[key].published || {}), [platform]: prevVal };
+          }
+          showToast(`Error guardando ${label}: ${err.message}`);
+        }
+      });
+    });
 
     galleryEl.querySelectorAll("[data-gal-edit]").forEach(b => {
       b.addEventListener("click", () => {
@@ -972,6 +1029,11 @@
   ["btn-sync-now", "btn-refresh-gallery", "btn-refresh-verbose"].forEach(id => {
     document.getElementById(id)?.addEventListener("click", () => syncFromMiniPC(false));
   });
+  document.getElementById("btn-toggle-gallery-view")?.addEventListener("click", () => {
+    const galleryEl = document.getElementById("generated-gallery");
+    applyGalleryView(!galleryEl?.classList.contains("compact"));
+  });
+  applyGalleryView(Boolean(state.prefs.galleryCompact));
   document.getElementById("btn-copy-local-ssh")?.addEventListener("click", async () => {
     const cmd = "scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/";
     try {

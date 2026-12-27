@@ -17,6 +17,7 @@ exportar/*.srt
 exportar/*.vtt
 exportar/*.mp3
 exportar/*.wav
+exportar/*.json
 
 # Keep folder structure tracked
 !videos/.gitkeep
