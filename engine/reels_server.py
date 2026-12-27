@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 Servidor API ligero de Yepzhi Reels para la Mini PC (yzai-local).
-Lee/sirve archivos directamente desde ~/reels/exportar/ (SSD local)
-y lanza generación (Qwen) + render (Edge TTS + Whisper + FFmpeg) en segundo plano.
+Lee/escribe directamente en ~/reels/exportar/ y ~/reels/ESTILO.md (SSD local)
+y lanza generación (Qwen), análisis de referencias y render (HyperFrames/FFmpeg)
+en segundo plano con telemetría y progreso @hf-progress en vivo.
 Sin dependencias externas (solo librería estándar de Python 3).
 """
 import json
@@ -20,6 +21,7 @@ from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT_DIR = ROOT / "exportar"
+STYLE_PATH = ROOT / "ESTILO.md"
 CATALOG_PATH = ROOT / "public" / "jsweb_catalog.json"
 VENV_PY = ROOT / ".venv" / "bin" / "python3"
 PYTHON_BIN = str(VENV_PY) if VENV_PY.exists() else "python3"
@@ -37,6 +39,9 @@ ALLOWED_ORIGINS = {
 
 SAFE_NAME_RE = re.compile(r"^[a-zA-Z0-9._-]+$")
 SAFE_MOD_RE = re.compile(r"^[0-9]+(\.[0-9]+)?$")
+SAFE_KEY_RE = re.compile(r"^[0-9]+(\.[0-9]+)?_reel[12]$")
+SAFE_RATE_RE = re.compile(r"^[+-]\d{1,2}%$")
+HF_PROGRESS_RE = re.compile(r"@hf-progress\s+(\{.*\})")
 
 JOBS_LOCK = threading.Lock()
 JOBS = []  # recent jobs (max 30)
@@ -50,6 +55,8 @@ def _record_job(kind: str, target: str, cmd: list[str] = None) -> dict:
         "cmd": " ".join(cmd) if cmd else "",
         "model": os.environ.get("YZAI_MODEL", "qwen3.6-35b-a3b"),
         "status": "running",
+        "progress": 0,
+        "stage": "iniciando",
         "startedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "finishedAt": None,
         "log": [],
@@ -63,6 +70,7 @@ def _record_job(kind: str, target: str, cmd: list[str] = None) -> dict:
 
 def _run_job(job: dict, cmd: list[str]):
     t0 = time.time()
+
     def append_log(msg: str):
         ts = time.strftime("%H:%M:%S")
         with JOBS_LOCK:
@@ -76,6 +84,7 @@ def _run_job(job: dict, cmd: list[str]):
         env = os.environ.copy()
         venv_bin = str(ROOT / ".venv" / "bin")
         env["PATH"] = f"{venv_bin}:{env.get('PATH', '')}"
+        env["PYTHONUNBUFFERED"] = "1"
         proc = subprocess.Popen(
             cmd,
             cwd=str(ROOT),
@@ -87,12 +96,40 @@ def _run_job(job: dict, cmd: list[str]):
         )
         for line in proc.stdout:
             clean = line.rstrip()
-            if clean:
-                append_log(clean)
+            if not clean:
+                continue
+            # Parse live HyperFrames progress events
+            pm = HF_PROGRESS_RE.search(clean)
+            if pm:
+                try:
+                    evt = json.loads(pm.group(1))
+                    with JOBS_LOCK:
+                        if "pct" in evt:
+                            job["progress"] = max(0, min(100, int(evt["pct"])))
+                        if "code" in evt:
+                            job["stage"] = str(evt["code"])
+                except Exception:
+                    pass
+                continue
+            if "==> Generando voz" in clean:
+                with JOBS_LOCK:
+                    job["stage"] = "edge-tts"
+                    job["progress"] = max(job["progress"], 8)
+            elif "==> Construyendo composición HyperFrames" in clean:
+                with JOBS_LOCK:
+                    job["stage"] = "hyperframes"
+                    job["progress"] = max(job["progress"], 15)
+            elif "==> Renderizando reel viral" in clean:
+                with JOBS_LOCK:
+                    job["stage"] = "ffmpeg"
+                    job["progress"] = max(job["progress"], 40)
+            append_log(clean)
         rc = proc.wait()
         dt = round(time.time() - t0, 2)
         with JOBS_LOCK:
             job["status"] = "done" if rc == 0 else "error"
+            job["progress"] = 100 if rc == 0 else job["progress"]
+            job["stage"] = "listo" if rc == 0 else "error"
             job["durationSec"] = dt
             if rc != 0:
                 job["error"] = f"Exit code {rc}"
@@ -103,9 +140,28 @@ def _run_job(job: dict, cmd: list[str]):
         append_log(f"ERROR: {exc}")
         with JOBS_LOCK:
             job["status"] = "error"
+            job["stage"] = "error"
             job["durationSec"] = dt
             job["error"] = str(exc)
             job["finishedAt"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _delete_reel_files(key: str) -> list[str]:
+    removed = []
+    if not SAFE_KEY_RE.match(key):
+        raise ValueError("key inválido (ej. 0.1_reel1)")
+    export_resolved = EXPORT_DIR.resolve()
+    for p in list(EXPORT_DIR.iterdir()):
+        if p.is_file() and (p.name.startswith(f"{key}.") or p.name == f"{key}_mux.mp4"):
+            rp = p.resolve()
+            if rp.parent == export_resolved:
+                rp.unlink(missing_ok=True)
+                removed.append(p.name)
+    hf_dir = (EXPORT_DIR / f"_hf_{key}").resolve()
+    if hf_dir.exists() and hf_dir.parent == export_resolved and hf_dir.is_dir():
+        shutil.rmtree(hf_dir, ignore_errors=True)
+        removed.append(f"_hf_{key}/")
+    return removed
 
 
 def _list_generated() -> list[dict]:
@@ -126,6 +182,10 @@ def _list_generated() -> list[dict]:
             "slot": int(slot),
             "title": "",
             "hook": "",
+            "script": "",
+            "visuals": "",
+            "voice": "es-MX-DaliaNeural",
+            "angle": "",
             "files": {},
             "updatedAt": st.st_mtime,
         })
@@ -139,9 +199,12 @@ def _list_generated() -> list[dict]:
         if ext == "json":
             try:
                 j = json.loads(p.read_text(encoding="utf-8"))
-                entry["title"] = j.get("title", "")
-                entry["hook"] = j.get("hook", "")
-                entry["voice"] = j.get("voice", "")
+                entry["title"] = str(j.get("title", "") or "")
+                entry["hook"] = str(j.get("hook", "") or "")
+                entry["script"] = str(j.get("script", "") or "")
+                entry["visuals"] = str(j.get("visuals", "") or "")
+                entry["voice"] = str(j.get("voice", "es-MX-DaliaNeural") or "es-MX-DaliaNeural")
+                entry["angle"] = str(j.get("angle", "") or "")
             except Exception:
                 pass
     items = list(grouped.values())
@@ -156,7 +219,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", origin)
         else:
             self.send_header("Access-Control-Allow-Origin", "https://yepzhi.com")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Reels-Token")
         self.send_header("Access-Control-Expose-Headers", "Content-Range, Accept-Ranges, Content-Length")
 
@@ -196,6 +259,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "ffmpeg": bool(shutil.which("ffmpeg")),
                 "edge-tts": (ROOT / ".venv" / "bin" / "edge-tts").exists() or bool(shutil.which("edge-tts")),
                 "whisper": (ROOT / ".venv" / "bin" / "whisper").exists() or bool(shutil.which("whisper")),
+                "chrome": bool(shutil.which("google-chrome") or shutil.which("chromium")),
                 "node": bool(shutil.which("node")),
                 "npx": bool(shutil.which("npx")),
             }
@@ -218,6 +282,11 @@ class ReelsHandler(BaseHTTPRequestHandler):
         if path == "/api/jobs":
             with JOBS_LOCK:
                 return self._json({"ok": True, "jobs": list(JOBS)})
+
+        if path == "/api/style":
+            content = STYLE_PATH.read_text(encoding="utf-8") if STYLE_PATH.exists() else ""
+            updated_at = STYLE_PATH.stat().st_mtime if STYLE_PATH.exists() else None
+            return self._json({"ok": True, "content": content, "updatedAt": updated_at})
 
         if path.startswith("/api/file/"):
             fname = unquote(path[len("/api/file/"):])
@@ -284,6 +353,19 @@ class ReelsHandler(BaseHTTPRequestHandler):
                     break
                 remaining -= len(chunk)
 
+    def do_DELETE(self):
+        if not self._authorized():
+            return self._json({"ok": False, "error": "Unauthorized"}, 401)
+        parsed = urlparse(self.path)
+        if parsed.path.startswith("/api/reel/"):
+            key = unquote(parsed.path[len("/api/reel/"):]).strip()
+            try:
+                removed = _delete_reel_files(key)
+                return self._json({"ok": True, "key": key, "removed": removed})
+            except ValueError as exc:
+                return self._json({"ok": False, "error": str(exc)}, 400)
+        return self._json({"ok": False, "error": "Not found"}, 404)
+
     def do_POST(self):
         if not self._authorized():
             return self._json({"ok": False, "error": "Unauthorized"}, 401)
@@ -295,6 +377,50 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 body = json.loads(self.rfile.read(length).decode("utf-8"))
             except Exception:
                 return self._json({"ok": False, "error": "Invalid JSON"}, 400)
+
+        if parsed.path == "/api/style":
+            content = str(body.get("content") or "")
+            if len(content.strip()) < 10:
+                return self._json({"ok": False, "error": "ESTILO.md demasiado corto"}, 400)
+            STYLE_PATH.write_text(content.rstrip() + "\n", encoding="utf-8")
+            return self._json({"ok": True, "updatedAt": STYLE_PATH.stat().st_mtime})
+
+        if parsed.path == "/api/analyze":
+            cmd = [PYTHON_BIN, str(ROOT / "engine" / "analyze_reference.py")]
+            job = _record_job("analyze", "referencias/", cmd)
+            threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
+            return self._json({"ok": True, "job": job}, 202)
+
+        if parsed.path == "/api/script":
+            mod_id = str(body.get("moduleId") or "").strip()
+            slot = str(body.get("slot") or "1").strip()
+            if not SAFE_MOD_RE.match(mod_id) or slot not in ("1", "2"):
+                return self._json({"ok": False, "error": "moduleId o slot inválido"}, 400)
+            script_text = str(body.get("script") or "").strip()
+            if not script_text:
+                return self._json({"ok": False, "error": "El guion no puede estar vacío"}, 400)
+            EXPORT_DIR.mkdir(exist_ok=True)
+            out_file = EXPORT_DIR / f"{mod_id}_reel{slot}.json"
+            payload = {
+                "module_id": mod_id,
+                "slot": int(slot),
+                "title": str(body.get("title") or "").strip(),
+                "voice": str(body.get("voice") or "es-MX-DaliaNeural").strip(),
+                "hook": str(body.get("hook") or "").strip(),
+                "script": script_text,
+                "visuals": str(body.get("visuals") or "").strip(),
+                "angle": "gancho_conceptual" if slot == "1" else "aplicacion_dato",
+            }
+            out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            return self._json({"ok": True, "file": out_file.name, "data": payload})
+
+        if parsed.path == "/api/reel/delete":
+            key = str(body.get("key") or "").strip()
+            try:
+                removed = _delete_reel_files(key)
+                return self._json({"ok": True, "key": key, "removed": removed})
+            except ValueError as exc:
+                return self._json({"ok": False, "error": str(exc)}, 400)
 
         if parsed.path == "/api/generate":
             mod_id = str(body.get("moduleId") or "").strip()
@@ -309,12 +435,27 @@ class ReelsHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/render":
             mod_id = str(body.get("moduleId") or "").strip()
             slot = str(body.get("slot") or "1").strip()
+            engine = str(body.get("engine") or "hyperframes").strip().lower()
+            fps = int(body.get("fps") or 30)
+            rate = str(body.get("rate") or "+10%").strip()
             if not SAFE_MOD_RE.match(mod_id) or slot not in ("1", "2"):
                 return self._json({"ok": False, "error": "Parámetros inválidos"}, 400)
+            if engine not in ("hyperframes", "ffmpeg"):
+                engine = "hyperframes"
+            if fps not in (24, 30, 60):
+                fps = 30
+            if not SAFE_RATE_RE.match(rate):
+                rate = "+10%"
             script_rel = f"exportar/{mod_id}_reel{slot}.json"
             if not (ROOT / script_rel).exists():
-                return self._json({"ok": False, "error": f"Primero genera el guion ({script_rel})"}, 400)
-            cmd = [PYTHON_BIN, str(ROOT / "engine" / "render_reel.py"), "--script", script_rel]
+                return self._json({"ok": False, "error": f"Primero genera o guarda el guion ({script_rel})"}, 400)
+            cmd = [
+                PYTHON_BIN, str(ROOT / "engine" / "render_reel.py"),
+                "--script", script_rel,
+                "--engine", engine,
+                "--fps", str(fps),
+                "--rate", rate,
+            ]
             job = _record_job("render", f"{mod_id}_reel{slot}", cmd)
             threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
             return self._json({"ok": True, "job": job}, 202)

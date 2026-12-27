@@ -245,6 +245,7 @@ def main():
         build_hyperframes_project(hf_dir, data, audio_mp3, vtt_file, total_dur, fps=args.fps)
         hf_env = os.environ.copy()
         hf_env.setdefault("CHROME_PATH", "/usr/bin/google-chrome")
+        hf_env.setdefault("HYPERFRAMES_BROWSER_PATH", "/usr/bin/google-chrome")
         hf_cmd = [
             "npx", "--yes", "hyperframes", "render", str(hf_dir),
             "-o", str(out_mp4),
