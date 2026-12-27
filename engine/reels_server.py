@@ -10,6 +10,7 @@ import html
 import json
 import mimetypes
 import os
+import queue
 import re
 import shutil
 import subprocess
@@ -18,7 +19,7 @@ import time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from ig_caption_utils import build_ig_caption
 
@@ -53,6 +54,30 @@ HF_PROGRESS_RE = re.compile(r"@hf-progress\s+(\{.*\})")
 
 JOBS_LOCK = threading.Lock()
 JOBS = []  # recent jobs (max 30)
+RENDER_QUEUE: "queue.Queue[tuple[dict, list[str]]]" = queue.Queue()
+_WORKER_LOCK = threading.Lock()
+_WORKER_STARTED = False
+
+
+def _render_worker():
+    while True:
+        job, cmd = RENDER_QUEUE.get()
+        try:
+            with JOBS_LOCK:
+                job["status"] = "running"
+                job["stage"] = "iniciando"
+            _run_job(job, cmd)
+        finally:
+            RENDER_QUEUE.task_done()
+
+
+def _enqueue_job(job: dict, cmd: list[str]):
+    global _WORKER_STARTED
+    with _WORKER_LOCK:
+        if not _WORKER_STARTED:
+            threading.Thread(target=_render_worker, name="reels-render-worker", daemon=True).start()
+            _WORKER_STARTED = True
+    RENDER_QUEUE.put((job, cmd))
 
 
 def _record_job(kind: str, target: str, cmd: list[str] = None) -> dict:
@@ -61,10 +86,10 @@ def _record_job(kind: str, target: str, cmd: list[str] = None) -> dict:
         "kind": kind,
         "target": target,
         "cmd": " ".join(cmd) if cmd else "",
-        "model": os.environ.get("YZAI_MODEL", "qwen3.6-35b-a3b"),
-        "status": "running",
+        "model": "Guiones curados (Qwen deshabilitado)",
+        "status": "queued",
         "progress": 0,
-        "stage": "iniciando",
+        "stage": "en cola",
         "startedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "finishedAt": None,
         "log": [],
@@ -189,9 +214,10 @@ def _save_published(data: dict):
     tmp.replace(PUBLISHED_PATH)
 
 
-def _list_generated() -> list[dict]:
+def _list_generated(summary: bool = False) -> list[dict]:
     EXPORT_DIR.mkdir(exist_ok=True)
     grouped = {}
+    meta_paths: dict[str, Path] = {}
     for p in sorted(EXPORT_DIR.iterdir()):
         if not p.is_file() or p.name.startswith("."):
             continue
@@ -208,23 +234,32 @@ def _list_generated() -> list[dict]:
         else:
             continue
         st = p.stat()
-        entry = grouped.setdefault(key, {
-            "key": key,
-            "moduleId": mod_id,
-            "slot": slot_val,
-            "title": "",
-            "hook": "",
-            "script": "",
-            "visuals": "",
-            "description": "",
-            "tags": [],
-            "durationSec": None,
-            "voice": "es-MX-DaliaNeural",
-            "angle": "",
-            "igCaption": "",
-            "files": {},
-            "updatedAt": st.st_mtime,
-        })
+        if summary:
+            entry = grouped.setdefault(key, {
+                "key": key,
+                "moduleId": mod_id,
+                "slot": slot_val,
+                "files": {},
+                "updatedAt": st.st_mtime,
+            })
+        else:
+            entry = grouped.setdefault(key, {
+                "key": key,
+                "moduleId": mod_id,
+                "slot": slot_val,
+                "title": "",
+                "hook": "",
+                "script": "",
+                "visuals": "",
+                "description": "",
+                "tags": [],
+                "durationSec": None,
+                "voice": "es-MX-DaliaNeural",
+                "angle": "",
+                "igCaption": "",
+                "files": {},
+                "updatedAt": st.st_mtime,
+            })
         if st.st_mtime > entry["updatedAt"]:
             entry["updatedAt"] = st.st_mtime
         entry["files"][ext] = {
@@ -233,27 +268,37 @@ def _list_generated() -> list[dict]:
             "url": f"/api/file/{p.name}",
         }
         if ext in ("json", "meta"):
-            try:
-                j = json.loads(p.read_text(encoding="utf-8"))
-                entry["title"] = str(j.get("title", "") or "")
-                entry["hook"] = str(j.get("hook", "") or "")
-                entry["script"] = str(j.get("script", "") or "")
-                entry["visuals"] = str(j.get("visuals", "") or "")
-                entry["description"] = str(j.get("description", "") or "")
-                entry["tags"] = j.get("tags", []) if isinstance(j.get("tags"), list) else []
-                entry["durationSec"] = j.get("durationSec")
-                entry["voice"] = str(j.get("voice", "es-MX-DaliaNeural") or "es-MX-DaliaNeural")
-                entry["angle"] = str(j.get("angle", "") or "")
-                entry["igCaption"] = str(j.get("ig_caption") or j.get("igCaption") or "").strip()
-            except Exception:
-                pass
+            meta_paths[key] = p
+
     items = list(grouped.values())
     pub_map = _load_published()
     for it in items:
+        key = it["key"]
+        p_pub = pub_map.get(key, {}) if isinstance(pub_map.get(key), dict) else {}
+        it["published"] = {plat: bool(p_pub.get(plat)) for plat in VALID_PLATFORMS}
+        has_mp4 = "mp4" in it["files"]
+        if summary and not has_mp4:
+            continue
+        mp = meta_paths.get(key)
+        if mp is not None:
+            try:
+                j = json.loads(mp.read_text(encoding="utf-8"))
+                it["title"] = str(j.get("title", "") or "")
+                it["hook"] = str(j.get("hook", "") or "")
+                it["igCaption"] = str(j.get("ig_caption") or j.get("igCaption") or "").strip()
+                it["durationSec"] = j.get("durationSec")
+                if it["slot"] == "youtube" or not summary:
+                    it["description"] = str(j.get("description", "") or "")
+                if not summary:
+                    it["script"] = str(j.get("script", "") or "")
+                    it["visuals"] = str(j.get("visuals", "") or "")
+                    it["tags"] = j.get("tags", []) if isinstance(j.get("tags"), list) else []
+                    it["voice"] = str(j.get("voice", "es-MX-DaliaNeural") or "es-MX-DaliaNeural")
+                    it["angle"] = str(j.get("angle", "") or "")
+            except Exception:
+                pass
         if not it.get("igCaption"):
-            it["igCaption"] = build_ig_caption(it["moduleId"], it["title"], it["hook"], it["slot"])
-        p = pub_map.get(it["key"], {}) if isinstance(pub_map.get(it["key"]), dict) else {}
-        it["published"] = {plat: bool(p.get(plat)) for plat in VALID_PLATFORMS}
+            it["igCaption"] = build_ig_caption(it["moduleId"], it.get("title", ""), it.get("hook", ""), it["slot"])
     items.sort(key=lambda x: x["updatedAt"], reverse=True)
     return items
 
@@ -540,11 +585,30 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "diskTotalGb": round(disk.total / (1024 ** 3), 1),
                 "loadAvg": [round(x, 2) for x in load],
                 "pid": os.getpid(),
+                "queueLength": RENDER_QUEUE.qsize(),
                 "tools": tools,
             })
 
         if path == "/api/files":
-            return self._json({"ok": True, "items": _list_generated()})
+            qs = parse_qs(parsed.query or "")
+            summary = qs.get("summary", ["0"])[0].lower() in ("1", "true", "yes")
+            return self._json({"ok": True, "summary": summary, "items": _list_generated(summary=summary)})
+
+        if path.startswith("/api/script/"):
+            key = unquote(path[len("/api/script/"):]).strip()
+            if not SAFE_KEY_RE.match(key):
+                return self._json({"ok": False, "error": "key inválido"}, 400)
+            fname = f"{key}_meta.json" if key.endswith("_youtube") else f"{key}.json"
+            fpath = (EXPORT_DIR / fname).resolve()
+            if fpath.parent != EXPORT_DIR.resolve():
+                return self._json({"ok": False, "error": "Ruta inválida"}, 400)
+            if not fpath.exists():
+                return self._json({"ok": True, "key": key, "exists": False, "data": None})
+            try:
+                data = json.loads(fpath.read_text(encoding="utf-8"))
+                return self._json({"ok": True, "key": key, "exists": True, "updatedAt": fpath.stat().st_mtime, "data": data})
+            except Exception as exc:
+                return self._json({"ok": False, "error": f"JSON inválido: {exc}"}, 500)
 
         if path == "/api/jobs":
             with JOBS_LOCK:
@@ -772,8 +836,8 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "--rate", rate,
             ]
             job = _record_job("render", f"{mod_id}_reel{slot}", cmd)
-            threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
-            return self._json({"ok": True, "job": job}, 202)
+            _enqueue_job(job, cmd)
+            return self._json({"ok": True, "job": job, "queueLength": RENDER_QUEUE.qsize()}, 202)
 
         if parsed.path == "/api/render-youtube":
             mod_id = str(body.get("moduleId") or "").strip()
@@ -794,8 +858,8 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "--fps", str(fps),
             ]
             job = _record_job("youtube", f"{mod_id}_youtube", cmd)
-            threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
-            return self._json({"ok": True, "job": job}, 202)
+            _enqueue_job(job, cmd)
+            return self._json({"ok": True, "job": job, "queueLength": RENDER_QUEUE.qsize()}, 202)
 
         return self._json({"ok": False, "error": "Not found"}, 404)
 

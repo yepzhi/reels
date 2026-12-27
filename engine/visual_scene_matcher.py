@@ -142,15 +142,82 @@ def _icon_group_svg(pack: str, name: str, cx: float, cy: float, box_size: float)
     return f'<g transform="translate({tx:.2f},{ty:.2f}) scale({scale:.4f})">{body}</g>'
 
 
+def _clean_cut(text: str, max_chars: int) -> str:
+    """Recorta texto en límite de palabra sin partir letras ni unidades a la mitad."""
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(s) <= max_chars:
+        return s
+    cut = s[:max_chars - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(",;:-·(") + "…"
+
+
+def _wrap_svg_lines(text: str, max_chars: int, max_lines: int = 2) -> list[str]:
+    """Divide texto en 1..max_lines líneas equilibradas sin cortar palabras a la mitad."""
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not s:
+        return []
+    if len(s) <= max_chars or max_lines <= 1:
+        return [_clean_cut(s, max_chars)]
+    words = s.split()
+    lines: list[str] = []
+    cur = ""
+    for i, w in enumerate(words):
+        cand = f"{cur} {w}".strip() if cur else w
+        if len(cand) <= max_chars or not cur:
+            cur = cand
+        else:
+            if len(lines) + 1 >= max_lines:
+                rest = f"{cur} {' '.join(words[i:])}".strip()
+                lines.append(_clean_cut(rest, max_chars + 2))
+                cur = ""
+                break
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(_clean_cut(cur, max_chars + 2))
+    return lines[:max_lines]
+
+
+def _svg_multiline_text(
+    x: float,
+    y: float,
+    lines: list[str],
+    line_h: float,
+    font_size: float,
+    font_weight: int,
+    fill: str,
+) -> str:
+    if not lines:
+        return ""
+    if len(lines) == 1:
+        return (
+            f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" '
+            f'font-family="Noto Sans, Inter, sans-serif" font-size="{font_size}" '
+            f'font-weight="{font_weight}" fill="{fill}">{html.escape(lines[0])}</text>'
+        )
+    tspans = []
+    for idx, ln in enumerate(lines):
+        dy = "0" if idx == 0 else f"{line_h:.1f}"
+        tspans.append(f'<tspan x="{x:.1f}" dy="{dy}">{html.escape(ln)}</tspan>')
+    return (
+        f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" '
+        f'font-family="Noto Sans, Inter, sans-serif" font-size="{font_size}" '
+        f'font-weight="{font_weight}" fill="{fill}">{"".join(tspans)}</text>'
+    )
+
+
 def _header_pill(title: str, accent: str) -> str:
     if not title:
         return ""
-    clean = html.escape(title[:38])
-    w = max(250, min(680, len(title[:38]) * 12 + 72))
+    t = _clean_cut(title, 44)
+    fs = 18 if len(t) <= 36 else 16
+    w = max(250, min(780, len(t) * (11.4 if fs == 18 else 10.2) + 64))
     x = (CARD_W - w) / 2.0
     return f"""
   <rect x="{x:.1f}" y="12" width="{w:.1f}" height="40" rx="20" fill="#0f172a" fill-opacity="0.92" stroke="{accent}" stroke-width="2"/>
-  <text x="430" y="38" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="{accent}">{clean}</text>"""
+  <text x="430" y="38" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="{fs}" font-weight="800" fill="{accent}">{html.escape(t)}</text>"""
 
 
 def _svg_wrap(defs: str, body: str) -> str:
@@ -166,10 +233,12 @@ def _svg_wrap(defs: str, body: str) -> str:
 def _render_spotlight_svg(scene: dict, out_svg: Path):
     icon = scene.get("icon") or ["flat-color-icons", "idea"]
     pack, name = str(icon[0]), str(icon[1])
-    title = html.escape(str(scene.get("title") or "")[:34])
-    subtitle = str(scene.get("subtitle") or "")[:54]
+    title_raw = _clean_cut(str(scene.get("title") or ""), 42)
+    title_fs = 30 if len(title_raw) <= 32 else 26
+    subtitle = _clean_cut(str(scene.get("subtitle") or ""), 62)
+    sub_fs = 19 if len(subtitle) <= 48 else 16.5
     acc = str(scene.get("accent") or "#facc15")
-    sub_w = max(260, min(740, len(subtitle) * 11.2 + 56))
+    sub_w = max(260, min(800, len(subtitle) * (10.8 if sub_fs == 19 else 9.6) + 52))
     sub_x = (CARD_W - sub_w) / 2.0
 
     defs = f"""    <radialGradient id="sg" cx="50%" cy="50%" r="50%">
@@ -181,21 +250,25 @@ def _render_spotlight_svg(scene: dict, out_svg: Path):
     if subtitle:
         sub_block = f"""
   <rect x="{sub_x:.1f}" y="294" width="{sub_w:.1f}" height="44" rx="22" fill="#0f172a" fill-opacity="0.92" stroke="{acc}" stroke-width="2"/>
-  <text x="430" y="323" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="19" font-weight="700" fill="{acc}">{html.escape(subtitle)}</text>"""
+  <text x="430" y="322" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="{sub_fs}" font-weight="700" fill="{acc}">{html.escape(subtitle)}</text>"""
 
     body = f"""  <circle cx="430" cy="142" r="145" fill="url(#sg)"/>
   <circle cx="430" cy="142" r="110" fill="#0f172a" fill-opacity="0.72" stroke="{acc}" stroke-width="2.5" stroke-opacity="0.65"/>
   {_icon_group_svg(pack, name, 430, 142, 168)}
-  <text x="430" y="276" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="30" font-weight="800" fill="#f8fafc">{title}</text>{sub_block}"""
+  <text x="430" y="276" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="{title_fs}" font-weight="800" fill="#f8fafc">{html.escape(title_raw)}</text>{sub_block}"""
     out_svg.write_text(_svg_wrap(defs, body), encoding="utf-8")
 
 
 def _render_stat_card_svg(scene: dict, out_svg: Path):
     icon = scene.get("icon") or ["flat-color-icons", "bullish"]
     pack, name = str(icon[0]), str(icon[1])
-    stat = html.escape(str(scene.get("stat") or "")[:10])
-    title = html.escape(str(scene.get("title") or "")[:34])
-    subtitle = html.escape(str(scene.get("subtitle") or "")[:52])
+    stat_raw = _clean_cut(str(scene.get("stat") or ""), 16)
+    stat_fs = 96 if len(stat_raw) <= 6 else (76 if len(stat_raw) <= 9 else (60 if len(stat_raw) <= 12 else 50))
+    stat_y = 176 if stat_fs >= 76 else 166
+    title_raw = _clean_cut(str(scene.get("title") or ""), 38)
+    title_fs = 24 if len(title_raw) <= 30 else 21
+    sub_lines = _wrap_svg_lines(str(scene.get("subtitle") or ""), 40, max_lines=2)
+    sub_y = 272 if len(sub_lines) <= 1 else 260
     acc = str(scene.get("accent") or "#facc15")
 
     defs = f"""    <radialGradient id="stg" cx="50%" cy="50%" r="50%">
@@ -207,9 +280,9 @@ def _render_stat_card_svg(scene: dict, out_svg: Path):
   <circle cx="176" cy="180" r="96" fill="#1e293b" fill-opacity="0.75" stroke="{acc}" stroke-width="2.5"/>
   {_icon_group_svg(pack, name, 176, 180, 134)}
   <line x1="308" y1="82" x2="308" y2="278" stroke="{acc}" stroke-width="2" stroke-opacity="0.35"/>
-  <text x="556" y="176" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="96" font-weight="900" fill="{acc}">{stat}</text>
-  <text x="556" y="232" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="25" font-weight="800" fill="#f8fafc">{title}</text>
-  <text x="556" y="272" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="18" font-weight="600" fill="#cbd5e1">{subtitle}</text>"""
+  <text x="564" y="{stat_y}" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="{stat_fs}" font-weight="900" fill="{acc}">{html.escape(stat_raw)}</text>
+  <text x="564" y="228" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="{title_fs}" font-weight="800" fill="#f8fafc">{html.escape(title_raw)}</text>
+  {_svg_multiline_text(564, sub_y, sub_lines, 21, 17, 600, "#cbd5e1")}"""
     out_svg.write_text(_svg_wrap(defs, body), encoding="utf-8")
 
 
@@ -234,16 +307,18 @@ def _render_equation_triad_svg(scene: dict, out_svg: Path):
     for i, nd in enumerate(nodes):
         pk = str(nd.get("pack") or "flat-color-icons")
         nm = str(nd.get("icon") or "idea")
-        nt = html.escape(str(nd.get("title") or "")[:18])
-        ns = html.escape(str(nd.get("subtitle") or "")[:24])
+        nt_raw = _clean_cut(str(nd.get("title") or ""), 24)
+        nt_fs = 21 if len(nt_raw) <= 16 else (18 if len(nt_raw) <= 20 else 16.5)
+        ns_lines = _wrap_svg_lines(str(nd.get("subtitle") or ""), 22, max_lines=2)
+        ns_y = cy + 214 if len(ns_lines) <= 1 else cy + 204
         cx = xs[i] + cw / 2.0
         col = card_colors[i]
         parts.append(f"""
-  <circle cx="{cx:.1f}" cy="176" r="88" fill="url(#tg{i})"/>
+  <circle cx="{cx:.1f}" cy="168" r="84" fill="url(#tg{i})"/>
   <rect x="{xs[i]}" y="{cy}" width="{cw}" height="{ch}" rx="24" fill="#0f172a" fill-opacity="0.90" stroke="{col}" stroke-width="2.5"/>
-  {_icon_group_svg(pk, nm, cx, cy + 88, 108)}
-  <text x="{cx:.1f}" y="{cy + 188}" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#f8fafc">{nt}</text>
-  <text x="{cx:.1f}" y="{cy + 220}" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="15" font-weight="600" fill="#cbd5e1">{ns}</text>""")
+  {_icon_group_svg(pk, nm, cx, cy + 78, 98)}
+  <text x="{cx:.1f}" y="{cy + 174}" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="{nt_fs}" font-weight="800" fill="#f8fafc">{html.escape(nt_raw)}</text>
+  {_svg_multiline_text(cx, ns_y, ns_lines, 18, 14.5, 600, "#cbd5e1")}""")
     # Crisp "+" connector badges between cards
     for bx in (292, 568):
         parts.append(f"""
@@ -257,6 +332,14 @@ def _render_before_after_svg(scene: dict, out_svg: Path):
     acc = str(scene.get("accent") or "#34d399")
     left = scene.get("left") or {"pack": "flat-color-icons", "icon": "factory", "title": "Antes", "subtitle": ""}
     right = scene.get("right") or {"pack": "noto", "icon": "rocket", "title": "Después", "subtitle": ""}
+    lt_raw = _clean_cut(str(left.get("title") or ""), 28)
+    rt_raw = _clean_cut(str(right.get("title") or ""), 28)
+    lt_fs = 21 if len(lt_raw) <= 19 else 18
+    rt_fs = 21 if len(rt_raw) <= 19 else 18
+    ls_lines = _wrap_svg_lines(str(left.get("subtitle") or ""), 26, max_lines=2)
+    rs_lines = _wrap_svg_lines(str(right.get("subtitle") or ""), 26, max_lines=2)
+    ls_y = 290 if len(ls_lines) <= 1 else 280
+    rs_y = 290 if len(rs_lines) <= 1 else 280
     defs = f"""    <radialGradient id="bal" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#f87171" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#f87171" stop-opacity="0"/>
@@ -266,16 +349,16 @@ def _render_before_after_svg(scene: dict, out_svg: Path):
       <stop offset="100%" stop-color="{acc}" stop-opacity="0"/>
     </radialGradient>"""
     body = f"""{_header_pill(title, acc)}
-  <circle cx="220" cy="184" r="118" fill="url(#bal)"/>
-  <circle cx="640" cy="184" r="118" fill="url(#bar)"/>
+  <circle cx="220" cy="176" r="112" fill="url(#bal)"/>
+  <circle cx="640" cy="176" r="112" fill="url(#bar)"/>
   <rect x="52" y="76" width="330" height="256" rx="26" fill="#0f172a" fill-opacity="0.90" stroke="#94a3b8" stroke-width="2.5"/>
-  {_icon_group_svg(str(left.get('pack','flat-color-icons')), str(left.get('icon','factory')), 217, 168, 118)}
-  <text x="217" y="264" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#e2e8f0">{html.escape(str(left.get('title',''))[:22])}</text>
-  <text x="217" y="298" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="16" font-weight="600" fill="#94a3b8">{html.escape(str(left.get('subtitle',''))[:28])}</text>
+  {_icon_group_svg(str(left.get('pack','flat-color-icons')), str(left.get('icon','factory')), 217, 156, 108)}
+  <text x="217" y="248" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="{lt_fs}" font-weight="800" fill="#e2e8f0">{html.escape(lt_raw)}</text>
+  {_svg_multiline_text(217, ls_y, ls_lines, 20, 15.5, 600, "#94a3b8")}
   <rect x="478" y="76" width="330" height="256" rx="26" fill="#0f172a" fill-opacity="0.92" stroke="{acc}" stroke-width="3"/>
-  {_icon_group_svg(str(right.get('pack','noto')), str(right.get('icon','rocket')), 643, 168, 118)}
-  <text x="643" y="264" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#f8fafc">{html.escape(str(right.get('title',''))[:22])}</text>
-  <text x="643" y="298" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="{acc}">{html.escape(str(right.get('subtitle',''))[:28])}</text>
+  {_icon_group_svg(str(right.get('pack','noto')), str(right.get('icon','rocket')), 643, 156, 108)}
+  <text x="643" y="248" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="{rt_fs}" font-weight="800" fill="#f8fafc">{html.escape(rt_raw)}</text>
+  {_svg_multiline_text(643, rs_y, rs_lines, 20, 15.5, 700, acc)}
   <circle cx="430" cy="204" r="30" fill="#0f172a" stroke="{acc}" stroke-width="3"/>
   <text x="430" y="214" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="32" font-weight="900" fill="{acc}">→</text>"""
     out_svg.write_text(_svg_wrap(defs, body), encoding="utf-8")
@@ -303,11 +386,18 @@ def _render_device_grid_svg(scene: dict, out_svg: Path):
             pk, nm, lbl = str(item[0]), str(item[1]), str(item[2])
         x = x0 + i * (tw + gap)
         cx = x + tw / 2.0
+        lbl_lines = _wrap_svg_lines(lbl, 15, max_lines=2)
+        if len(lbl_lines) <= 1:
+            lbl_fs = 18 if len(lbl_lines[0] if lbl_lines else "") <= 14 else 16
+            lbl_y = ty + 188
+        else:
+            lbl_fs = 16
+            lbl_y = ty + 176
         parts.append(f"""
-  <circle cx="{cx:.1f}" cy="{ty + 96}" r="76" fill="url(#dg)"/>
+  <circle cx="{cx:.1f}" cy="{ty + 84}" r="72" fill="url(#dg)"/>
   <rect x="{x:.1f}" y="{ty}" width="{tw}" height="{th}" rx="22" fill="#0f172a" fill-opacity="0.90" stroke="{acc}" stroke-width="2.2"/>
-  {_icon_group_svg(pk, nm, cx, ty + 92, 108)}
-  <text x="{cx:.1f}" y="{ty + 194}" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="#f8fafc">{html.escape(lbl[:17])}</text>""")
+  {_icon_group_svg(pk, nm, cx, ty + 80, 96)}
+  {_svg_multiline_text(cx, lbl_y, lbl_lines, 21, lbl_fs, 800, "#f8fafc")}""")
     out_svg.write_text(_svg_wrap(defs, "".join(parts)), encoding="utf-8")
 
 
@@ -473,13 +563,13 @@ def build_synced_visual_stream(
     concat_lines = []
     last_png = None
     for idx, (st, en, scene) in enumerate(timeline):
-        sig = hashlib.md5(f"v8:{json.dumps(scene, sort_keys=True, ensure_ascii=False)}".encode("utf-8")).hexdigest()[:12]
-        svg_p = work_dir / f"v8_{sig}.svg"
-        png_p = work_dir / f"v8_{sig}.png"
+        sig = hashlib.md5(f"v9:{json.dumps(scene, sort_keys=True, ensure_ascii=False)}".encode("utf-8")).hexdigest()[:12]
+        svg_p = work_dir / f"v9_{sig}.svg"
+        png_p = work_dir / f"v9_{sig}.png"
         if not png_p.exists():
             _render_scene_svg(scene, svg_p)
             if not _rasterize_svg_to_png(svg_p, png_p):
-                print(f"==> AVISO: falló rasterizar escena v8 #{idx} ({scene.get('type')}: {scene.get('title')})", flush=True)
+                print(f"==> AVISO: falló rasterizar escena v9 #{idx} ({scene.get('type')}: {scene.get('title')})", flush=True)
                 continue
         last_png = png_p
         dur = max(0.8, round(en - st, 3))

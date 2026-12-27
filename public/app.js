@@ -9,8 +9,9 @@
     selectedModuleId: null,
     selectedSlot: "1",
     galleryFilter: "all",
-    ssdItems: {},      // key ("0.1_reel1" | "0.1_youtube") -> item from /api/files
-    ssdList: [],       // sorted array from /api/files
+    ssdItems: {},      // key ("0.1_reel1" | "0.1_youtube") -> item from /api/files?summary=1
+    ssdList: [],       // sorted array from /api/files?summary=1
+    ssdScriptCache: {},// key -> { updatedAt, data } loaded on-demand via /api/script/<key>
     jobs: [],
     health: null,
     online: false,
@@ -160,7 +161,36 @@
 
   function getScriptItem(moduleId, slot) {
     const k = reelKey(moduleId, slot);
-    return state.ssdItems[k] || state.prefilled[k] || null;
+    const cached = state.ssdScriptCache[k]?.data;
+    if (cached && cached.script) return cached;
+    const ssd = state.ssdItems[k];
+    if (ssd && ssd.script) return ssd;
+    return state.prefilled[k] || ssd || null;
+  }
+
+  async function ensureSsdScriptLoaded(moduleId, slot) {
+    if (slot === "youtube") return;
+    const k = reelKey(moduleId, slot);
+    const ssd = state.ssdItems[k];
+    if (!ssd?.files?.json) return;
+    if (state.ssdScriptCache[k]?.updatedAt === ssd.updatedAt) return;
+    try {
+      const res = await fetch(`${MINIPC_API}/api/script/${encodeURIComponent(k)}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const body = await res.json();
+      if (!body.ok || !body.exists || !body.data) return;
+      state.ssdScriptCache[k] = { updatedAt: ssd.updatedAt, data: body.data };
+      if (state.selectedModuleId === moduleId && String(state.selectedSlot) === String(slot) && !state.dirtyForm) {
+        document.getElementById("ed-hook").value = body.data.hook || "";
+        document.getElementById("ed-script").value = body.data.script || "";
+        document.getElementById("ed-visuals").value = body.data.visuals || "";
+        updateWordCount();
+      }
+    } catch {}
+  }
+
+  function isJobActive(j) {
+    return j && (j.status === "running" || j.status === "queued");
   }
 
   function getSlotState(moduleId, slot) {
@@ -426,12 +456,14 @@
       }
 
       const ytKey = reelKey(mod.id, "youtube");
-      const ytJob = state.jobs.find(j => j.status === "running" && j.target === ytKey);
+      const ytJob = state.jobs.find(j => isJobActive(j) && j.target === ytKey);
       const ytProg = document.getElementById("yt-inline-progress");
       if (ytJob) {
         ytProg.hidden = false;
-        document.getElementById("yt-prog-fill").style.width = `${ytJob.progress || 10}%`;
-        document.getElementById("yt-prog-text").textContent = `YouTube · ${ytJob.stage || "procesando"} (${ytJob.progress || 0}%)`;
+        document.getElementById("yt-prog-fill").style.width = `${ytJob.status === "queued" ? 4 : (ytJob.progress || 10)}%`;
+        document.getElementById("yt-prog-text").textContent = ytJob.status === "queued"
+          ? "YouTube · en cola (esperando turno)"
+          : `YouTube · ${ytJob.stage || "procesando"} (${ytJob.progress || 0}%)`;
       } else {
         ytProg.hidden = true;
       }
@@ -474,16 +506,20 @@
       document.getElementById("ed-visuals").value = scriptItem?.visuals || "";
       updateWordCount();
     }
+    if (forceFields) {
+      ensureSsdScriptLoaded(mod.id, state.selectedSlot);
+    }
 
-    // Inline progress bar if THIS reel is actively running
+    // Inline progress bar if THIS reel is actively running or queued
     const targetKey = reelKey(mod.id, state.selectedSlot);
-    const activeJob = state.jobs.find(j => j.status === "running" && (j.target === targetKey || j.target === mod.id));
+    const activeJob = state.jobs.find(j => isJobActive(j) && (j.target === targetKey || j.target === mod.id));
     const inlineProg = document.getElementById("ed-inline-progress");
     if (activeJob) {
       inlineProg.hidden = false;
-      document.getElementById("ed-prog-fill").style.width = `${activeJob.progress || 8}%`;
-      document.getElementById("ed-prog-text").textContent =
-        `Renderizando MP4 · ${activeJob.stage || "procesando"} (${activeJob.progress || 0}%)`;
+      document.getElementById("ed-prog-fill").style.width = `${activeJob.status === "queued" ? 4 : (activeJob.progress || 8)}%`;
+      document.getElementById("ed-prog-text").textContent = activeJob.status === "queued"
+        ? "En cola · esperando a que termine el render actual…"
+        : `Renderizando MP4 · ${activeJob.stage || "procesando"} (${activeJob.progress || 0}%)`;
     } else {
       inlineProg.hidden = true;
     }
@@ -708,16 +744,25 @@
     // Global progress bar
     const bar = document.getElementById("global-job-bar");
     const running = state.jobs.find(j => j.status === "running");
+    const queuedCount = state.jobs.filter(j => j.status === "queued").length;
+    const queuedFirst = state.jobs.find(j => j.status === "queued");
     const latest = state.jobs[0];
     if (running) {
       bar.hidden = false;
       bar.classList.remove("error");
       const pct = running.progress || 5;
       document.getElementById("job-bar-title").textContent =
-        `⏳ Renderizando MP4: ${running.target}`;
+        `⏳ Renderizando MP4: ${running.target}${queuedCount ? ` (+${queuedCount} en cola)` : ""}`;
       document.getElementById("job-bar-meta").textContent = `${pct}%`;
       document.getElementById("job-bar-fill").style.width = `${pct}%`;
       document.getElementById("job-bar-stage").textContent = `Etapa: ${running.stage || "procesando"}`;
+    } else if (queuedFirst) {
+      bar.hidden = false;
+      bar.classList.remove("error");
+      document.getElementById("job-bar-title").textContent = `⏳ En cola (${queuedCount}): ${queuedFirst.target}`;
+      document.getElementById("job-bar-meta").textContent = "En cola";
+      document.getElementById("job-bar-fill").style.width = "4%";
+      document.getElementById("job-bar-stage").textContent = "Etapa: esperando inicio en cola FIFO";
     } else if (latest && latest.status === "error") {
       bar.hidden = false;
       bar.classList.add("error");
@@ -757,7 +802,7 @@
     try {
       const [hRes, fRes, jRes] = await Promise.all([
         fetch(`${MINIPC_API}/api/health`, { cache: "no-store" }),
-        fetch(`${MINIPC_API}/api/files`, { cache: "no-store" }),
+        fetch(`${MINIPC_API}/api/files?summary=1`, { cache: "no-store" }),
         fetch(`${MINIPC_API}/api/jobs`, { cache: "no-store" })
       ]);
       if (!hRes.ok || !fRes.ok || !jRes.ok) throw new Error("API error");
@@ -775,12 +820,12 @@
       renderEditor(forceEditorFields);
       renderGallery();
       renderTelemetryAndJobBar();
-      schedulePoll(state.jobs.some(j => j.status === "running"));
+      schedulePoll(state.jobs.some(isJobActive));
     } catch {
       state.online = false;
       renderGallery();
       renderTelemetryAndJobBar();
-      schedulePoll(state.jobs.some(j => j.status === "running"), 6000);
+      schedulePoll(state.jobs.some(isJobActive), 6000);
     }
   }
 
@@ -929,7 +974,7 @@
     if (!state.selectedModuleId) return;
     const mod = (state.catalog?.modules || []).find(m => m.id === state.selectedModuleId);
     try {
-      await postJson("/api/script", {
+      const saved = await postJson("/api/script", {
         moduleId: state.selectedModuleId,
         slot: state.selectedSlot,
         title: mod?.title || "",
@@ -938,6 +983,8 @@
         script: document.getElementById("ed-script").value.trim(),
         visuals: document.getElementById("ed-visuals").value.trim()
       });
+      const kSaved = reelKey(state.selectedModuleId, state.selectedSlot);
+      if (saved?.data) state.ssdScriptCache[kSaved] = { updatedAt: Date.now() / 1000, data: saved.data };
       state.dirtyForm = false;
       document.getElementById("save-hint").textContent = "✓ Guardado directamente en la SSD de la Mini PC";
       showToast("Guion guardado en SSD");
@@ -965,14 +1012,15 @@
         });
         state.dirtyForm = false;
       }
-      await postJson("/api/render", {
+      const rRes = await postJson("/api/render", {
         moduleId: state.selectedModuleId,
         slot: state.selectedSlot,
         engine: "hyperframes",
         fps: 60,
         rate: "+0%"
       });
-      showToast(`🎬 Renderizando ${state.selectedModuleId} R${state.selectedSlot} (HyperFrames · 60fps · Dalia)`);
+      const qMsg = (rRes?.queueLength || 0) > 1 ? ` (en cola #${rRes.queueLength})` : "";
+      showToast(`🎬 Renderizando ${state.selectedModuleId} R${state.selectedSlot}${qMsg}`);
       await syncFromMiniPC(false);
     } catch (err) {
       showToast(`Error: ${err.message}`);
@@ -982,13 +1030,14 @@
   document.getElementById("btn-render-yt").addEventListener("click", async () => {
     if (!state.selectedModuleId) return;
     try {
-      await postJson("/api/render-youtube", {
+      const yRes = await postJson("/api/render-youtube", {
         moduleId: state.selectedModuleId,
         voice: document.getElementById("yt-voice").value,
         rate: document.getElementById("yt-rate").value,
         fps: 60
       });
-      showToast(`📺 Renderizando clase de YouTube (${state.selectedModuleId})`);
+      const qMsg = (yRes?.queueLength || 0) > 1 ? ` (en cola #${yRes.queueLength})` : "";
+      showToast(`📺 Renderizando clase de YouTube (${state.selectedModuleId})${qMsg}`);
       await syncFromMiniPC(false);
     } catch (err) {
       showToast(`Error: ${err.message}`);
