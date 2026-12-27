@@ -11,10 +11,13 @@ Renderiza un reel vertical 1080×1920 estilo viral (inspirado en tus 3 referenci
 import argparse
 import json
 import math
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from hyperframes_builder import build_hyperframes_project
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT_DIR = ROOT / "exportar"
@@ -187,6 +190,7 @@ def main():
     parser.add_argument("--script", required=True, help="Ruta al JSON del guion, ej. exportar/0.1_reel1.json")
     parser.add_argument("--rate", default="+10%", help="Velocidad Edge TTS (ESTILO.md: +10%% a +20%%)")
     parser.add_argument("--fps", type=int, default=30, help="FPS de salida (30 default, 60 opcional)")
+    parser.add_argument("--engine", choices=["hyperframes", "ffmpeg"], default="hyperframes", help="Motor de render (hyperframes default, ffmpeg fallback)")
     args = parser.parse_args()
 
     script_path = Path(args.script)
@@ -230,41 +234,77 @@ def main():
     total_dur = get_audio_duration(audio_mp3)
     print(f"==> Duración de audio: {total_dur:.2f}s", flush=True)
 
-    # 2. Construir SRT limpio + ASS estilo viral (dark grid + yellow/white)
+    # 2. Construir SRT limpio + ASS estilo viral (respaldo FFmpeg)
     vtt_to_srt_and_ass(vtt_file, srt_file, ass_file, data, total_dur)
 
-    # 3. Fondo animado oscuro con tech-grid + glow radial dinámico + barra de progreso superior
-    dur_safe = max(1.0, total_dur)
-    filter_complex = (
-        f"color=c=#090d16:s=1080x1920:r={args.fps}:d={dur_safe:.2f},"
-        # Crisp dark tech grid (estilo Video-17732)
-        "drawgrid=w=64:h=64:t=1:c=0x1e293b@0.55,"
-        # Animated spotlight / aurora pulse bar moving smoothly across screen
-        "drawbox=x=0:y=0:w=1080:h=10:color=0x0f172a@0.9:t=fill,"
-        f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
-        # Subtle glowing accent lines (indigo / sky) pulsing gently
-        f"drawbox=x='120+80*sin(t*0.7)':y=620:w=840:h=4:color=0x38bdf8@0.35:t=fill,"
-        f"drawbox=x='120-80*sin(t*0.7)':y=1300:w=840:h=4:color=0x6366f1@0.35:t=fill,"
-        # Subtle vignette for depth (estilo Video-13630)
-        "vignette=angle=PI/4,"
-        # Burn high-contrast ASS graphics & kinetic captions
-        f"ass={ass_file}"
-    )
+    # 3. Intentar render con HyperFrames (motion graphics + 4 escenas + mascota SVG)
+    rendered_ok = False
+    if args.engine == "hyperframes":
+        hf_dir = EXPORT_DIR / f"_hf_{stem}"
+        print(f"==> Construyendo composición HyperFrames en {hf_dir}...", flush=True)
+        build_hyperframes_project(hf_dir, data, audio_mp3, vtt_file, total_dur, fps=args.fps)
+        hf_env = os.environ.copy()
+        hf_env.setdefault("CHROME_PATH", "/usr/bin/google-chrome")
+        hf_cmd = [
+            "npx", "--yes", "hyperframes", "render", str(hf_dir),
+            "-o", str(out_mp4),
+            "-f", str(args.fps),
+            "-q", "standard",
+        ]
+        print(f"==> Ejecutando HyperFrames: {' '.join(hf_cmd)}", flush=True)
+        hf_proc = subprocess.run(hf_cmd, env=hf_env)
+        if hf_proc.returncode == 0 and out_mp4.exists() and out_mp4.stat().st_size > 10000:
+            probe = subprocess.run(
+                ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name", "-of", "csv=p=0", str(out_mp4)],
+                capture_output=True, text=True
+            )
+            if not probe.stdout.strip():
+                print("==> HyperFrames MP4 sin audio; mezclando voz Edge TTS con FFmpeg...", flush=True)
+                tmp_mux = EXPORT_DIR / f"{stem}_mux.mp4"
+                run(
+                    [
+                        "ffmpeg", "-y",
+                        "-i", str(out_mp4),
+                        "-i", str(audio_mp3),
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+                        "-shortest",
+                        str(tmp_mux),
+                    ],
+                    "Mezclando audio final"
+                )
+                tmp_mux.replace(out_mp4)
+            rendered_ok = True
+            print(f"LISTO (HyperFrames): {out_mp4}", flush=True)
+        else:
+            print(f"==> AVISO: HyperFrames salió con código {hf_proc.returncode}; usando fallback FFmpeg.", flush=True)
 
-    run(
-        [
-            "ffmpeg", "-y",
-            "-f", "lavfi", "-i", f"color=c=#090d16:s=1080x1920:r={args.fps}:d={dur_safe:.2f}",
-            "-i", str(audio_mp3),
-            "-vf", filter_complex.split(",", 1)[1],
-            "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "128k",
-            "-shortest",
-            str(out_mp4),
-        ],
-        f"Renderizando reel viral 1080×1920 @ {args.fps}fps con FFmpeg"
-    )
-    print(f"LISTO: {out_mp4}", flush=True)
+    if not rendered_ok:
+        dur_safe = max(1.0, total_dur)
+        filter_complex = (
+            f"color=c=#090d16:s=1080x1920:r={args.fps}:d={dur_safe:.2f},"
+            "drawgrid=w=64:h=64:t=1:c=0x1e293b@0.55,"
+            "drawbox=x=0:y=0:w=1080:h=10:color=0x0f172a@0.9:t=fill,"
+            f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
+            f"drawbox=x='120+80*sin(t*0.7)':y=620:w=840:h=4:color=0x38bdf8@0.35:t=fill,"
+            f"drawbox=x='120-80*sin(t*0.7)':y=1300:w=840:h=4:color=0x6366f1@0.35:t=fill,"
+            "vignette=angle=PI/4,"
+            f"ass={ass_file}"
+        )
+
+        run(
+            [
+                "ffmpeg", "-y",
+                "-f", "lavfi", "-i", f"color=c=#090d16:s=1080x1920:r={args.fps}:d={dur_safe:.2f}",
+                "-i", str(audio_mp3),
+                "-vf", filter_complex.split(",", 1)[1],
+                "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "128k",
+                "-shortest",
+                str(out_mp4),
+            ],
+            f"Renderizando reel viral 1080×1920 @ {args.fps}fps con FFmpeg (fallback)"
+        )
+        print(f"LISTO (FFmpeg): {out_mp4}", flush=True)
 
 
 if __name__ == "__main__":
