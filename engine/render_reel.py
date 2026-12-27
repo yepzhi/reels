@@ -185,7 +185,7 @@ def get_audio_duration(audio_path: Path) -> float:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--script", required=True, help="Ruta al JSON del guion, ej. exportar/0.1_reel1.json")
-    parser.add_argument("--rate", default="+10%", help="Velocidad Edge TTS (ESTILO.md: +10% a +20%)")
+    parser.add_argument("--rate", default="+10%", help="Velocidad Edge TTS (ESTILO.md: +10%% a +20%%)")
     parser.add_argument("--fps", type=int, default=30, help="FPS de salida (30 default, 60 opcional)")
     args = parser.parse_args()
 
