@@ -210,10 +210,14 @@ def main():
     ass_file = EXPORT_DIR / f"{stem}.ass"
     out_mp4 = EXPORT_DIR / f"{stem}.mp4"
 
+    # Resolver edge-tts dentro de .venv/bin (funciona incluso desde systemd sin PATH de venv)
+    venv_edge = ROOT / ".venv" / "bin" / "edge-tts"
+    edge_tts_bin = str(venv_edge) if venv_edge.exists() else "edge-tts"
+
     # 1. Edge TTS con subtítulos EXACTOS del guion (cero errores fonéticos de Whisper base)
     run(
         [
-            "edge-tts",
+            edge_tts_bin,
             "--voice", voice,
             f"--rate={args.rate}",
             "--text", text,

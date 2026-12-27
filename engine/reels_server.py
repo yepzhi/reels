@@ -73,9 +73,13 @@ def _run_job(job: dict, cmd: list[str]):
     append_log(f"INICIO ({job['kind']}) target={job['target']}")
     append_log(f"CMD: {' '.join(cmd)}")
     try:
+        env = os.environ.copy()
+        venv_bin = str(ROOT / ".venv" / "bin")
+        env["PATH"] = f"{venv_bin}:{env.get('PATH', '')}"
         proc = subprocess.Popen(
             cmd,
             cwd=str(ROOT),
+            env=env,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
@@ -258,6 +262,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", ctype)
         self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(length))
         if status == 206:
             self.send_header("Content-Range", f"bytes {start}-{end}/{total}")

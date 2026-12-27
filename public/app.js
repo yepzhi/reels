@@ -467,7 +467,8 @@
 
       galleryEl.innerHTML = items.map(it => {
         const f = it.files || {};
-        const mp4 = f.mp4 ? `${MINIPC_API}${f.mp4.url}` : "";
+        const vBust = Math.floor(it.updatedAt || Date.now() / 1000);
+        const mp4 = f.mp4 ? `${MINIPC_API}${f.mp4.url}?t=${vBust}` : "";
         return `
           <article class="gen-card">
             <div class="mod-top">
