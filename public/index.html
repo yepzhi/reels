@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.2">
+  <link rel="stylesheet" href="./styles.css?v=1.3">
 </head>
 <body class="supaste-theme">
   <div class="app-shell">
@@ -325,9 +325,10 @@
               </label>
 
               <div class="editor-actions">
-                <button class="btn-primary" id="btn-save-reel" type="button">Guardar cambios</button>
-                <button class="btn-secondary" id="btn-prefill-draft" type="button">Borrador rápido</button>
-                <button class="btn-ghost" id="btn-copy-qwen-cmd" type="button">Copiar comando Qwen</button>
+                <button class="btn-primary" id="btn-gen-qwen" type="button">⚡ Generar R1+R2 (Qwen)</button>
+                <button class="btn-secondary" id="btn-render-mp4" type="button">🎬 Renderizar MP4</button>
+                <button class="btn-ghost" id="btn-save-reel" type="button">Guardar local</button>
+                <button class="btn-ghost" id="btn-prefill-draft" type="button">Borrador rápido</button>
               </div>
               <p class="save-hint" id="save-hint" aria-live="polite"></p>
             </div>
@@ -390,14 +391,31 @@
 
       <!-- VIEW 4: QUEUE & EXPORT -->
       <section class="view" id="view-queue" role="tabpanel" aria-label="Cola y Exportar">
+        <article class="glass-card panel-pad">
+          <div class="panel-head">
+            <div>
+              <h3>Reels generados en SSD de la Mini PC (<code>~/reels/exportar/</code>)</h3>
+              <p class="muted" id="ssd-status">Conectando con <code>reels-api.yepzhi.com</code>…</p>
+            </div>
+            <div class="btn-group">
+              <button class="btn-secondary" id="btn-refresh-ssd" type="button">Actualizar</button>
+              <button class="btn-primary" id="btn-quick-gen-01" type="button">Generar 0.1</button>
+            </div>
+          </div>
+          <div id="jobs-panel" class="jobs-panel" hidden></div>
+          <div id="generated-gallery" class="generated-gallery">
+            <div class="empty-state">Cargando videos guardados en la SSD de <code>yzai-local</code>…</div>
+          </div>
+        </article>
+
         <div class="queue-layout">
           <article class="glass-card panel-pad">
             <div class="panel-head">
               <div>
-                <h3>Cola de render para Mini PC yzai</h3>
-                <p class="muted">Reels marcados como <strong>En cola Mini PC</strong> listos para ejecutarse con Qwen + Edge TTS + Whisper + HyperFrames.</p>
+                <h3>Cola local marcada en este navegador</h3>
+                <p class="muted">Reels marcados como <strong>En cola Mini PC</strong> en Guiones JSweb.</p>
               </div>
-              <button class="btn-primary" id="btn-download-queue" type="button">Descargar batch JSON</button>
+              <button class="btn-secondary" id="btn-download-queue" type="button">Descargar batch JSON</button>
             </div>
             <div id="queue-list" class="queue-list">
               <div class="empty-state">No hay reels en cola todavía. Ve a <strong>Guiones JSweb</strong> y cambia el estado a <em>En cola Mini PC</em>.</div>
@@ -450,6 +468,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=1.2" defer></script>
+  <script src="./app.js?v=1.3" defer></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 (() => {
   const STORAGE_KEY = "yepzhi_reels_state_v1";
   const STYLE_KEY = "yepzhi_reels_style_v1";
+  const MINIPC_API = "https://reels-api.yepzhi.com";
 
   const DEFAULT_STYLE = `# ESTILO.md — Hoja de Estilo Viral (Yepzhi Reels · JSweb)
 
@@ -331,15 +332,147 @@
     showToast("Borrador cargado — pulsa Guardar cambios");
   });
 
-  document.getElementById("btn-copy-qwen-cmd").addEventListener("click", async () => {
-    if (!state.selectedModuleId) return;
-    const cmd = `ssh yzai-local "cd ~/reels && python3 engine/generate_reel_script.py --module ${state.selectedModuleId}"`;
+  const btnGenQwen = document.getElementById("btn-gen-qwen");
+  if (btnGenQwen) {
+    btnGenQwen.addEventListener("click", async () => {
+      if (!state.selectedModuleId) return;
+      const voice = document.getElementById("ed-voice").value || "es-MX-DaliaNeural";
+      await triggerRemoteJob("generate", { moduleId: state.selectedModuleId, voice });
+    });
+  }
+
+  const btnRenderMp4 = document.getElementById("btn-render-mp4");
+  if (btnRenderMp4) {
+    btnRenderMp4.addEventListener("click", async () => {
+      if (!state.selectedModuleId) return;
+      await triggerRemoteJob("render", { moduleId: state.selectedModuleId, slot: state.selectedSlot });
+    });
+  }
+
+  function formatBytes(b) {
+    if (!b) return "0 B";
+    if (b < 1024) return `${b} B`;
+    if (b < 1024 * 1024) return `${(b / 1024).toFixed(0)} KB`;
+    return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  async function triggerRemoteJob(kind, payload) {
+    showToast(kind === "generate" ? "Enviando a Qwen en Mini PC…" : "Iniciando render MP4 en Mini PC…");
     try {
-      await navigator.clipboard.writeText(cmd);
-      showToast("Comando Qwen copiado al portapapeles");
-    } catch {
-      showToast(cmd);
+      const res = await fetch(`${MINIPC_API}/api/${kind}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        showToast(data.error || `Error HTTP ${res.status}`);
+        return;
+      }
+      showToast(kind === "generate" ? `✓ Qwen generando ${payload.moduleId}` : `✓ Renderizando ${payload.moduleId} R${payload.slot}`);
+      switchTab("queue");
+      await loadRemoteGallery();
+      pollJobsWhileRunning();
+    } catch (err) {
+      showToast("No se pudo conectar con Mini PC yzai");
     }
+  }
+
+  let _pollTimer = null;
+  function pollJobsWhileRunning() {
+    clearTimeout(_pollTimer);
+    _pollTimer = setTimeout(async () => {
+      const hasRunning = await loadRemoteGallery();
+      if (hasRunning) pollJobsWhileRunning();
+    }, 3500);
+  }
+
+  async function loadRemoteGallery() {
+    const galleryEl = document.getElementById("generated-gallery");
+    const statusEl = document.getElementById("ssd-status");
+    const jobsEl = document.getElementById("jobs-panel");
+    if (!galleryEl) return false;
+    try {
+      const [fRes, jRes] = await Promise.all([
+        fetch(`${MINIPC_API}/api/files`, { cache: "no-store" }),
+        fetch(`${MINIPC_API}/api/jobs`, { cache: "no-store" })
+      ]);
+      const fData = await fRes.json();
+      const jData = await jRes.json();
+      const items = fData.items || [];
+      const jobs = jData.jobs || [];
+
+      if (statusEl) {
+        statusEl.textContent = `● Conectado a Mini PC yzai SSD · ${items.length} reel(s) detectados`;
+      }
+
+      const active = jobs.filter(j => j.status === "running");
+      if (jobsEl) {
+        if (active.length) {
+          jobsEl.hidden = false;
+          jobsEl.innerHTML = active.map(j => `
+            <div>
+              <strong>⏳ ${escapeHtml(j.kind === "generate" ? "Qwen generando" : "Renderizando MP4")}: ${escapeHtml(j.target)}</strong>
+              ${j.log?.length ? `<div class="jobs-log">${escapeHtml(j.log.slice(-6).join("\n"))}</div>` : ""}
+            </div>
+          `).join("");
+        } else if (jobs[0] && jobs[0].status === "error") {
+          jobsEl.hidden = false;
+          jobsEl.innerHTML = `<strong>⚠️ Último trabajo con error (${escapeHtml(jobs[0].target)}):</strong> ${escapeHtml(jobs[0].error || "")}`;
+        } else {
+          jobsEl.hidden = true;
+        }
+      }
+
+      if (!items.length) {
+        galleryEl.innerHTML = `<div class="empty-state">Aún no hay reels en <code>~/reels/exportar/</code>. Pulsa <strong>Generar 0.1</strong> arriba.</div>`;
+        return active.length > 0;
+      }
+
+      galleryEl.innerHTML = items.map(it => {
+        const f = it.files || {};
+        const mp4 = f.mp4 ? `${MINIPC_API}${f.mp4.url}` : "";
+        return `
+          <article class="gen-card">
+            <div class="mod-top">
+              <span class="mod-id">${escapeHtml(it.moduleId)} · Reel ${it.slot}</span>
+              <span class="mini-pill ${mp4 ? "renderizado" : "guion"}">${mp4 ? "MP4 listo" : "Solo guion"}</span>
+            </div>
+            <div class="mod-title">${escapeHtml(it.title || it.key)}</div>
+            ${mp4
+              ? `<video class="gen-video" controls preload="metadata" src="${mp4}"></video>`
+              : `<div class="gen-placeholder">Guion JSON listo.<br><button class="btn-primary btn-sm" style="margin-top:8px;" type="button" data-remote-render="${escapeHtml(it.moduleId)}" data-remote-slot="${it.slot}">Renderizar MP4</button></div>`
+            }
+            <div class="gen-links">
+              ${f.mp4 ? `<a class="btn-primary btn-sm" href="${MINIPC_API}${f.mp4.url}?download=1">Descargar MP4 (${formatBytes(f.mp4.size)})</a>` : ""}
+              ${f.mp3 ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.mp3.url}?download=1">MP3</a>` : ""}
+              ${f.srt ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.srt.url}?download=1">SRT</a>` : ""}
+              ${f.json ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.json.url}" target="_blank" rel="noopener">JSON</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      galleryEl.querySelectorAll("[data-remote-render]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          triggerRemoteJob("render", { moduleId: btn.dataset.remoteRender, slot: btn.dataset.remoteSlot });
+        });
+      });
+
+      const navCount = document.getElementById("nav-count-queue");
+      if (navCount) navCount.textContent = String(items.length);
+
+      return active.length > 0;
+    } catch {
+      if (statusEl) statusEl.textContent = "○ Mini PC yzai fuera de línea (reels-api.yepzhi.com)";
+      galleryEl.innerHTML = `<div class="empty-state">No se pudo conectar con <code>reels-api.yepzhi.com</code>.</div>`;
+      return false;
+    }
+  }
+
+  document.getElementById("btn-refresh-ssd")?.addEventListener("click", loadRemoteGallery);
+  document.getElementById("btn-quick-gen-01")?.addEventListener("click", () => {
+    triggerRemoteJob("generate", { moduleId: "0.1", voice: "es-MX-DaliaNeural" });
   });
 
   ["search-modules", "filter-chapter", "filter-status"].forEach(id => {
@@ -423,6 +556,7 @@
       renderModuleList();
       renderEditor();
       updateStatsAndQueue();
+      loadRemoteGallery();
     } catch (err) {
       document.getElementById("module-list").innerHTML = `<div class="empty-state">Error cargando catálogo JSweb (${escapeHtml(err.message)}).</div>`;
     }
