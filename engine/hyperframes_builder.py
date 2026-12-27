@@ -101,6 +101,57 @@ def parse_vtt_chunks(vtt_path: Path, group_size: int = 4) -> list[dict]:
     return entries
 
 
+def parse_vtt_sentences(vtt_path: Path) -> list[tuple[float, float, str]]:
+    """Agrupa bloques VTT en oraciones completas (start, end, sentence) sin partir frases a la mitad."""
+    raw = vtt_path.read_text(encoding="utf-8")
+    blocks = re.split(r"\n\s*\n", raw.strip())
+
+    def to_sec(ts: str) -> float:
+        hh, mm, rest = ts.split(":")
+        ss, ms = rest.replace(",", ".").split(".")
+        return int(hh) * 3600 + int(mm) * 60 + int(ss) + int(ms) / 1000.0
+
+    raw_cues: list[tuple[float, float, str]] = []
+    for blk in blocks:
+        lines = [l.strip() for l in blk.splitlines() if l.strip()]
+        tline = next((l for l in lines if "-->" in l), None)
+        if not tline:
+            continue
+        idx = lines.index(tline)
+        txt = normalize_subtitle_text(" ".join(lines[idx + 1:]).strip())
+        if not txt:
+            continue
+        m = re.match(r"(\d{2}:\d{2}:\d{2}[.,]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[.,]\d{3})", tline)
+        if not m:
+            continue
+        raw_cues.append((to_sec(m.group(1)), to_sec(m.group(2)), txt))
+
+    if not raw_cues:
+        return []
+
+    sentences: list[tuple[float, float, str]] = []
+    cur_start, cur_end, cur_parts = raw_cues[0][0], raw_cues[0][1], [raw_cues[0][2]]
+    for st, en, txt in raw_cues[1:]:
+        prev_joined = " ".join(cur_parts).strip()
+        # Flush only when previous cue clearly ends a sentence (not domains like jovenesstem.com)
+        if re.search(r"[.!?][\"»)]?$", prev_joined) and not re.search(r"\b(?:com|org|net|edu|ej|dr|sr|p\.?\s?ej)\.$", prev_joined, re.IGNORECASE):
+            sentences.append((round(cur_start, 3), round(cur_end, 3), prev_joined))
+            cur_start, cur_end, cur_parts = st, en, [txt]
+        else:
+            cur_end = en
+            cur_parts.append(txt)
+    if cur_parts:
+        sentences.append((round(cur_start, 3), round(cur_end, 3), " ".join(cur_parts).strip()))
+    return sentences
+
+
+def _trim_sentence_clean(sent: str, max_chars: int = 108) -> str:
+    s = re.sub(r"\s+", " ", str(sent or "")).strip()
+    if len(s) <= max_chars:
+        return s
+    return s[:max_chars - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def _highlight_words_html(words: list[str]) -> str:
     if not words:
         return ""
@@ -416,52 +467,92 @@ def build_hyperframes_project(
     c3_svg, _ = inline_icon_svg(card3, size=54, fallback=("noto", "rocket"), avoid=used_card_icos)
     cta_diploma_svg, _ = inline_icon_svg("diploma", size=96, force=("flat-color-icons", "diploma-2"))
 
-    # Audio-synced scene boundaries from actual VTT speech cues!
+    # Whole-sentence audio-synced scene boundaries (NEVER splits a sentence mid-phrase!)
+    vtt_sents = parse_vtt_sentences(vtt_file)
     t_cta = None
-    for ch in chunks:
-        c_txt = " ".join(ch["words"]).lower()
-        if re.search(r"escucha este m[oó]dulo|valida lo que aprendiste|certif[ií]cate como", c_txt):
-            t_cta = round(float(ch["start"]), 2)
+    for st_s, _en_s, s_txt in vtt_sents:
+        if re.search(r"escucha este m[oó]dulo|valida lo que aprendiste|certif[ií]cate como", s_txt, re.IGNORECASE):
+            t_cta = round(float(st_s), 2)
             break
+    if t_cta is None:
+        for ch in chunks:
+            if re.search(r"escucha este m[oó]dulo|valida lo que aprendiste|certif[ií]cate como", " ".join(ch["words"]), re.IGNORECASE):
+                t_cta = round(float(ch["start"]), 2)
+                break
     if t_cta is None or t_cta < dur * 0.55 or t_cta > dur - 2.0:
         t_cta = round(dur * 0.84, 2)
 
-    content_chunks = [ch for ch in chunks if float(ch["start"]) < t_cta - 0.15]
-    # Partition [0, t_cta] into 5 contiguous segments snapped to VTT chunk boundaries
-    seg_bounds = [0.0]
-    for k in range(1, 5):
-        target_t = (t_cta * k) / 5.0
-        best_c = min(content_chunks, key=lambda c: abs(float(c["start"]) - target_t), default=None)
-        cand = round(float(best_c["start"]), 2) if best_c else round(target_t, 2)
-        if cand <= seg_bounds[-1] + 2.2:
-            cand = round(min(t_cta - (5 - k) * 2.0, seg_bounds[-1] + 2.5), 2)
-        seg_bounds.append(cand)
-    seg_bounds.append(t_cta)
+    pre_cta_sents = [s for s in vtt_sents if s[0] < t_cta - 0.1]
+    if not pre_cta_sents and content_sentences:
+        seg_est = t_cta / len(content_sentences)
+        pre_cta_sents = [(round(i * seg_est, 2), round((i + 1) * seg_est, 2), s) for i, s in enumerate(content_sentences)]
 
-    t1, t2, t3, t4, t5 = seg_bounds[1], seg_bounds[2], seg_bounds[3], seg_bounds[4], seg_bounds[5]
+    n_scenes = min(5, max(1, len(pre_cta_sents)))
+    # Balanced contiguous grouping of WHOLE sentences by duration
+    sent_groups: list[list[tuple[float, float, str]]] = []
+    if n_scenes == 1:
+        sent_groups = [pre_cta_sents]
+    else:
+        cuts = [0]
+        total_pre = max(1.0, t_cta)
+        for k in range(1, n_scenes):
+            target = (total_pre * k) / n_scenes
+            lo = cuts[-1] + 1
+            hi = len(pre_cta_sents) - (n_scenes - k)
+            if lo >= hi:
+                cuts.append(lo)
+            else:
+                best_idx = min(range(lo, hi + 1), key=lambda i: abs(pre_cta_sents[i][0] - target))
+                cuts.append(best_idx)
+        cuts.append(len(pre_cta_sents))
+        for k in range(n_scenes):
+            sent_groups.append(pre_cta_sents[cuts[k]:cuts[k + 1]])
 
-    # Build 5 audio-synced scenes directly from the module's Storyboard JSON + spoken words
+    # Build exact chronological scene intervals [st, en] staying visible until Dalia finishes!
+    scene_intervals: list[tuple[float, float]] = []
+    for k in range(n_scenes):
+        st_k = 0.0 if k == 0 else round(float(sent_groups[k][0][0]), 2)
+        en_k = t_cta if k == n_scenes - 1 else round(float(sent_groups[k + 1][0][0]), 2)
+        scene_intervals.append((st_k, max(st_k + 0.8, en_k)))
+    t5 = t_cta
+
+    # Build audio-synced scenes directly from the module's Storyboard JSON + WHOLE spoken sentences
     sb_scenes = _load_module_storyboard(mod_id_raw)
     used_sb: set[int] = set()
     used_reel_icos: set[tuple[str, str]] = set()
-    scene_htmls: list[str] = []
-    for s_idx in range(5):
-        st_s, en_s = seg_bounds[s_idx], seg_bounds[s_idx + 1]
-        seg_words_list = []
-        for c in content_chunks:
-            cs = float(c["start"])
-            if st_s - 0.05 <= cs < en_s + 0.05:
-                seg_words_list.extend(c["words"])
-        seg_text = " ".join(seg_words_list).strip()
-        if not seg_text and content_sentences:
-            seg_text = content_sentences[min(s_idx, len(content_sentences) - 1)]
-        seg_snippet = seg_text[:90] + ("…" if len(seg_text) > 90 else "")
+    scene_nodes_html: list[str] = []
+    scene_tweens: list[str] = []
+    entrances = [
+        ("scale: 0.84, y: 46", "scale: 1, y: 0", "scale: 1.05, y: -24"),
+        ("x: 68, scale: 0.92", "x: 0, scale: 1", "x: -64"),
+        ("scale: 0.88, y: 36", "scale: 1, y: 0", "y: -34"),
+        ("x: -68, scale: 0.92", "x: 0, scale: 1", "scale: 0.95"),
+        ("y: 44, scale: 0.9", "y: 0, scale: 1", "y: -28"),
+    ]
+    for s_idx, grp in enumerate(sent_groups):
+        st_s, en_s = scene_intervals[s_idx]
+        seg_text = " ".join(s[2] for s in grp).strip()
+        # NEVER clip the start of a sentence — always start cleanly at word 1 of the first complete sentence!
+        seg_snippet = _trim_sentence_clean(grp[0][2], max_chars=108)
         picked_i, picked_sc = _pick_best_sb_scene(seg_text, sb_scenes, used_sb, s_idx)
         if picked_sc is not None and picked_i is not None:
             used_sb.add(picked_i)
-            scene_htmls.append(_render_reel_sb_scene_html(picked_sc, seg_snippet, pal, used_reel_icos))
+            sc_html = _render_reel_sb_scene_html(picked_sc, seg_snippet, pal, used_reel_icos)
         else:
-            scene_htmls.append(_render_reel_spoken_fallback_html(s_idx, seg_text, pal, used_reel_icos))
+            sc_html = _render_reel_spoken_fallback_html(s_idx, seg_snippet, pal, used_reel_icos)
+        scene_nodes_html.append(
+            f'    <!-- SCENE {s_idx + 1} ({st_s} -> {en_s}s): Whole-sentence synced -->\n'
+            f'    <div class="scene" id="scene-{s_idx + 1}">{sc_html}</div>'
+        )
+        in_from, in_to, out_to = entrances[s_idx % len(entrances)]
+        t_in = 0.12 if s_idx == 0 else st_s
+        t_out = max(t_in + 0.55, round(en_s - 0.22, 2))
+        scene_tweens.append(
+            f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 0, {in_from} }}, {{ opacity: 1, {in_to}, duration: 0.42, ease: "back.out(1.65)" }}, {t_in:.2f});'
+        )
+        scene_tweens.append(
+            f'tl.to("#scene-{s_idx + 1}", {{ opacity: 0, {out_to}, duration: 0.22 }}, {t_out:.2f});'
+        )
 
     hero_html, hero_tweens = "", []
 
@@ -1076,20 +1167,7 @@ def build_hyperframes_project(
   </div>
 
   <div class="stage">
-    <!-- SCENE 1 (0 -> {t1}s): Audio-synced Storyboard Scene -->
-    <div class="scene" id="scene-1">{scene_htmls[0]}</div>
-
-    <!-- SCENE 2 ({t1} -> {t2}s): Audio-synced Storyboard Scene -->
-    <div class="scene" id="scene-2">{scene_htmls[1]}</div>
-
-    <!-- SCENE 3 ({t2} -> {t3}s): Audio-synced Storyboard Scene -->
-    <div class="scene" id="scene-3">{scene_htmls[2]}</div>
-
-    <!-- SCENE 4 ({t3} -> {t4}s): Audio-synced Storyboard Scene -->
-    <div class="scene" id="scene-4">{scene_htmls[3]}</div>
-
-    <!-- SCENE 5 ({t4} -> {t5}s): Audio-synced Storyboard Scene -->
-    <div class="scene" id="scene-5">{scene_htmls[4]}</div>
+{chr(10).join(scene_nodes_html)}
 
     <!-- SCENE 6: CTA Finale -->
     <div class="scene" id="scene-6">
@@ -1202,25 +1280,8 @@ def build_hyperframes_project(
   {chr(10).join("  " + ln for ln in bot_tweens)}
   {chr(10).join("  " + ln for ln in prop_tweens)}
 
-  // SCENE 1 (0 -> {t1}s): Audio-synced Storyboard Scene
-  tl.fromTo("#scene-1", {{ opacity: 0, scale: 0.84, y: 46 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.48, ease: "back.out(1.7)" }}, 0.12);
-  tl.to("#scene-1", {{ opacity: 0, scale: 1.06, y: -28, duration: 0.34 }}, {max(0.8, t1 - 0.36):.2f});
-
-  // SCENE 2 ({t1} -> {t2}s): Audio-synced Storyboard Scene
-  tl.fromTo("#scene-2", {{ opacity: 0, x: 70, scale: 0.92 }}, {{ opacity: 1, x: 0, scale: 1, duration: 0.48, ease: "back.out(1.6)" }}, {t1:.2f});
-  tl.to("#scene-2", {{ opacity: 0, x: -70, duration: 0.34 }}, {max(t1 + 1.2, t2 - 0.36):.2f});
-
-  // SCENE 3 ({t2} -> {t3}s): Audio-synced Storyboard Scene
-  tl.fromTo("#scene-3", {{ opacity: 0, scale: 0.88, y: 36 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.48, ease: "back.out(1.7)" }}, {t2:.2f});
-  tl.to("#scene-3", {{ opacity: 0, y: -38, duration: 0.34 }}, {max(t2 + 1.2, t3 - 0.36):.2f});
-
-  // SCENE 4 ({t3} -> {t4}s): Audio-synced Storyboard Scene
-  tl.fromTo("#scene-4", {{ opacity: 0, x: -70, scale: 0.92 }}, {{ opacity: 1, x: 0, scale: 1, duration: 0.48, ease: "back.out(1.6)" }}, {t3:.2f});
-  tl.to("#scene-4", {{ opacity: 0, scale: 0.94, duration: 0.34 }}, {max(t3 + 1.2, t4 - 0.36):.2f});
-
-  // SCENE 5 ({t4} -> {t5}s): Audio-synced Storyboard Scene
-  tl.fromTo("#scene-5", {{ opacity: 0, y: 46, scale: 0.9 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "back.out(1.7)" }}, {t4:.2f});
-  tl.to("#scene-5", {{ opacity: 0, y: -32, duration: 0.34 }}, {max(t4 + 1.2, t5 - 0.36):.2f});
+  // WHOLE-SENTENCE AUDIO-SYNCED SCENES (1..{n_scenes})
+  {chr(10).join("  " + ln for ln in scene_tweens)}
 
   // SCENE 6 ({t5} -> {dur}s): Pulsing CTA Finale
   tl.fromTo("#scene-6", {{ opacity: 0, scale: 0.84, y: 40 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" }}, {t5:.2f});

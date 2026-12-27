@@ -242,26 +242,54 @@ def _render_local_repo_html() -> bytes:
     for p in EXPORT_DIR.iterdir():
         if p.is_file() and p.suffix.lower() == ".mp4" and SAFE_NAME_RE.match(p.name):
             st = p.stat()
-            files.append((st.st_mtime, p.name, st.st_size, p.suffix.lower()))
+            stem = p.stem
+            mod_id, slot_val, title, hook, ig_cap = "", 1, stem, "", ""
+            m_yt = re.match(r"^(.+)_youtube$", stem)
+            m_r = re.match(r"^(.+)_reel([1-9]\d*)$", stem)
+            if m_yt:
+                mod_id, slot_val = m_yt.group(1), "youtube"
+            elif m_r:
+                mod_id, slot_val = m_r.group(1), int(m_r.group(2))
+            for cand in (EXPORT_DIR / f"{stem}.json", EXPORT_DIR / f"{stem}_meta.json"):
+                if cand.exists():
+                    try:
+                        j = json.loads(cand.read_text(encoding="utf-8"))
+                        title = str(j.get("title") or title).strip()
+                        hook = str(j.get("hook") or "").strip()
+                        ig_cap = str(j.get("ig_caption") or j.get("igCaption") or "").strip()
+                        break
+                    except Exception:
+                        pass
+            if not ig_cap and mod_id:
+                ig_cap = build_ig_caption(mod_id, title, hook, slot_val)
+            files.append((st.st_mtime, p.name, st.st_size, title, ig_cap))
     files.sort(key=lambda x: x[0], reverse=True)
 
     cards = []
-    for mtime, name, size, ext in files:
+    for mtime, name, size, title, ig_cap in files:
         mb = f"{size / (1024 * 1024):.2f} MB"
         ts = time.strftime("%Y-%m-%d %H:%M", time.localtime(mtime))
         enc = html.escape(name)
+        enc_title = html.escape(title)
+        enc_cap = html.escape(ig_cap or f"{title} — https://jovenesstem.com")
         is_yt = "_youtube" in name
         preview = f'<video class="vid{" yt" if is_yt else ""}" controls preload="metadata" src="/api/file/{enc}"></video>'
         cards.append(f"""
         <article class="card">
-          <div class="row">
-            <strong>{enc}</strong>
-            <span class="badge">{mb} · {ts}</span>
+          <div class="meta">
+            <div class="row">
+              <strong>{enc}</strong>
+              <span class="badge">{mb} · {ts}</span>
+            </div>
+            <div class="subtitle">{enc_title}</div>
           </div>
           {preview}
           <div class="actions">
-            <a class="btn" href="/api/file/{enc}?download=1">Descargar directo (MP4)</a>
-            <button class="btn ghost" type="button" onclick="copyTxt('scp yzai-local:~/reels/exportar/{enc} ~/Downloads/', this)">Copiar SCP</button>
+            <a class="btn" href="/api/file/{enc}?download=1">Descargar MP4</a>
+            <div class="copy-wrap">
+              <button class="btn ghost copy-btn" type="button" data-copy="{enc_cap}">Copy</button>
+              <div class="copy-tip">{enc_cap}</div>
+            </div>
           </div>
         </article>""")
 
@@ -275,21 +303,45 @@ def _render_local_repo_html() -> bytes:
 <style>
   * {{ box-sizing: border-box; }}
   body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #070b14; color: #f8fafc; padding: 24px; }}
-  .wrap {{ max-width: 1120px; margin: 0 auto; }}
+  .wrap {{ max-width: 1140px; margin: 0 auto; }}
   .top {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }}
+  .top-right {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }}
   .pill {{ display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(52,211,153,0.16); border: 1px solid rgba(52,211,153,0.5); color: #6ee7b7; font-size: 13px; font-weight: 700; }}
   .cmd-bar {{ background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.35); border-radius: 14px; padding: 14px 16px; margin-bottom: 20px; display: grid; gap: 10px; }}
   .cmd-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }}
   code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #7dd3fc; word-break: break-all; }}
   .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }}
-  .card {{ background: rgba(15,23,42,0.88); border: 1px solid rgba(148,163,184,0.22); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }}
+  .card {{ background: rgba(15,23,42,0.88); border: 1px solid rgba(148,163,184,0.22); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; position: relative; }}
+  .meta {{ display: flex; flex-direction: column; gap: 3px; min-width: 0; }}
   .row {{ display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }}
-  .badge {{ font-size: 12px; color: #94a3b8; }}
+  .subtitle {{ font-size: 13px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .badge {{ font-size: 12px; color: #94a3b8; white-space: nowrap; }}
   .vid {{ width: 100%; max-height: 360px; border-radius: 10px; background: #000; }}
   .vid.yt {{ max-height: 220px; }}
-  .actions {{ display: flex; gap: 8px; flex-wrap: wrap; }}
-  .btn {{ text-decoration: none; cursor: pointer; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; background: #38bdf8; color: #090d16; }}
-  .btn.ghost {{ background: rgba(148,163,184,0.16); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.3); }}
+  .actions {{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }}
+  .btn {{ text-decoration: none; cursor: pointer; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; background: #38bdf8; color: #090d16; transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease; }}
+  .btn:hover {{ filter: brightness(1.12); transform: translateY(-1px); }}
+  .btn.ghost {{ background: rgba(148,163,184,0.16); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.32); }}
+  .btn.ghost:hover {{ background: rgba(56,189,248,0.2); border-color: rgba(56,189,248,0.6); color: #fff; }}
+  .btn.ok {{ background: rgba(52,211,153,0.24) !important; border-color: #34d399 !important; color: #6ee7b7 !important; }}
+  .copy-wrap {{ position: relative; display: inline-flex; }}
+  .copy-tip {{
+    position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(4px);
+    width: 320px; max-width: 78vw; padding: 10px 12px; border-radius: 12px;
+    background: rgba(9, 13, 22, 0.97); color: #e2e8f0;
+    border: 1px solid rgba(56,189,248,0.45);
+    font-size: 12px; line-height: 1.4; white-space: pre-wrap;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    opacity: 0; visibility: hidden; pointer-events: none; z-index: 40;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }}
+  .copy-wrap:hover .copy-tip, .copy-wrap:focus-within .copy-tip {{ opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }}
+  .grid.compact {{ grid-template-columns: 1fr; gap: 10px; }}
+  .grid.compact .card {{ flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 16px; }}
+  .grid.compact .vid {{ display: none; }}
+  .grid.compact .meta {{ flex: 1; }}
+  .grid.compact .row {{ justify-content: flex-start; gap: 12px; }}
+  .grid.compact .actions {{ flex-shrink: 0; flex-wrap: nowrap; }}
   .muted {{ color: #94a3b8; }}
 </style>
 </head>
@@ -298,30 +350,72 @@ def _render_local_repo_html() -> bytes:
   <div class="top">
     <div>
       <h1 style="margin:0 0 6px;font-size:26px;">Repo local · Mini PC yzai SSD</h1>
-      <div class="muted">Descargas directas de <code>~/reels/exportar/</code> ({len(files)} archivos)</div>
+      <div class="muted">Descargas directas de <code>~/reels/exportar/</code> ({len(files)} MP4)</div>
     </div>
-    <span class="pill">● Conexión directa LAN · 0 datos por Cloudflare</span>
+    <div class="top-right">
+      <button class="btn ghost" id="btn-toggle-view" type="button">Vista compacta</button>
+      <span class="pill">● LAN directo · 0 MB Cloudflare</span>
+    </div>
   </div>
   <div class="cmd-bar">
     <div class="cmd-row">
-      <span><strong>SCP (todos los MP4):</strong> <code>scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/</code></span>
-      <button class="btn ghost" type="button" onclick="copyTxt('scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/', this)">Copiar</button>
+      <span><strong>Terminal SSH (bajar todos los MP4):</strong> <code>scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/</code></span>
+      <button class="btn ghost copy-btn" type="button" data-copy="scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/">Copiar</button>
     </div>
     <div class="cmd-row">
       <span><strong>SFTP (Finder / Cyberduck):</strong> <code>sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar</code></span>
-      <button class="btn ghost" type="button" onclick="copyTxt('sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar', this)">Copiar</button>
+      <button class="btn ghost copy-btn" type="button" data-copy="sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar">Copiar</button>
     </div>
   </div>
-  <div class="grid">{body_cards}</div>
+  <div class="grid" id="repo-grid">{body_cards}</div>
 </div>
 <script>
-  function copyTxt(t, btn) {{
-    navigator.clipboard?.writeText(t).then(() => {{
-      const prev = btn.textContent;
+  function copyText(text, btn) {{
+    const done = () => {{
+      const prev = btn.dataset.prevLabel || btn.textContent;
+      btn.dataset.prevLabel = prev;
       btn.textContent = '¡Copiado!';
-      setTimeout(() => btn.textContent = prev, 1500);
-    }});
+      btn.classList.add('ok');
+      setTimeout(() => {{ btn.textContent = prev; btn.classList.remove('ok'); }}, 1500);
+    }};
+    const fallback = () => {{
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {{ document.execCommand('copy'); }} catch (e) {{}}
+      document.body.removeChild(ta);
+      done();
+    }};
+    if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    }} else {{
+      fallback();
+    }}
   }}
+  document.querySelectorAll('.copy-btn').forEach(btn => {{
+    btn.addEventListener('click', () => copyText(btn.dataset.copy || '', btn));
+  }});
+  document.addEventListener('play', e => {{
+    if (e.target && e.target.tagName === 'VIDEO') {{
+      document.querySelectorAll('video').forEach(v => {{ if (v !== e.target && !v.paused) v.pause(); }});
+    }}
+  }}, true);
+  const grid = document.getElementById('repo-grid');
+  const toggleBtn = document.getElementById('btn-toggle-view');
+  function applyView(mode) {{
+    const isCompact = mode === 'compact';
+    grid.classList.toggle('compact', isCompact);
+    toggleBtn.textContent = isCompact ? 'Vista tarjetas' : 'Vista compacta';
+    try {{ localStorage.setItem('yepzhi_local_view', mode); }} catch (e) {{}}
+  }}
+  toggleBtn.addEventListener('click', () => {{
+    applyView(grid.classList.contains('compact') ? 'cards' : 'compact');
+  }});
+  try {{ applyView(localStorage.getItem('yepzhi_local_view') || 'cards'); }} catch (e) {{}}
 </script>
 </body>
 </html>"""
