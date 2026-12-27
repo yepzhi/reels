@@ -146,15 +146,16 @@ def build_hyperframes_project(
     hook = html.escape(subtitle_raw)
     script_text = str(data.get("script") or "")
 
-    matched_rules = _match_all_rules(f"{title_raw} {hook_raw} {script_text}")
-    theme = build_reel_visual_spec(mod_id_raw, slot_num, title_raw, hook_raw, script_text, matched_rules)
-    p1_svg, p2_svg, p3_svg = theme["floating_props_svg"](pal)
-    # Exclude final CTA sentence from concept cards (split only on punctuation followed by whitespace so domains like jovenesstem.com never split!)
+    # Exclude final CTA sentence from concept cards & theme matching (split only on punctuation followed by whitespace so domains like jovenesstem.com never split!)
     raw_sentences = [s.strip().rstrip(".!?") for s in re.split(r"(?<=[.!?])\s+", script_text.strip()) if len(s.strip()) > 14]
     content_sentences = [
         s for s in raw_sentences
         if not re.search(r"(escucha este m[oó]dulo|reg[ií]strate gratis|jovenesstem\.com|sigue tu camino de aprendizaje)", s, re.IGNORECASE)
     ] or raw_sentences
+
+    matched_rules = _match_all_rules(f"{title_raw} {hook_raw} {' '.join(content_sentences)}")
+    theme = build_reel_visual_spec(mod_id_raw, slot_num, title_raw, hook_raw, " ".join(content_sentences), matched_rules)
+    p1_svg, p2_svg, p3_svg = theme["floating_props_svg"](pal)
 
     def _pick_sent(idx: int, fallback: str) -> str:
         if not content_sentences:

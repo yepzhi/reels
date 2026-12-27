@@ -481,9 +481,19 @@ _COMPARE_BY_HERO = {
 def _short_label(raw: str, max_len: int = 14) -> str:
     txt = str(raw or "").strip()
     txt = re.split(r"\s+y\s+|\s*·\s*", txt)[0].strip()
+    if txt.lower() == "inteligencia artificial":
+        return "IA"
     if len(txt) <= max_len:
         return txt
-    return txt[:max_len].rstrip()
+    words = txt.split()
+    out = ""
+    for w in words:
+        cand = f"{out} {w}".strip()
+        if len(cand) <= max_len:
+            out = cand
+        else:
+            break
+    return out or txt[:max_len].rstrip()
 
 
 def _detect_hero_key(text: str, ch_fallback: str) -> str:
@@ -573,12 +583,16 @@ def build_reel_visual_spec(
 
         if matched_rules:
             top_lbl = _short_label(matched_rules[0][2], 22).upper()
-            flow_title = f"RUTA: {top_lbl}" if clean_title == base["tag"] else clean_title[:30].upper()
+            flow_title = _short_label(clean_title, 28).upper() if clean_title != base["tag"] else f"RUTA: {top_lbl}"
         else:
             flow_title = base["flow_title"]
 
         compare = _COMPARE_BY_HERO.get(hero_key, base["compare"])
-        bars = (nodes[0][2][:12], nodes[1][2][:12], nodes[2][2][:12])
+        bars = (
+            _short_label(nodes[0][2], 12),
+            _short_label(nodes[1][2], 12),
+            _short_label(nodes[2][2], 12),
+        )
 
     return {
         "ch_num": ch,
