@@ -298,7 +298,7 @@ def _render_local_repo_html() -> bytes:
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Repo local · Yepzhi Reels SSD (LAN)</title>
 <style>
   * {{ box-sizing: border-box; }}
@@ -307,7 +307,12 @@ def _render_local_repo_html() -> bytes:
   .top {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }}
   .top-right {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }}
   .pill {{ display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(52,211,153,0.16); border: 1px solid rgba(52,211,153,0.5); color: #6ee7b7; font-size: 13px; font-weight: 700; }}
-  .cmd-bar {{ background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.35); border-radius: 14px; padding: 14px 16px; margin-bottom: 20px; display: grid; gap: 10px; }}
+  .cmd-details {{ background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.35); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }}
+  .cmd-details summary {{ cursor: pointer; padding: 12px 16px; font-size: 13px; font-weight: 700; color: #bae6fd; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; user-select: none; }}
+  .cmd-details summary::-webkit-details-marker {{ display: none; }}
+  .cmd-details summary::after {{ content: "▾"; color: #7dd3fc; transition: transform 0.16s ease; }}
+  .cmd-details[open] summary::after {{ transform: rotate(180deg); }}
+  .cmd-bar {{ padding: 14px 16px; border-top: 1px solid rgba(56,189,248,0.2); display: grid; gap: 10px; }}
   .cmd-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }}
   code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #7dd3fc; word-break: break-all; }}
   .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }}
@@ -343,6 +348,21 @@ def _render_local_repo_html() -> bytes:
   .grid.compact .row {{ justify-content: flex-start; gap: 12px; }}
   .grid.compact .actions {{ flex-shrink: 0; flex-wrap: nowrap; }}
   .muted {{ color: #94a3b8; }}
+  @media (max-width: 680px) {{
+    body {{ padding: 14px; }}
+    h1 {{ font-size: 21px !important; }}
+    .top-right {{ width: 100%; }}
+    .btn {{ min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }}
+    .grid {{ grid-template-columns: 1fr; }}
+    .grid.compact .card {{ flex-direction: column; align-items: stretch; gap: 10px; }}
+    .grid.compact .actions {{ width: 100%; }}
+    .actions .btn {{ flex: 1; text-align: center; }}
+    .copy-wrap {{ flex: 1; }}
+    .copy-wrap .copy-btn {{ width: 100%; }}
+    .copy-tip {{ left: auto; right: 0; transform: translateY(4px); width: min(300px, 86vw); }}
+    .copy-wrap:hover .copy-tip, .copy-wrap:focus-within .copy-tip {{ transform: translateY(0); }}
+    .cmd-row {{ flex-direction: column; align-items: stretch; }}
+  }}
 </style>
 </head>
 <body>
@@ -353,20 +373,24 @@ def _render_local_repo_html() -> bytes:
       <div class="muted">Descargas directas de <code>~/reels/exportar/</code> ({len(files)} MP4)</div>
     </div>
     <div class="top-right">
+      <button class="btn ghost" type="button" onclick="location.reload()">↻ Actualizar</button>
       <button class="btn ghost" id="btn-toggle-view" type="button">Vista compacta</button>
       <span class="pill">● LAN directo · 0 MB Cloudflare</span>
     </div>
   </div>
-  <div class="cmd-bar">
-    <div class="cmd-row">
-      <span><strong>Terminal SSH (bajar todos los MP4):</strong> <code>scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/</code></span>
-      <button class="btn ghost copy-btn" type="button" data-copy="scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/">Copiar</button>
+  <details class="cmd-details">
+    <summary>Comandos SSH / SFTP (Terminal / Finder)</summary>
+    <div class="cmd-bar">
+      <div class="cmd-row">
+        <span><strong>Terminal SSH (bajar todos los MP4):</strong> <code>scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/</code></span>
+        <button class="btn ghost copy-btn" type="button" data-copy="scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/">Copiar</button>
+      </div>
+      <div class="cmd-row">
+        <span><strong>SFTP (Finder / Cyberduck):</strong> <code>sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar</code></span>
+        <button class="btn ghost copy-btn" type="button" data-copy="sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar">Copiar</button>
+      </div>
     </div>
-    <div class="cmd-row">
-      <span><strong>SFTP (Finder / Cyberduck):</strong> <code>sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar</code></span>
-      <button class="btn ghost copy-btn" type="button" data-copy="sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar">Copiar</button>
-    </div>
-  </div>
+  </details>
   <div class="grid" id="repo-grid">{body_cards}</div>
 </div>
 <script>

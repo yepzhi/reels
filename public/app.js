@@ -687,11 +687,12 @@
   }
 
   let _pollTimer = null;
-  function schedulePoll(hasRunning) {
+  function schedulePoll(hasRunning, retryDelayMs = 0) {
     clearTimeout(_pollTimer);
     const auto = document.getElementById("toggle-auto-logs")?.checked;
     if (hasRunning || auto) {
-      _pollTimer = setTimeout(syncFromMiniPC, hasRunning ? 2000 : 12000);
+      const delay = retryDelayMs || (hasRunning ? 2000 : 12000);
+      _pollTimer = setTimeout(syncFromMiniPC, delay);
     }
   }
 
@@ -702,7 +703,7 @@
         fetch(`${MINIPC_API}/api/files`, { cache: "no-store" }),
         fetch(`${MINIPC_API}/api/jobs`, { cache: "no-store" })
       ]);
-      if (!hRes.ok || !fRes.ok) throw new Error("API error");
+      if (!hRes.ok || !fRes.ok || !jRes.ok) throw new Error("API error");
       state.health = await hRes.json();
       const fData = await fRes.json();
       const jData = await jRes.json();
@@ -722,7 +723,7 @@
       state.online = false;
       renderGallery();
       renderTelemetryAndJobBar();
-      schedulePoll(false);
+      schedulePoll(state.jobs.some(j => j.status === "running"), 6000);
     }
   }
 
@@ -1018,6 +1019,10 @@
     }
     await Promise.all([syncFromMiniPC(true), loadStyleFromMiniPC()]);
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncFromMiniPC(false);
+  });
 
   init();
 })();
