@@ -4,9 +4,11 @@
 
   const state = {
     catalog: null,
+    prefilled: {},     // key ("0.1_reel1") -> bespoke script object
     selectedModuleId: null,
     selectedSlot: "1",
-    ssdItems: {},      // key ("0.1_reel1") -> item from /api/files
+    galleryFilter: "all",
+    ssdItems: {},      // key ("0.1_reel1" | "0.1_youtube") -> item from /api/files
     ssdList: [],       // sorted array from /api/files
     jobs: [],
     health: null,
@@ -14,6 +16,7 @@
     dirtyForm: false,
     gallerySig: "",    // smart DOM diff signature so polling never interrupts <video>
     previewSig: "",    // smart DOM diff signature for inline preview video
+    ytPreviewSig: "",
     styleLoaded: false,
     prefs: (() => {
       try { return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"); } catch { return {}; }
@@ -48,14 +51,18 @@
   }
 
   function reelKey(moduleId, slot) {
-    return `${moduleId}_reel${slot}`;
+    return slot === "youtube" ? `${moduleId}_youtube` : `${moduleId}_reel${slot}`;
+  }
+
+  function getScriptItem(moduleId, slot) {
+    const k = reelKey(moduleId, slot);
+    return state.ssdItems[k] || state.prefilled[k] || null;
   }
 
   function getSlotState(moduleId, slot) {
     const it = state.ssdItems[reelKey(moduleId, slot)];
-    if (!it) return "pendiente";
-    if (it.files && it.files.mp4) return "mp4";
-    if (it.files && it.files.json) return "json";
+    if (it?.files?.mp4) return "mp4";
+    if (it?.files?.json || (slot !== "youtube" && state.prefilled[reelKey(moduleId, slot)])) return "json";
     return "pendiente";
   }
 
@@ -202,14 +209,17 @@
 
     const k1 = getSlotState(mod.id, "1");
     const k2 = getSlotState(mod.id, "2");
-    const curState = state.selectedSlot === "1" ? k1 : k2;
+    const kyt = getSlotState(mod.id, "youtube");
+    const isYt = state.selectedSlot === "youtube";
+    const curState = isYt ? kyt : (state.selectedSlot === "1" ? k1 : k2);
     const ssdItem = state.ssdItems[reelKey(mod.id, state.selectedSlot)];
+    const scriptItem = isYt ? ssdItem : getScriptItem(mod.id, state.selectedSlot);
 
     document.getElementById("ed-chapter").textContent = mod.chapterTitle || `Cap. ${mod.chapterId}`;
     document.getElementById("ed-id").textContent = `ID ${mod.id}`;
     const badgeEl = document.getElementById("ed-ssd-badge");
     badgeEl.className = `chip ${curState === "mp4" ? "emerald" : curState === "json" ? "sky" : "muted"}`;
-    badgeEl.textContent = curState === "mp4" ? "MP4 en SSD" : curState === "json" ? "Guion en SSD" : "Sin generar";
+    badgeEl.textContent = curState === "mp4" ? "MP4 en SSD" : curState === "json" ? (ssdItem?.files?.json ? "Guion en SSD" : "Guion prellenado") : "Sin generar";
 
     document.getElementById("ed-title").textContent = mod.title;
     document.getElementById("ed-excerpt").textContent = mod.excerpt || mod.content || "";
@@ -220,15 +230,73 @@
     const lbl = { mp4: "MP4", json: "Guion", pendiente: "—" };
     const tb1 = document.getElementById("tab-badge-1");
     const tb2 = document.getElementById("tab-badge-2");
+    const tbyt = document.getElementById("tab-badge-yt");
     tb1.className = `mini-pill ${k1}`; tb1.textContent = lbl[k1];
     tb2.className = `mini-pill ${k2}`; tb2.textContent = lbl[k2];
+    if (tbyt) {
+      tbyt.className = `mini-pill ${kyt === "mp4" ? "yt" : ""}`;
+      tbyt.textContent = kyt === "mp4" ? "1080p" : "—";
+    }
+
+    const reelPane = document.getElementById("reel-pane");
+    const ytPane = document.getElementById("youtube-pane");
+    if (reelPane && ytPane) {
+      reelPane.hidden = isYt;
+      ytPane.hidden = !isYt;
+    }
+
+    if (isYt) {
+      const words = mod.fullWords || 0;
+      const mins = mod.estMin || Math.max(1, Math.round(words / 145));
+      document.getElementById("yt-lecture-stats").textContent =
+        `Lectura completa original: ${words.toLocaleString("es-MX")} palabras · ~${mins} min en 1920×1080 (16:9)`;
+
+      const ytKey = reelKey(mod.id, "youtube");
+      const ytJob = state.jobs.find(j => j.status === "running" && j.target === ytKey);
+      const ytProg = document.getElementById("yt-inline-progress");
+      if (ytJob) {
+        ytProg.hidden = false;
+        document.getElementById("yt-prog-fill").style.width = `${ytJob.progress || 10}%`;
+        document.getElementById("yt-prog-text").textContent = `YouTube 1080p · ${ytJob.stage || "procesando"} (${ytJob.progress || 0}%)`;
+      } else {
+        ytProg.hidden = true;
+      }
+
+      const ytItem = state.ssdItems[ytKey];
+      const yf = ytItem?.files || {};
+      const seoBtn = document.getElementById("btn-copy-yt-seo");
+      seoBtn.hidden = !(ytItem?.title && ytItem?.description);
+
+      const ySig = yf.mp4 ? `${ytKey}:${Math.floor(ytItem.updatedAt)}:${yf.mp4.size}` : `${ytKey}:none`;
+      if (ySig !== state.ytPreviewSig) {
+        state.ytPreviewSig = ySig;
+        const ytPreview = document.getElementById("yt-preview-area");
+        if (yf.mp4) {
+          const bust = Math.floor(ytItem.updatedAt || Date.now() / 1000);
+          ytPreview.innerHTML = `
+            <div class="inline-yt-wrap">
+              <video class="gen-video yt" controls preload="metadata" src="${MINIPC_API}${yf.mp4.url}?t=${bust}"></video>
+              <div class="gen-links">
+                <a class="btn-primary btn-sm" href="${MINIPC_API}${yf.mp4.url}?download=1">Descargar YouTube MP4 (${formatBytes(yf.mp4.size)})</a>
+                ${yf.mp3 ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${yf.mp3.url}?download=1">Audio MP3</a>` : ""}
+                ${yf.srt ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${yf.srt.url}?download=1">Subtítulos SRT</a>` : ""}
+              </div>
+              ${ytItem.description ? `<div class="yt-seo-box"><strong>${escapeHtml(ytItem.title)}</strong>\n\n${escapeHtml(ytItem.description)}</div>` : ""}
+            </div>
+          `;
+        } else {
+          ytPreview.innerHTML = `<p class="muted">Todavía no hay video YouTube 1080p para este módulo. Pulsa <strong>🎬 Renderizar YouTube 1080p</strong>.</p>`;
+        }
+      }
+      return;
+    }
 
     // Only overwrite form fields if forced or user hasn't typed unsaved edits
     if (forceFields || !state.dirtyForm) {
-      document.getElementById("ed-voice").value = ssdItem?.voice || "es-MX-DaliaNeural";
-      document.getElementById("ed-hook").value = ssdItem?.hook || "";
-      document.getElementById("ed-script").value = ssdItem?.script || "";
-      document.getElementById("ed-visuals").value = ssdItem?.visuals || "";
+      document.getElementById("ed-voice").value = scriptItem?.voice || "es-MX-DaliaNeural";
+      document.getElementById("ed-hook").value = scriptItem?.hook || "";
+      document.getElementById("ed-script").value = scriptItem?.script || "";
+      document.getElementById("ed-visuals").value = scriptItem?.visuals || "";
       updateWordCount();
     }
 
@@ -279,7 +347,17 @@
       state.selectedSlot = btn.dataset.slot;
       state.dirtyForm = false;
       state.previewSig = "";
+      state.ytPreviewSig = "";
       renderEditor(true);
+    });
+  });
+
+  document.querySelectorAll("[data-gal-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.galleryFilter = btn.dataset.galFilter;
+      document.querySelectorAll("[data-gal-filter]").forEach(b => b.classList.toggle("active", b === btn));
+      state.gallerySig = "";
+      renderGallery();
     });
   });
 
@@ -296,36 +374,43 @@
       return;
     }
 
-    statusEl.textContent = `● Conectado a Mini PC yzai SSD · ${state.ssdList.length} archivo(s) de reel`;
-    const sig = state.ssdList.map(it => `${it.key}:${Math.floor(it.updatedAt)}:${Object.keys(it.files || {}).join(",")}`).join("|") || "empty";
+    const filteredList = state.ssdList.filter(it => {
+      if (state.galleryFilter === "youtube") return it.slot === "youtube";
+      if (state.galleryFilter === "reel") return it.slot !== "youtube";
+      return true;
+    });
+
+    statusEl.textContent = `● Conectado a Mini PC yzai SSD · ${filteredList.length} elemento(s) mostrados`;
+    const sig = `${state.galleryFilter}|` + (filteredList.map(it => `${it.key}:${Math.floor(it.updatedAt)}:${Object.keys(it.files || {}).join(",")}`).join("|") || "empty");
     if (sig === state.gallerySig) return;
     state.gallerySig = sig;
 
-    if (!state.ssdList.length) {
-      galleryEl.innerHTML = `<div class="empty-state">Aún no hay reels generados en la SSD. Ve a <strong>Crear Reels</strong> y pulsa <em>Generar R1+R2</em>.</div>`;
+    if (!filteredList.length) {
+      galleryEl.innerHTML = `<div class="empty-state">No hay elementos en este filtro todavía.</div>`;
       return;
     }
 
-    galleryEl.innerHTML = state.ssdList.map(it => {
+    galleryEl.innerHTML = filteredList.map(it => {
       const f = it.files || {};
+      const isYt = it.slot === "youtube";
       const bust = Math.floor(it.updatedAt || Date.now() / 1000);
       const mp4 = f.mp4 ? `${MINIPC_API}${f.mp4.url}?t=${bust}` : "";
       return `
         <article class="gen-card">
           <div class="mod-top">
-            <span class="mod-id">${escapeHtml(it.moduleId)} · Reel ${it.slot}</span>
-            <span class="mini-pill ${mp4 ? "mp4" : "json"}">${mp4 ? "MP4 listo" : "Solo guion"}</span>
+            <span class="mod-id">${escapeHtml(it.moduleId)} · ${isYt ? "YouTube 1080p" : `Reel ${it.slot}`}</span>
+            <span class="mini-pill ${mp4 ? (isYt ? "yt" : "mp4") : "json"}">${mp4 ? (isYt ? "YT 1080p" : "MP4 listo") : "Solo guion"}</span>
           </div>
           <div class="mod-title">${escapeHtml(it.title || it.key)}</div>
           ${mp4
-            ? `<video class="gen-video" controls preload="metadata" src="${mp4}"></video>`
+            ? `<video class="gen-video ${isYt ? "yt" : ""}" controls preload="metadata" src="${mp4}"></video>`
             : `<div class="gen-placeholder">Guion JSON listo en SSD.</div>`
           }
           <div class="gen-links">
             ${f.mp4 ? `<a class="btn-primary btn-sm" href="${MINIPC_API}${f.mp4.url}?download=1">MP4 (${formatBytes(f.mp4.size)})</a>` : ""}
             ${f.mp3 ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.mp3.url}?download=1">MP3</a>` : ""}
             ${f.srt ? `<a class="btn-ghost btn-sm" href="${MINIPC_API}${f.srt.url}?download=1">SRT</a>` : ""}
-            <button class="btn-secondary btn-sm" type="button" data-gal-edit="${escapeHtml(it.moduleId)}" data-gal-slot="${it.slot}">Editar</button>
+            <button class="btn-secondary btn-sm" type="button" data-gal-edit="${escapeHtml(it.moduleId)}" data-gal-slot="${escapeHtml(String(it.slot))}">Editar</button>
             <button class="btn-danger btn-sm" type="button" data-gal-del="${escapeHtml(it.key)}">Eliminar</button>
           </div>
         </article>
@@ -577,6 +662,34 @@
     }
   });
 
+  document.getElementById("btn-render-yt").addEventListener("click", async () => {
+    if (!state.selectedModuleId) return;
+    try {
+      await postJson("/api/render-youtube", {
+        moduleId: state.selectedModuleId,
+        voice: document.getElementById("yt-voice").value,
+        rate: document.getElementById("yt-rate").value,
+        fps: 30
+      });
+      showToast(`📺 Renderizando clase YouTube 1080p (${state.selectedModuleId})`);
+      await syncFromMiniPC(false);
+    } catch (err) {
+      showToast(`Error: ${err.message}`);
+    }
+  });
+
+  document.getElementById("btn-copy-yt-seo").addEventListener("click", async () => {
+    const it = state.ssdItems[reelKey(state.selectedModuleId, "youtube")];
+    if (!it) return;
+    const txt = `${it.title}\n\n${it.description}`;
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast("Título y descripción YouTube copiados");
+    } catch {
+      showToast("No se pudo copiar");
+    }
+  });
+
   document.getElementById("btn-save-style").addEventListener("click", async () => {
     try {
       await postJson("/api/style", { content: document.getElementById("style-editor").value });
@@ -616,9 +729,21 @@
 
   async function init() {
     try {
-      const res = await fetch("./jsweb_catalog.json");
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      state.catalog = await res.json();
+      const [catRes, preRes] = await Promise.all([
+        fetch("./jsweb_catalog.json"),
+        fetch("./prefilled_scripts_all.json").catch(() => null)
+      ]);
+      if (!catRes.ok) throw new Error(`HTTP ${catRes.status}`);
+      state.catalog = await catRes.json();
+
+      if (preRes && preRes.ok) {
+        const arr = await preRes.json();
+        if (Array.isArray(arr)) {
+          for (const s of arr) {
+            state.prefilled[`${s.module_id}_reel${s.slot}`] = s;
+          }
+        }
+      }
 
       const chSelect = document.getElementById("filter-chapter");
       for (const ch of state.catalog.chapters || []) {

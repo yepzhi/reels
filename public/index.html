@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2.0">
+  <link rel="stylesheet" href="./styles.css?v=2.1">
 </head>
 <body class="supaste-theme">
   <div class="app-shell">
@@ -154,7 +154,7 @@
                 <ul id="ed-keypoints" class="kp-list"></ul>
               </details>
 
-              <div class="reel-switch" role="tablist" aria-label="Variante de reel">
+              <div class="reel-switch three-col" role="tablist" aria-label="Variante de video">
                 <button class="reel-tab active" data-slot="1" type="button">
                   <span>Reel 1 · Gancho</span>
                   <span class="mini-pill" id="tab-badge-1">—</span>
@@ -163,8 +163,14 @@
                   <span>Reel 2 · Aplicación</span>
                   <span class="mini-pill" id="tab-badge-2">—</span>
                 </button>
+                <button class="reel-tab" data-slot="youtube" type="button">
+                  <span>📺 YouTube 1080p</span>
+                  <span class="mini-pill" id="tab-badge-yt">—</span>
+                </button>
               </div>
 
+              <!-- REEL 1 / REEL 2 WORKSPACE -->
+              <div id="reel-pane">
               <!-- STEP 1: SCRIPT -->
               <div class="ws-block">
                 <div class="ws-head">
@@ -247,6 +253,51 @@
                 </div>
                 <div id="ed-preview-area" class="inline-preview"></div>
               </div>
+              </div>
+
+              <!-- YOUTUBE 1080P FULL-LECTURE WORKSPACE -->
+              <div id="youtube-pane" hidden>
+                <div class="ws-block">
+                  <div class="ws-head">
+                    <span class="step-pill">16:9 HD</span>
+                    <h3>Clase completa para YouTube (1920×1080)</h3>
+                    <button class="btn-primary" id="btn-render-yt" type="button">🎬 Renderizar YouTube 1080p</button>
+                  </div>
+                  <p class="muted" id="yt-lecture-stats" style="margin-bottom:12px;">Lectura completa: — palabras · ~— min</p>
+                  <div class="settings-grid">
+                    <label class="field">
+                      <span>Voz Edge TTS</span>
+                      <select id="yt-voice" class="select">
+                        <option value="es-MX-DaliaNeural">Dalia (Mujer MX)</option>
+                        <option value="es-MX-JorgeNeural">Jorge (Hombre MX)</option>
+                        <option value="es-US-PalomaNeural">Paloma (Bilingüe)</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span>Velocidad de narración</span>
+                      <select id="yt-rate" class="select">
+                        <option value="+0%">Normal (+0%)</option>
+                        <option value="+6%" selected>Didáctica (+6%)</option>
+                        <option value="+10%">Ágil (+10%)</option>
+                      </select>
+                    </label>
+                  </div>
+                  <p class="muted" style="margin-top:6px;">Incluye: intro, lectura íntegra limpia, 5 tarjetas rotativas de Puntos Clave, subtítulos exactos blanco/amarillo y pie visual <code>jovenesstem.com · creado por yepzhi.com</code>.</p>
+                </div>
+
+                <div class="ws-block final">
+                  <div class="ws-head">
+                    <span class="step-pill emerald">Video y SEO</span>
+                    <h3>Salida YouTube 1080p</h3>
+                    <button class="btn-secondary btn-sm" id="btn-copy-yt-seo" type="button" hidden>📋 Copiar Título + Descripción</button>
+                  </div>
+                  <div id="yt-inline-progress" class="inline-progress" hidden>
+                    <div class="progress-track"><div class="progress-fill" id="yt-prog-fill" style="width:0%"></div></div>
+                    <span class="muted" id="yt-prog-text">Preparando clase 1080p…</span>
+                  </div>
+                  <div id="yt-preview-area" class="inline-preview"></div>
+                </div>
+              </div>
               <p class="save-hint" id="save-hint" aria-live="polite"></p>
             </div>
           </article>
@@ -262,8 +313,13 @@
               <p class="muted" id="ssd-status">Conectando con <code>reels-api.yepzhi.com</code>…</p>
             </div>
             <div class="btn-group">
+              <div class="gal-filters" role="group" aria-label="Filtrar por formato">
+                <button class="chip-btn active" data-gal-filter="all" type="button">Todos</button>
+                <button class="chip-btn" data-gal-filter="reel" type="button">Reels 9:16</button>
+                <button class="chip-btn" data-gal-filter="youtube" type="button">YouTube 1080p</button>
+              </div>
               <button class="btn-secondary btn-sm" id="btn-refresh-gallery" type="button">↻ Actualizar</button>
-              <button class="btn-primary btn-sm" type="button" data-goto="create">+ Crear nuevo reel</button>
+              <button class="btn-primary btn-sm" type="button" data-goto="create">+ Crear nuevo</button>
             </div>
           </div>
           <div id="generated-gallery" class="generated-gallery">
@@ -354,6 +410,6 @@
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=2.0" defer></script>
+  <script src="./app.js?v=2.1" defer></script>
 </body>
 </html>

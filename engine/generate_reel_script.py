@@ -73,8 +73,8 @@ Lectura fuente de JóvenesSTEM (JSweb):
 - Resumen: {mod.get('excerpt', '')}
 - Puntos clave: {json.dumps(mod.get('keyPoints', []), ensure_ascii=False)}
 
-Genera 2 reels distintos en español mexicano (45–55 seg, 110–140 palabras cada uno).
-Regla de marca obligatoria: Nunca menciones stemos.org, stemOS ni yepzhi.com en el audio hablado. Cierra invitando brevemente a jovenesstem.com.
+Genera 2 reels distintos en español mexicano (45–55 seg, 110–140 palabras cada uno) con títulos muy llamativos y llenos de curiosidad.
+Regla de marca obligatoria: Nunca menciones stemos.org, stemOS ni yepzhi.com en el audio hablado. Cierra ambos reels con: "Escucha este módulo completo en YouTube o regístrate gratis en jovenesstem.com y sigue tu camino de aprendizaje."
 Devuelve SOLO un JSON con esta forma exacta:
 {{
   "module_id": "{mod['id']}",

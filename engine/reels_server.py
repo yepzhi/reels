@@ -39,7 +39,7 @@ ALLOWED_ORIGINS = {
 
 SAFE_NAME_RE = re.compile(r"^[a-zA-Z0-9._-]+$")
 SAFE_MOD_RE = re.compile(r"^[0-9]+(\.[0-9]+)?$")
-SAFE_KEY_RE = re.compile(r"^[0-9]+(\.[0-9]+)?_reel[12]$")
+SAFE_KEY_RE = re.compile(r"^[0-9]+(\.[0-9]+)?_(reel[12]|youtube)$")
 SAFE_RATE_RE = re.compile(r"^[+-]\d{1,2}%$")
 HF_PROGRESS_RE = re.compile(r"@hf-progress\s+(\{.*\})")
 
@@ -119,10 +119,10 @@ def _run_job(job: dict, cmd: list[str]):
                 with JOBS_LOCK:
                     job["stage"] = "hyperframes"
                     job["progress"] = max(job["progress"], 15)
-            elif "==> Renderizando reel viral" in clean:
+            elif "==> Renderizando reel viral" in clean or "==> Renderizando YouTube 1080p" in clean:
                 with JOBS_LOCK:
-                    job["stage"] = "ffmpeg"
-                    job["progress"] = max(job["progress"], 40)
+                    job["stage"] = "ffmpeg-1080p" if "YouTube" in clean else "ffmpeg"
+                    job["progress"] = max(job["progress"], 45)
             append_log(clean)
         rc = proc.wait()
         dt = round(time.time() - t0, 2)
@@ -149,10 +149,10 @@ def _run_job(job: dict, cmd: list[str]):
 def _delete_reel_files(key: str) -> list[str]:
     removed = []
     if not SAFE_KEY_RE.match(key):
-        raise ValueError("key inválido (ej. 0.1_reel1)")
+        raise ValueError("key inválido (ej. 0.1_reel1 o 0.1_youtube)")
     export_resolved = EXPORT_DIR.resolve()
     for p in list(EXPORT_DIR.iterdir()):
-        if p.is_file() and (p.name.startswith(f"{key}.") or p.name == f"{key}_mux.mp4"):
+        if p.is_file() and (p.name.startswith(f"{key}.") or p.name == f"{key}_mux.mp4" or p.name == f"{key}_meta.json"):
             rp = p.resolve()
             if rp.parent == export_resolved:
                 rp.unlink(missing_ok=True)
@@ -170,20 +170,30 @@ def _list_generated() -> list[dict]:
     for p in sorted(EXPORT_DIR.iterdir()):
         if not p.is_file() or p.name.startswith("."):
             continue
-        m = re.match(r"^(.+)_reel([12])\.(mp4|mp3|srt|json)$", p.name)
-        if not m:
+        m_yt = re.match(r"^(.+)_youtube(?:_meta)?\.(mp4|mp3|srt|json)$", p.name)
+        m_r = re.match(r"^(.+)_reel([12])\.(mp4|mp3|srt|json)$", p.name)
+        if m_yt:
+            mod_id, slot_val, ext = m_yt.group(1), "youtube", m_yt.group(2)
+            key = f"{mod_id}_youtube"
+            if p.name.endswith("_meta.json"):
+                ext = "meta"
+        elif m_r:
+            mod_id, slot_val, ext = m_r.group(1), int(m_r.group(2)), m_r.group(3)
+            key = f"{mod_id}_reel{slot_val}"
+        else:
             continue
-        mod_id, slot, ext = m.group(1), m.group(2), m.group(3)
-        key = f"{mod_id}_reel{slot}"
         st = p.stat()
         entry = grouped.setdefault(key, {
             "key": key,
             "moduleId": mod_id,
-            "slot": int(slot),
+            "slot": slot_val,
             "title": "",
             "hook": "",
             "script": "",
             "visuals": "",
+            "description": "",
+            "tags": [],
+            "durationSec": None,
             "voice": "es-MX-DaliaNeural",
             "angle": "",
             "files": {},
@@ -196,13 +206,16 @@ def _list_generated() -> list[dict]:
             "size": st.st_size,
             "url": f"/api/file/{p.name}",
         }
-        if ext == "json":
+        if ext in ("json", "meta"):
             try:
                 j = json.loads(p.read_text(encoding="utf-8"))
                 entry["title"] = str(j.get("title", "") or "")
                 entry["hook"] = str(j.get("hook", "") or "")
                 entry["script"] = str(j.get("script", "") or "")
                 entry["visuals"] = str(j.get("visuals", "") or "")
+                entry["description"] = str(j.get("description", "") or "")
+                entry["tags"] = j.get("tags", []) if isinstance(j.get("tags"), list) else []
+                entry["durationSec"] = j.get("durationSec")
                 entry["voice"] = str(j.get("voice", "es-MX-DaliaNeural") or "es-MX-DaliaNeural")
                 entry["angle"] = str(j.get("angle", "") or "")
             except Exception:
@@ -457,6 +470,28 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "--rate", rate,
             ]
             job = _record_job("render", f"{mod_id}_reel{slot}", cmd)
+            threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
+            return self._json({"ok": True, "job": job}, 202)
+
+        if parsed.path == "/api/render-youtube":
+            mod_id = str(body.get("moduleId") or "").strip()
+            voice = str(body.get("voice") or "es-MX-DaliaNeural").strip()
+            rate = str(body.get("rate") or "+6%").strip()
+            fps = int(body.get("fps") or 30)
+            if not SAFE_MOD_RE.match(mod_id):
+                return self._json({"ok": False, "error": "moduleId inválido (ej. 0.1)"}, 400)
+            if fps not in (24, 30, 60):
+                fps = 30
+            if not SAFE_RATE_RE.match(rate):
+                rate = "+6%"
+            cmd = [
+                PYTHON_BIN, str(ROOT / "engine" / "render_youtube.py"),
+                "--module", mod_id,
+                "--voice", voice,
+                "--rate", rate,
+                "--fps", str(fps),
+            ]
+            job = _record_job("youtube", f"{mod_id}_youtube", cmd)
             threading.Thread(target=_run_job, args=(job, cmd), daemon=True).start()
             return self._json({"ok": True, "job": job}, 202)
 
