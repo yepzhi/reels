@@ -347,11 +347,42 @@
       ...slots.map(n => {
         const st = getSlotState(mod.id, String(n));
         const active = !isYt && Number(state.selectedSlot) === n ? "active" : "";
-        return `<button class="reel-tab ${active}" data-slot="${n}" type="button"><span>${slotLabel(n)}</span><span class="mini-pill ${st}">${lbl[st]}</span></button>`;
+        const pillText = n >= 3 && st === "pendiente" ? "Nuevo" : lbl[st];
+        const removeChip = n >= 3
+          ? `<span class="slot-remove" role="button" tabindex="0" data-remove-slot="${n}" title="Quitar Reel ${n}" aria-label="Quitar Reel ${n}">×</span>`
+          : "";
+        return `<button class="reel-tab ${active}" data-slot="${n}" type="button"><span>${slotLabel(n)}</span><span class="mini-pill ${st}">${pillText}</span>${removeChip}</button>`;
       }),
       `<button class="reel-tab add-slot" id="btn-add-slot" type="button" title="Agregar otro reel para este módulo">+ Reel</button>`,
       `<button class="reel-tab ${isYt ? "active" : ""}" data-slot="youtube" type="button"><span>📺 YouTube</span><span class="mini-pill ${kyt === "mp4" ? "yt" : ""}">${kyt === "mp4" ? "Listo" : "—"}</span></button>`,
     ].join("");
+
+    switchEl.querySelectorAll("[data-remove-slot]").forEach(rm => {
+      const handleRemove = async (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const slotNum = Number(rm.dataset.removeSlot);
+        const key = reelKey(mod.id, slotNum);
+        const hasSsd = Boolean(state.ssdItems[key]);
+        if (hasSsd && !confirm(`¿Eliminar Reel ${slotNum} (${key}) y sus archivos de la SSD?`)) return;
+        state.extraSlots[mod.id] = (state.extraSlots[mod.id] || []).filter(x => Number(x) !== slotNum);
+        if (hasSsd) {
+          await deleteReel(key);
+        }
+        if (Number(state.selectedSlot) === slotNum) {
+          state.selectedSlot = "1";
+          state.dirtyForm = false;
+          state.previewSig = "";
+        }
+        renderModuleList();
+        renderEditor(true);
+        showToast(`Reel ${slotNum} quitado`);
+      };
+      rm.addEventListener("click", handleRemove);
+      rm.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") handleRemove(e);
+      });
+    });
 
     switchEl.querySelectorAll("[data-slot]").forEach(btn => {
       btn.addEventListener("click", () => {
