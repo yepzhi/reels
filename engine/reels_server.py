@@ -363,8 +363,6 @@ def _render_local_repo_html() -> bytes:
         enc = html.escape(name)
         enc_title = html.escape(title)
         enc_cap = html.escape(ig_cap or f"{title} — https://jovenesstem.com")
-        is_yt = "_youtube" in name
-        preview = f'<video class="vid{" yt" if is_yt else ""}" controls preload="metadata" src="/api/file/{enc}"></video>'
         cards.append(f"""
         <article class="card">
           <div class="meta">
@@ -374,7 +372,6 @@ def _render_local_repo_html() -> bytes:
             </div>
             <div class="subtitle">{enc_title}</div>
           </div>
-          {preview}
           <div class="actions">
             <a class="btn" href="/api/file/{enc}?download=1">Descargar MP4</a>
             <div class="copy-wrap">
@@ -466,7 +463,6 @@ def _render_local_repo_html() -> bytes:
     </div>
     <div class="top-right">
       <button class="btn ghost" type="button" onclick="location.reload()">↻ Actualizar</button>
-      <button class="btn ghost" id="btn-toggle-view" type="button">Vista compacta</button>
       <span class="pill">● LAN directo · 0 MB Cloudflare</span>
     </div>
   </div>
@@ -483,7 +479,7 @@ def _render_local_repo_html() -> bytes:
       </div>
     </div>
   </details>
-  <div class="grid" id="repo-grid">{body_cards}</div>
+  <div class="grid compact" id="repo-grid">{body_cards}</div>
 </div>
 <script>
   function copyText(text, btn) {{
@@ -533,23 +529,6 @@ def _render_local_repo_html() -> bytes:
   document.querySelectorAll('.copy-btn').forEach(btn => {{
     btn.addEventListener('click', () => copyText(btn.dataset.copy || '', btn));
   }});
-  document.addEventListener('play', e => {{
-    if (e.target && e.target.tagName === 'VIDEO') {{
-      document.querySelectorAll('video').forEach(v => {{ if (v !== e.target && !v.paused) v.pause(); }});
-    }}
-  }}, true);
-  const grid = document.getElementById('repo-grid');
-  const toggleBtn = document.getElementById('btn-toggle-view');
-  function applyView(mode) {{
-    const isCompact = mode === 'compact';
-    grid.classList.toggle('compact', isCompact);
-    toggleBtn.textContent = isCompact ? 'Vista tarjetas' : 'Vista compacta';
-    try {{ localStorage.setItem('yepzhi_local_view', mode); }} catch (e) {{}}
-  }}
-  toggleBtn.addEventListener('click', () => {{
-    applyView(grid.classList.contains('compact') ? 'cards' : 'compact');
-  }});
-  try {{ applyView(localStorage.getItem('yepzhi_local_view') || 'cards'); }} catch (e) {{}}
 </script>
 </body>
 </html>"""

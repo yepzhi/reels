@@ -595,19 +595,10 @@
     });
   });
 
-  function applyGalleryView(compact) {
-    const galleryEl = document.getElementById("generated-gallery");
-    const btn = document.getElementById("btn-toggle-gallery-view");
-    const isCompact = Boolean(compact);
-    if (galleryEl) galleryEl.classList.toggle("compact", isCompact);
-    if (btn) btn.textContent = isCompact ? "Vista tarjetas" : "Vista compacta";
-    state.prefs.galleryCompact = isCompact;
-    savePrefs();
-  }
-
-  // Smart Gallery Rendering (diff signature prevents killing <video> during polling)
+  // Smart Gallery Rendering (compact list only — zero <video> overhead on load)
   function renderGallery() {
     const galleryEl = document.getElementById("generated-gallery");
+    if (galleryEl) galleryEl.classList.add("compact");
     const statusEl = document.getElementById("ssd-status");
     if (!state.online) {
       statusEl.textContent = "○ Mini PC yzai fuera de línea (reels-api.yepzhi.com)";
@@ -659,10 +650,7 @@
             </div>
             <div class="mod-title">${escapeHtml(it.title || it.key)}</div>
           </div>
-          ${mp4
-            ? `<video class="gen-video ${isYt ? "yt" : ""}" controls preload="none" src="${mp4}"></video>`
-            : `<div class="gen-placeholder">Guion JSON listo en SSD.</div>`
-          }
+          ${mp4 ? "" : `<div class="gen-placeholder">Guion JSON listo en SSD.</div>`}
           <div class="pub-group" role="group" aria-label="Estado de publicación">
             ${pubBtn("ig", "IG")}
             ${pubBtn("yt", "YT")}
@@ -1162,11 +1150,6 @@
   ["btn-sync-now", "btn-refresh-gallery", "btn-refresh-verbose"].forEach(id => {
     document.getElementById(id)?.addEventListener("click", () => syncFromMiniPC(false));
   });
-  document.getElementById("btn-toggle-gallery-view")?.addEventListener("click", () => {
-    const galleryEl = document.getElementById("generated-gallery");
-    applyGalleryView(!galleryEl?.classList.contains("compact"));
-  });
-  applyGalleryView(Boolean(state.prefs.galleryCompact));
   document.getElementById("btn-copy-local-ssh")?.addEventListener("click", async () => {
     const cmd = "scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/";
     try {
