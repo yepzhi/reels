@@ -652,9 +652,7 @@
           </div>
           ${mp4 ? "" : `<div class="gen-placeholder">Guion JSON listo en SSD.</div>`}
           <div class="pub-group" role="group" aria-label="Estado de publicación">
-            ${pubBtn("ig", "IG")}
-            ${pubBtn("yt", "YT")}
-            ${pubBtn("tk", "TK")}
+            ${isYt ? pubBtn("yt", "YT") : `${pubBtn("ig", "IG")}${pubBtn("yt", "YT")}${pubBtn("tk", "TK")}`}
           </div>
           <div class="gen-links">
             ${f.mp4 ? `<a class="btn-primary btn-sm" href="${MINIPC_API}${f.mp4.url}?download=1">MP4 (${formatBytes(f.mp4.size)})</a>` : ""}
