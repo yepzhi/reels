@@ -796,26 +796,77 @@
       bar.hidden = true;
     }
 
-    // Full Verbose Console
+    function setVerboseAndScroll(el, text, forceBottom = false) {
+      if (!el) return;
+      const nearBottom = (el.scrollHeight - el.scrollTop - el.clientHeight) < 60;
+      const changed = el.dataset.lastLen !== String(text.length) || el.textContent !== text;
+      if (changed) {
+        el.textContent = text;
+        el.dataset.lastLen = String(text.length);
+      }
+      if (forceBottom || nearBottom || changed) {
+        requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; });
+      }
+    }
+
+    // Full Verbose Console (chronological: oldest top, newest/active bottom)
     const consoleEl = document.getElementById("verbose-console");
     if (!state.jobs.length) {
-      consoleEl.textContent = state.online
+      const emptyMsg = state.online
         ? `Mini PC yzai-local conectada.\nModelo: ${state.health?.model}\nAlmacenamiento: ${state.health?.storage}\nReels en SSD: ${state.ssdList.length}\nSin procesos recientes en esta sesión.`
         : "Sin conexión con reels-api.yepzhi.com";
+      setVerboseAndScroll(consoleEl, emptyMsg, true);
     } else {
-      consoleEl.textContent = state.jobs.map(j => {
+      const chronoText = [...state.jobs].reverse().map(j => {
         const hdr = `=== [${j.status.toUpperCase()}] ${j.kind} · ${j.target} · ${j.progress ?? 0}% ${j.durationSec != null ? `(${j.durationSec}s)` : ""} ===`;
         return `${hdr}\n${(j.log || []).join("\n") || "(sin salida)"}`;
       }).join("\n\n");
+      setVerboseAndScroll(consoleEl, chronoText, Boolean(running));
     }
+
+    // Inline Verbose Consoles (under Paso 3 Reels & Video y SEO YouTube)
+    const updateInlineVerbose = (targetKey, logId, statusId, fallbackMsg) => {
+      const logEl = document.getElementById(logId);
+      const stEl = document.getElementById(statusId);
+      if (!logEl) return;
+      const match = (targetKey && state.jobs.find(j => j.target === targetKey))
+        || running
+        || state.jobs[0]
+        || null;
+      if (!match) {
+        if (stEl) stEl.textContent = state.online ? "En espera" : "Sin conexión";
+        setVerboseAndScroll(logEl, fallbackMsg, false);
+        return;
+      }
+      if (stEl) {
+        const label = match.status === "running"
+          ? `● En vivo · ${match.target} · ${match.progress ?? 0}% (${match.stage || "procesando"})`
+          : match.status === "queued"
+            ? `⏳ En cola · ${match.target}`
+            : match.status === "done"
+              ? `✓ Terminado · ${match.target} (100%)`
+              : `⚠️ Error · ${match.target}`;
+        stEl.textContent = label;
+      }
+      const tail = (match.log || []).slice(-80).join("\n") || "(sin salida)";
+      const hdr = `=== [${match.status.toUpperCase()}] ${match.kind} · ${match.target} · ${match.progress ?? 0}% ===`;
+      setVerboseAndScroll(logEl, `${hdr}\n${tail}`, match.status === "running");
+    };
+
+    const curMod = state.selectedModuleId;
+    const edKey = curMod && state.selectedSlot !== "youtube" ? reelKey(curMod, state.selectedSlot) : null;
+    const ytKey = curMod ? reelKey(curMod, "youtube") : null;
+    updateInlineVerbose(edKey, "ed-verbose-log", "ed-verbose-status", "Sin actividad reciente para este reel.");
+    updateInlineVerbose(ytKey, "yt-verbose-log", "yt-verbose-status", "Sin actividad reciente para este video.");
   }
 
   let _pollTimer = null;
+  let _prevActiveIds = new Set();
   function schedulePoll(hasRunning, retryDelayMs = 0) {
     clearTimeout(_pollTimer);
     const auto = document.getElementById("toggle-auto-logs")?.checked;
     if (hasRunning || auto) {
-      const delay = retryDelayMs || (hasRunning ? 2000 : 12000);
+      const delay = retryDelayMs || (hasRunning ? 1500 : 12000);
       _pollTimer = setTimeout(syncFromMiniPC, delay);
     }
   }
@@ -834,7 +885,18 @@
       state.ssdList = fData.items || [];
       state.ssdItems = {};
       for (const it of state.ssdList) state.ssdItems[it.key] = it;
-      state.jobs = jData.jobs || [];
+      const newJobs = jData.jobs || [];
+      const newActiveIds = new Set(newJobs.filter(isJobActive).map(j => j.id));
+      let anyFinished = false;
+      for (const id of _prevActiveIds) {
+        if (!newActiveIds.has(id)) anyFinished = true;
+      }
+      _prevActiveIds = newActiveIds;
+      state.jobs = newJobs;
+      if (anyFinished) {
+        state.previewSig = "";
+        state.ytPreviewSig = "";
+      }
       state.online = true;
 
       updateKpis();
@@ -842,7 +904,7 @@
       renderEditor(forceEditorFields);
       renderGallery();
       renderTelemetryAndJobBar();
-      schedulePoll(state.jobs.some(isJobActive));
+      schedulePoll(newActiveIds.size > 0);
     } catch {
       state.online = false;
       renderGallery();
@@ -1156,6 +1218,8 @@
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) syncFromMiniPC(false);
   });
+  window.addEventListener("focus", () => syncFromMiniPC(false));
+  window.addEventListener("pageshow", () => syncFromMiniPC(false));
 
   init();
 })();

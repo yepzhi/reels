@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2.10">
+  <link rel="stylesheet" href="./styles.css?v=2.11">
 </head>
 <body class="supaste-theme">
   <div class="app-shell">
@@ -240,6 +240,13 @@
                   <span class="muted" id="ed-prog-text">Preparando render…</span>
                 </div>
                 <div id="ed-preview-area" class="inline-preview"></div>
+                <div class="inline-verbose-wrap">
+                  <div class="inline-verbose-head">
+                    <span>🖥️ Verbose Mini PC en vivo</span>
+                    <span class="muted" id="ed-verbose-status">En espera</span>
+                  </div>
+                  <pre id="ed-verbose-log" class="verbose-console inline-verbose-console">Sin actividad reciente para este reel.</pre>
+                </div>
               </div>
               </div>
 
@@ -302,6 +309,13 @@
                     <span class="muted" id="yt-prog-text">Preparando clase de YouTube…</span>
                   </div>
                   <div id="yt-preview-area" class="inline-preview"></div>
+                  <div class="inline-verbose-wrap">
+                    <div class="inline-verbose-head">
+                      <span>🖥️ Verbose Mini PC en vivo</span>
+                      <span class="muted" id="yt-verbose-status">En espera</span>
+                    </div>
+                    <pre id="yt-verbose-log" class="verbose-console inline-verbose-console">Sin actividad reciente para este video.</pre>
+                  </div>
                 </div>
               </div>
               <p class="save-hint" id="save-hint" aria-live="polite"></p>
@@ -416,6 +430,6 @@
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=2.15" defer></script>
+  <script src="./app.js?v=2.16" defer></script>
 </body>
 </html>

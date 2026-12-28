@@ -103,6 +103,10 @@ def _record_job(kind: str, target: str, cmd: list[str] = None) -> dict:
 
 def _run_job(job: dict, cmd: list[str]):
     t0 = time.time()
+    expected_dur_sec = None
+    last_ffmpeg_log_ts = 0.0
+    re_audio_dur = re.compile(r"==> Audio completo:\s*(\d+(?:\.\d+)?)s")
+    re_ffmpeg_time = re.compile(r"time=(\d+):(\d+):(\d+(?:\.\d+)?)")
 
     def append_log(msg: str):
         ts = time.strftime("%H:%M:%S")
@@ -144,6 +148,12 @@ def _run_job(job: dict, cmd: list[str]):
                 except Exception:
                     pass
                 continue
+            am = re_audio_dur.search(clean)
+            if am:
+                try:
+                    expected_dur_sec = float(am.group(1))
+                except Exception:
+                    pass
             if "==> Generando voz" in clean:
                 with JOBS_LOCK:
                     job["stage"] = "edge-tts"
@@ -156,6 +166,19 @@ def _run_job(job: dict, cmd: list[str]):
                 with JOBS_LOCK:
                     job["stage"] = "youtube-compose" if "YouTube" in clean else "ffmpeg"
                     job["progress"] = max(job["progress"], 45)
+            if clean.startswith("frame=") or " time=" in clean:
+                tm = re_ffmpeg_time.search(clean)
+                if tm and expected_dur_sec and expected_dur_sec > 0:
+                    cur_sec = int(tm.group(1)) * 3600 + int(tm.group(2)) * 60 + float(tm.group(3))
+                    pct = 45 + int(min(1.0, cur_sec / expected_dur_sec) * 53)
+                    with JOBS_LOCK:
+                        job["progress"] = max(job["progress"], pct)
+                        base_stage = "youtube-compose" if job["kind"] == "youtube" else "ffmpeg"
+                        job["stage"] = f"{base_stage} ({int(cur_sec)}s/{int(expected_dur_sec)}s)"
+                now_ts = time.time()
+                if now_ts - last_ffmpeg_log_ts < 3.0:
+                    continue
+                last_ffmpeg_log_ts = now_ts
             append_log(clean)
         rc = proc.wait()
         dt = round(time.time() - t0, 2)
