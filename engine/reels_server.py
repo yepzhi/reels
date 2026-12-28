@@ -408,7 +408,9 @@ def _render_local_repo_html() -> bytes:
     opacity: 0; visibility: hidden; pointer-events: none; z-index: 40;
     transition: opacity 0.16s ease, transform 0.16s ease;
   }}
-  .copy-wrap:hover .copy-tip, .copy-wrap:focus-within .copy-tip {{ opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }}
+  @media (hover: hover) and (pointer: fine) {{
+    .copy-wrap:hover .copy-tip, .copy-wrap:focus-within .copy-tip {{ opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }}
+  }}
   .grid.compact {{ grid-template-columns: 1fr; gap: 10px; }}
   .grid.compact .card {{ flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 16px; }}
   .grid.compact .vid {{ display: none; }}
@@ -428,7 +430,6 @@ def _render_local_repo_html() -> bytes:
     .copy-wrap {{ flex: 1; }}
     .copy-wrap .copy-btn {{ width: 100%; }}
     .copy-tip {{ left: auto; right: 0; transform: translateY(4px); width: min(300px, 86vw); }}
-    .copy-wrap:hover .copy-tip, .copy-wrap:focus-within .copy-tip {{ transform: translateY(0); }}
     .cmd-row {{ flex-direction: column; align-items: stretch; }}
   }}
 </style>
@@ -463,27 +464,45 @@ def _render_local_repo_html() -> bytes:
 </div>
 <script>
   function copyText(text, btn) {{
-    const done = () => {{
+    const done = (ok) => {{
       const prev = btn.dataset.prevLabel || btn.textContent;
       btn.dataset.prevLabel = prev;
-      btn.textContent = '¡Copiado!';
-      btn.classList.add('ok');
+      btn.textContent = ok ? '¡Copiado!' : 'No se pudo copiar';
+      if (ok) btn.classList.add('ok');
       setTimeout(() => {{ btn.textContent = prev; btn.classList.remove('ok'); }}, 1500);
     }};
     const fallback = () => {{
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {{ document.execCommand('copy'); }} catch (e) {{}}
-      document.body.removeChild(ta);
-      done();
+      let ok = false;
+      try {{
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.contentEditable = 'true';
+        ta.readOnly = false;
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        ta.style.fontSize = '16px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus({{ preventScroll: true }});
+        const sel = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(ta);
+        if (sel) {{
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }}
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+        if (sel) sel.removeAllRanges();
+        ta.remove();
+      }} catch (e) {{}}
+      done(ok);
     }};
     if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {{
-      navigator.clipboard.writeText(text).then(done).catch(fallback);
+      navigator.clipboard.writeText(text).then(() => done(true)).catch(fallback);
     }} else {{
       fallback();
     }}

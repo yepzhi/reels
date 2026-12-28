@@ -105,25 +105,47 @@
     return `${emoji} ${lead}\n\n${cta}\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n${tags}`;
   }
 
-  async function copyTextToClipboard(text) {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch {}
+  function fallbackCopyText(text) {
     try {
       const ta = document.createElement("textarea");
       ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.contentEditable = "true";
+      ta.readOnly = false;
       ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.fontSize = "16px";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
+      ta.focus({ preventScroll: true });
+      const sel = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(ta);
+      if (sel) {
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
       ta.select();
+      ta.setSelectionRange(0, text.length);
       const ok = document.execCommand("copy");
+      if (sel) sel.removeAllRanges();
       ta.remove();
       return ok;
     } catch {
       return false;
+    }
+  }
+
+  async function copyTextToClipboard(text) {
+    if (!window.isSecureContext || !navigator.clipboard?.writeText) {
+      return fallbackCopyText(text);
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return fallbackCopyText(text);
     }
   }
 
