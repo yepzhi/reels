@@ -503,7 +503,7 @@
           const bust = Math.floor(ytItem.updatedAt || Date.now() / 1000);
           ytPreview.innerHTML = `
             <div class="inline-yt-wrap">
-              <video class="gen-video yt" controls preload="metadata" src="${MINIPC_API}${yf.mp4.url}?t=${bust}"></video>
+              <video class="gen-video yt" controls preload="none" src="${MINIPC_API}${yf.mp4.url}?t=${bust}"></video>
               <div class="gen-links">
                 <a class="btn-primary btn-sm" href="${MINIPC_API}${yf.mp4.url}?download=1">Descargar YouTube MP4 (${formatBytes(yf.mp4.size)})</a>
                 ${renderCopyIgControl(buildIgCaption({ ...ytItem, moduleId: mod.id, slot: "youtube", title: ytItem?.title || mod.title }))}
@@ -556,7 +556,7 @@
         const bust = Math.floor(ssdItem.updatedAt || Date.now() / 1000);
         previewEl.innerHTML = `
           <div class="inline-video-wrap">
-            <video class="gen-video" controls preload="metadata" src="${MINIPC_API}${f.mp4.url}?t=${bust}"></video>
+            <video class="gen-video" controls preload="none" src="${MINIPC_API}${f.mp4.url}?t=${bust}"></video>
             <div class="inline-video-info">
               <strong>✓ Listo en SSD (${formatBytes(f.mp4.size)})</strong>
               <p class="muted">Guardado en <code>~/reels/exportar/${escapeHtml(f.mp4.name)}</code></p>
@@ -660,7 +660,7 @@
             <div class="mod-title">${escapeHtml(it.title || it.key)}</div>
           </div>
           ${mp4
-            ? `<video class="gen-video ${isYt ? "yt" : ""}" controls preload="metadata" src="${mp4}"></video>`
+            ? `<video class="gen-video ${isYt ? "yt" : ""}" controls preload="none" src="${mp4}"></video>`
             : `<div class="gen-placeholder">Guion JSON listo en SSD.</div>`
           }
           <div class="pub-group" role="group" aria-label="Estado de publicación">
