@@ -684,12 +684,20 @@ def build_hyperframes_project(
             t_cur += period
             step += 1
 
+    gsap_vendor = Path(__file__).resolve().parent / "vendor" / "gsap.min.js"
+    if gsap_vendor.exists() and gsap_vendor.stat().st_size > 10000:
+        import shutil as _shutil
+        _shutil.copy2(gsap_vendor, project_dir / "gsap.min.js")
+        gsap_script_tag = '<script src="./gsap.min.js"></script>'
+    else:
+        gsap_script_tag = '<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>'
+
     html_doc = f"""<!doctype html>
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+{gsap_script_tag}
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{

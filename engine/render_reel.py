@@ -13,6 +13,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -278,6 +279,7 @@ def main():
                 )
                 tmp_mux.replace(out_mp4)
             rendered_ok = True
+            shutil.rmtree(hf_dir, ignore_errors=True)
             print(f"LISTO (HyperFrames): {out_mp4}", flush=True)
         else:
             print(f"==> AVISO: HyperFrames salió con código {hf_proc.returncode}; usando fallback FFmpeg.", flush=True)
