@@ -1,7 +1,7 @@
 {
   "module_id": "0.3",
   "title": "World of Standards",
-  "version": "v9-neon-medium",
+  "version": "gold_standard_v2",
   "scenes": [
     {
       "trigger": "",
@@ -220,5 +220,6 @@
       "subtitle": "Tutor de IA gratis · jovenesstem.com",
       "accent": "#facc15"
     }
-  ]
+  ],
+  "visual_profile": "gold_standard_v2"
 }

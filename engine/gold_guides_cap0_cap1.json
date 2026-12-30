@@ -1,0 +1,2772 @@
+{
+  "visual_profile": "gold_standard_v2",
+  "chapters": {
+    "0": "Mindset STEM & Fundamentos",
+    "1": "Génesis Cósmica y Astrofísica"
+  },
+  "modules": {
+    "0.1": {
+      "id": "0.1",
+      "title": "¿Por qué estudiar carreras STEM?",
+      "hud_title": "MÓDULO 0.1 · ¿Por qué estudiar carreras STEM?",
+      "status": "PUBLICADO_HISTORICO",
+      "reel1": {
+        "title": "Nadie nace genio: el mito que frena tu innovación",
+        "act1_3d": [
+          "Bombilla/chispa dorada minimalista flotando sobre pedestal obsidiana con aro cian; Dolly In suave.",
+          "Modelo atómico limpio rotando lentamente mientras la cámara hace Orbit de 25° hacia niebla azul."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "MITO",
+            "label": "Nadie nace genio"
+          },
+          {
+            "kicker": "REALIDAD",
+            "label": "La curiosidad entrenada"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Pensar como ingeniero"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Los 3 sectores que definen si un país crea o compra",
+        "act1_3d": [
+          "Globo terráqueo oscuro minimalista con 3 pulsos luminosos dorados; Tilt suave 35 mm.",
+          "Un solo micro-chip / engranaje metálico cepillado con rim cian; Dolly In controlado."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "CONTRASTE",
+            "label": "Crear vs. comprar"
+          },
+          {
+            "kicker": "TRES SECTORES",
+            "label": "01 Ciencia · 02 Ingeniería · 03 Tecnología"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Tu rol en el futuro"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_AtomModel",
+        "part2_asset": "Prop_Globe",
+        "accent": "cyan"
+      }
+    },
+    "0.2": {
+      "id": "0.2",
+      "title": "101: Estructura del Curso JóvenesSTEM — El Universo a tu Alcance",
+      "hud_title": "MÓDULO 0.2 · 101",
+      "status": "PUBLICADO_HISTORICO",
+      "reel1": {
+        "title": "Por qué tu celular empieza en el Big Bang",
+        "act1_3d": [
+          "Esfera cósmica minimalista en expansión suave sobre fondo estelar oscuro; Dolly Out lento.",
+          "Smartphone oscuro flotando con pantalla de silicio luminosa; Match Cut suave desde la estrella."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "IDEA CLAVE",
+            "label": "Del Big Bang a tu bolsillo"
+          },
+          {
+            "kicker": "EL RECORRIDO",
+            "label": "Átomo → Hardware → IA"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Estructura del curso"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El ingrediente oculto en tu bocina viene de una estrella",
+        "act1_3d": [
+          "Estrella/núcleo incandescente minimalista en espacio negro con halo ámbar; Dolly In.",
+          "Altavoz minimalista (Prop_Speaker) sobre pedestal obsidiana mostrando un imán brillante."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "ORIGEN",
+            "label": "Elementos forjados en estrellas"
+          },
+          {
+            "kicker": "APLICACIÓN",
+            "label": "Neodimio en tu bocina"
+          },
+          {
+            "kicker": "CONEXIÓN STEM",
+            "label": "Astrofísica cotidiana"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "PLANET_RING",
+        "part2_asset": "Prop_Smartphone",
+        "accent": "gold"
+      }
+    },
+    "0.3": {
+      "id": "0.3",
+      "title": "World of Standards",
+      "hud_title": "MÓDULO 0.3 · World of Standards",
+      "status": "PUBLICADO_HISTORICO",
+      "reel1": {
+        "title": "La regla invisible que evita que el mundo colapse",
+        "act1_3d": [
+          "Regla metálica de precisión (Prop_Ruler) suspendida sobre plano obsidiana con líneas guía cian.",
+          "Globo minimalista con dos arcos de luz alineándose exactamente al centro; Rack Focus."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "IDEA CLAVE",
+            "label": "Estándares invisibles"
+          },
+          {
+            "kicker": "CONTRASTE",
+            "label": "Sin norma vs. con norma"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Interoperabilidad global"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Por qué un foco de otro continente siempre entra en tu casa",
+        "act1_3d": [
+          "Bombilla/rosca estándar flotando sola en luz cálida sobre fondo oscuro; giro lento 40°.",
+          "Dos mitades de conector geométrico encajando con precisión sobre pedestal obsidiana."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "ESTÁNDAR GLOBAL",
+            "label": "Rosca Edison E27/E26"
+          },
+          {
+            "kicker": "POR QUÉ FUNCIONA",
+            "label": "Tolerancias exactas"
+          },
+          {
+            "kicker": "EJEMPLO REAL",
+            "label": "USB-C · Wi-Fi · ISO"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Ruler",
+        "part2_asset": "Prop_Globe",
+        "accent": "gold"
+      }
+    },
+    "0.4": {
+      "id": "0.4",
+      "title": "El Método Científico: La Brújula de la Razón",
+      "hud_title": "MÓDULO 0.4 · El Método Científico",
+      "status": "GOLD_V2_COMPLETADO (Reels) · LISTO_YOUTUBE",
+      "reel1": {
+        "title": "La brújula para navegar cuando no ves el horizonte",
+        "act1_3d": [
+          "Océano 3D nocturno (Ocean Modifier) + luna NASA + silueta explorador y MiniBot; Dolly In + niebla volumétrica.",
+          "Mano con brújula náutica de latón (tapa con bisagra) → carta náutica con ruta roja dibujándose."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "EL PROCESO",
+            "label": "01 Observación · 02 Hipótesis · 03 Experimentación · 04 Validación"
+          },
+          {
+            "kicker": "CRITERIO",
+            "label": "Parece vs. Se comprueba"
+          },
+          {
+            "kicker": "HERRAMIENTA REAL",
+            "label": "Investigar con dirección"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El método científico no empieza con matraces de laboratorio",
+        "act1_3d": [
+          "Matraz Erlenmeyer único dentro de aro cian delgado retrocediendo suavemente hacia niebla azulada.",
+          "Planta sobre pedestal circular obsidiana + lupa de latón flotando limpia con partículas doradas."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "EL PROCESO",
+            "label": "01 Observación activa · 02 Hipótesis · 03 Experimentación · 04 Validación"
+          },
+          {
+            "kicker": "LEY CIENTÍFICA",
+            "label": "Modelos precisos (F=m·a, v=d/t)"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Decidir · Diseñar · Resolver"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Compass",
+        "part2_asset": "Prop_Compass",
+        "accent": "gold"
+      }
+    },
+    "0.5": {
+      "id": "0.5",
+      "title": "Ética en la Ciencia",
+      "hud_title": "MÓDULO 0.5 · Ética en la Ciencia",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "La misma fórmula que salva vidas puede destruirlas",
+        "act1_3d": [
+          "Matraz translúcido único en luz fría azul dividiendo su reflejo hacia tono ámbar cálido; Dolly In.",
+          "Balanza minimalista metálica en equilibrio delicado sobre pedestal obsidiana; Orbit suave 25°."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "NATURALEZA DUAL",
+            "label": "Salvar vidas vs. destruir"
+          },
+          {
+            "kicker": "CRITERIO",
+            "label": "Comités e integridad"
+          },
+          {
+            "kicker": "PRINCIPIO",
+            "label": "Precaución ante riesgo grave"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Cuando un algoritmo hereda prejuicios humanos",
+        "act1_3d": [
+          "Smartphone/pantalla minimalista en fondo violeta-obsidiana proyectando un prisma limpio.",
+          "MiniBot AI frente a un aro dorado calibrándose suavemente; Rack Focus limpio."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "SESGO EN IA",
+            "label": "Datos sesgados vs. auditoría"
+          },
+          {
+            "kicker": "INTEGRIDAD",
+            "label": "Código transparente"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Bioética y compliance"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Erlenmeyer",
+        "part2_asset": "Prop_MiniBot",
+        "accent": "violet"
+      }
+    },
+    "0.6": {
+      "id": "0.6",
+      "title": "Agente de Cambio STEM",
+      "hud_title": "MÓDULO 0.6 · Agente de Cambio STEM",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "La ciencia no nació para quedarse en un pizarrón",
+        "act1_3d": [
+          "Globo terráqueo oscuro minimalista con un único foco cálido iluminando un continente; Dolly In.",
+          "Faro minimalista (Prop_Lighthouse) girando su haz limpio en niebla obsidiana; Tilt Up."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "IDEA CLAVE",
+            "label": "Salir del pizarrón"
+          },
+          {
+            "kicker": "CONEXIÓN",
+            "label": "Ciencia con impacto social"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Agente de cambio"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "4 habilidades para pasar del aula a soluciones reales",
+        "act1_3d": [
+          "Lupa de latón (Prop_Magnifier) sobre pedestal obsidiana enfocando un plano luminoso.",
+          "Cuaderno minimalista (Prop_Notebook) abriéndose suavemente bajo luz cálida focal."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "LAS 4 HABILIDADES",
+            "label": "01 Pensamiento crítico · 02 Datos · 03 Diseño · 04 Colaboración"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Del aula al proyecto real"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Lighthouse",
+        "part2_asset": "Prop_Globe",
+        "accent": "emerald"
+      }
+    },
+    "0.7": {
+      "id": "0.7",
+      "title": "Neosys Aeon: Pensar con Evidencia",
+      "hud_title": "MÓDULO 0.7 · Neosys Aeon",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Por qué tener más información puede nublar tu mente",
+        "act1_3d": [
+          "Niebla azulada espesa envolviendo una sola esfera de cristal; Dolly In lento.",
+          "Un haz de luz dorado atraviesa la niebla y despeja la esfera; transición limpia 0.24 s."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "PARADOJA",
+            "label": "Más datos ≠ más claridad"
+          },
+          {
+            "kicker": "CRITERIO",
+            "label": "Ruido vs. evidencia verificable"
+          },
+          {
+            "kicker": "HERRAMIENTA",
+            "label": "Filtrar sesgos"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Neosys Aeon: el marco abierto para pensar con evidencia",
+        "act1_3d": [
+          "Brújula minimalista (Prop_Compass) calibrándose sobre pedestal obsidiana con aro violeta.",
+          "Lupa limpia (Prop_Magnifier) enfocando un cristal translúcido en fondo oscuro."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "NEOSYS AEON",
+            "label": "Marco abierto de evidencia"
+          },
+          {
+            "kicker": "EL PROCESO",
+            "label": "01 Fuente · 02 Contexto · 03 Prueba · 04 Conclusión"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Decidir con rigor"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Compass",
+        "part2_asset": "Prop_Magnifier",
+        "accent": "violet"
+      }
+    },
+    "0.8": {
+      "id": "0.8",
+      "title": "English STEM Literacy",
+      "hud_title": "MÓDULO 0.8 · English STEM Literacy",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El inglés técnico no es un examen, es tu sistema operativo",
+        "act1_3d": [
+          "Smartphone minimalista (Prop_Smartphone) flotando en aro cian con ondas limpias; Orbit 30°.",
+          "Pila limpia de libros (Prop_BookStack) sobre pedestal obsidiana bajo luz dorada focal."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "IDEA CLAVE",
+            "label": "No es un examen"
+          },
+          {
+            "kicker": "CONEXIÓN",
+            "label": "Tu sistema operativo técnico"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Documentación y papers"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "3 puertas que se abren al dominar el inglés STEM",
+        "act1_3d": [
+          "Globo terráqueo oscuro minimalista con 3 anillos cian girando suavemente.",
+          "MiniBot AI flotando en halo esmeralda con giro sutil; Rack Focus."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "TRES PUERTAS",
+            "label": "01 Investigación · 02 Software global · 03 Becas"
+          },
+          {
+            "kicker": "VENTAJA STEM",
+            "label": "Leer la fuente original"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Smartphone",
+        "part2_asset": "Prop_BookStack",
+        "accent": "cyan"
+      }
+    },
+    "0.9": {
+      "id": "0.9",
+      "title": "The Patent World",
+      "hud_title": "MÓDULO 0.9 · The Patent World",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "La riqueza más valiosa del siglo XXI no está bajo tierra",
+        "act1_3d": [
+          "Cubo/prisma de cristal iluminado por dentro flotando sobre pedestal obsidiana; Dolly In.",
+          "Cuaderno de ingeniería (Prop_Notebook) con trazo dorado sobre fondo azul noche."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "IDEA CLAVE",
+            "label": "Riqueza intangible"
+          },
+          {
+            "kicker": "CONTRASTE",
+            "label": "Recurso finito vs. invención"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Propiedad intelectual"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Los 3 filtros para saber si tu invento se puede patentar",
+        "act1_3d": [
+          "Lupa de latón (Prop_Magnifier) inspeccionando un prototipo geométrico simple.",
+          "Telescopio/instrumento (Prop_Telescope) en luz cálida sobre fondo oscuro limpio."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "LOS 3 FILTROS",
+            "label": "01 Novedad · 02 Actividad inventiva · 03 Aplicación industrial"
+          },
+          {
+            "kicker": "CRITERIO",
+            "label": "¿Es patentable tu idea?"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Notebook",
+        "part2_asset": "Prop_Magnifier",
+        "accent": "gold"
+      }
+    },
+    "0.10": {
+      "id": "0.10",
+      "title": "Los 10 Mandamientos de la Ciencia",
+      "hud_title": "MÓDULO 0.10 · Los 10 Mandamientos de la…",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Un decálogo que sí te deja cambiar de opinión",
+        "act1_3d": [
+          "Brújula de latón única (Prop_Compass) con aguja oscilando hacia el norte verdadero.",
+          "Pila de libros minimalista (Prop_BookStack) abriendo luz cálida en pedestal obsidiana."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "IDEA CLAVE",
+            "label": "Un decálogo vivo"
+          },
+          {
+            "kicker": "HUMILDAD",
+            "label": "Cambiar con evidencia"
+          },
+          {
+            "kicker": "HERRAMIENTA",
+            "label": "Rigurosidad sin dogma"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "De polvo de estrellas a constructor de soluciones",
+        "act1_3d": [
+          "Núcleo estelar incandescente minimalista en espacio oscuro profundo; Dolly Out.",
+          "Modelo atómico limpio (Prop_AtomModel) elevándose desde un halo dorado."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "ORIGEN",
+            "label": "Polvo de estrellas"
+          },
+          {
+            "kicker": "PROPÓSITO",
+            "label": "Constructor de soluciones"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Actitud científica diaria"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "STAR_CORE",
+        "part2_asset": "Prop_AtomModel",
+        "accent": "gold"
+      }
+    },
+    "1.1": {
+      "id": "1.1",
+      "title": "El Gran Amanecer (Big Bang)",
+      "hud_title": "MÓDULO 1.1 · El Gran Amanecer (Big Bang)",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El Big Bang no fue una explosión",
+        "act1_3d": [
+          "Espacio oscuro minimalista con retícula luminosa elástica expandiéndose radialmente; Dolly Out.",
+          "Pequeña esfera de luz blanca-cian aumentando de radio sin fragmentos de explosión."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "MITO",
+            "label": "No fue una bomba"
+          },
+          {
+            "kicker": "REALIDAD",
+            "label": "El espacio mismo se estiró"
+          },
+          {
+            "kicker": "DATO CLAVE",
+            "label": "13,787 millones de años"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Los primeros 20 minutos del universo",
+        "act1_3d": [
+          "Núcleo térmico azul-dorado (STAR_CORE) vibrando suavemente en vacío oscuro.",
+          "Dos esferas mínimas (hidrógeno y helio) en órbita limpia sobre halo cian."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "20 MINUTOS",
+            "label": "Nucleosíntesis primordial"
+          },
+          {
+            "kicker": "RESULTADO",
+            "label": "Hidrógeno y helio"
+          },
+          {
+            "kicker": "CONEXIÓN",
+            "label": "El agua que bebes hoy"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "STAR_CORE",
+        "part2_asset": "Prop_AtomModel",
+        "accent": "cosmic"
+      }
+    },
+    "1.2": {
+      "id": "1.2",
+      "title": "Eras de la Materia (Quarks)",
+      "hud_title": "MÓDULO 1.2 · Eras de la Materia (Quarks)",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Cuando el universo fluía como líquido",
+        "act1_3d": [
+          "Esfera translúcida única de plasma líquido brillante (WAVE_FIELD) fluyendo en espacio oscuro.",
+          "Tres puntos luminosos internos agrupándose en equilibrio; Dolly In lento."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "ESTADO EXTREMO",
+            "label": "Plasma quark-gluón"
+          },
+          {
+            "kicker": "COMPORTAMIENTO",
+            "label": "Fluido casi perfecto"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Aceleradores de partículas"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Las piezas invisibles del primer segundo",
+        "act1_3d": [
+          "Modelo atómico minimalista (Prop_AtomModel) rotando con rim violeta.",
+          "Aro dorado separando suavemente una escala macro de un núcleo subatómico."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "PRIMER SEGUNDO",
+            "label": "Quarks y gluones"
+          },
+          {
+            "kicker": "EVOLUCIÓN",
+            "label": "Protones y neutrones"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "WAVE_FIELD",
+        "part2_asset": "Prop_AtomModel",
+        "accent": "cosmic"
+      }
+    },
+    "1.3": {
+      "id": "1.3",
+      "title": "El Dilema de la Antimateria",
+      "hud_title": "MÓDULO 1.3 · El Dilema de la Antimateria",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Por qué no nos borramos al nacer",
+        "act1_3d": [
+          "Dos esferas simétricas (cian y carmesí) acercándose suavemente en vacío obsidiana.",
+          "Un destello dorado limpio al centro dejando solo una esfera remanente."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "DILEMA",
+            "label": "Materia vs. antimateria"
+          },
+          {
+            "kicker": "ASIMETRÍA",
+            "label": "1 parte en mil millones"
+          },
+          {
+            "kicker": "RESULTADO",
+            "label": "Por qué existimos"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "La ecuación que predijo un gemelo espejo",
+        "act1_3d": [
+          "Aro espejo minimalista (WAVE_FIELD) reflejando un único punto brillante.",
+          "Libro/cuaderno (Prop_Notebook) bajo luz fría con halo cian."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "ECUACIÓN",
+            "label": "Paul Dirac (1928)"
+          },
+          {
+            "kicker": "HALLAZGO",
+            "label": "Positrón: gemelo espejo"
+          },
+          {
+            "kicker": "APLICACIÓN",
+            "label": "Tomografía PET médica"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "WAVE_FIELD",
+        "part2_asset": "Prop_Notebook",
+        "accent": "violet"
+      }
+    },
+    "1.4": {
+      "id": "1.4",
+      "title": "El Eco del Universo (CBR)",
+      "hud_title": "MÓDULO 1.4 · El Eco del Universo (CBR)",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El universo fue una niebla opaca",
+        "act1_3d": [
+          "Niebla densa cálida (Principled Volume) iluminada suavemente por dentro; Tilt lento.",
+          "La niebla se abre revelando un cielo estelar nítido; transición suave 0.24 s."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "380,000 AÑOS",
+            "label": "El universo era opaco"
+          },
+          {
+            "kicker": "RECOMBINACIÓN",
+            "label": "La luz se liberó"
+          },
+          {
+            "kicker": "CONSECUENCIA",
+            "label": "El fondo cósmico"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El ruido que reveló el eco del Big Bang",
+        "act1_3d": [
+          "Telescopio/antena minimalista (Prop_Telescope) apuntando al cielo estelar.",
+          "Esfera cósmica con patrón térmico suave azul-ámbar girando lentamente."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "HALLAZGO 1964",
+            "label": "Penzias y Wilson"
+          },
+          {
+            "kicker": "DATO CLAVE",
+            "label": "Eco a 2.7 K (-270 °C)"
+          },
+          {
+            "kicker": "EVIDENCIA",
+            "label": "Huella del Big Bang"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Telescope",
+        "part2_asset": "PLANET_RING",
+        "accent": "amber"
+      }
+    },
+    "1.5": {
+      "id": "1.5",
+      "title": "Nacimiento de Galaxias",
+      "hud_title": "MÓDULO 1.5 · Nacimiento de Galaxias",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Vivimos dentro de una telaraña gigante",
+        "act1_3d": [
+          "Filamentos luminosos minimalistas convergentes hacia un solo nodo cósmico; Dolly In.",
+          "Disco espiral limpio rotando suavemente en vacío negro."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "ESCALA",
+            "label": "Telaraña cósmica"
+          },
+          {
+            "kicker": "MOTOR",
+            "label": "Gravedad y materia oscura"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Dónde vive la Vía Láctea"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El truco para pesar millones de galaxias",
+        "act1_3d": [
+          "Aro luminoso gravitacional (WAVE_FIELD) curvando un punto de luz lejano.",
+          "Telescopio minimalista (Prop_Telescope) sobre pedestal obsidiana."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "MÉTODO",
+            "label": "Lentes gravitacionales"
+          },
+          {
+            "kicker": "DATO CLAVE",
+            "label": "Pesar galaxias con luz"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "PLANET_RING",
+        "part2_asset": "Prop_Telescope",
+        "accent": "cosmic"
+      }
+    },
+    "1.6": {
+      "id": "1.6",
+      "title": "Discos de Acreción",
+      "hud_title": "MÓDULO 1.6 · Discos de Acreción",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Más eficiente que una bomba nuclear",
+        "act1_3d": [
+          "Agujero negro minimalista con disco de acreción dorado (BLACKHOLE); Orbit 25°.",
+          "Acercamiento suave al borde luminoso del disco con rim ámbar limpio."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "CONTRASTE",
+            "label": "Fusión (0.7%) vs. Acreción (hasta 40%)"
+          },
+          {
+            "kicker": "FÍSICA",
+            "label": "Fricción relativista"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El motor que enciende los cuásares",
+        "act1_3d": [
+          "Disco brillante emitiendo dos chorros polares verticales finos en vacío negro.",
+          "Esfera estelar lejana iluminándose como un faro limpio."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "CUÁSARES",
+            "label": "Los faros más brillantes"
+          },
+          {
+            "kicker": "MOTOR",
+            "label": "Agujeros negros supermasivos"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "BLACKHOLE",
+        "part2_asset": "STAR_CORE",
+        "accent": "amber"
+      }
+    },
+    "1.7": {
+      "id": "1.7",
+      "title": "Enfriamiento y Corteza",
+      "hud_title": "MÓDULO 1.7 · Enfriamiento y Corteza",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Cuando la Tierra era un mar de magma",
+        "act1_3d": [
+          "Esfera planetaria incandescente (roca/magma ámbar) enfriándose suavemente a azul noche.",
+          "Toma cenital limpia de una corteza oscura con vetas cálidas atenuándose."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "HÁDICO",
+            "label": "Tierra como mar de magma"
+          },
+          {
+            "kicker": "CAMBIO",
+            "label": "Enfriamiento y océanos"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El escudo que nació del hierro hundido",
+        "act1_3d": [
+          "Globo minimalista (Prop_Globe) con aro magnético azul fino apareciendo alrededor.",
+          "Corte limpio conceptual con esfera metálica brillante en el núcleo."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "DIFERENCIACIÓN",
+            "label": "Hierro y níquel al centro"
+          },
+          {
+            "kicker": "ESCUDO",
+            "label": "Origen del campo magnético"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "STAR_CORE",
+        "part2_asset": "Prop_Globe",
+        "accent": "amber"
+      }
+    },
+    "1.8": {
+      "id": "1.8",
+      "title": "Impacto de Theia (Luna)",
+      "hud_title": "MÓDULO 1.8 · Impacto de Theia (Luna)",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "La Luna nació de un choque brutal",
+        "act1_3d": [
+          "Dos esferas planetarias (Tierra joven + Theia) aproximándose en espacio negro.",
+          "Aro brillante de escombros condensándose en una luna NASA limpia."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "IMPACTO",
+            "label": "Colisión oblicua brutal"
+          },
+          {
+            "kicker": "RESULTADO",
+            "label": "Estabilidad del eje terrestre"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "La rosquilla de roca que creó la Luna",
+        "act1_3d": [
+          "Toroide cálido minimalista (tipo synestia) girando alrededor de un núcleo brillante.",
+          "Luna con textura NASA real flotando serena frente a la Tierra oscura."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "SINESTIA",
+            "label": "La rosquilla de roca"
+          },
+          {
+            "kicker": "ORIGEN",
+            "label": "Material común Tierra–Luna"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "PLANET_RING",
+        "part2_asset": "Prop_Globe",
+        "accent": "gold"
+      }
+    },
+    "1.9": {
+      "id": "1.9",
+      "title": "La Red Espacio-Tiempo",
+      "hud_title": "MÓDULO 1.9 · La Red Espacio-Tiempo",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "La gravedad no es una fuerza invisible",
+        "act1_3d": [
+          "Plano reticular cian fino curvándose suavemente bajo una sola esfera masiva.",
+          "Segunda esfera pequeña rodando limpiamente sobre la curvatura; Dolly In."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "EINSTEIN 1915",
+            "label": "Relatividad General"
+          },
+          {
+            "kicker": "CONTRASTE",
+            "label": "Fuerza vs. curvatura"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Cuando la masa dobla hasta la luz",
+        "act1_3d": [
+          "Haz de luz dorado rectilíneo desviándose al rozar una esfera oscura masiva.",
+          "Anillo de luz fino (WAVE_FIELD) enmarcado en vacío negro."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "PRUEBA 1919",
+            "label": "Eclipse solar de Eddington"
+          },
+          {
+            "kicker": "EVIDENCIA",
+            "label": "La masa curva la luz"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "WAVE_FIELD",
+        "part2_asset": "PLANET_RING",
+        "accent": "cyan"
+      }
+    },
+    "1.10": {
+      "id": "1.10",
+      "title": "Dilatación Temporal",
+      "hud_title": "MÓDULO 1.10 · Dilatación Temporal",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El tiempo no corre igual para todos",
+        "act1_3d": [
+          "Dos anillos-reloj minimalistas paralelos girando a distinta velocidad angular.",
+          "Uno acelera suavemente dentro de halo cian; Rack Focus limpio."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "RELATIVIDAD",
+            "label": "El tiempo es elástico"
+          },
+          {
+            "kicker": "EFECTO",
+            "label": "A mayor velocidad, más lento"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "La gravedad también frena tus relojes",
+        "act1_3d": [
+          "Esfera planetaria oscura con dos relojes flotantes: uno bajo y uno alto.",
+          "Diferencia visual de ritmo bajo luz dorada vs. cian."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "GRAVEDAD",
+            "label": "Frena tus relojes"
+          },
+          {
+            "kicker": "EJEMPLO REAL",
+            "label": "Tu cabeza envejece distinto"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "WAVE_FIELD",
+        "part2_asset": "Prop_Compass",
+        "accent": "cyan"
+      }
+    },
+    "1.11": {
+      "id": "1.11",
+      "title": "El Secreto del GPS",
+      "hud_title": "MÓDULO 1.11 · El Secreto del GPS",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Tu celular usa física espacial cada segundo",
+        "act1_3d": [
+          "Smartphone minimalista (Prop_Smartphone) recibiendo un pulso cian desde arriba.",
+          "Globo terráqueo oscuro (Prop_Globe) con un solo anillo orbital fino."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "DATO CLAVE",
+            "label": "GPS = física espacial"
+          },
+          {
+            "kicker": "SIN CORRECCIÓN",
+            "label": "Error de ~11 km diarios"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "31 relojes atómicos sobre tu cabeza",
+        "act1_3d": [
+          "Tres pulsos orbitales convergiendo suavemente sobre un punto en el globo.",
+          "Reloj/aro dorado de alta precisión sobre pedestal obsidiana."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "31 SATÉLITES",
+            "label": "Relojes atómicos"
+          },
+          {
+            "kicker": "DOS EFECTOS",
+            "label": "Velocidad (-7 µs) · Gravedad (+45 µs)"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Smartphone",
+        "part2_asset": "Prop_Globe",
+        "accent": "cyan"
+      }
+    },
+    "1.12": {
+      "id": "1.12",
+      "title": "La Barrera de la Luz",
+      "hud_title": "MÓDULO 1.12 · La Barrera de la Luz",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Por qué nunca alcanzarás a la luz",
+        "act1_3d": [
+          "Un haz láser dorado limpio viajando en línea recta junto a un aro de referencia.",
+          "Esfera metálica aumentando energía al acercarse al límite c; Dolly Out."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "LÍMITE CÓSMICO",
+            "label": "c = 299,792 km/s"
+          },
+          {
+            "kicker": "POR QUÉ",
+            "label": "Energía infinita para masa"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El internet viaja por la misma regla",
+        "act1_3d": [
+          "Smartphone/fibra óptica minimalista con un pulso luminoso cian continuo.",
+          "Globo terráqueo oscuro cruzado por una única línea de luz."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "INTERNET",
+            "label": "Fibra y latencia real"
+          },
+          {
+            "kicker": "IMPACTO",
+            "label": "Gaming, finanzas y espacio"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "WAVE_FIELD",
+        "part2_asset": "Prop_Smartphone",
+        "accent": "gold"
+      }
+    },
+    "1.13": {
+      "id": "1.13",
+      "title": "Universo Observable",
+      "hud_title": "MÓDULO 1.13 · Universo Observable",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Mirar al cielo es viajar al pasado",
+        "act1_3d": [
+          "Telescopio minimalista (Prop_Telescope) apuntando hacia un punto de luz lejano.",
+          "Esfera estelar (STAR_CORE) con un aro de distancia temporal."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "IDEA CLAVE",
+            "label": "Mirar lejos = mirar atrás"
+          },
+          {
+            "kicker": "EJEMPLO",
+            "label": "Sol: 8 min · Andrómeda: 2.5 M años"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Más grande que la edad del cosmos",
+        "act1_3d": [
+          "Esfera translúcida azul marcando el horizonte observable en vacío oscuro.",
+          "La esfera crece suavemente mostrando expansión espacial."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "DATO CLAVE",
+            "label": "93,000 millones de años luz"
+          },
+          {
+            "kicker": "PARADOJA",
+            "label": "Mayor que la edad (13.8 Ga)"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Telescope",
+        "part2_asset": "PLANET_RING",
+        "accent": "cosmic"
+      }
+    },
+    "1.14": {
+      "id": "1.14",
+      "title": "El Pálido Punto Azul",
+      "hud_title": "MÓDULO 1.14 · El Pálido Punto Azul",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Todo tu mundo en 0.12 píxeles",
+        "act1_3d": [
+          "Esfera terrestre diminuta azul flotando sola en un haz de luz diagonal sutil.",
+          "Dolly Out lento dejando el punto pálido rodeado de inmensidad oscura."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "1990 · VOYAGER 1",
+            "label": "A 6,000 millones de km"
+          },
+          {
+            "kicker": "DATO CLAVE",
+            "label": "0.12 píxeles"
+          },
+          {
+            "kicker": "PERSPECTIVA",
+            "label": "Nuestro único hogar"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "La nave más lejana que hemos construido",
+        "act1_3d": [
+          "Modelo minimalista dorado de sonda espacial alejándose con antena parabólica.",
+          "Disco dorado minimalista girando bajo luz cálida sobre pedestal obsidiana."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "VOYAGER 1",
+            "label": "La nave más lejana"
+          },
+          {
+            "kicker": "LEGADO",
+            "label": "Disco de Oro en el espacio interestelar"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Globe",
+        "part2_asset": "STAR_CORE",
+        "accent": "cyan"
+      }
+    },
+    "1.15": {
+      "id": "1.15",
+      "title": "Alfa Centauri",
+      "hud_title": "MÓDULO 1.15 · Alfa Centauri",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Nuestro vecino estelar no es uno, son tres",
+        "act1_3d": [
+          "Tres esferas estelares (dos cálidas + una enana roja) en órbita limpia.",
+          "Enfoque suave sobre la enana roja con su planeta Próxima b."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "SISTEMA TRIPLE",
+            "label": "A, B y Próxima Centauri"
+          },
+          {
+            "kicker": "DISTANCIA",
+            "label": "4.24 años luz"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Cómo planean llegar a Próxima b",
+        "act1_3d": [
+          "Vela de luz ultrafina plateada iluminada por un haz cian limpio.",
+          "Planeta rocoso oscuro iluminado lateralmente por luz rojiza."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "STARSHOT",
+            "label": "Minisondas con vela láser"
+          },
+          {
+            "kicker": "META",
+            "label": "20% de la velocidad de la luz"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "STAR_CORE",
+        "part2_asset": "PLANET_RING",
+        "accent": "amber"
+      }
+    },
+    "1.16": {
+      "id": "1.16",
+      "title": "Lactómeda",
+      "hud_title": "MÓDULO 1.16 · Lactómeda",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Dos galaxias chocarán y casi nada tocará",
+        "act1_3d": [
+          "Dos discos espirales translúcidos (cian y violeta) aproximándose en espacio negro.",
+          "Atraviesan limpiamente fusionando sus halos sin colisión puntual."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "4,500 M AÑOS",
+            "label": "Fusión Vía Láctea + Andrómeda"
+          },
+          {
+            "kicker": "SORPRESA",
+            "label": "Casi ninguna estrella chocará"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Andrómeda viene a 110 km por segundo",
+        "act1_3d": [
+          "Esfera/halo azul viajando por una trayectoria limpia con rim dorado.",
+          "Telescopio minimalista (Prop_Telescope) midiendo corrimiento al azul."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "DATO CLAVE",
+            "label": "110 km/s hacia nosotros"
+          },
+          {
+            "kicker": "RESULTADO",
+            "label": "Nace Lactómeda"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "PLANET_RING",
+        "part2_asset": "Prop_Telescope",
+        "accent": "cosmic"
+      }
+    },
+    "1.17": {
+      "id": "1.17",
+      "title": "Newton y la Fuerza G",
+      "hud_title": "MÓDULO 1.17 · Newton y la Fuerza G",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "La cuarentena que unió cielo y Tierra",
+        "act1_3d": [
+          "Esfera terrestre oscura (Prop_Globe) con luna NASA en órbita circular limpia.",
+          "Una pequeña esfera cayendo suavemente hacia el horizonte curvo; Dolly In."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "1665 · NEWTON",
+            "label": "Cielo y Tierra: la misma ley"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "La fórmula que aún guía naves espaciales",
+        "act1_3d": [
+          "Dos esferas unidas por un fino vector dorado gravitacional (F = G m₁m₂/r²).",
+          "Trayectoria orbital parabólica limpia rodeando al planeta oscuro."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "VIGENCIA",
+            "label": "Aún guía sondas reales"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Asistencia gravitacional"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Globe",
+        "part2_asset": "WAVE_FIELD",
+        "accent": "gold"
+      }
+    },
+    "1.18": {
+      "id": "1.18",
+      "title": "Microgravedad (ISS)",
+      "hud_title": "MÓDULO 1.18 · Microgravedad (ISS)",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Los astronautas SÍ sienten mucha gravedad",
+        "act1_3d": [
+          "Planeta Tierra oscuro con una estación mínima orbitando a 400 km de altura.",
+          "Línea punteada curva mostrando caída libre constante sin tocar el suelo."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "MITO",
+            "label": "Cero gravedad en órbita"
+          },
+          {
+            "kicker": "REALIDAD",
+            "label": "~90% de la gravedad terrestre"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El truco de caer para investigar en órbita",
+        "act1_3d": [
+          "Gota translúcida única flotando esférica en vacío oscuro con rim cian.",
+          "MiniBot AI flotando en equilibrio junto a la gota."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "CAÍDA LIBRE",
+            "label": "Estación Espacial Internacional"
+          },
+          {
+            "kicker": "CIENCIA",
+            "label": "Laboratorios sin peso aparente"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Globe",
+        "part2_asset": "Prop_MiniBot",
+        "accent": "cyan"
+      }
+    },
+    "1.19": {
+      "id": "1.19",
+      "title": "Fisiología Humana en G",
+      "hud_title": "MÓDULO 1.19 · Fisiología Humana en G",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Tu cuerpo se desarma si quitas la gravedad",
+        "act1_3d": [
+          "Silueta humana minimalista (Prop_YouthSilhouette) flotando en halo azul suave.",
+          "Dos barras minimalistas de densidad ósea descendiendo suavemente en luz ámbar."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "EFECTO",
+            "label": "Pérdida muscular y ósea"
+          },
+          {
+            "kicker": "CUIDADO",
+            "label": "2 horas de ejercicio diario"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El costo mensual de vivir en órbita",
+        "act1_3d": [
+          "Globo terráqueo oscuro con aro horario rodeándolo en espacio limpio.",
+          "Frasco/matraz médico translúcido (Prop_Erlenmeyer) en pedestal obsidiana."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "DATO CLAVE",
+            "label": "1–1.5% óseo por mes"
+          },
+          {
+            "kicker": "RETO",
+            "label": "Viajes largos a Marte"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_YouthSilhouette",
+        "part2_asset": "Prop_Erlenmeyer",
+        "accent": "emerald"
+      }
+    },
+    "1.20": {
+      "id": "1.20",
+      "title": "Velocidad de Escape",
+      "hud_title": "MÓDULO 1.20 · Velocidad de Escape",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Cuando ni la luz logra escapar",
+        "act1_3d": [
+          "Agujero negro minimalista (BLACKHOLE) con disco cálido y aro de luz cian.",
+          "Un punto luminoso curvándose sin lograr salir del horizonte de sucesos."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "DEFINICIÓN",
+            "label": "Velocidad de escape"
+          },
+          {
+            "kicker": "EXTREMO",
+            "label": "Cuando supera la luz"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "550 km/s para salir de nuestra galaxia",
+        "act1_3d": [
+          "Tierra oscura (11.2 km/s) pasando a halo galáctico (550 km/s).",
+          "Vector luminoso dorado escapando limpiamente en diagonal."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "COMPARATIVA",
+            "label": "Tierra: 11.2 · Vía Láctea: 550 km/s"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Salir de nuestra galaxia"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "BLACKHOLE",
+        "part2_asset": "Prop_Globe",
+        "accent": "amber"
+      }
+    },
+    "1.21": {
+      "id": "1.21",
+      "title": "Baricentros",
+      "hud_title": "MÓDULO 1.21 · Baricentros",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "La Tierra NO gira alrededor del Sol",
+        "act1_3d": [
+          "Dos esferas (estrella dorada y planeta azul) girando alrededor de un punto central común.",
+          "Zoom suave mostrando el pequeño círculo que describe el Sol mismo."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "MITO",
+            "label": "El centro fijo es el Sol"
+          },
+          {
+            "kicker": "REALIDAD",
+            "label": "Todo gira en torno al baricentro"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El planeta que logra sacar al Sol de su sitio",
+        "act1_3d": [
+          "Júpiter minimalista con halo ámbar desplazando sutilmente a una esfera solar.",
+          "Telescopio (Prop_Telescope) detectando ese bamboleo estelar."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "JÚPITER",
+            "label": "Saca el baricentro del Sol"
+          },
+          {
+            "kicker": "APLICACIÓN",
+            "label": "Cazar exoplanetas"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "PLANET_RING",
+        "part2_asset": "Prop_Telescope",
+        "accent": "gold"
+      }
+    },
+    "1.22": {
+      "id": "1.22",
+      "title": "Zona de Habitabilidad",
+      "hud_title": "MÓDULO 1.22 · Zona de Habitabilidad",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Estar en la zona perfecta no te salva de morir",
+        "act1_3d": [
+          "Estrella dorada (STAR_CORE) con un delgado anillo verde translúcido (zona Ricitos de Oro).",
+          "Planeta rocoso azul oscuro cruzando suavemente ese anillo."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "HABITABILIDAD",
+            "label": "Agua líquida posible"
+          },
+          {
+            "kicker": "MATIZ",
+            "label": "Distancia no basta (atmósfera y campo)"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El secreto químico que delata vida en otros mundos",
+        "act1_3d": [
+          "Planeta con atmósfera sutil azul filtrando un haz de luz espectroscópico.",
+          "Matraz minimalista (Prop_Erlenmeyer) con brillo esmeralda sobre pedestal."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "BIOFIRMAS",
+            "label": "Oxígeno, metano y vapor"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "PLANET_RING",
+        "part2_asset": "Prop_Erlenmeyer",
+        "accent": "emerald"
+      }
+    },
+    "1.23": {
+      "id": "1.23",
+      "title": "Composición del Aire",
+      "hud_title": "MÓDULO 1.23 · Composición del Aire",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Casi todo lo que respiras NO es oxígeno",
+        "act1_3d": [
+          "Globo terráqueo oscuro (Prop_Globe) rodeado de halo atmosférico azul sutil.",
+          "Tres proporciones minimalistas en capas (78% N₂, 21% O₂, 1% otros)."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "MITO",
+            "label": "Respiramos puro oxígeno"
+          },
+          {
+            "kicker": "REALIDAD",
+            "label": "78% nitrógeno · 21% oxígeno"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "La bacteria y el invento que alimentan al planeta",
+        "act1_3d": [
+          "Planta minimalista (Prop_PottedPlant) sobre pedestal obsidiana con aura esmeralda.",
+          "Matraz (Prop_Erlenmeyer) limpio ilustrando fijación de nitrógeno (Haber-Bosch)."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "VIDA Y ALIMENTO",
+            "label": "Bacterias y proceso Haber-Bosch"
+          },
+          {
+            "kicker": "IMPACTO",
+            "label": "Fertiliza cultivos globales"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Globe",
+        "part2_asset": "Prop_PottedPlant",
+        "accent": "emerald"
+      }
+    },
+    "1.24": {
+      "id": "1.24",
+      "title": "Presión Atmosférica",
+      "hud_title": "MÓDULO 1.24 · Presión Atmosférica",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Cargas diez toneladas de aire y ni lo notas",
+        "act1_3d": [
+          "Columna vertical translúcida cian descendiendo suavemente sobre una superficie obsidiana.",
+          "Esfera/cubo indicando equilibrio interno y externo limpio; Dolly In."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "DATO CLAVE",
+            "label": "10 toneladas sobre tu espalda"
+          },
+          {
+            "kicker": "POR QUÉ NO LO NOTAS",
+            "label": "Presión interna equilibrada"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El truco con mercurio que probó que el aire pesa",
+        "act1_3d": [
+          "Tubo de vidrio minimalista (Prop_Beaker) sobre pedestal obsidiana con líquido plateado.",
+          "Indicador limpio marcando 760 mmHg con luz cálida."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "1643 · TORRICELLI",
+            "label": "El mercurio que pesó el aire"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Clima y altitud"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Beaker",
+        "part2_asset": "Prop_Globe",
+        "accent": "cyan"
+      }
+    },
+    "1.25": {
+      "id": "1.25",
+      "title": "El Infierno de Venus",
+      "hud_title": "MÓDULO 1.25 · El Infierno de Venus",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El gemelo de la Tierra que se volvió un infierno",
+        "act1_3d": [
+          "Dos esferas gemelas (azul Tierra y ámbar denso Venus) comparándose lado a lado.",
+          "Niebla espesa dorada envolviendo lentamente a Venus; Dolly In."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "EFECTO INVERNADERO",
+            "label": "CO₂ descontrolado"
+          },
+          {
+            "kicker": "DATO CLAVE",
+            "label": "465 °C en superficie"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Por qué las sondas humanas mueren en Venus",
+        "act1_3d": [
+          "Cápsula geométrica plateada descendiendo en atmósfera densa ámbar.",
+          "Sombra cálida comprimiendo suavemente el entorno (92 atmósferas)."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "SONDAS VENERA",
+            "label": "Sobrevivieron minutos"
+          },
+          {
+            "kicker": "FACTORES",
+            "label": "Presión, calor y ácido sulfúrico"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "PLANET_RING",
+        "part2_asset": "STAR_CORE",
+        "accent": "amber"
+      }
+    },
+    "1.26": {
+      "id": "1.26",
+      "title": "Magnetósfera",
+      "hud_title": "MÓDULO 1.26 · Magnetósfera",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El escudo invisible a 65 mil kilómetros de tu cabeza",
+        "act1_3d": [
+          "Tierra oscura (Prop_Globe) protegida por dos elegantes arcos magnéticos cian.",
+          "Brillo sutil desviando partículas solares alrededor sin tocar el planeta."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "MAGNETÓSFERA",
+            "label": "A 65,000 km de distancia"
+          },
+          {
+            "kicker": "FUNCIÓN",
+            "label": "Desvía el viento solar"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Cuando el Sol golpea a 3,000 kilómetros por segundo",
+        "act1_3d": [
+          "Frente brillante cálido chocando suavemente contra el escudo cian polar.",
+          "Destello verde-violeta minimalista simulando una aurora boreal limpia."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "TORMENTA SOLAR",
+            "label": "Hasta 3,000 km/s"
+          },
+          {
+            "kicker": "RIESGO",
+            "label": "Satélites y redes eléctricas"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Globe",
+        "part2_asset": "WAVE_FIELD",
+        "accent": "cyan"
+      }
+    },
+    "1.27": {
+      "id": "1.27",
+      "title": "Exósfera y Frontera",
+      "hud_title": "MÓDULO 1.27 · Exósfera y Frontera",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "¿Dónde diablos empieza el espacio exterior?",
+        "act1_3d": [
+          "Horizonte curvo de la Tierra con una línea sutil dorada a 100 km (línea de Kármán).",
+          "Tilt Up suave atravesando el azul profundo hacia el negro estelar."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "FRONTERA",
+            "label": "No hay pared abrupta"
+          },
+          {
+            "kicker": "CONVENCIÓN",
+            "label": "100 km: línea de Kármán"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Las cinco capas invisibles que te salvan cada noche",
+        "act1_3d": [
+          "Cinco anillos translúcidos delgados rodeando el globo oscuro secuencialmente.",
+          "Enfoque limpio en el escudo de ozono y la exósfera."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "LAS 5 CAPAS",
+            "label": "Tropo · Estrato · Meso · Termo · Exósfera"
+          },
+          {
+            "kicker": "ESCUDO",
+            "label": "Protección diaria"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Globe",
+        "part2_asset": "PLANET_RING",
+        "accent": "cyan"
+      }
+    },
+    "1.28": {
+      "id": "1.28",
+      "title": "Fisión vs Fusión",
+      "hud_title": "MÓDULO 1.28 · Fisión vs Fusión",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Romper y unir átomos produce energía por la misma razón",
+        "act1_3d": [
+          "Modelo atómico minimalista (Prop_AtomModel) dividiéndose limpio en dos núcleos menores.",
+          "Dos núcleos ligeros fusionándose en uno con pulso dorado breve."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "CONTRASTE",
+            "label": "Fisión (romper) vs. Fusión (unir)"
+          },
+          {
+            "kicker": "PRINCIPIO",
+            "label": "Energía de enlace nuclear"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Cómo encerrar un plasma de 100 millones de grados",
+        "act1_3d": [
+          "Toroide tipo tokamak luminoso violeta-dorado (WAVE_FIELD) conteniendo un anillo brillante.",
+          "Giro orbital suave de cámara mostrando el confinamiento magnético."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "100 M °C",
+            "label": "Confinamiento magnético"
+          },
+          {
+            "kicker": "META",
+            "label": "Energía limpia del futuro"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_AtomModel",
+        "part2_asset": "WAVE_FIELD",
+        "accent": "gold"
+      }
+    },
+    "1.29": {
+      "id": "1.29",
+      "title": "Ciclo C-N-O",
+      "hud_title": "MÓDULO 1.29 · Ciclo C-N-O",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El truco estelar que usa carbono sin gastarlo",
+        "act1_3d": [
+          "Núcleo estelar azul intenso (STAR_CORE) con un aro triangular limpio girando.",
+          "Tres nodos mínimos (C, N, O) volviendo exactamente al inicio del ciclo."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "CICLO C-N-O",
+            "label": "Catalizador estelar"
+          },
+          {
+            "kicker": "RESULTADO",
+            "label": "Hidrógeno → Helio en estrellas masivas"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "La pista química que delata la edad de una estrella",
+        "act1_3d": [
+          "Dos estrellas de distinto tamaño y color (azul vs. amarilla) lado a lado.",
+          "Telescopio (Prop_Telescope) enfocando el espectro químico limpio."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "PISTA QUÍMICA",
+            "label": "Edad y masa estelar"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "STAR_CORE",
+        "part2_asset": "Prop_Telescope",
+        "accent": "cyan"
+      }
+    },
+    "1.30": {
+      "id": "1.30",
+      "title": "Gigantes Rojas",
+      "hud_title": "MÓDULO 1.30 · Gigantes Rojas",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El día en que el Sol pierda su equilibrio",
+        "act1_3d": [
+          "Esfera solar dorada equilibrada expandiéndose suavemente en una esfera roja gigante.",
+          "Halo cálido atenuado envolviendo su antigua órbita; Dolly Out."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "EQUILIBRIO",
+            "label": "Gravedad vs. presión de radiación"
+          },
+          {
+            "kicker": "5,000 M AÑOS",
+            "label": "El Sol será gigante roja"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Por qué las estrellas pequeñas viven mil veces más",
+        "act1_3d": [
+          "Pequeña enana roja serena junto a una enorme estrella azul intensa.",
+          "Enfoque calmo sobre la enana roja de combustión lenta."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "LONGEVIDAD",
+            "label": "Estrellas pequeñas viven billones de años"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "STAR_CORE",
+        "part2_asset": "PLANET_RING",
+        "accent": "crimson"
+      }
+    },
+    "1.31": {
+      "id": "1.31",
+      "title": "Supernovas",
+      "hud_title": "MÓDULO 1.31 · Supernovas",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "La explosión que brilla más que toda su galaxia",
+        "act1_3d": [
+          "Núcleo estelar colapsando brevemente antes de liberar una onda expansiva luminosa limpia.",
+          "Nebulosa sutil azul-ámbar dispersándose en vacío negro."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "SUPERNOVA",
+            "label": "Más brillo que toda una galaxia"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "De dónde salieron los elementos más pesados del cosmos",
+        "act1_3d": [
+          "Aro dorado dispersando puntos brillantes hacia un planeta oscuro.",
+          "Modelo atómico minimalista (Prop_AtomModel) brillando en oro."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "FORJA CÓSMICA",
+            "label": "Oro, plata y uranio"
+          },
+          {
+            "kicker": "CONEXIÓN",
+            "label": "Origen de elementos pesados"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "STAR_CORE",
+        "part2_asset": "Prop_AtomModel",
+        "accent": "gold"
+      }
+    },
+    "1.32": {
+      "id": "1.32",
+      "title": "El Hierro: El Asesino",
+      "hud_title": "MÓDULO 1.32 · El Hierro",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El metal común que apaga estrellas gigantes",
+        "act1_3d": [
+          "Esfera metálica oscura de hierro dentro de un núcleo estelar ámbar apagándose.",
+          "Contracción suave con rim frío; transición limpia 0.24 s."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "EL HIERRO",
+            "label": "No libera energía al fusionarse"
+          },
+          {
+            "kicker": "EFECTO",
+            "label": "Apaga el horno estelar"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Por qué tu sangre lleva el cadáver del horno estelar",
+        "act1_3d": [
+          "Núcleo rojo-hierro conectándose por luz suave con una esfera atómica limpia.",
+          "Gota minimalista carmesí translúcida flotando sobre pedestal obsidiana."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "EN TU SANGRE",
+            "label": "Hierro en la hemoglobina"
+          },
+          {
+            "kicker": "CONEXIÓN",
+            "label": "Polvo de estrellas en ti"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "STAR_CORE",
+        "part2_asset": "Prop_AtomModel",
+        "accent": "crimson"
+      }
+    },
+    "1.33": {
+      "id": "1.33",
+      "title": "Estrellas de Neutrones",
+      "hud_title": "MÓDULO 1.33 · Estrellas de Neutrones",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Toda la humanidad comprimida en un cubo de azúcar",
+        "act1_3d": [
+          "Cubo metálico diminuto de alta densidad posado sobre pedestal obsidiana.",
+          "Pequeña esfera hiperdensa azul brillando intensamente en vacío oscuro."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "DENSIDAD EXTREMA",
+            "label": "Humanidad en un cubo de azúcar"
+          },
+          {
+            "kicker": "ESCALA",
+            "label": "20 km con más masa que el Sol"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El material más raro del universo se llama pasta nuclear",
+        "act1_3d": [
+          "Capas geométricas onduladas translúcidas (WAVE_FIELD) en tono violeta-cian.",
+          "Orbit suave mostrando la corteza exótica ultradensa."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "PASTA NUCLEAR",
+            "label": "El material más fuerte conocido"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "WAVE_FIELD",
+        "part2_asset": "STAR_CORE",
+        "accent": "cyan"
+      }
+    },
+    "1.34": {
+      "id": "1.34",
+      "title": "Pulsares: Faros",
+      "hud_title": "MÓDULO 1.34 · Pulsares",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "La señal extraterrestre que resultó ser un faro cósmico",
+        "act1_3d": [
+          "Estrella pequeña azul girando con dos haces finos de luz tipo faro.",
+          "Un faro terrestre (Prop_Lighthouse) haciendo Match Cut visual del mismo principio."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "1967 · JOCELYN BELL",
+            "label": "Señal LGM-1"
+          },
+          {
+            "kicker": "REALIDAD",
+            "label": "Un púlsar cósmico"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "La estrella que gira 716 veces en un solo segundo",
+        "act1_3d": [
+          "Esfera azul con dos haces girando rítmicamente en vacío oscuro.",
+          "Aro cian calibrado ilustrando un reloj cósmico preciso."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "716 HZ",
+            "label": "716 giros por segundo"
+          },
+          {
+            "kicker": "APLICACIÓN",
+            "label": "Relojes naturales del universo"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Lighthouse",
+        "part2_asset": "STAR_CORE",
+        "accent": "cyan"
+      }
+    },
+    "1.35": {
+      "id": "1.35",
+      "title": "Agujeros Negros",
+      "hud_title": "MÓDULO 1.35 · Agujeros Negros",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El lugar donde el espacio-tiempo se rompe por completo",
+        "act1_3d": [
+          "Agujero negro minimalista (BLACKHOLE) con disco de acreción dorado girando.",
+          "Dolly In cauteloso al borde de la sombra del horizonte de sucesos."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "HORIZONTE",
+            "label": "Punto sin retorno"
+          },
+          {
+            "kicker": "FÍSICA",
+            "label": "Gravedad extrema"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Qué le pasa a tu cuerpo cerca de un agujero negro",
+        "act1_3d": [
+          "Esfera brillante estirándose suavemente en dirección radial hacia el disco oscuro.",
+          "Anillo gravitacional fino cerrándose en silencio obsidiana."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "ESPAGUETIZACIÓN",
+            "label": "Fuerza de marea extrema"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "BLACKHOLE",
+        "part2_asset": "WAVE_FIELD",
+        "accent": "amber"
+      }
+    },
+    "1.36": {
+      "id": "1.36",
+      "title": "Hubble y Webb",
+      "hud_title": "MÓDULO 1.36 · Hubble y Webb",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Diez mil galaxias escondidas en un grano de arroz",
+        "act1_3d": [
+          "Telescopio minimalista (Prop_Telescope) enfocando una ventana oscura llena de estrellas.",
+          "Aumento gradual de puntos luminosos lejanos en un campo profundo limpio."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "HUBBLE",
+            "label": "10,000 galaxias en un punto"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Por qué el James Webb necesitó un escudo congelado",
+        "act1_3d": [
+          "Espejo hexagonal dorado minimalista flotando sobre un escudo plateado delgado.",
+          "Separación limpia entre lado cálido (Sol) y lado frío (espacio)."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "JAMES WEBB",
+            "label": "Escudo de 5 capas"
+          },
+          {
+            "kicker": "META",
+            "label": "Infrarrojo a -223 °C"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Telescope",
+        "part2_asset": "PLANET_RING",
+        "accent": "gold"
+      }
+    },
+    "1.37": {
+      "id": "1.37",
+      "title": "Materia Oscura",
+      "hud_title": "MÓDULO 1.37 · Materia Oscura",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Casi todo lo que ves en el universo es apenas el cinco por ciento",
+        "act1_3d": [
+          "Anillo circular partido: 5% dorado brillante frente a 95% azul oscuro translúcido.",
+          "Dolly In suave al segmento invisible que sostiene el disco galáctico."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "5% VISIBLE",
+            "label": "Estrellas, planetas y nosotros"
+          },
+          {
+            "kicker": "27% OSCURA",
+            "label": "Andamiaje invisible"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Cómo pesar algo totalmente invisible usando la luz",
+        "act1_3d": [
+          "Haz de luz curvo (WAVE_FIELD) rodeando un centro completamente vacío.",
+          "Telescopio (Prop_Telescope) midiendo esa distorsión óptica."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "LENTE GRAVITACIONAL",
+            "label": "Pesar lo invisible"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "WAVE_FIELD",
+        "part2_asset": "Prop_Telescope",
+        "accent": "cosmic"
+      }
+    },
+    "1.38": {
+      "id": "1.38",
+      "title": "Energía Oscura",
+      "hud_title": "MÓDULO 1.38 · Energía Oscura",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El universo no se frena: está pisando el acelerador",
+        "act1_3d": [
+          "Cuatro puntos galácticos separándose con aceleración progresiva en espacio negro.",
+          "Aro expansivo violeta empujando suavemente el volumen."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "68% ENERGÍA OSCURA",
+            "label": "Expansión acelerada"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "La explosión que sirvió de regla cósmica y halló el Gran Desgarro",
+        "act1_3d": [
+          "Estrella blanca tipo vela estándar brillando limpia en vacío oscuro.",
+          "Escala curva ilustrando el posible destino cósmico."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "SUPERNOVA IA",
+            "label": "Regla cósmica de distancia"
+          },
+          {
+            "kicker": "HIPÓTESIS",
+            "label": "Gran Desgarro / Big Freeze"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "STAR_CORE",
+        "part2_asset": "WAVE_FIELD",
+        "accent": "violet"
+      }
+    },
+    "1.39": {
+      "id": "1.39",
+      "title": "E = mc²: Equivalencia Masa-Energía",
+      "hud_title": "MÓDULO 1.39 · E = mc²",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "La masa y la energía son exactamente la misma cosa",
+        "act1_3d": [
+          "Esfera metálica sólida transmutándose limpiamente en un pulso de luz dorada.",
+          "Aro cian enmarcando la equivalencia entre masa y energía."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "E = mc²",
+            "label": "Einstein (1905)"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "Así es como el Sol pierde peso para iluminarte",
+        "act1_3d": [
+          "Sol minimalista (STAR_CORE) irradiando calor constante sobre fondo estelar.",
+          "Partículas doradas suaves escapando radialmente del disco solar."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "4 M TONELADAS/S",
+            "label": "Masa convertida en luz"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Motor de la vida terrestre"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "STAR_CORE",
+        "part2_asset": "Prop_AtomModel",
+        "accent": "gold"
+      }
+    },
+    "1.40": {
+      "id": "1.40",
+      "title": "Deuterio: El Fuego Estelar",
+      "hud_title": "MÓDULO 1.40 · Deuterio",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "El agua de mar guarda fuego para miles de millones de años",
+        "act1_3d": [
+          "Gota translúcida de agua iluminada internamente por un brillo azul-dorado.",
+          "Núcleo simple de deuterio (protón + neutrón) girando sobre pedestal obsidiana."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "DEUTERIO",
+            "label": "Abundante en el agua de mar"
+          },
+          {
+            "kicker": "POTENCIAL",
+            "label": "Combustible limpio de fusión"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El gigante de 23,000 toneladas que construyen 35 países",
+        "act1_3d": [
+          "Toroide tokamak limpio (WAVE_FIELD) en tono cian-oro con rotación pausada.",
+          "Globo terráqueo oscuro (Prop_Globe) simbolizando 35 países colaborando."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "ITER",
+            "label": "23,000 toneladas · 35 países"
+          },
+          {
+            "kicker": "META",
+            "label": "Replicar una estrella en Tierra"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "WAVE_FIELD",
+        "part2_asset": "Prop_Globe",
+        "accent": "cyan"
+      }
+    },
+    "1.41": {
+      "id": "1.41",
+      "title": "Clima Planetario y Sostenibilidad Humana",
+      "hud_title": "MÓDULO 1.41 · Clima Planetario y…",
+      "status": "PENDIENTE_GOLD_V2",
+      "reel1": {
+        "title": "Sin efecto invernadero la Tierra sería una bola de hielo",
+        "act1_3d": [
+          "Globo terráqueo oscuro (Prop_Globe) con fina capa atmosférica dorada protectora.",
+          "Haz de luz cálida entrando y quedando parcialmente retenido con suavidad."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "EFECTO INVERNADERO",
+            "label": "Sin él: -18 °C (bola de hielo)"
+          },
+          {
+            "kicker": "EQUILIBRIO",
+            "label": "El exceso altera el clima"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "reel2": {
+        "title": "El efecto dominó del hielo que acelera el calentamiento",
+        "act1_3d": [
+          "Casquete blanco minimalista reduciéndose lentamente sobre esfera azul oscura.",
+          "Mayor absorción cálida sobre la superficie oscura (retroalimentación albedo)."
+        ],
+        "act2_cards": [
+          {
+            "kicker": "ALBEDO",
+            "label": "El efecto dominó del hielo"
+          },
+          {
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Sostenibilidad humana"
+          },
+          {
+            "kicker": "CLASE COMPLETA",
+            "label": "YouTube"
+          }
+        ]
+      },
+      "youtube_intro_3d": {
+        "part1_asset": "Prop_Globe",
+        "part2_asset": "Prop_PottedPlant",
+        "accent": "emerald"
+      }
+    }
+  }
+}

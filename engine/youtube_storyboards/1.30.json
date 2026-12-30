@@ -1,12 +1,15 @@
 {
   "module_id": "1.30",
   "title": "Gigantes Rojas",
-  "version": "v9-neon-medium",
+  "version": "gold_standard_v2",
   "scenes": [
     {
       "trigger": "",
       "type": "spotlight",
-      "icon": ["noto", "glowing-star"],
+      "icon": [
+        "noto",
+        "glowing-star"
+      ],
       "title": "Gigantes Rojas",
       "subtitle": "Evolución post-secuencia principal",
       "accent": "#facc15"
@@ -32,7 +35,10 @@
     {
       "trigger": "convierte en una gigante",
       "type": "stat_card",
-      "icon": ["noto", "milky-way"],
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
       "stat": "200×",
       "title": "Expansión de Gigante Roja",
       "subtitle": "El Sol engullirá a Mercurio y Venus",
@@ -41,7 +47,10 @@
     {
       "trigger": "flash de helio",
       "type": "stat_card",
-      "icon": ["noto", "sparkles"],
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
       "stat": "10¹¹ L☉",
       "title": "El Flash de Helio",
       "subtitle": "Más brillante que la Vía Láctea por segundos",
@@ -50,7 +59,10 @@
     {
       "trigger": "nebulosa planetaria",
       "type": "spotlight",
-      "icon": ["noto", "telescope"],
+      "icon": [
+        "noto",
+        "telescope"
+      ],
       "title": "Nebulosa Planetaria",
       "subtitle": "Capas de C, N y O expulsadas al cosmos",
       "accent": "#34d399"
@@ -58,7 +70,10 @@
     {
       "trigger": "cadáver estelar",
       "type": "stat_card",
-      "icon": ["noto", "atom-symbol"],
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
       "stat": "5.5 t/cdta",
       "title": "Enana Blanca · Sirio B",
       "subtitle": "Sostenida por degeneración electrónica",
@@ -88,16 +103,35 @@
       "title": "Investigación Estelar",
       "accent": "#38bdf8",
       "items": [
-        ["noto", "laptop", "MESA y Geneva"],
-        ["noto", "telescope", "Espectroscopía"],
-        ["noto", "milky-way", "Velas Tipo Ia"],
-        ["flat-color-icons", "combo-chart", "Cosmología"]
+        [
+          "noto",
+          "laptop",
+          "MESA y Geneva"
+        ],
+        [
+          "noto",
+          "telescope",
+          "Espectroscopía"
+        ],
+        [
+          "noto",
+          "milky-way",
+          "Velas Tipo Ia"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Cosmología"
+        ]
       ]
     },
     {
       "trigger": "preguntas de reflexión",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "questions"],
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
       "title": "Reflexión y Análisis",
       "subtitle": "Destino terrestre y degeneración cuántica",
       "accent": "#c4b5fd"
@@ -105,7 +139,10 @@
     {
       "trigger": "resumen rápido",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "approval"],
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
       "title": "Resumen Clave",
       "subtitle": "5 conceptos esenciales del Módulo 1.30",
       "accent": "#34d399"
@@ -113,10 +150,14 @@
     {
       "trigger": "valida lo que aprendiste|certif[ií]cate como",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "diploma-2"],
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
       "title": "Certifícate en JovenSTEM",
       "subtitle": "Tutor de IA gratis · jovenesstem.com",
       "accent": "#facc15"
     }
-  ]
+  ],
+  "visual_profile": "gold_standard_v2"
 }

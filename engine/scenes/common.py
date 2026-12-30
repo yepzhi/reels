@@ -371,7 +371,7 @@ def make_camera(name="DocCam", lens=42.0, fstop=3.6, focus_obj=None, loc=(0, -6,
 
 
 def configure_render(scene, fps=24, samples=16, res_scale=67, out_path="out.png",
-                     test_frame=-1, motion_blur=False):
+                     test_frame=-1, motion_blur=False, width=1080, height=1920):
     scene.render.engine = 'BLENDER_EEVEE'
     if hasattr(scene, "eevee"):
         ee = scene.eevee
@@ -388,8 +388,8 @@ def configure_render(scene, fps=24, samples=16, res_scale=67, out_path="out.png"
                     setattr(ee, attr, val)
                 except Exception:
                     pass
-    scene.render.resolution_x = 1080
-    scene.render.resolution_y = 1920
+    scene.render.resolution_x = int(width)
+    scene.render.resolution_y = int(height)
     scene.render.resolution_percentage = int(res_scale)
     scene.render.fps = int(fps)
     scene.render.use_motion_blur = bool(motion_blur)

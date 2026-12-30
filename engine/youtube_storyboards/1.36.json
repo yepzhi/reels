@@ -1,12 +1,15 @@
 {
   "module_id": "1.36",
   "title": "Hubble y Webb",
-  "version": "v9-neon-medium",
+  "version": "gold_standard_v2",
   "scenes": [
     {
       "trigger": "",
       "type": "spotlight",
-      "icon": ["noto", "telescope"],
+      "icon": [
+        "noto",
+        "telescope"
+      ],
       "title": "Hubble y Webb",
       "subtitle": "Los ojos de la humanidad en el espacio",
       "accent": "#38bdf8"
@@ -14,7 +17,10 @@
     {
       "trigger": "telescopio espacial hubble",
       "type": "stat_card",
-      "icon": ["noto", "satellite"],
+      "icon": [
+        "noto",
+        "satellite"
+      ],
       "stat": "1.5 M+",
       "title": "Telescopio Hubble · 1990",
       "subtitle": "Espejo 2.4 m a 547 km · Edad: 13,800 M años",
@@ -41,7 +47,10 @@
     {
       "trigger": "detecta luz infrarroja",
       "type": "spotlight",
-      "icon": ["noto", "sparkles"],
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
       "title": "Visión Infrarroja",
       "subtitle": "Atraviesa polvo en Pilares de la Creación",
       "accent": "#c4b5fd"
@@ -49,7 +58,10 @@
     {
       "trigger": "desplazamiento al rojo",
       "type": "stat_card",
-      "icon": ["noto", "milky-way"],
+      "icon": [
+        "noto",
+        "milky-way"
+      ],
       "stat": "z > 13",
       "title": "Corrimiento Cosmológico",
       "subtitle": "Galaxias con <350 M años tras Big Bang",
@@ -84,7 +96,10 @@
     {
       "trigger": "campo profundo del",
       "type": "stat_card",
-      "icon": ["flat-color-icons", "camera"],
+      "icon": [
+        "flat-color-icons",
+        "camera"
+      ],
       "stat": "12.5 h",
       "title": "Campo Profundo SMACS 0723",
       "subtitle": "Superó semanas del Hubble con lente grav.",
@@ -96,16 +111,35 @@
       "title": "Ingeniería Espacial",
       "accent": "#34d399",
       "items": [
-        ["noto", "telescope", "Óptica Espacial"],
-        ["noto", "satellite", "Sistemas Orbitales"],
-        ["noto", "laptop", "Datos JWST"],
-        ["flat-color-icons", "engineering", "Criogenia 40 K"]
+        [
+          "noto",
+          "telescope",
+          "Óptica Espacial"
+        ],
+        [
+          "noto",
+          "satellite",
+          "Sistemas Orbitales"
+        ],
+        [
+          "noto",
+          "laptop",
+          "Datos JWST"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Criogenia 40 K"
+        ]
       ]
     },
     {
       "trigger": "resumen rápido",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "approval"],
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
       "title": "Resumen Clave",
       "subtitle": "5 conceptos esenciales del Módulo 1.36",
       "accent": "#34d399"
@@ -113,10 +147,14 @@
     {
       "trigger": "valida lo que aprendiste|certif[ií]cate como",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "diploma-2"],
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
       "title": "Certifícate en JovenSTEM",
       "subtitle": "Tutor de IA gratis · jovenesstem.com",
       "accent": "#facc15"
     }
-  ]
+  ],
+  "visual_profile": "gold_standard_v2"
 }

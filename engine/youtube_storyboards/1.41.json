@@ -1,12 +1,15 @@
 {
   "module_id": "1.41",
   "title": "Clima Planetario y Sostenibilidad Humana",
-  "version": "v9-neon-medium",
+  "version": "gold_standard_v2",
   "scenes": [
     {
       "trigger": "",
       "type": "spotlight",
-      "icon": ["noto", "globe-showing-americas"],
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
       "title": "Clima y Sostenibilidad",
       "subtitle": "La física de nuestra casa común",
       "accent": "#34d399"
@@ -14,7 +17,10 @@
     {
       "trigger": "balance radiativo",
       "type": "stat_card",
-      "icon": ["noto", "glowing-star"],
+      "icon": [
+        "noto",
+        "glowing-star"
+      ],
       "stat": "340 W/m²",
       "title": "Balance Radiativo Terrestre",
       "subtitle": "30% albedo reflejado · 240 W/m² absorbidos",
@@ -41,7 +47,10 @@
     {
       "trigger": "forzamiento radiativo",
       "type": "stat_card",
-      "icon": ["flat-color-icons", "combo-chart"],
+      "icon": [
+        "flat-color-icons",
+        "combo-chart"
+      ],
       "stat": "> 90%",
       "title": "Calor en los Océanos",
       "subtitle": "Expansión térmica y olas de calor marinas",
@@ -76,7 +85,10 @@
     {
       "trigger": "modelado climático computacional",
       "type": "spotlight",
-      "icon": ["noto", "laptop"],
+      "icon": [
+        "noto",
+        "laptop"
+      ],
       "title": "Modelos Climáticos 3D",
       "subtitle": "Celdas de 50–100 km validadas por hindcasting",
       "accent": "#c4b5fd"
@@ -105,16 +117,35 @@
       "title": "Economía Circular",
       "accent": "#34d399",
       "items": [
-        ["flat-color-icons", "electronics", "Litio Baterías"],
-        ["flat-color-icons", "flash-on", "Silicio Paneles"],
-        ["flat-color-icons", "workflow", "Metales Críticos"],
-        ["noto", "herb", "Menos Residuos"]
+        [
+          "flat-color-icons",
+          "electronics",
+          "Litio Baterías"
+        ],
+        [
+          "flat-color-icons",
+          "flash-on",
+          "Silicio Paneles"
+        ],
+        [
+          "flat-color-icons",
+          "workflow",
+          "Metales Críticos"
+        ],
+        [
+          "noto",
+          "herb",
+          "Menos Residuos"
+        ]
       ]
     },
     {
       "trigger": "curva de keeling",
       "type": "stat_card",
-      "icon": ["flat-color-icons", "bar-chart"],
+      "icon": [
+        "flat-color-icons",
+        "bar-chart"
+      ],
       "stat": "420+ ppm",
       "title": "Curva de Keeling · Mauna Loa",
       "subtitle": "De 315 ppm en 1958 a más de 420 ppm hoy",
@@ -123,7 +154,10 @@
     {
       "trigger": "conexiones profesionales",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "briefcase"],
+      "icon": [
+        "flat-color-icons",
+        "briefcase"
+      ],
       "title": "Carreras en Sostenibilidad",
       "subtitle": "Climatología, renovables y gestión hídrica",
       "accent": "#38bdf8"
@@ -131,10 +165,14 @@
     {
       "trigger": "valida lo que aprendiste|certif[ií]cate como",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "diploma-2"],
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
       "title": "Certifícate en JovenSTEM",
       "subtitle": "Tutor de IA gratis · jovenesstem.com",
       "accent": "#facc15"
     }
-  ]
+  ],
+  "visual_profile": "gold_standard_v2"
 }

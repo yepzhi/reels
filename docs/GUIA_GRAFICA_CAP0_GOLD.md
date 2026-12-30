@@ -1,0 +1,266 @@
+# GUÍA GRÁFICA OFICIAL — CAPÍTULO 0: Mindset STEM & Fundamentos (`gold_standard_v2`)
+
+> **Estándar maestro obligatorio:** [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md)
+> 
+> - **Reels (`1080×1920 @ 30 fps`):** Acto 1 (`0 → 13–15 s`, **3D REAL minimalista** en Blender 5.0.1, máx. 1–2 objetos por plano, **sin madera, sin imágenes abarrotadas, sin ASS quemados**) → Acto 2 (**cartas oscuras** HyperFrames con kickers temáticos **sin números engañosos**) → CTA oscuro de producción. **Subtítulos uniformes `42–52 px` con pill `#facc15` de `0.00 s` al final.**
+> - **YouTube (`1920×1080 @ 30 fps`):** Intro 3D real minimalista widescreen (`12–15 s`, **sin texto quemado**) → `xfade 0.45 s` → estudio oscuro `yt_studio_v9_gold` (`CONCEPTO CLAVE` sin números engañosos, 2 mascotas exteriores) + **subtítulos uniformes `54 px` de `0.00 s` al final.**
+> - **Regla de audio:** `yepzhi.com` **nunca** se pronuncia (solo crédito visual `creado por yepzhi.com`).
+
+---
+
+## Índice rápido
+
+| Módulo | HUD Oficial (`MÓDULO {id} · ...`) | Estado | YouTube Intro 3D |
+|---|---|---|---|
+| `0.1` | `MÓDULO 0.1 · ¿Por qué estudiar carreras STEM?` | PUBLICADO_HISTORICO | `Prop_AtomModel` → `Prop_Globe` (`cyan`) |
+| `0.2` | `MÓDULO 0.2 · 101` | PUBLICADO_HISTORICO | `PLANET_RING` → `Prop_Smartphone` (`gold`) |
+| `0.3` | `MÓDULO 0.3 · World of Standards` | PUBLICADO_HISTORICO | `Prop_Ruler` → `Prop_Globe` (`gold`) |
+| `0.4` | `MÓDULO 0.4 · El Método Científico` | GOLD_V2_COMPLETADO (Reels) · LISTO_YOUTUBE | `Prop_Compass` → `Prop_Compass` (`gold`) |
+| `0.5` | `MÓDULO 0.5 · Ética en la Ciencia` | PENDIENTE_GOLD_V2 | `Prop_Erlenmeyer` → `Prop_MiniBot` (`violet`) |
+| `0.6` | `MÓDULO 0.6 · Agente de Cambio STEM` | PENDIENTE_GOLD_V2 | `Prop_Lighthouse` → `Prop_Globe` (`emerald`) |
+| `0.7` | `MÓDULO 0.7 · Neosys Aeon` | PENDIENTE_GOLD_V2 | `Prop_Compass` → `Prop_Magnifier` (`violet`) |
+| `0.8` | `MÓDULO 0.8 · English STEM Literacy` | PENDIENTE_GOLD_V2 | `Prop_Smartphone` → `Prop_BookStack` (`cyan`) |
+| `0.9` | `MÓDULO 0.9 · The Patent World` | PENDIENTE_GOLD_V2 | `Prop_Notebook` → `Prop_Magnifier` (`gold`) |
+| `0.10` | `MÓDULO 0.10 · Los 10 Mandamientos de la…` | PENDIENTE_GOLD_V2 | `STAR_CORE` → `Prop_AtomModel` (`gold`) |
+
+---
+
+## Módulo `0.1` — ¿Por qué estudiar carreras STEM?
+- **HUD:** `MÓDULO 0.1 · ¿Por qué estudiar carreras STEM?` · **Estado:** `PUBLICADO_HISTORICO`
+
+### Reel `0.1_reel1` — *Nadie nace genio: el mito que frena tu innovación*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Bombilla/chispa dorada minimalista flotando sobre pedestal obsidiana con aro cian; Dolly In suave.
+  - *Plano 2:* Modelo atómico limpio rotando lentamente mientras la cámara hace Orbit de 25° hacia niebla azul.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `MITO` Nadie nace genio → `REALIDAD` La curiosidad entrenada → `EN LA PRÁCTICA` Pensar como ingeniero → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### Reel `0.1_reel2` — *Los 3 sectores que definen si un país crea o compra*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Globo terráqueo oscuro minimalista con 3 pulsos luminosos dorados; Tilt suave 35 mm.
+  - *Plano 2:* Un solo micro-chip / engranaje metálico cepillado con rim cian; Dolly In controlado.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `CONTRASTE` Crear vs. comprar → `TRES SECTORES` 01 Ciencia · 02 Ingeniería · 03 Tecnología → `EN LA PRÁCTICA` Tu rol en el futuro → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### YouTube `0.1_youtube` (`1920×1080 @ 30 fps`)
+- **Intro 3D minimalista (12–15 s, sin texto quemado):** `Prop_AtomModel` → `Prop_Globe` (acento `cyan`, `engine/scenes/yt_intro3d_generic.py --module 0.1`).
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.1.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.
+- **Conceptos clave:** Innovación · Modelo STEM · Trinomio Ciencia, Tecnología y Código · Clústers Tecnológicos de Vanguardia.
+
+---
+
+## Módulo `0.2` — 101: Estructura del Curso JóvenesSTEM — El Universo a tu Alcance
+- **HUD:** `MÓDULO 0.2 · 101` · **Estado:** `PUBLICADO_HISTORICO`
+
+### Reel `0.2_reel1` — *Por qué tu celular empieza en el Big Bang*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Esfera cósmica minimalista en expansión suave sobre fondo estelar oscuro; Dolly Out lento.
+  - *Plano 2:* Smartphone oscuro flotando con pantalla de silicio luminosa; Match Cut suave desde la estrella.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `IDEA CLAVE` Del Big Bang a tu bolsillo → `EL RECORRIDO` Átomo → Hardware → IA → `EN LA PRÁCTICA` Estructura del curso → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### Reel `0.2_reel2` — *El ingrediente oculto en tu bocina viene de una estrella*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Estrella/núcleo incandescente minimalista en espacio negro con halo ámbar; Dolly In.
+  - *Plano 2:* Altavoz minimalista (Prop_Speaker) sobre pedestal obsidiana mostrando un imán brillante.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `ORIGEN` Elementos forjados en estrellas → `APLICACIÓN` Neodimio en tu bocina → `CONEXIÓN STEM` Astrofísica cotidiana → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### YouTube `0.2_youtube` (`1920×1080 @ 30 fps`)
+- **Intro 3D minimalista (12–15 s, sin texto quemado):** `PLANET_RING` → `Prop_Smartphone` (acento `gold`, `engine/scenes/yt_intro3d_generic.py --module 0.2`).
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.2.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.
+- **Conceptos clave:** Ciencia · Tecnología · Código · Estructura Curricular.
+
+---
+
+## Módulo `0.3` — World of Standards
+- **HUD:** `MÓDULO 0.3 · World of Standards` · **Estado:** `PUBLICADO_HISTORICO`
+
+### Reel `0.3_reel1` — *La regla invisible que evita que el mundo colapse*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Regla metálica de precisión (Prop_Ruler) suspendida sobre plano obsidiana con líneas guía cian.
+  - *Plano 2:* Globo minimalista con dos arcos de luz alineándose exactamente al centro; Rack Focus.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `IDEA CLAVE` Estándares invisibles → `CONTRASTE` Sin norma vs. con norma → `EN LA PRÁCTICA` Interoperabilidad global → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### Reel `0.3_reel2` — *Por qué un foco de otro continente siempre entra en tu casa*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Bombilla/rosca estándar flotando sola en luz cálida sobre fondo oscuro; giro lento 40°.
+  - *Plano 2:* Dos mitades de conector geométrico encajando con precisión sobre pedestal obsidiana.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `ESTÁNDAR GLOBAL` Rosca Edison E27/E26 → `POR QUÉ FUNCIONA` Tolerancias exactas → `EJEMPLO REAL` USB-C · Wi-Fi · ISO → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### YouTube `0.3_youtube` (`1920×1080 @ 30 fps`)
+- **Intro 3D minimalista (12–15 s, sin texto quemado):** `Prop_Ruler` → `Prop_Globe` (acento `gold`, `engine/scenes/yt_intro3d_generic.py --module 0.3`).
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.3.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.
+- **Conceptos clave:** Estándar técnico · Compatibilidad · Interoperabilidad · Control de calidad.
+
+---
+
+## Módulo `0.4` — El Método Científico: La Brújula de la Razón
+- **HUD:** `MÓDULO 0.4 · El Método Científico` · **Estado:** `GOLD_V2_COMPLETADO (Reels) · LISTO_YOUTUBE`
+
+### Reel `0.4_reel1` — *La brújula para navegar cuando no ves el horizonte*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Océano 3D nocturno (Ocean Modifier) + luna NASA + silueta explorador y MiniBot; Dolly In + niebla volumétrica.
+  - *Plano 2:* Mano con brújula náutica de latón (tapa con bisagra) → carta náutica con ruta roja dibujándose.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `EL PROCESO` 01 Observación · 02 Hipótesis · 03 Experimentación · 04 Validación → `CRITERIO` Parece vs. Se comprueba → `HERRAMIENTA REAL` Investigar con dirección → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### Reel `0.4_reel2` — *El método científico no empieza con matraces de laboratorio*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Matraz Erlenmeyer único dentro de aro cian delgado retrocediendo suavemente hacia niebla azulada.
+  - *Plano 2:* Planta sobre pedestal circular obsidiana + lupa de latón flotando limpia con partículas doradas.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `EL PROCESO` 01 Observación activa · 02 Hipótesis · 03 Experimentación · 04 Validación → `LEY CIENTÍFICA` Modelos precisos (F=m·a, v=d/t) → `EN LA PRÁCTICA` Decidir · Diseñar · Resolver → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### YouTube `0.4_youtube` (`1920×1080 @ 30 fps`)
+- **Intro 3D minimalista (12–15 s, sin texto quemado):** `Prop_Compass` → `Prop_Compass` (acento `gold`, `engine/scenes/yt_intro3d_generic.py --module 0.4`).
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.4.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.
+- **Conceptos clave:** Observación · Hipótesis · Experimentación · Método científico.
+
+---
+
+## Módulo `0.5` — Ética en la Ciencia
+- **HUD:** `MÓDULO 0.5 · Ética en la Ciencia` · **Estado:** `PENDIENTE_GOLD_V2`
+
+### Reel `0.5_reel1` — *La misma fórmula que salva vidas puede destruirlas*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Matraz translúcido único en luz fría azul dividiendo su reflejo hacia tono ámbar cálido; Dolly In.
+  - *Plano 2:* Balanza minimalista metálica en equilibrio delicado sobre pedestal obsidiana; Orbit suave 25°.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `NATURALEZA DUAL` Salvar vidas vs. destruir → `CRITERIO` Comités e integridad → `PRINCIPIO` Precaución ante riesgo grave → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### Reel `0.5_reel2` — *Cuando un algoritmo hereda prejuicios humanos*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Smartphone/pantalla minimalista en fondo violeta-obsidiana proyectando un prisma limpio.
+  - *Plano 2:* MiniBot AI frente a un aro dorado calibrándose suavemente; Rack Focus limpio.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `SESGO EN IA` Datos sesgados vs. auditoría → `INTEGRIDAD` Código transparente → `EN LA PRÁCTICA` Bioética y compliance → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### YouTube `0.5_youtube` (`1920×1080 @ 30 fps`)
+- **Intro 3D minimalista (12–15 s, sin texto quemado):** `Prop_Erlenmeyer` → `Prop_MiniBot` (acento `violet`, `engine/scenes/yt_intro3d_generic.py --module 0.5`).
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.5.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.
+- **Conceptos clave:** Ética en la ciencia · Integridad científica · Principio de precaución · Bioética.
+
+---
+
+## Módulo `0.6` — Agente de Cambio STEM
+- **HUD:** `MÓDULO 0.6 · Agente de Cambio STEM` · **Estado:** `PENDIENTE_GOLD_V2`
+
+### Reel `0.6_reel1` — *La ciencia no nació para quedarse en un pizarrón*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Globo terráqueo oscuro minimalista con un único foco cálido iluminando un continente; Dolly In.
+  - *Plano 2:* Faro minimalista (Prop_Lighthouse) girando su haz limpio en niebla obsidiana; Tilt Up.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `IDEA CLAVE` Salir del pizarrón → `CONEXIÓN` Ciencia con impacto social → `EN LA PRÁCTICA` Agente de cambio → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### Reel `0.6_reel2` — *4 habilidades para pasar del aula a soluciones reales*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Lupa de latón (Prop_Magnifier) sobre pedestal obsidiana enfocando un plano luminoso.
+  - *Plano 2:* Cuaderno minimalista (Prop_Notebook) abriéndose suavemente bajo luz cálida focal.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `LAS 4 HABILIDADES` 01 Pensamiento crítico · 02 Datos · 03 Diseño · 04 Colaboración → `EN LA PRÁCTICA` Del aula al proyecto real → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### YouTube `0.6_youtube` (`1920×1080 @ 30 fps`)
+- **Intro 3D minimalista (12–15 s, sin texto quemado):** `Prop_Lighthouse` → `Prop_Globe` (acento `emerald`, `engine/scenes/yt_intro3d_generic.py --module 0.6`).
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.6.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.
+- **Conceptos clave:** Agente de cambio STEM · Resiliencia ante el fallo · Pensamiento sistémico · Emprendimiento social tecnológico.
+
+---
+
+## Módulo `0.7` — Neosys Aeon: Pensar con Evidencia
+- **HUD:** `MÓDULO 0.7 · Neosys Aeon` · **Estado:** `PENDIENTE_GOLD_V2`
+
+### Reel `0.7_reel1` — *Por qué tener más información puede nublar tu mente*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Niebla azulada espesa envolviendo una sola esfera de cristal; Dolly In lento.
+  - *Plano 2:* Un haz de luz dorado atraviesa la niebla y despeja la esfera; transición limpia 0.24 s.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `PARADOJA` Más datos ≠ más claridad → `CRITERIO` Ruido vs. evidencia verificable → `HERRAMIENTA` Filtrar sesgos → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### Reel `0.7_reel2` — *Neosys Aeon: el marco abierto para pensar con evidencia*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Brújula minimalista (Prop_Compass) calibrándose sobre pedestal obsidiana con aro violeta.
+  - *Plano 2:* Lupa limpia (Prop_Magnifier) enfocando un cristal translúcido en fondo oscuro.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `NEOSYS AEON` Marco abierto de evidencia → `EL PROCESO` 01 Fuente · 02 Contexto · 03 Prueba · 04 Conclusión → `EN LA PRÁCTICA` Decidir con rigor → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### YouTube `0.7_youtube` (`1920×1080 @ 30 fps`)
+- **Intro 3D minimalista (12–15 s, sin texto quemado):** `Prop_Compass` → `Prop_Magnifier` (acento `violet`, `engine/scenes/yt_intro3d_generic.py --module 0.7`).
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.7.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.
+- **Conceptos clave:** Neosys Aeon · Los 10 Principios del Cosmos · Búsqueda de la verdad · Rigor metodológico.
+
+---
+
+## Módulo `0.8` — English STEM Literacy
+- **HUD:** `MÓDULO 0.8 · English STEM Literacy` · **Estado:** `PENDIENTE_GOLD_V2`
+
+### Reel `0.8_reel1` — *El inglés técnico no es un examen, es tu sistema operativo*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Smartphone minimalista (Prop_Smartphone) flotando en aro cian con ondas limpias; Orbit 30°.
+  - *Plano 2:* Pila limpia de libros (Prop_BookStack) sobre pedestal obsidiana bajo luz dorada focal.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `IDEA CLAVE` No es un examen → `CONEXIÓN` Tu sistema operativo técnico → `EN LA PRÁCTICA` Documentación y papers → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### Reel `0.8_reel2` — *3 puertas que se abren al dominar el inglés STEM*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Globo terráqueo oscuro minimalista con 3 anillos cian girando suavemente.
+  - *Plano 2:* MiniBot AI flotando en halo esmeralda con giro sutil; Rack Focus.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `TRES PUERTAS` 01 Investigación · 02 Software global · 03 Becas → `VENTAJA STEM` Leer la fuente original → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### YouTube `0.8_youtube` (`1920×1080 @ 30 fps`)
+- **Intro 3D minimalista (12–15 s, sin texto quemado):** `Prop_Smartphone` → `Prop_BookStack` (acento `cyan`, `engine/scenes/yt_intro3d_generic.py --module 0.8`).
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.8.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.
+- **Conceptos clave:** English STEM Literacy · Comunicación Técnica · Lectura de Documentación · Colaboración en Código Abierto.
+
+---
+
+## Módulo `0.9` — The Patent World
+- **HUD:** `MÓDULO 0.9 · The Patent World` · **Estado:** `PENDIENTE_GOLD_V2`
+
+### Reel `0.9_reel1` — *La riqueza más valiosa del siglo XXI no está bajo tierra*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Cubo/prisma de cristal iluminado por dentro flotando sobre pedestal obsidiana; Dolly In.
+  - *Plano 2:* Cuaderno de ingeniería (Prop_Notebook) con trazo dorado sobre fondo azul noche.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `IDEA CLAVE` Riqueza intangible → `CONTRASTE` Recurso finito vs. invención → `EN LA PRÁCTICA` Propiedad intelectual → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### Reel `0.9_reel2` — *Los 3 filtros para saber si tu invento se puede patentar*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Lupa de latón (Prop_Magnifier) inspeccionando un prototipo geométrico simple.
+  - *Plano 2:* Telescopio/instrumento (Prop_Telescope) en luz cálida sobre fondo oscuro limpio.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `LOS 3 FILTROS` 01 Novedad · 02 Actividad inventiva · 03 Aplicación industrial → `CRITERIO` ¿Es patentable tu idea? → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### YouTube `0.9_youtube` (`1920×1080 @ 30 fps`)
+- **Intro 3D minimalista (12–15 s, sin texto quemado):** `Prop_Notebook` → `Prop_Magnifier` (acento `gold`, `engine/scenes/yt_intro3d_generic.py --module 0.9`).
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.9.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.
+- **Conceptos clave:** Propiedad Intelectual · Novedad · Actividad Inventiva · Aplicación Industrial.
+
+---
+
+## Módulo `0.10` — Los 10 Mandamientos de la Ciencia
+- **HUD:** `MÓDULO 0.10 · Los 10 Mandamientos de la…` · **Estado:** `PENDIENTE_GOLD_V2`
+
+### Reel `0.10_reel1` — *Un decálogo que sí te deja cambiar de opinión*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Brújula de latón única (Prop_Compass) con aguja oscilando hacia el norte verdadero.
+  - *Plano 2:* Pila de libros minimalista (Prop_BookStack) abriendo luz cálida en pedestal obsidiana.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `IDEA CLAVE` Un decálogo vivo → `HUMILDAD` Cambiar con evidencia → `HERRAMIENTA` Rigurosidad sin dogma → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### Reel `0.10_reel2` — *De polvo de estrellas a constructor de soluciones*
+- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**
+  - *Plano 1:* Núcleo estelar incandescente minimalista en espacio oscuro profundo; Dolly Out.
+  - *Plano 2:* Modelo atómico limpio (Prop_AtomModel) elevándose desde un halo dorado.
+- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** `ORIGEN` Polvo de estrellas → `PROPÓSITO` Constructor de soluciones → `EN LA PRÁCTICA` Actitud científica diaria → `CLASE COMPLETA` YouTube
+- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.
+
+### YouTube `0.10_youtube` (`1920×1080 @ 30 fps`)
+- **Intro 3D minimalista (12–15 s, sin texto quemado):** `STAR_CORE` → `Prop_AtomModel` (acento `gold`, `engine/scenes/yt_intro3d_generic.py --module 0.10`).
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.10.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.
+- **Conceptos clave:** Honrar la Verdad y Defender la Evidencia · Curiosidad como Virtud y Humildad Cósmica · Pertenencia Estelar y Misterio como Invitación · Responsabilidad Planetaria y Respeto a la Vida.
+
+---

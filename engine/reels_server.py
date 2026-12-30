@@ -1461,9 +1461,9 @@ class ReelsHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/render":
             mod_id = str(body.get("moduleId") or "").strip()
             slot = str(body.get("slot") or "1").strip()
-            # Locked Reel render settings (HyperFrames · 60fps · Normal +0% · Dalia MX)
+            # Locked Reel render settings (gold_standard_v2 · HyperFrames · 30fps · Normal +0% · Dalia MX)
             engine = "hyperframes"
-            fps = 60
+            fps = 30
             rate = "+0%"
             if not SAFE_MOD_RE.match(mod_id) or not SAFE_SLOT_RE.match(slot) or int(slot) > 20:
                 return self._json({"ok": False, "error": "Parámetros inválidos"}, 400)
@@ -1476,6 +1476,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "--engine", engine,
                 "--fps", str(fps),
                 "--rate", rate,
+                "--profile", "gold_standard_v2",
             ]
             job = _record_job("render", f"{mod_id}_reel{slot}", cmd)
             _enqueue_job(job, cmd)
@@ -1485,7 +1486,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
             mod_id = str(body.get("moduleId") or "").strip()
             voice = "es-MX-DaliaNeural"
             rate = str(body.get("rate") or "+6%").strip()
-            fps = int(body.get("fps") or 60)
+            fps = int(body.get("fps") or 30)
             if not SAFE_MOD_RE.match(mod_id):
                 return self._json({"ok": False, "error": "moduleId inválido (ej. 0.1)"}, 400)
             if fps not in (24, 30, 60):

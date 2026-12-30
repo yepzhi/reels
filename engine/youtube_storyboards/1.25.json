@@ -1,12 +1,15 @@
 {
   "module_id": "1.25",
   "title": "El Infierno de Venus",
-  "version": "v9-neon-medium",
+  "version": "gold_standard_v2",
   "scenes": [
     {
       "trigger": "",
       "type": "spotlight",
-      "icon": ["noto", "glowing-star"],
+      "icon": [
+        "noto",
+        "glowing-star"
+      ],
       "title": "El Infierno de Venus",
       "subtitle": "Un planeta aplastado por su atmósfera",
       "accent": "#facc15"
@@ -14,7 +17,10 @@
     {
       "trigger": "nubes de ácido sulfúrico",
       "type": "stat_card",
-      "icon": ["noto", "alembic"],
+      "icon": [
+        "noto",
+        "alembic"
+      ],
       "stat": "462 °C",
       "title": "Atmósfera 96.5% CO₂",
       "subtitle": "Nubes de H₂SO₄ reflejan 75% de luz",
@@ -41,7 +47,10 @@
     {
       "trigger": "sondas venera",
       "type": "stat_card",
-      "icon": ["noto", "satellite"],
+      "icon": [
+        "noto",
+        "satellite"
+      ],
       "stat": "127 min",
       "title": "Sondas Soviéticas Venera",
       "subtitle": "Venera 13 fotografió basalto en 1982",
@@ -50,7 +59,10 @@
     {
       "trigger": "presión aplastante",
       "type": "stat_card",
-      "icon": ["flat-color-icons", "engineering"],
+      "icon": [
+        "flat-color-icons",
+        "engineering"
+      ],
       "stat": "92 atm",
       "title": "Presión Aplastante",
       "subtitle": "Como 920 m bajo el mar · Misión DAVINCI",
@@ -85,7 +97,10 @@
     {
       "trigger": "paradoja del fosfano",
       "type": "spotlight",
-      "icon": ["noto", "test-tube"],
+      "icon": [
+        "noto",
+        "test-tube"
+      ],
       "title": "Fosfano en las Nubes",
       "subtitle": "30 °C y 1 atm a 50 km · Debate abierto",
       "accent": "#34d399"
@@ -96,16 +111,35 @@
       "title": "Campos de Estudio",
       "accent": "#38bdf8",
       "items": [
-        ["noto", "telescope", "Ciencia Planetaria"],
-        ["flat-color-icons", "engineering", "Materiales Extremos"],
-        ["flat-color-icons", "combo-chart", "Climatología"],
-        ["noto", "rocket", "Misión DAVINCI"]
+        [
+          "noto",
+          "telescope",
+          "Ciencia Planetaria"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Materiales Extremos"
+        ],
+        [
+          "flat-color-icons",
+          "combo-chart",
+          "Climatología"
+        ],
+        [
+          "noto",
+          "rocket",
+          "Misión DAVINCI"
+        ]
       ]
     },
     {
       "trigger": "preguntas de reflexión",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "questions"],
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
       "title": "Reflexión y Análisis",
       "subtitle": "Venus vs. Tierra y diseño a 92 atm",
       "accent": "#c4b5fd"
@@ -113,7 +147,10 @@
     {
       "trigger": "resumen rápido",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "approval"],
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
       "title": "Resumen Clave",
       "subtitle": "5 conceptos esenciales del Módulo 1.25",
       "accent": "#34d399"
@@ -121,10 +158,14 @@
     {
       "trigger": "valida lo que aprendiste|certif[ií]cate como",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "diploma-2"],
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
       "title": "Certifícate en JovenSTEM",
       "subtitle": "Tutor de IA gratis · jovenesstem.com",
       "accent": "#facc15"
     }
-  ]
+  ],
+  "visual_profile": "gold_standard_v2"
 }

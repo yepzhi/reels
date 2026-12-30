@@ -1,12 +1,15 @@
 {
   "module_id": "1.26",
   "title": "Magnetósfera",
-  "version": "v9-neon-medium",
+  "version": "gold_standard_v2",
   "scenes": [
     {
       "trigger": "",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "privacy"],
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
       "title": "Magnetósfera",
       "subtitle": "El escudo invisible de la Tierra",
       "accent": "#38bdf8"
@@ -14,7 +17,10 @@
     {
       "trigger": "burbuja es la magnetósfera",
       "type": "stat_card",
-      "icon": ["noto", "globe-showing-americas"],
+      "icon": [
+        "noto",
+        "globe-showing-americas"
+      ],
       "stat": "64,000 km",
       "title": "Burbuja Protectora",
       "subtitle": "Desvía viento solar de 400 a 800 km/s",
@@ -23,7 +29,10 @@
     {
       "trigger": "tormentas geomagnéticas",
       "type": "stat_card",
-      "icon": ["flat-color-icons", "flash-on"],
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
       "stat": "$2.6B",
       "title": "Evento Carrington · 1859",
       "subtitle": "Hasta 2.6 billones USD en riesgo hoy",
@@ -50,7 +59,10 @@
     {
       "trigger": "llama magnetopausa",
       "type": "spotlight",
-      "icon": ["noto", "satellite"],
+      "icon": [
+        "noto",
+        "satellite"
+      ],
       "title": "La Magnetopausa",
       "subtitle": "Se comprime a 6 radios terrestres",
       "accent": "#38bdf8"
@@ -84,7 +96,10 @@
     {
       "trigger": "cuatro satélites mms",
       "type": "stat_card",
-      "icon": ["flat-color-icons", "radar-plot"],
+      "icon": [
+        "flat-color-icons",
+        "radar-plot"
+      ],
       "stat": "30 ms",
       "title": "Misión NASA MMS",
       "subtitle": "4 satélites miden reconexión en 3 km",
@@ -96,16 +111,35 @@
       "title": "Carreras Espaciales",
       "accent": "#38bdf8",
       "items": [
-        ["noto", "satellite", "Física Espacial"],
-        ["flat-color-icons", "engineering", "Blindaje Satelital"],
-        ["noto", "compass", "Paleomagnetismo"],
-        ["flat-color-icons", "privacy", "Redes Eléctricas"]
+        [
+          "noto",
+          "satellite",
+          "Física Espacial"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Blindaje Satelital"
+        ],
+        [
+          "noto",
+          "compass",
+          "Paleomagnetismo"
+        ],
+        [
+          "flat-color-icons",
+          "privacy",
+          "Redes Eléctricas"
+        ]
       ]
     },
     {
       "trigger": "preguntas de reflexión",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "questions"],
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
       "title": "Reflexión y Análisis",
       "subtitle": "Redes eléctricas y colonias en Marte",
       "accent": "#c4b5fd"
@@ -113,7 +147,10 @@
     {
       "trigger": "resumen rápido",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "approval"],
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
       "title": "Resumen Clave",
       "subtitle": "5 conceptos esenciales del Módulo 1.26",
       "accent": "#34d399"
@@ -121,10 +158,14 @@
     {
       "trigger": "valida lo que aprendiste|certif[ií]cate como",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "diploma-2"],
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
       "title": "Certifícate en JovenSTEM",
       "subtitle": "Tutor de IA gratis · jovenesstem.com",
       "accent": "#facc15"
     }
-  ]
+  ],
+  "visual_profile": "gold_standard_v2"
 }

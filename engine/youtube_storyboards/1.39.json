@@ -1,12 +1,15 @@
 {
   "module_id": "1.39",
   "title": "E = mc²: Equivalencia Masa-Energía",
-  "version": "v9-neon-medium",
+  "version": "gold_standard_v2",
   "scenes": [
     {
       "trigger": "",
       "type": "spotlight",
-      "icon": ["noto", "atom-symbol"],
+      "icon": [
+        "noto",
+        "atom-symbol"
+      ],
       "title": "E = mc²",
       "subtitle": "Equivalencia masa-energía que cambió todo",
       "accent": "#facc15"
@@ -14,7 +17,10 @@
     {
       "trigger": "equivalencia masa-energía",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "idea"],
+      "icon": [
+        "flat-color-icons",
+        "idea"
+      ],
       "title": "Berna · Septiembre 1905",
       "subtitle": "Masa y energía son la misma entidad física",
       "accent": "#38bdf8"
@@ -22,7 +28,10 @@
     {
       "trigger": "un kilogramo de materia",
       "type": "stat_card",
-      "icon": ["flat-color-icons", "flash-on"],
+      "icon": [
+        "flat-color-icons",
+        "flash-on"
+      ],
       "stat": "21.5 Mt",
       "title": "1 kg = 9 × 10¹⁶ Joules",
       "subtitle": "Equivalente en TNT · Casi 90 petajoules",
@@ -57,7 +66,10 @@
     {
       "trigger": "aniquilación electrón-positrón",
       "type": "stat_card",
-      "icon": ["noto", "sparkles"],
+      "icon": [
+        "noto",
+        "sparkles"
+      ],
       "stat": "1.022 MeV",
       "title": "Aniquilación en el CERN",
       "subtitle": "Electrón + positrón → 2 fotones de 511 keV",
@@ -84,7 +96,10 @@
     {
       "trigger": "escáneres pet de",
       "type": "spotlight",
-      "icon": ["noto", "stethoscope"],
+      "icon": [
+        "noto",
+        "stethoscope"
+      ],
       "title": "Tomografía PET Médica",
       "subtitle": "Flúor-18 y fotones de 511 keV en mapa 3D",
       "accent": "#38bdf8"
@@ -95,16 +110,35 @@
       "title": "Aplicaciones de E = mc²",
       "accent": "#facc15",
       "items": [
-        ["noto", "atom-symbol", "Física Nuclear"],
-        ["noto", "stethoscope", "Medicina PET"],
-        ["flat-color-icons", "radar-plot", "Aceleradores LHC"],
-        ["flat-color-icons", "engineering", "Reactores"]
+        [
+          "noto",
+          "atom-symbol",
+          "Física Nuclear"
+        ],
+        [
+          "noto",
+          "stethoscope",
+          "Medicina PET"
+        ],
+        [
+          "flat-color-icons",
+          "radar-plot",
+          "Aceleradores LHC"
+        ],
+        [
+          "flat-color-icons",
+          "engineering",
+          "Reactores"
+        ]
       ]
     },
     {
       "trigger": "resumen rápido",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "approval"],
+      "icon": [
+        "flat-color-icons",
+        "approval"
+      ],
       "title": "Resumen Clave",
       "subtitle": "5 conceptos esenciales del Módulo 1.39",
       "accent": "#34d399"
@@ -112,10 +146,14 @@
     {
       "trigger": "valida lo que aprendiste|certif[ií]cate como",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "diploma-2"],
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
       "title": "Certifícate en JovenSTEM",
       "subtitle": "Tutor de IA gratis · jovenesstem.com",
       "accent": "#facc15"
     }
-  ]
+  ],
+  "visual_profile": "gold_standard_v2"
 }

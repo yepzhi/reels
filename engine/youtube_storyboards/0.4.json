@@ -1,95 +1,187 @@
 {
   "module_id": "0.4",
-  "slot": 1,
-  "title": "La brújula para navegar cuando no ves el horizonte",
-  "visual_profile": "light_editorial_youth_v1",
+  "title": "El Método Científico: La Brújula de la Razón",
+  "visual_profile": "gold_standard_v2",
+  "version": "gold_standard_v2",
   "scenes": [
     {
-      "trigger": "océano a medianoche",
+      "trigger": "",
       "type": "spotlight",
-      "icon": ["noto", "ocean"],
-      "title": "¿Y si no ves el horizonte?",
-      "subtitle": "Investigar empieza sin tener todas las respuestas",
-      "accent": "#FF6B5E",
-      "visual_note": "Fondo marfil con gradiente azul cielo y coral. Horizonte simplificado en capas; una pregunta grande y una brújula pequeña aparece al final."
-    },
-    {
-      "trigger": "una brújula en tu mano",
-      "type": "spotlight",
-      "icon": ["noto", "compass"],
-      "title": "No te da el destino",
-      "subtitle": "Te ayuda a elegir por dónde avanzar",
-      "accent": "#4F7DF3",
-      "visual_note": "La aguja se alinea y se convierte en una línea de recorrido que enlaza con el siguiente gráfico."
-    },
-    {
-      "trigger": "observación, hipótesis, experimentación y validación",
-      "type": "device_grid",
-      "title": "El método científico",
-      "accent": "#35B89A",
-      "items": [
-        ["noto", "magnifying-glass-tilted-left", "Observa"],
-        ["flat-color-icons", "questions", "Pregunta"],
-        ["noto", "test-tube", "Prueba"],
-        ["flat-color-icons", "approval", "Valida"]
+      "icon": [
+        "noto",
+        "compass"
       ],
-      "visual_note": "Un solo diagrama de cuatro pasos conectados por una línea continua. Resaltar cada paso según la voz; permitir que la línea vuelva al primer nodo para comunicar iteración."
+      "title": "El Método Científico",
+      "subtitle": "La brújula de la razón",
+      "accent": "#facc15"
     },
     {
-      "trigger": "lo que solo parece cierto de lo que realmente podemos comprobar",
+      "trigger": "la observación",
+      "type": "spotlight",
+      "icon": [
+        "noto",
+        "magnifying-glass-tilted-left"
+      ],
+      "title": "Observación",
+      "subtitle": "Registrar con precisión sin prejuicios",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "hipótesis",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "questions"
+      ],
+      "title": "Hipótesis Falsable",
+      "subtitle": "Explicación tentativa puesta a prueba",
+      "accent": "#facc15"
+    },
+    {
+      "trigger": "experimentación",
+      "type": "device_grid",
+      "title": "Diseño Experimental",
+      "accent": "#c4b5fd",
+      "items": [
+        [
+          "flat-color-icons",
+          "settings",
+          "Variables"
+        ],
+        [
+          "flat-color-icons",
+          "rules",
+          "Control"
+        ],
+        [
+          "noto",
+          "test-tube",
+          "Pruebas"
+        ],
+        [
+          "flat-color-icons",
+          "refresh",
+          "Replicación"
+        ]
+      ]
+    },
+    {
+      "trigger": "correlación y causalidad",
       "type": "before_after",
-      "title": "¿Parece cierto o se comprobó?",
-      "accent": "#FF9A4D",
+      "title": "Correlación vs. Causalidad",
+      "accent": "#34d399",
       "left": {
         "pack": "flat-color-icons",
         "icon": "questions",
-        "title": "Parece",
-        "subtitle": "Una idea sin prueba"
+        "title": "Correlación",
+        "subtitle": "Coincidencia estadística"
       },
       "right": {
         "pack": "flat-color-icons",
         "icon": "approval",
-        "title": "Se comprueba",
-        "subtitle": "Una idea puesta a prueba"
-      },
-      "visual_note": "Comparación con dos tarjetas limpias; la tarjeta de comprobación entra después y queda más luminosa. No presentar una opinión como dato científico."
+        "title": "Causalidad",
+        "subtitle": "Causa aislada con control"
+      }
     },
     {
-      "trigger": "no es un ritual aburrido",
+      "trigger": "reproducibilidad",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "globe"
+      ],
+      "title": "Reproducibilidad Global",
+      "subtitle": "Resultados replicables en cualquier laboratorio",
+      "accent": "#38bdf8"
+    },
+    {
+      "trigger": "recolección honesta",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "privacy"
+      ],
+      "title": "Transparencia de Datos",
+      "subtitle": "Reportar también lo que refuta la hipótesis",
+      "accent": "#c4b5fd"
+    },
+    {
+      "trigger": "leyes científicas",
       "type": "before_after",
-      "title": "Curiosidad con dirección",
-      "accent": "#9A77E8",
+      "title": "Teoría vs. Ley Científica",
+      "accent": "#facc15",
       "left": {
         "pack": "flat-color-icons",
-        "icon": "book",
-        "title": "Memorizar pasos",
-        "subtitle": "Un ritual sin contexto"
+        "icon": "idea",
+        "title": "Teoría",
+        "subtitle": "Explica el porqué"
       },
       "right": {
-        "pack": "noto",
-        "icon": "light-bulb",
-        "title": "Investigar",
-        "subtitle": "Preguntar, probar y aprender"
-      },
-      "visual_note": "El cuaderno se transforma en un pequeño mapa de preguntas, pruebas y hallazgos. Mantener el mensaje fiel a la locución."
+        "pack": "flat-color-icons",
+        "icon": "line-chart",
+        "title": "Ley Científica",
+        "subtitle": "Describe el cómo con precisión"
+      }
     },
     {
-      "trigger": "escucha este módulo completo en YouTube",
-      "type": "spotlight",
-      "icon": ["flat-color-icons", "youtube"],
-      "title": "Sigue explorando",
-      "subtitle": "Módulo completo en YouTube",
-      "accent": "#FF6B5E",
-      "visual_note": "Cierre claro y directo con una ventana de video ilustrativa; no simular una captura real ni añadir detalles no proporcionados."
+      "trigger": "louis pasteur",
+      "type": "stat_card",
+      "icon": [
+        "noto",
+        "test-tube"
+      ],
+      "stat": "1864",
+      "title": "Louis Pasteur · Cuello de Cisne",
+      "subtitle": "Refutó la generación espontánea con control",
+      "accent": "#34d399"
     },
     {
-      "trigger": "certifícate como JovenSTEM",
+      "trigger": "conexiones profesionales",
+      "type": "equation_triad",
+      "title": "Carreras del Método",
+      "accent": "#38bdf8",
+      "nodes": [
+        {
+          "pack": "noto",
+          "icon": "microscope",
+          "title": "Investigación",
+          "subtitle": "Protocolos de lab"
+        },
+        {
+          "pack": "noto",
+          "icon": "test-tube",
+          "title": "Control Químico",
+          "subtitle": "Estabilidad y pruebas"
+        },
+        {
+          "pack": "flat-color-icons",
+          "icon": "approval",
+          "title": "Validación",
+          "subtitle": "Seguridad y procesos"
+        }
+      ]
+    },
+    {
+      "trigger": "resumen rápido",
       "type": "spotlight",
-      "icon": ["flat-color-icons", "diploma-2"],
+      "icon": [
+        "flat-color-icons",
+        "graduation-cap"
+      ],
+      "title": "Filtro de Realidad",
+      "subtitle": "Observación, hipótesis, prueba y leyes",
+      "accent": "#34d399"
+    },
+    {
+      "trigger": "valida lo que aprendiste|certif[ií]cate como",
+      "type": "spotlight",
+      "icon": [
+        "flat-color-icons",
+        "diploma-2"
+      ],
       "title": "Certifícate como JovenSTEM",
       "subtitle": "Tutor de IA gratis · jovenesstem.com",
-      "accent": "#4F7DF3",
-      "visual_note": "Tarjeta final clara con CTA grande, URL legible y progreso completado. Respetar el tiempo disponible en la voz."
+      "accent": "#facc15"
     }
   ]
 }
