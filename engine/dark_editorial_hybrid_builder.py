@@ -219,6 +219,8 @@ def _wrap_gold_html(
     extra_tweens: list[str],
     cues: list[tuple[float, float, str]],
     sfx_events: list[dict],
+    intro3d_clean: Path | None = None,
+    t_split: float = 0.0,
 ) -> Path:
     mod_id = html.escape(mod_id_raw)
     short_mod_title = html.escape(_short_module_title(mod_id_raw, title_fallback))
@@ -247,6 +249,9 @@ def _wrap_gold_html(
     # Countdown timer ring (dur -> 0 s)
     total_int = max(1, int(round(dur)))
     timer_nodes, timer_tweens = [], []
+    use_intro_overlay = bool(intro3d_clean and intro3d_clean.exists() and intro3d_clean.stat().st_size > 50000 and t_split > 1.0)
+    t_intro = round(min(dur, t_split + 0.28), 2) if use_intro_overlay else 0.0
+    intro_timer_tweens: list[str] = []
     for sec_left in range(total_int, -1, -1):
         show_t = round(max(0.0, dur - sec_left), 2)
         hide_t = round(min(dur + 0.2, show_t + 1.0), 2)
@@ -254,6 +259,10 @@ def _wrap_gold_html(
         timer_tweens.append(f'tl.set("#tsec-{sec_left}", {{ opacity: 1 }}, {show_t:.2f});')
         if sec_left > 0:
             timer_tweens.append(f'tl.set("#tsec-{sec_left}", {{ opacity: 0 }}, {hide_t:.2f});')
+        if use_intro_overlay and show_t <= t_intro + 0.05:
+            intro_timer_tweens.append(f'tl.set("#tsec-{sec_left}", {{ opacity: 1 }}, {show_t:.2f});')
+            if sec_left > 0 and hide_t <= t_intro + 0.25:
+                intro_timer_tweens.append(f'tl.set("#tsec-{sec_left}", {{ opacity: 0 }}, {hide_t:.2f});')
 
     # Bokeh orbs
     bokeh_defs = [
@@ -271,42 +280,54 @@ def _wrap_gold_html(
         for i in range(len(bokeh_defs))
     ]
 
-    mascots_html, mascot_tweens = build_v4_mascots_html_and_tweens(pal, dur, scene_intervals, t_cta)
+    mascot_intervals = (
+        [(max(a, t_split), b) for a, b in scene_intervals if b > t_split]
+        if use_intro_overlay
+        else scene_intervals
+    )
+    mascots_html, mascot_tweens = build_v4_mascots_html_and_tweens(pal, dur, mascot_intervals, t_cta)
 
-    # Bold kinetic captions (2–3 words, white + yellow pill #facc15)
-    chunks = _chunk_vtt_bold(cues, max_words=3, max_chars=18)
-    cap_shadow = "0 6px 0 rgba(4,7,15,0.92), 0 12px 26px rgba(0,0,0,0.92)"
+    # Uniform kinetic captions (50% smaller: 42-52 px, 3-4 words, white + yellow pill #facc15)
+    chunks = _chunk_vtt_bold(cues, max_words=4, max_chars=26)
+    cap_shadow = "0 3px 0 rgba(4,7,15,0.95), 0 6px 16px rgba(0,0,0,0.92)"
     caption_nodes, caption_tweens = [], []
+    intro_caption_nodes, intro_caption_tweens = [], []
     for i, ch in enumerate(chunks):
         st = max(0.0, min(dur - 0.1, float(ch["start"])))
         en = max(st + 0.16, min(dur, float(ch["end"])))
         words = list(ch["words"])
         joined = " ".join(words)
-        fs_px = 104 if len(joined) <= 10 else (92 if len(joined) <= 15 else 78)
+        fs_px = 52 if len(joined) <= 12 else (46 if len(joined) <= 22 else 42)
         spans = [f'<span class="cw" id="cap-{i}-w-{wi}">{html.escape(w)}</span>' for wi, w in enumerate(words)]
-        caption_nodes.append(f'<div class="caption-text" id="cap-{i}" style="font-size:{fs_px}px;">{" ".join(spans)}</div>')
+        node_html = f'<div class="caption-text" id="cap-{i}" style="font-size:{fs_px}px;">{" ".join(spans)}</div>'
+        caption_nodes.append(node_html)
 
+        ch_tweens: list[str] = []
         fi = min(0.10, (en - st) * 0.24)
         fo = min(0.09, (en - st) * 0.20)
-        caption_tweens.append(
-            f'tl.fromTo("#cap-{i}", {{ opacity: 0, y: 16, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: {fi:.3f}, ease: "power2.out" }}, {st:.3f});'
+        ch_tweens.append(
+            f'tl.fromTo("#cap-{i}", {{ opacity: 0, y: 12, scale: 0.96 }}, {{ opacity: 1, y: 0, scale: 1, duration: {fi:.3f}, ease: "power2.out" }}, {st:.3f});'
         )
         total_chars = max(1, sum(max(2, len(w)) for w in words))
         w_cur = st
         span = max(0.16, en - st)
         for wi, w in enumerate(words):
             w_dur = span * (max(2, len(w)) / total_chars)
-            caption_tweens.append(
-                f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "#facc15", color: "#070b14", textShadow: "none", scale: 1.07, y: -4, duration: {min(0.08, w_dur * 0.3):.3f}, ease: "power2.out" }}, {w_cur:.3f});'
+            ch_tweens.append(
+                f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "#facc15", color: "#070b14", textShadow: "none", scale: 1.05, y: -2, duration: {min(0.08, w_dur * 0.3):.3f}, ease: "power2.out" }}, {w_cur:.3f});'
             )
             if wi < len(words) - 1:
-                caption_tweens.append(
+                ch_tweens.append(
                     f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "rgba(0,0,0,0)", color: "#ffffff", textShadow: "{cap_shadow}", scale: 1.0, y: 0, duration: 0.07 }}, {max(w_cur + 0.06, w_cur + w_dur - 0.02):.3f});'
                 )
             w_cur += w_dur
-        caption_tweens.append(
-            f'tl.to("#cap-{i}", {{ opacity: 0, y: -8, duration: {fo:.3f}, ease: "power2.in" }}, {max(st + fi, en - fo):.3f});'
+        ch_tweens.append(
+            f'tl.to("#cap-{i}", {{ opacity: 0, y: -6, duration: {fo:.3f}, ease: "power2.in" }}, {max(st + fi, en - fo):.3f});'
         )
+        caption_tweens.extend(ch_tweens)
+        if use_intro_overlay and st < t_intro + 0.05:
+            intro_caption_nodes.append(node_html)
+            intro_caption_tweens.extend(ch_tweens)
 
     tweens = [
         f'tl.fromTo("#progress-fill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {dur}, ease: "none" }}, 0);',
@@ -521,14 +542,14 @@ def _wrap_gold_html(
   .v4-bot {{ position: absolute; left: 16px; bottom: 515px; width: 186px; height: 186px; z-index: 75; pointer-events: none; opacity: 0; }}
   .v4-profe {{ position: absolute; right: 12px; bottom: 500px; width: 232px; height: 270px; z-index: 75; pointer-events: none; opacity: 0; }}
 
-  .captions-box {{ position: absolute; left: 42px; right: 42px; bottom: 245px; height: 230px; z-index: 88; pointer-events: none; }}
+  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 245px; height: 150px; z-index: 88; pointer-events: none; }}
   .caption-text {{
     position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-    text-align: center; font-size: 92px; font-weight: 900; line-height: 1.12;
-    letter-spacing: -0.02em; color: #ffffff; opacity: 0;
+    text-align: center; font-size: 46px; font-weight: 900; line-height: 1.18;
+    letter-spacing: -0.015em; color: #ffffff; opacity: 0;
   }}
   .caption-text .cw {{
-    display: inline-block; padding: 3px 14px; border-radius: 18px; margin: 0 2px;
+    display: inline-block; padding: 2px 10px; border-radius: 12px; margin: 0 2px;
     color: #ffffff; text-shadow: {cap_shadow};
   }}
 
@@ -596,9 +617,123 @@ def _wrap_gold_html(
 """
     out_html = project_dir / "index.html"
     out_html.write_text(html_doc, encoding="utf-8")
+
+    if use_intro_overlay and intro3d_clean is not None:
+        intro_ratio = min(1.0, t_intro / max(0.1, dur))
+        intro_tweens = [
+            f'tl.fromTo("#progress-fill", {{ scaleX: 0 }}, {{ scaleX: {intro_ratio:.5f}, duration: {t_intro:.2f}, ease: "none" }}, 0);',
+            f'tl.fromTo("#timer-arc", {{ strokeDashoffset: 0 }}, {{ strokeDashoffset: {314.16 * intro_ratio:.2f}, duration: {t_intro:.2f}, ease: "none" }}, 0);',
+            *intro_timer_tweens,
+            *intro_caption_tweens,
+        ]
+        intro_hud_html = f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+{gsap_script_tag}
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: transparent !important;
+    font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #f8fafc;
+  }}
+  #root {{
+    position: relative; width: 1080px; height: 1920px;
+    background: transparent !important; overflow: hidden;
+  }}
+  .hud-scrim-top {{
+    position: absolute; top: 0; left: 0; right: 0; height: 320px; pointer-events: none; z-index: 10;
+    background: linear-gradient(180deg, rgba(4,7,15,0.74) 0%, rgba(4,7,15,0.28) 58%, transparent 100%);
+  }}
+  .hud-scrim-bot {{
+    position: absolute; bottom: 0; left: 0; right: 0; height: 470px; pointer-events: none; z-index: 10;
+    background: linear-gradient(0deg, rgba(4,7,15,0.84) 0%, rgba(4,7,15,0.42) 55%, transparent 100%);
+  }}
+  .top-bar {{ position: absolute; top: 0; left: 0; width: 1080px; height: 9px; background: rgba(255,255,255,0.10); z-index: 95; }}
+  .top-bar-fill {{ height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #facc15, #38bdf8); }}
+  .hud-top {{
+    position: absolute; top: 185px; left: 54px; right: 54px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 90;
+  }}
+  .hud-pill {{
+    padding: 10px 22px; border-radius: 999px; max-width: 780px;
+    background: rgba(7, 11, 20, 0.62);
+    border: 2px solid rgba(250, 204, 21, 0.66);
+    color: #facc15; font-size: 20px; font-weight: 900; letter-spacing: 0.05em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }}
+  .timer-wrap {{ position: relative; width: 84px; height: 84px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }}
+  .timer-wrap svg {{ position: absolute; inset: 0; transform: rotate(-90deg); }}
+  .timer-label {{ position: relative; width: 64px; height: 42px; text-align: center; }}
+  .timer-num {{ position: absolute; left: 0; right: 0; top: 0; font-size: 28px; font-weight: 900; color: #fff; opacity: 0; }}
+  .timer-unit {{ position: absolute; left: 0; right: 0; bottom: 0; font-size: 13px; color: #cbd5e1; font-weight: 700; }}
+  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 245px; height: 150px; z-index: 88; pointer-events: none; }}
+  .caption-text {{
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+    text-align: center; font-size: 46px; font-weight: 900; line-height: 1.18;
+    letter-spacing: -0.015em; color: #ffffff; opacity: 0;
+  }}
+  .caption-text .cw {{
+    display: inline-block; padding: 2px 10px; border-radius: 12px; margin: 0 2px;
+    color: #ffffff; text-shadow: {cap_shadow};
+  }}
+  .footer-brand {{
+    position: absolute; left: 0; right: 0; bottom: 182px; text-align: center;
+    font-size: 25px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.03em;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.8); z-index: 82;
+  }}
+  .footer-yepzhi {{ color: #60efff; font-weight: 800; text-shadow: 0 0 16px rgba(56,189,248,0.85); }}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{t_intro:.2f}" data-width="1080" data-height="1920">
+  <div class="hud-scrim-top"></div>
+  <div class="hud-scrim-bot"></div>
+  <div class="top-bar"><div class="top-bar-fill" id="progress-fill"></div></div>
+  <div class="hud-top">
+    <div class="hud-pill">MÓDULO {mod_id} · {short_mod_title}</div>
+    <div class="timer-wrap">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" fill="rgba(7,11,20,0.65)" stroke="rgba(255,255,255,0.18)" stroke-width="8"/>
+        <circle id="timer-arc" cx="60" cy="60" r="50" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-label">{"".join(timer_nodes)}<span class="timer-unit">s</span></div>
+    </div>
+  </div>
+  <div class="captions-box">{"".join(intro_caption_nodes)}</div>
+  <div class="footer-brand">jovenesstem.com · <span class="footer-yepzhi">creado por yepzhi.com</span></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {{}};
+  const tl = gsap.timeline({{ paused: true }});
+  {chr(10).join("  " + ln for ln in intro_tweens)}
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>
+"""
+        (project_dir / "intro_hud.html").write_text(intro_hud_html, encoding="utf-8")
+        (project_dir / "intro_meta.json").write_text(
+            json.dumps(
+                {
+                    "intro3d_clean": str(intro3d_clean.resolve()),
+                    "t_split": round(float(t_split), 3),
+                    "intro_hud_html": "intro_hud.html",
+                    "xfade": 0.24,
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
     events_payload = {
         "duration": dur,
-        "visual_profile": "gold_standard_v1",
+        "visual_profile": "gold_standard_v2",
         "events": sorted(sfx_events, key=lambda e: float(e.get("t", 0.0))),
     }
     (project_dir / "scene_events.json").write_text(
@@ -607,7 +742,14 @@ def _wrap_gold_html(
     return out_html
 
 
-def _build_04_slot1(project_dir: Path, data: dict, audio_mp3: Path, cues, dur: float) -> Path:
+def _build_04_slot1(
+    project_dir: Path,
+    data: dict,
+    audio_mp3: Path,
+    cues,
+    dur: float,
+    intro3d_clean: Path | None = None,
+) -> Path:
     mod_id_raw = str(data.get("module_id") or "0.4")
     title_raw = str(data.get("title") or "La brújula para navegar cuando no ves el horizonte").strip()
 
@@ -768,6 +910,19 @@ def _build_04_slot1(project_dir: Path, data: dict, audio_mp3: Path, cues, dur: f
     </div>
   </section>"""
 
+    use_clean = bool(intro3d_clean and intro3d_clean.exists() and intro3d_clean.stat().st_size > 50000)
+    sc2_open_tweens = (
+        [
+            f'tl.set("#sc-2", {{ opacity: 1, scale: 1 }}, {t_method:.2f});',
+            f'tl.fromTo("#s2-head", {{ y: 12, opacity: 1 }}, {{ y: 0, opacity: 1, duration: 0.42, ease: "power2.out" }}, {t_method:.2f});',
+        ]
+        if use_clean
+        else [
+            f'tl.to("#sc-1-inner", {{ scale: 1.12, opacity: 0, duration: 0.52, ease: "power2.in" }}, {t_method - 0.32:.2f});',
+            f'tl.fromTo("#sc-2", {{ opacity: 0, scale: 0.94 }}, {{ opacity: 1, scale: 1, duration: 0.72, ease: "power2.out" }}, {t_method - 0.14:.2f});',
+            f'tl.fromTo("#s2-head", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.48, ease: "power2.out" }}, {t_method + 0.10:.2f});',
+        ]
+    )
     extra_tweens = [
         'tl.set("#sc-1", { opacity: 1 }, 0);',
         f'tl.fromTo("#s1-img", {{ scale: 1.00 }}, {{ scale: 1.09, duration: {t_method:.2f}, ease: "sine.inOut" }}, 0);',
@@ -779,9 +934,7 @@ def _build_04_slot1(project_dir: Path, data: dict, audio_mp3: Path, cues, dur: f
         'tl.fromTo("#s1-sheen", { x: -960, opacity: 0 }, { x: 960, opacity: 0.38, duration: 1.9, ease: "power2.inOut" }, 0.45);',
         f'tl.to("#s1-sub1", {{ opacity: 0, y: -10, duration: 0.34, ease: "power2.in" }}, {t_compass_cue - 0.12:.2f});',
         f'tl.fromTo("#s1-dir-pill", {{ opacity: 0, y: 18, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.52, ease: "power2.out" }}, {t_compass_cue + 0.18:.2f});',
-        f'tl.to("#sc-1-inner", {{ scale: 1.12, opacity: 0, duration: 0.52, ease: "power2.in" }}, {t_method - 0.32:.2f});',
-        f'tl.fromTo("#sc-2", {{ opacity: 0, scale: 0.94 }}, {{ opacity: 1, scale: 1, duration: 0.72, ease: "power2.out" }}, {t_method - 0.14:.2f});',
-        f'tl.fromTo("#s2-head", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.48, ease: "power2.out" }}, {t_method + 0.10:.2f});',
+        *sc2_open_tweens,
         f'tl.fromTo("#dm-spine", {{ strokeDashoffset: 700 }}, {{ strokeDashoffset: 0, duration: {max(0.8, t_obs - t_method + 0.3):.2f}, ease: "power2.out" }}, {t_method + 0.18:.2f});',
         *m_tweens,
         f'tl.fromTo("#dm-return", {{ strokeDashoffset: 920, opacity: 0 }}, {{ strokeDashoffset: 0, opacity: 0.9, duration: 0.75, ease: "power2.out" }}, {t_val + 0.18:.2f});',
@@ -824,26 +977,36 @@ def _build_04_slot1(project_dir: Path, data: dict, audio_mp3: Path, cues, dur: f
         {"t": round(t_cta + 0.22, 3), "type": "chime", "vol": 0.30},
     ]
     intervals = [(0.0, t_method), (t_method, t_compare), (t_compare, t_curiosity), (t_curiosity, t_yt), (t_yt, t_cta)]
-    return _wrap_gold_html(project_dir, audio_mp3, dur, mod_id_raw, title_raw, scenes_html, intervals, t_cta, extra_tweens, cues, sfx_events)
+    return _wrap_gold_html(
+        project_dir, audio_mp3, dur, mod_id_raw, title_raw, scenes_html,
+        intervals, t_cta, extra_tweens, cues, sfx_events,
+        intro3d_clean=intro3d_clean if use_clean else None,
+        t_split=t_method if use_clean else 0.0,
+    )
 
 
-def _build_04_slot2(project_dir: Path, data: dict, audio_mp3: Path, cues, dur: float) -> Path:
+def _build_04_slot2(
+    project_dir: Path,
+    data: dict,
+    audio_mp3: Path,
+    cues,
+    dur: float,
+    intro3d_clean: Path | None = None,
+) -> Path:
     mod_id_raw = str(data.get("module_id") or "0.4")
     title_raw = str(data.get("title") or "No empieza con matraces ni batas blancas").strip()
 
-    t_method = max(3.5, _find_phrase_time(cues, r"arranca con la observaci[oó]n", 6.2, snap_to_cue_start_if_within=12))
-    t_obs = max(t_method + 0.2, _find_phrase_time(cues, r"\bobservaci[oó]n\b", t_method + 0.5))
-    t_hip = max(t_obs + 1.2, _find_phrase_time(cues, r"despu[eé]s formulas una hip[oó]tesis|\bhip[oó]tesis\b", t_obs + 5.2))
+    use_clean = bool(intro3d_clean and intro3d_clean.exists() and intro3d_clean.stat().st_size > 50000)
+    t_split = max(12.2, _find_phrase_time(cues, r"despu[eé]s formulas una hip[oó]tesis", 12.65, snap_to_cue_start_if_within=12))
+    t_method = t_split if use_clean else max(3.5, _find_phrase_time(cues, r"arranca con la observaci[oó]n", 6.2, snap_to_cue_start_if_within=12))
+    t_obs = t_method if use_clean else max(t_method + 0.2, _find_phrase_time(cues, r"\bobservaci[oó]n\b", t_method + 0.5))
+    t_hip = max(t_method + 0.15, _find_phrase_time(cues, r"despu[eé]s formulas una hip[oó]tesis|\bhip[oó]tesis\b", t_method + 0.8))
     t_exp = max(t_hip + 1.2, _find_phrase_time(cues, r"luego llega la experimentaci[oó]n|\bexperimentaci[oó]n\b", t_hip + 5.5))
     t_val = max(t_exp + 1.2, _find_phrase_time(cues, r"cuando esos resultados se validan|\bvalidan\b|repetible", t_exp + 4.8))
     t_laws = max(t_val + 1.5, _find_phrase_time(cues, r"podemos construir leyes|leyes cient[ií]ficas", t_val + 2.8))
     t_impact = max(t_laws + 2.5, _find_phrase_time(cues, r"aprender esta secuencia|cambia tu forma de decidir", t_laws + 6.5, snap_to_cue_start_if_within=12))
     t_yt = max(t_impact + 2.5, _find_phrase_time(cues, r"escucha este m[oó]dulo completo", dur - 10.5, snap_to_cue_start_if_within=10))
     t_cta = max(t_yt + 1.8, min(dur - 2.5, _find_phrase_time(cues, r"valida lo que aprendiste|certif[ií]cate como", dur - 6.8, snap_to_cue_start_if_within=18)))
-
-    hero_src = Path(__file__).resolve().parent / "assets" / "studio_3d" / mod_id_raw / "hero_04_instruments.png"
-    if hero_src.exists():
-        shutil.copy2(hero_src, project_dir / "hero_intro.png")
 
     steps = [
         ("obs", "01", "Observación", "Observa", "#38bdf8", "rgba(56,189,248,0.16)", "Registra fenómenos con sentidos o instrumentos", t_obs),
@@ -863,11 +1026,17 @@ def _build_04_slot2(project_dir: Path, data: dict, audio_mp3: Path, cues, dur: f
           </div>
           <div class="dm-dot" id="dm-dot-{idx}" style="border-color:{col};background:{soft_bg};"></div>
         </div>""")
-        m_tweens.extend([
-            f'tl.fromTo("#dm-st-{idx}", {{ opacity: 0.34, y: 18, scale: 0.96 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.44, ease: "power2.out" }}, {t_hit:.2f});',
-            f'tl.to("#dm-st-{idx}", {{ borderColor: "{col}", boxShadow: "0 14px 36px rgba(0,0,0,0.48), 0 0 24px {soft_bg}", duration: 0.32, ease: "power2.out" }}, {t_hit:.2f});',
-            f'tl.to("#dm-dot-{idx}", {{ backgroundColor: "{col}", scale: 1.18, duration: 0.28, ease: "power2.out" }}, {t_hit:.2f});',
-        ])
+        if use_clean and idx == 0:
+            m_tweens.extend([
+                f'tl.set("#dm-st-0", {{ opacity: 1, y: 0, scale: 1, borderColor: "{col}", boxShadow: "0 14px 36px rgba(0,0,0,0.48), 0 0 24px {soft_bg}" }}, {t_method:.2f});',
+                f'tl.set("#dm-dot-0", {{ backgroundColor: "{col}", scale: 1.18 }}, {t_method:.2f});',
+            ])
+        else:
+            m_tweens.extend([
+                f'tl.fromTo("#dm-st-{idx}", {{ opacity: 0.34, y: 18, scale: 0.96 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.44, ease: "power2.out" }}, {t_hit:.2f});',
+                f'tl.to("#dm-st-{idx}", {{ borderColor: "{col}", boxShadow: "0 14px 36px rgba(0,0,0,0.48), 0 0 24px {soft_bg}", duration: 0.32, ease: "power2.out" }}, {t_hit:.2f});',
+                f'tl.to("#dm-dot-{idx}", {{ backgroundColor: "{col}", scale: 1.18, duration: 0.28, ease: "power2.out" }}, {t_hit:.2f});',
+            ])
 
     impacts = [
         ("decide", "Decidir mejor", "Con datos y criterio claro", "#38bdf8", "rgba(56,189,248,0.16)", t_impact + 0.30),
@@ -892,14 +1061,10 @@ def _build_04_slot2(project_dir: Path, data: dict, audio_mp3: Path, cues, dur: f
     <div class="d-dots"></div>
     <div class="d-inner" id="sc-1-inner">
       <div id="s1-kicker" class="dk-kicker" style="color:#facc15;border-color:#facc15;">MITO DEL LABORATORIO</div>
-      <div id="s1-frame" class="v4-3d-frame">
-        <img id="s1-img" class="v4-3d-img" src="./hero_intro.png" alt="" />
-        <div id="s1-sheen" class="v4-3d-sheen"></div>
-      </div>
       <h1 id="s1-h1" class="dk-h1">No empieza con matraces ni batas blancas</h1>
       <div id="s1-ul" class="dk-ul"></div>
       <div class="dk-sub-stack">
-        <div id="s1-dir-pill" class="dk-dir-pill" style="opacity:1;">Empieza con lo que tienes hoy ↗</div>
+        <div id="s1-dir-pill" class="dk-dir-pill" style="opacity:1;">Empieza con observación real ↗</div>
       </div>
     </div>
   </section>
@@ -966,18 +1131,25 @@ def _build_04_slot2(project_dir: Path, data: dict, audio_mp3: Path, cues, dur: f
     </div>
   </section>"""
 
+    sc2_open_tweens = (
+        [
+            f'tl.set("#sc-2", {{ opacity: 1, scale: 1 }}, {t_method:.2f});',
+            f'tl.fromTo("#s2-head", {{ y: 12, opacity: 1 }}, {{ y: 0, opacity: 1, duration: 0.40, ease: "power2.out" }}, {t_method:.2f});',
+        ]
+        if use_clean
+        else [
+            f'tl.to("#sc-1-inner", {{ scale: 1.10, opacity: 0, duration: 0.48, ease: "power2.in" }}, {t_method - 0.30:.2f});',
+            f'tl.fromTo("#sc-2", {{ opacity: 0, scale: 0.94 }}, {{ opacity: 1, scale: 1, duration: 0.68, ease: "power2.out" }}, {t_method - 0.14:.2f});',
+            f'tl.fromTo("#s2-head", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.46, ease: "power2.out" }}, {t_method + 0.08:.2f});',
+        ]
+    )
     extra_tweens = [
         'tl.set("#sc-1", { opacity: 1 }, 0);',
-        f'tl.fromTo("#s1-img", {{ scale: 1.00 }}, {{ scale: 1.09, duration: {t_method:.2f}, ease: "sine.inOut" }}, 0);',
         'tl.fromTo("#s1-kicker", { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52, ease: "power2.out" }, 0.08);',
-        'tl.fromTo("#s1-frame", { y: 28, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.72, ease: "power2.out" }, 0.10);',
         'tl.fromTo("#s1-h1", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.58, ease: "power2.out" }, 0.28);',
         'tl.fromTo("#s1-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.62, ease: "power2.out" }, 0.52);',
         'tl.fromTo("#s1-dir-pill", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "power2.out" }, 0.78);',
-        'tl.fromTo("#s1-sheen", { x: -960, opacity: 0 }, { x: 960, opacity: 0.36, duration: 1.9, ease: "power2.inOut" }, 0.40);',
-        f'tl.to("#sc-1-inner", {{ scale: 1.10, opacity: 0, duration: 0.48, ease: "power2.in" }}, {t_method - 0.30:.2f});',
-        f'tl.fromTo("#sc-2", {{ opacity: 0, scale: 0.94 }}, {{ opacity: 1, scale: 1, duration: 0.68, ease: "power2.out" }}, {t_method - 0.14:.2f});',
-        f'tl.fromTo("#s2-head", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.46, ease: "power2.out" }}, {t_method + 0.08:.2f});',
+        *sc2_open_tweens,
         f'tl.fromTo("#dm-spine", {{ strokeDashoffset: 760 }}, {{ strokeDashoffset: 0, duration: {max(1.2, t_val - t_method):.2f}, ease: "power2.out" }}, {t_method + 0.16:.2f});',
         *m_tweens,
         f'tl.fromTo("#dm-return", {{ strokeDashoffset: 920, opacity: 0 }}, {{ strokeDashoffset: 0, opacity: 0.9, duration: 0.75, ease: "power2.out" }}, {t_val + 0.25:.2f});',
@@ -1011,24 +1183,35 @@ def _build_04_slot2(project_dir: Path, data: dict, audio_mp3: Path, cues, dur: f
         {"t": round(t_cta + 0.22, 3), "type": "chime", "vol": 0.30},
     ]
     intervals = [(0.0, t_method), (t_method, t_laws), (t_laws, t_impact), (t_impact, t_yt), (t_yt, t_cta)]
-    return _wrap_gold_html(project_dir, audio_mp3, dur, mod_id_raw, title_raw, scenes_html, intervals, t_cta, extra_tweens, cues, sfx_events)
+    return _wrap_gold_html(
+        project_dir, audio_mp3, dur, mod_id_raw, title_raw, scenes_html,
+        intervals, t_cta, extra_tweens, cues, sfx_events,
+        intro3d_clean=intro3d_clean if use_clean else None,
+        t_split=t_method if use_clean else 0.0,
+    )
 
 
-def _build_generic_gold(project_dir: Path, data: dict, audio_mp3: Path, cues, dur: float) -> Path:
-    """Ruta genérica gold_standard_v1 para módulos futuros (kickers temáticos sin números)."""
+def _build_generic_gold(
+    project_dir: Path,
+    data: dict,
+    audio_mp3: Path,
+    cues,
+    dur: float,
+    intro3d_clean: Path | None = None,
+) -> Path:
+    """Ruta genérica gold_standard_v2 para módulos futuros (kickers temáticos sin números)."""
     mod_id_raw = str(data.get("module_id") or "0.1")
     title_raw = str(data.get("title") or _short_module_title(mod_id_raw)).strip()
     t_yt = max(dur * 0.65, _find_phrase_time(cues, r"escucha este m[oó]dulo completo", dur - 9.5, snap_to_cue_start_if_within=10))
     t_cta = max(t_yt + 1.8, min(dur - 2.5, _find_phrase_time(cues, r"valida lo que aprendiste|certif[ií]cate como", dur - 6.5, snap_to_cue_start_if_within=18)))
-
+    use_clean = bool(intro3d_clean and intro3d_clean.exists() and intro3d_clean.stat().st_size > 50000)
+    t_mid = max(12.0, min(15.0, t_yt * 0.40)) if use_clean else max(4.5, t_yt * 0.38)
+    pre = [c for c in cues if c[0] < t_yt - 0.1]
     studio_dir = Path(__file__).resolve().parent / "assets" / "studio_3d" / mod_id_raw
-    hero_files = sorted(studio_dir.glob("hero_*.png")) if studio_dir.exists() else []
+    hero_files = sorted(studio_dir.glob("hero_*.png")) if (not use_clean and studio_dir.exists()) else []
     has_hero = bool(hero_files)
     if has_hero:
         shutil.copy2(hero_files[0], project_dir / "hero_intro.png")
-
-    pre = [c for c in cues if c[0] < t_yt - 0.1]
-    t_mid = max(4.5, t_yt * 0.38)
     body_txt = " ".join(c[2] for c in pre if c[0] >= t_mid * 0.5)
     body_snippet = re.sub(r"\s+", " ", body_txt).strip()[:160]
     if len(body_txt) > 160:
@@ -1089,7 +1272,12 @@ def _build_generic_gold(project_dir: Path, data: dict, audio_mp3: Path, cues, du
         {"t": round(t_cta + 0.22, 3), "type": "chime", "vol": 0.30},
     ]
     intervals = [(0.0, t_mid), (t_mid, t_yt), (t_yt, t_cta)]
-    return _wrap_gold_html(project_dir, audio_mp3, dur, mod_id_raw, title_raw, scenes_html, intervals, t_cta, extra_tweens, cues, sfx_events)
+    return _wrap_gold_html(
+        project_dir, audio_mp3, dur, mod_id_raw, title_raw, scenes_html,
+        intervals, t_cta, extra_tweens, cues, sfx_events,
+        intro3d_clean=intro3d_clean if use_clean else None,
+        t_split=t_mid if use_clean else 0.0,
+    )
 
 
 def build_dark_editorial_hybrid_project(
@@ -1100,7 +1288,7 @@ def build_dark_editorial_hybrid_project(
     total_dur: float,
     fps: int = 30,
 ) -> Path:
-    """Enrutador principal Gold Standard (`gold_standard_v1` / `dark_editorial_hybrid_v1`)."""
+    """Enrutador principal Gold Standard (`gold_standard_v2` / `gold_standard_v1` / `dark_editorial_hybrid_v1`)."""
     if project_dir.exists():
         shutil.rmtree(project_dir)
     project_dir.mkdir(parents=True, exist_ok=True)
@@ -1111,8 +1299,11 @@ def build_dark_editorial_hybrid_project(
     slot = int(data.get("slot") or 1)
     script_low = str(data.get("script") or "").lower()
 
+    candidate_clean = Path(__file__).resolve().parent / "assets" / "intros" / f"{mod_id}_reel{slot}_intro3d_clean.mp4"
+    intro3d_clean = candidate_clean if (candidate_clean.exists() and candidate_clean.stat().st_size > 50000) else None
+
     if mod_id == "0.4" and (slot == 2 or "no arranca en un laboratorio" in script_low):
-        return _build_04_slot2(project_dir, data, audio_mp3, cues, dur)
+        return _build_04_slot2(project_dir, data, audio_mp3, cues, dur, intro3d_clean=intro3d_clean)
     if mod_id == "0.4" and slot == 1:
-        return _build_04_slot1(project_dir, data, audio_mp3, cues, dur)
-    return _build_generic_gold(project_dir, data, audio_mp3, cues, dur)
+        return _build_04_slot1(project_dir, data, audio_mp3, cues, dur, intro3d_clean=intro3d_clean)
+    return _build_generic_gold(project_dir, data, audio_mp3, cues, dur, intro3d_clean=intro3d_clean)

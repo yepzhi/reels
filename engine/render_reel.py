@@ -460,6 +460,56 @@ def main():
         print(f"==> Ejecutando HyperFrames: {' '.join(hf_cmd)}", flush=True)
         hf_proc = subprocess.run(hf_cmd, env=hf_env)
         if hf_proc.returncode == 0 and out_mp4.exists() and out_mp4.stat().st_size > 10000:
+            # gold_standard_v2: si existe intro3d_clean.mp4 + intro_hud.html, renderizar HUD transparente
+            # y componer Acto 1 (3D real limpio + HUD/subtítulos uniformes) -> xfade -> Acto 2 (cartas oscuras)
+            intro_meta_path = hf_dir / "intro_meta.json"
+            if intro_meta_path.exists():
+                meta = json.loads(intro_meta_path.read_text(encoding="utf-8"))
+                intro_clean_p = Path(str(meta.get("intro3d_clean") or ""))
+                hud_html_name = str(meta.get("intro_hud_html") or "intro_hud.html")
+                t_split = float(meta.get("t_split") or 0.0)
+                xf = float(meta.get("xfade") or 0.24)
+                if intro_clean_p.exists() and intro_clean_p.stat().st_size > 50000 and t_split > 1.0:
+                    hud_mov = hf_dir / "intro_hud.mov"
+                    hud_cmd = [
+                        "npx", "--yes", "hyperframes", "render", str(hf_dir),
+                        "-c", hud_html_name,
+                        "-o", str(hud_mov),
+                        "-f", str(args.fps),
+                        "--format", "mov",
+                        "-q", "standard",
+                    ]
+                    print(f"==> Renderizando HUD transparente unificado (Acto 1): {' '.join(hud_cmd)}", flush=True)
+                    hud_proc = subprocess.run(hud_cmd, env=hf_env)
+                    if hud_proc.returncode != 0 or not hud_mov.exists() or hud_mov.stat().st_size < 10000:
+                        print("==> ERROR: no se pudo renderizar intro_hud.mov con transparencia.", file=sys.stderr)
+                        sys.exit(1)
+                    t_act1 = t_split + xf
+                    tmp_comp = EXPORT_DIR / f"{out_stem}_comp.mp4"
+                    fc = (
+                        f"[0:v]fps={args.fps},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+                        f"tpad=stop_mode=clone:stop_duration=2,trim=0:{t_act1:.3f},setpts=PTS-STARTPTS,format=rgba[bg1];"
+                        f"[1:v]fps={args.fps},trim=0:{t_act1:.3f},setpts=PTS-STARTPTS,format=rgba[hud1];"
+                        f"[bg1][hud1]overlay=0:0:shortest=1,format=yuv420p[act1];"
+                        f"[2:v]fps={args.fps},trim=start={t_split:.3f},setpts=PTS-STARTPTS,format=yuv420p[act2];"
+                        f"[act1][act2]xfade=transition=fade:duration={xf:.3f}:offset={t_split:.3f},format=yuv420p[vout]"
+                    )
+                    run(
+                        [
+                            "ffmpeg", "-y",
+                            "-i", str(intro_clean_p),
+                            "-i", str(hud_mov),
+                            "-i", str(out_mp4),
+                            "-filter_complex", fc,
+                            "-map", "[vout]",
+                            "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p",
+                            "-movflags", "+faststart",
+                            str(tmp_comp),
+                        ],
+                        f"Componiendo Acto 1 3D limpio + HUD unificado ({t_split:.2f}s) -> Acto 2 cartas"
+                    )
+                    tmp_comp.replace(out_mp4)
+
             # Mezcla broadcast v3 Pro: Voz procesada + cama STEM con sidechain + SFX sincronizados
             events_path = hf_dir / "scene_events.json"
             sfx_events = []
@@ -484,6 +534,7 @@ def main():
                         "-i", str(final_audio),
                         "-map", "0:v:0", "-map", "1:a:0",
                         "-c:v", "copy", "-c:a", "copy",
+                        "-movflags", "+faststart",
                         "-shortest",
                         str(tmp_mux),
                     ],
@@ -500,6 +551,7 @@ def main():
                         "-i", str(out_mp4),
                         "-i", str(audio_mp3),
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                        "-movflags", "+faststart",
                         "-shortest",
                         str(tmp_mux),
                     ],
