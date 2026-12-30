@@ -246,46 +246,61 @@ def setup_world():
     nt = world.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputWorld")
-    bg = nt.nodes.new("ShaderNodeBackground")
-    bg.inputs["Strength"].default_value = 0.95
+    mix_cam = nt.nodes.new("ShaderNodeMixShader")
+    lp = nt.nodes.new("ShaderNodeLightPath")
 
+    # Background visible para cámara: cielo nocturno profundo + nebulosas/nubes suaves (CERO árboles)
+    bg_cam = nt.nodes.new("ShaderNodeBackground")
+    bg_cam.inputs["Strength"].default_value = 0.85
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Rotation"].default_value = (0.0, 0.0, 0.9)
-    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    grad = nt.nodes.new("ShaderNodeValToRGB")
+    grad.color_ramp.elements[0].position = 0.0
+    grad.color_ramp.elements[0].color = (0.015, 0.048, 0.125, 1.0)
+    grad.color_ramp.elements[1].position = 0.58
+    grad.color_ramp.elements[1].color = (0.003, 0.009, 0.032, 1.0)
 
-    # Soft procedural atmospheric nebula clouds (zero flat polygon edges!)
     noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 4.2
-    noise.inputs["Detail"].default_value = 6.0
-    noise.inputs["Roughness"].default_value = 0.58
-    cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].position = 0.42
-    cr.color_ramp.elements[0].color = (0.005, 0.012, 0.036, 1.0)
-    cr.color_ramp.elements[1].position = 0.80
-    cr.color_ramp.elements[1].color = (0.055, 0.145, 0.30, 1.0)
-    nt.links.new(mp.outputs["Vector"], noise.inputs["Vector"])
-    nt.links.new(noise.outputs["Fac"], cr.inputs["Fac"])
+    noise.inputs["Scale"].default_value = 3.8
+    noise.inputs["Detail"].default_value = 7.0
+    noise.inputs["Roughness"].default_value = 0.60
+    neb = nt.nodes.new("ShaderNodeValToRGB")
+    neb.color_ramp.elements[0].position = 0.48
+    neb.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+    neb.color_ramp.elements[1].position = 0.82
+    neb.color_ramp.elements[1].color = (0.06, 0.17, 0.36, 1.0)
 
-    if HDRI_NIGHT.exists():
+    add_sky = nt.nodes.new("ShaderNodeMix")
+    add_sky.data_type = 'RGBA'
+    add_sky.blend_type = 'ADD'
+    add_sky.inputs["Factor"].default_value = 0.85
+
+    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+    nt.links.new(sep.outputs["Z"], grad.inputs["Fac"])
+    nt.links.new(tc.outputs["Generated"], noise.inputs["Vector"])
+    nt.links.new(noise.outputs["Fac"], neb.inputs["Fac"])
+    nt.links.new(grad.outputs["Color"], add_sky.inputs["A"])
+    nt.links.new(neb.outputs["Color"], add_sky.inputs["B"])
+    nt.links.new(add_sky.outputs["Result"], bg_cam.inputs["Color"])
+
+    # Background de reflejos (HDRI real CC0 para brillo metálico de lujo en oro, cristal y agua)
+    bg_refl = nt.nodes.new("ShaderNodeBackground")
+    bg_refl.inputs["Strength"].default_value = 0.65
+    hdri_path = HDRI_STUDIO if HDRI_STUDIO.exists() else HDRI_NIGHT
+    if hdri_path.exists():
         try:
             env = nt.nodes.new("ShaderNodeTexEnvironment")
-            env.image = bpy.data.images.load(str(HDRI_NIGHT), check_existing=True)
-            mix = nt.nodes.new("ShaderNodeMix")
-            mix.data_type = 'RGBA'
-            mix.blend_type = 'SCREEN'
-            mix.inputs["Factor"].default_value = 0.65
-            nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
-            nt.links.new(env.outputs["Color"], mix.inputs["A"])
-            nt.links.new(cr.outputs["Color"], mix.inputs["B"])
-            nt.links.new(mix.outputs["Result"], bg.inputs["Color"])
-            nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
-            return
+            env.image = bpy.data.images.load(str(hdri_path), check_existing=True)
+            nt.links.new(env.outputs["Color"], bg_refl.inputs["Color"])
         except Exception:
-            pass
+            bg_refl.inputs["Color"].default_value = (0.08, 0.18, 0.35, 1.0)
+    else:
+        bg_refl.inputs["Color"].default_value = (0.08, 0.18, 0.35, 1.0)
 
-    nt.links.new(cr.outputs["Color"], bg.inputs["Color"])
-    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+    nt.links.new(lp.outputs["Is Camera Ray"], mix_cam.inputs["Fac"])
+    nt.links.new(bg_refl.outputs["Background"], mix_cam.inputs[1])
+    nt.links.new(bg_cam.outputs["Background"], mix_cam.inputs[2])
+    nt.links.new(mix_cam.outputs["Shader"], out.inputs["Surface"])
 
 
 def setup_render(scene, fps, samples, res_scale, out_path, test_frame=-1):
@@ -465,16 +480,16 @@ def build_world_1_ocean_compass(total_frames, f_end, rng):
     add_light("W1_WarmFill", 'POINT', (-3.4, -4.5, 1.6), 180, (1.0, 0.70, 0.22), size=2.4)
 
 
-def build_world_2_science_core(y_base, f_start, f_end, rng):
-    """World 2 (y=36): Núcleo Holográfico Científico con neón saturado (cian/oro/violeta/esmeralda)."""
-    core_mat = make_pbr_mat("CoreGlass", color=(0.04, 0.45, 0.95, 1.0), metallic=0.25, roughness=0.10, coat=1.0,
+def build_world_2_science_core(x_base, f_start, f_end, rng):
+    """World 2 (x=80): Núcleo Holográfico Científico aislado con neón saturado."""
+    core_mat = make_pbr_mat("CoreGlass", color=(0.04, 0.45, 0.95, 1.0), metallic=0.35, roughness=0.10, coat=1.0,
                             emission=(0.02, 0.60, 1.0, 1.0), emission_strength=1.9)
     gold_em = make_emission_mat("GyroGold", (1.0, 0.68, 0.02, 1.0), strength=2.8)
     cyan_em = make_emission_mat("GyroCyan", (0.0, 0.82, 1.0, 1.0), strength=3.0)
     violet_em = make_emission_mat("GyroViolet", (0.58, 0.16, 1.0, 1.0), strength=2.8)
     green_em = make_emission_mat("NodeGreen", (0.06, 0.92, 0.48, 1.0), strength=2.8)
 
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.02, location=(0, y_base, 1.8))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.02, location=(x_base, 0.0, 1.8))
     core = bpy.context.active_object
     assign_mat(core, core_mat)
     smooth(core)
@@ -488,7 +503,7 @@ def build_world_2_science_core(y_base, f_start, f_end, rng):
         (3.08, 0.060, violet_em, (-0.8, 0.9, 0.2), (1.9, -2.5, 3.6)),
     ]
     for rad, minor, mat, r0, r1 in ring_specs:
-        bpy.ops.mesh.primitive_torus_add(major_radius=rad, minor_radius=minor, major_segments=72, minor_segments=20, location=(0, y_base, 1.8))
+        bpy.ops.mesh.primitive_torus_add(major_radius=rad, minor_radius=minor, major_segments=72, minor_segments=20, location=(x_base, 0.0, 1.8))
         rg = bpy.context.active_object
         assign_mat(rg, mat)
         smooth(rg)
@@ -497,7 +512,7 @@ def build_world_2_science_core(y_base, f_start, f_end, rng):
 
     orb_piv = bpy.data.objects.new("ScienceNodesPivot", None)
     bpy.context.collection.objects.link(orb_piv)
-    orb_piv.location = (0, y_base, 1.8)
+    orb_piv.location = (x_base, 0.0, 1.8)
     keyframe_rot(orb_piv, f_start, (0.15, 0.0, 0.0))
     keyframe_rot(orb_piv, f_end, (0.28, 0.12, math.pi * 1.4))
 
@@ -511,8 +526,8 @@ def build_world_2_science_core(y_base, f_start, f_end, rng):
         smooth(nd)
 
     for pi in range(34):
-        px = rng.uniform(-5.0, 5.0)
-        py = y_base + rng.uniform(-3.8, 5.0)
+        px = x_base + rng.uniform(-5.0, 5.0)
+        py = rng.uniform(-3.8, 5.0)
         pz = rng.uniform(-1.0, 5.0)
         bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=rng.uniform(0.04, 0.095), location=(px, py, pz))
         sp = bpy.context.active_object
@@ -521,15 +536,15 @@ def build_world_2_science_core(y_base, f_start, f_end, rng):
         keyframe_loc(sp, f_start, (px, py, pz))
         keyframe_loc(sp, f_end, (px + rng.uniform(-0.8, 0.8), py, pz + rng.uniform(1.0, 2.8)))
 
-    add_light("W2_Key", 'AREA', (-5, y_base - 6, 5.5), 620, (0.20, 0.80, 1.0), size=4.5, target=(0, y_base, 1.8))
-    add_light("W2_Rim", 'AREA', (5, y_base + 5, 4.0), 580, (1.0, 0.72, 0.18), size=4.0, target=(0, y_base, 1.8))
+    add_light("W2_Key", 'AREA', (x_base - 5, -6.0, 5.5), 620, (0.20, 0.80, 1.0), size=4.5, target=(x_base, 0.0, 1.8))
+    add_light("W2_Rim", 'AREA', (x_base + 5, 5.0, 4.0), 580, (1.0, 0.72, 0.18), size=4.0, target=(x_base, 0.0, 1.8))
 
 
-def build_world_3_crystal_prism(y_base, f_start, f_end, rng):
-    """World 3 (y=72): Prisma de cristal biselado separando caos rojo de 3 haces neón saturados."""
-    prism_mat = make_pbr_mat("PrismGlass", color=(0.55, 0.88, 1.0, 1.0), metallic=0.15, roughness=0.04,
-                             alpha=0.38, ior=1.54, coat=1.0)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=3, radius=1.90, depth=3.2, location=(0, y_base, 1.8), rotation=(math.pi / 2, 0, math.pi / 6))
+def build_world_3_crystal_prism(x_base, f_start, f_end, rng):
+    """World 3 (x=160): Prisma de cristal biselado aislado separando caos rojo de 3 haces neón."""
+    prism_mat = make_pbr_mat("PrismGlass", color=(0.55, 0.88, 1.0, 1.0), metallic=0.18, roughness=0.04,
+                             alpha=0.40, ior=1.54, coat=1.0)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=3, radius=1.90, depth=3.2, location=(x_base, 0.0, 1.8), rotation=(math.pi / 2, 0, math.pi / 6))
     prism = bpy.context.active_object
     bev = prism.modifiers.new("Bevel", type='BEVEL')
     bev.width = 0.07
@@ -539,12 +554,11 @@ def build_world_3_crystal_prism(y_base, f_start, f_end, rng):
     keyframe_rot(prism, f_start, (math.pi / 2, -0.35, math.pi / 6))
     keyframe_rot(prism, f_end, (math.pi / 2, 0.40, math.pi / 6 + 1.15))
 
-    # Caos rojo suavizado (izquierda)
     chaos_mat = make_pbr_mat("ChaosRed", color=(0.95, 0.08, 0.14, 1.0), metallic=0.65, roughness=0.24,
-                             emission=(1.0, 0.06, 0.12, 1.0), emission_strength=2.1)
+                             emission=(1.0, 0.06, 0.12, 1.0), emission_strength=2.2)
     for _ in range(10):
-        lx = rng.uniform(-5.4, -2.1)
-        ly = y_base + rng.uniform(-1.8, 1.8)
+        lx = x_base + rng.uniform(-5.4, -2.1)
+        ly = rng.uniform(-1.8, 1.8)
         lz = rng.uniform(0.3, 3.6)
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=rng.uniform(0.18, 0.34), location=(lx, ly, lz))
         co = bpy.context.active_object
@@ -555,31 +569,30 @@ def build_world_3_crystal_prism(y_base, f_start, f_end, rng):
         keyframe_loc(co, f_start, (lx, ly, lz))
         keyframe_loc(co, f_end, (lx + 0.5, ly, lz + rng.uniform(-0.7, 0.7)))
 
-    # 3 haces láser vivos (oro, cian y esmeralda) sin quemarse a blanco
     beam_specs = [
         ((1.0, 0.72, 0.02, 1.0), 0.78),
         ((0.0, 0.84, 1.0, 1.0), 0.0),
         ((0.04, 0.94, 0.48, 1.0), -0.78),
     ]
     for col, z_off in beam_specs:
-        bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.095, depth=6.2, location=(3.8, y_base, 1.8 + z_off), rotation=(0, math.pi / 2, 0))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.095, depth=6.2, location=(x_base + 3.8, 0.0, 1.8 + z_off), rotation=(0, math.pi / 2, 0))
         bm = bpy.context.active_object
-        assign_mat(bm, make_emission_mat(f"Beam_{z_off}", col, strength=3.1))
+        assign_mat(bm, make_emission_mat(f"Beam_{z_off}", col, strength=3.2))
         smooth(bm)
 
-    add_light("W3_Spot", 'SPOT', (-3.5, y_base - 6.0, 6.2), 1200, (1.0, 0.92, 0.82), size=2.2, target=(0, y_base, 1.8), spot_deg=48)
-    add_light("W3_CyanRim", 'AREA', (4.8, y_base - 4.5, 2.5), 540, (0.08, 0.82, 1.0), size=3.5, target=(0, y_base, 1.8))
+    add_light("W3_Spot", 'SPOT', (x_base - 3.5, -6.0, 6.2), 1200, (1.0, 0.92, 0.82), size=2.2, target=(x_base, 0.0, 1.8), spot_deg=48)
+    add_light("W3_CyanRim", 'AREA', (x_base + 4.8, -4.5, 2.5), 540, (0.08, 0.82, 1.0), size=3.5, target=(x_base, 0.0, 1.8))
 
 
-def build_world_4_gold_finale(y_base, f_start, f_end, rng):
-    """World 4 (y=108): Emblema dorado JovenSTEM con reflejos metálicos de lujo y bokeh colorido."""
+def build_world_4_gold_finale(x_base, f_start, f_end, rng):
+    """World 4 (x=240): Emblema dorado JovenSTEM aislado con reflejos de estudio."""
     gold_mat = make_brushed_gold_mat("FinaleGold")
     cyan_em = make_emission_mat("FinaleCyan", (0.0, 0.84, 1.0, 1.0), strength=3.0)
     gold_em = make_emission_mat("FinaleGoldEm", (1.0, 0.72, 0.06, 1.0), strength=2.6)
 
     emblem_piv = bpy.data.objects.new("FinaleEmblem", None)
     bpy.context.collection.objects.link(emblem_piv)
-    emblem_piv.location = (0, y_base, 2.4)
+    emblem_piv.location = (x_base, 0.0, 2.4)
     keyframe_rot(emblem_piv, f_start, (math.radians(78), 0, -0.5))
     keyframe_rot(emblem_piv, f_end, (math.radians(82), 0, 1.25))
 
@@ -600,8 +613,8 @@ def build_world_4_gold_finale(y_base, f_start, f_end, rng):
     assign_mat(gem, gold_mat)
 
     for bi in range(28):
-        bx = rng.uniform(-4.8, 4.8)
-        by = y_base + rng.uniform(-3.0, 5.0)
+        bx = x_base + rng.uniform(-4.8, 4.8)
+        by = rng.uniform(-3.0, 5.0)
         bz = rng.uniform(-1.0, 6.2)
         bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=rng.uniform(0.06, 0.14), location=(bx, by, bz))
         bk = bpy.context.active_object
@@ -610,8 +623,8 @@ def build_world_4_gold_finale(y_base, f_start, f_end, rng):
         keyframe_loc(bk, f_start, (bx, by, bz))
         keyframe_loc(bk, f_end, (bx, by, bz + rng.uniform(1.2, 3.0)))
 
-    add_light("W4_Key", 'AREA', (-4.2, y_base - 6.0, 6.2), 950, (1.0, 0.88, 0.62), size=5.0, target=(0, y_base, 2.4))
-    add_light("W4_Rim", 'AREA', (4.8, y_base + 4.5, 4.2), 680, (0.08, 0.82, 1.0), size=4.0, target=(0, y_base, 2.4))
+    add_light("W4_Key", 'AREA', (x_base - 4.2, -6.0, 6.2), 950, (1.0, 0.88, 0.62), size=5.0, target=(x_base, 0.0, 2.4))
+    add_light("W4_Rim", 'AREA', (x_base + 4.8, 4.5, 4.2), 680, (0.08, 0.82, 1.0), size=4.0, target=(x_base, 0.0, 2.4))
 
 
 def aim_camera(cam, target_empty, frame, cam_loc, target_loc):
@@ -646,9 +659,9 @@ def main():
                  out_path=args.out, test_frame=args.test_frame)
 
     build_world_1_ocean_compass(total_frames, f_a1, rng)
-    build_world_2_science_core(36.0, f_a1, f_a2, rng)
-    build_world_3_crystal_prism(72.0, f_a2, f_cta, rng)
-    build_world_4_gold_finale(108.0, f_cta, total_frames, rng)
+    build_world_2_science_core(80.0, f_a1, f_a2, rng)
+    build_world_3_crystal_prism(160.0, f_a2, f_cta, rng)
+    build_world_4_gold_finale(240.0, f_cta, total_frames, rng)
 
     cam_data = bpy.data.cameras.new("CinemaCam")
     cam_data.lens = 34.0
@@ -670,16 +683,15 @@ def main():
     aim_camera(cam, target, max(2, f_a1 // 2), (1.1, -7.8, 2.35), (0.0, 0.0, 1.32))
     aim_camera(cam, target, f_a1 - 1, (2.4, -6.9, 1.95), (0.0, 0.0, 1.25))
 
-    aim_camera(cam, target, f_a1, (-5.2, 36.0 - 9.4, 2.9), (0.0, 36.0, 1.8))
-    aim_camera(cam, target, (f_a1 + f_a2) // 2, (0.4, 36.0 - 8.8, 1.6), (0.0, 36.0, 1.8))
-    aim_camera(cam, target, f_a2 - 1, (5.4, 36.0 - 9.0, 2.8), (0.0, 36.0, 1.8))
+    aim_camera(cam, target, f_a1, (80.0 - 5.2, -9.4, 2.9), (80.0, 0.0, 1.8))
+    aim_camera(cam, target, (f_a1 + f_a2) // 2, (80.0 + 0.4, -8.8, 1.6), (80.0, 0.0, 1.8))
+    aim_camera(cam, target, f_a2 - 1, (80.0 + 5.4, -9.0, 2.8), (80.0, 0.0, 1.8))
 
-    # World 3: Pull camera back for cinematic prism framing
-    aim_camera(cam, target, f_a2, (-4.4, 72.0 - 12.2, 2.9), (0.3, 72.0, 1.8))
-    aim_camera(cam, target, f_cta - 1, (3.2, 72.0 - 11.2, 2.2), (0.5, 72.0, 1.8))
+    aim_camera(cam, target, f_a2, (160.0 - 4.4, -12.2, 2.9), (160.3, 0.0, 1.8))
+    aim_camera(cam, target, f_cta - 1, (160.0 + 3.2, -11.2, 2.2), (160.5, 0.0, 1.8))
 
-    aim_camera(cam, target, f_cta, (0.0, 108.0 - 9.8, 1.9), (0.0, 108.0, 2.4))
-    aim_camera(cam, target, total_frames, (0.6, 108.0 - 8.2, 2.4), (0.0, 108.0, 2.4))
+    aim_camera(cam, target, f_cta, (240.0, -9.8, 1.9), (240.0, 0.0, 2.4))
+    aim_camera(cam, target, total_frames, (240.6, -8.2, 2.4), (240.0, 0.0, 2.4))
 
     if args.test_frame >= 0:
         scene.frame_set(max(1, min(total_frames, args.test_frame)))
