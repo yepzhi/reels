@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from hyperframes_builder import build_hyperframes_project
+from hyperframes_builder import build_hyperframes_project, parse_vtt_chunks, parse_vtt_sentences
 from sfx_engine import mix_audio_with_sfx
 from tts_utils import normalize_subtitle_text, prepare_tts_text
 
@@ -188,12 +188,97 @@ def get_audio_duration(audio_path: Path) -> float:
     return float(res.stdout.strip())
 
 
+def build_blender3d_overlay_ass(vtt_path: Path, ass_path: Path, data: dict, total_dur: float, acts: list[float]) -> None:
+    """Genera overlay tipográfico broadcast minimalista (cero cajas estorbando el 3D) + subtítulos palabra-por-palabra."""
+    def sec_to_ass(t: float) -> str:
+        t = max(0.0, float(t))
+        hh = int(t // 3600)
+        mm = int((t % 3600) // 60)
+        ss = int(t % 60)
+        cs = int(round((t - int(t)) * 100))
+        if cs >= 100:
+            cs = 99
+        return f"{hh}:{mm:02d}:{ss:02d}.{cs:02d}"
+
+    def esc(s: str) -> str:
+        return str(s or "").replace("{", "(").replace("}", ")").replace("\n", " ")
+
+    mod_id = esc(str(data.get("module_id") or "0.4"))
+    title = esc(str(data.get("title") or "JóvenesSTEM").strip())
+    end_ass = sec_to_ass(total_dur)
+    t1 = float(acts[1]) if len(acts) > 1 else total_dur * 0.30
+    t2 = float(acts[2]) if len(acts) > 2 else total_dur * 0.58
+    t_cta = float(acts[3]) if len(acts) > 3 else total_dur * 0.84
+
+    chunks = parse_vtt_chunks(vtt_path, group_size=4)
+    ass = [
+        "[Script Info]",
+        "ScriptType: v4.00+",
+        "PlayResX: 1080",
+        "PlayResY: 1920",
+        "ScaledBorderAndShadow: yes",
+        "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+        "Style: HudPill,Noto Sans,24,&H0015CCFA&,&H0015CCFA&,&H00070B14&,&H99070B14&,-1,0,0,0,100,100,2.5,0,3,12,0,8,60,60,175,1",
+        "Style: ActLabel,Noto Sans,30,&H00FFFFFF&,&H00FFFFFF&,&H00070B14&,&H00000000&,-1,0,0,0,100,100,4,0,1,3,2,8,70,70,255,1",
+        "Style: HookTitle,Noto Sans,56,&H00FFFFFF&,&H00FFFFFF&,&H00070B14&,&H99000000&,-1,0,0,0,100,100,0,0,1,5,3,8,72,72,315,1",
+        "Style: Caption,Noto Sans,54,&H00FFFFFF&,&H00FFFFFF&,&H00070B14&,&HCC000000&,-1,0,0,0,100,100,0,0,1,5,3,2,66,66,355,1",
+        "Style: CtaTitle,Noto Sans,58,&H00FFFFFF&,&H00FFFFFF&,&H00070B14&,&HCC000000&,-1,0,0,0,100,100,0,0,1,5,3,5,70,70,0,1",
+        "Style: CtaUrl,Noto Sans,40,&H00070B14&,&H00070B14&,&H0015CCFA&,&H0015CCFA&,-1,0,0,0,100,100,1,0,3,16,0,2,80,80,710,1",
+        "Style: CtaMeta,Noto Sans,25,&H00E2E8F0&,&H00E2E8F0&,&H00070B14&,&H00000000&,-1,0,0,0,100,100,1,0,1,3,2,2,60,60,615,1",
+        "Style: Brand,Noto Sans,25,&H00E2E8F0&,&H00E2E8F0&,&H00070B14&,&H00000000&,-1,0,0,0,100,100,1.2,0,1,3,2,2,60,60,185,1",
+        "",
+        "[Events]",
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+        f"Dialogue: 2,0:00:00.00,{end_ass},HudPill,,0,0,0,,  JÓVENESSTEM · MÓDULO {mod_id}  ",
+        f"Dialogue: 2,0:00:00.00,{end_ass},Brand,,0,0,0,,jovenesstem.com · {{\\c&H00FFE660&}}creado por yepzhi.com",
+        # Acto 1: Hook editorial
+        f"Dialogue: 2,0:00:00.15,{sec_to_ass(min(4.8, t1))},HookTitle,,0,0,0,,{{\\fad(260,320)}}{title[:68]}",
+        f"Dialogue: 2,0:00:00.15,{sec_to_ass(t1 - 0.1)},ActLabel,,0,0,0,,{{\\fad(220,220)\\c&H0015CCFA&}}01 · LA BRÚJULA",
+        f"Dialogue: 2,{sec_to_ass(t1)},{sec_to_ass(t2 - 0.1)},ActLabel,,0,0,0,,{{\\fad(220,220)\\c&H00F8BD38&}}02 · MÉTODO CIENTÍFICO",
+        f"Dialogue: 2,{sec_to_ass(t2)},{sec_to_ass(t_cta - 0.1)},ActLabel,,0,0,0,,{{\\fad(220,220)\\c&H0099D334&}}03 · VERDAD VS. RUMOR",
+        # CTA Finale
+        f"Dialogue: 3,{sec_to_ass(t_cta)},{end_ass},CtaTitle,,0,0,0,,{{\\fad(300,150)\\pos(540,940)}}Certifícate como\\N{{\\c&H0015CCFA&}}JovenSTEM",
+        f"Dialogue: 3,{sec_to_ass(t_cta + 0.15)},{end_ass},CtaUrl,,0,0,0,,{{\\fad(280,150)}}  jovenesstem.com ↗  ",
+        f"Dialogue: 3,{sec_to_ass(t_cta + 0.25)},{end_ass},CtaMeta,,0,0,0,,{{\\fad(280,150)}}@jovenesstem · Bluebook · NGSS · CSTA · SEP CONOCER\\N{{\\c&H00FFE660&}}Creado por yepzhi.com",
+    ]
+
+    # Subtítulos cinéticos palabra por palabra (la palabra activa salta en dorado #facc15)
+    for ch in chunks:
+        st = max(0.0, min(total_dur - 0.1, float(ch["start"])))
+        en = max(st + 0.16, min(total_dur, float(ch["end"])))
+        words = list(ch["words"])
+        if not words:
+            continue
+        total_chars = max(1, sum(max(2, len(w)) for w in words))
+        w_cur = st
+        span = max(0.16, en - st)
+        for wi, w in enumerate(words):
+            w_dur = span * (max(2, len(w)) / total_chars)
+            w_en = en if wi == len(words) - 1 else min(en, w_cur + w_dur)
+            parts = []
+            for j, tok in enumerate(words):
+                et = esc(tok)
+                if j == wi:
+                    parts.append(r"{\c&H0015CCFA&\fscx114\fscy114\b1}" + et + r"{\c&H00FFFFFF&\fscx100\fscy100}")
+                else:
+                    parts.append(et)
+            ass.append(
+                f"Dialogue: 4,{sec_to_ass(w_cur)},{sec_to_ass(max(w_cur + 0.06, w_en))},Caption,,0,0,0,,{' '.join(parts)}"
+            )
+            w_cur += w_dur
+
+    ass_path.write_text("\n".join(ass) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--script", required=True, help="Ruta al JSON del guion, ej. exportar/0.1_reel1.json")
+    parser.add_argument("--script", required=True, help="Ruta al JSON del guion, ej. exportar/0.4_reel1.json")
     parser.add_argument("--rate", default="+0%", help="Velocidad Edge TTS (fija: +0%% Normal)")
-    parser.add_argument("--fps", type=int, default=60, help="FPS de salida (fijo: 60 fps)")
-    parser.add_argument("--engine", choices=["hyperframes", "ffmpeg"], default="hyperframes", help="Motor de render (fijo: hyperframes)")
+    parser.add_argument("--fps", type=int, default=30, help="FPS de salida (30 fps Blender 3D / 60 fps HyperFrames)")
+    parser.add_argument("--engine", choices=["blender3d", "hyperframes", "ffmpeg"], default="blender3d", help="Motor de render")
+    parser.add_argument("--samples", type=int, default=16, help="Muestras Cycles CPU + OIDN (blender3d)")
     args = parser.parse_args()
 
     script_path = Path(args.script)
@@ -242,9 +327,94 @@ def main():
     # 2. Construir SRT limpio + ASS estilo viral (respaldo FFmpeg)
     vtt_to_srt_and_ass(vtt_file, srt_file, ass_file, data, total_dur)
 
-    # 3. Intentar render con HyperFrames (motion graphics + 4 escenas + mascota SVG)
+    # 3. Render 3D Raytraced Cinema (Blender 5.0.1 Cycles CPU + OIDN) o HyperFrames
     rendered_ok = False
-    if args.engine == "hyperframes":
+    if args.engine == "blender3d" and shutil.which("blender"):
+        b3d_dir = EXPORT_DIR / f"_b3d_{stem}"
+        if b3d_dir.exists():
+            shutil.rmtree(b3d_dir)
+        b3d_dir.mkdir(parents=True, exist_ok=True)
+        vtt_sents = parse_vtt_sentences(vtt_file)
+        t_cta = None
+        for st_s, _en_s, s_txt in vtt_sents:
+            if re.search(r"escucha este m[oó]dulo|valida lo que aprendiste|certif[ií]cate como", s_txt, re.IGNORECASE):
+                t_cta = round(float(st_s), 2)
+                break
+        if t_cta is None or t_cta < total_dur * 0.55 or t_cta > total_dur - 2.0:
+            t_cta = round(total_dur * 0.84, 2)
+        t1 = round(t_cta * 0.34, 2)
+        t2 = round(t_cta * 0.68, 2)
+        acts = [0.0, t1, t2, t_cta]
+        b3d_fps = 30 if args.fps > 30 else args.fps
+
+        sfx_events = [
+            {"t": 0.04, "type": "boom", "vol": 0.62},
+            {"t": round(max(0.1, t1 - 0.14), 3), "type": "whoosh", "vol": 0.42},
+            {"t": round(t1, 3), "type": "laser", "vol": 0.36},
+            {"t": round(max(0.1, t2 - 0.14), 3), "type": "whoosh", "vol": 0.42},
+            {"t": round(t2, 3), "type": "sparkle", "vol": 0.38},
+            {"t": round(t2 + 0.1, 3), "type": "impact", "vol": 0.40},
+            {"t": round(max(0.1, t_cta - 0.55), 3), "type": "riser", "vol": 0.36},
+            {"t": round(t_cta, 3), "type": "boom", "vol": 0.52},
+            {"t": round(t_cta + 0.18, 3), "type": "chime", "vol": 0.44},
+            {"t": round(t_cta + 0.36, 3), "type": "sparkle", "vol": 0.32},
+        ]
+        spec_path = b3d_dir / "spec.json"
+        spec_path.write_text(json.dumps({
+            "module_id": str(data.get("module_id") or "0.4"),
+            "title": str(data.get("title") or ""),
+            "duration": round(total_dur, 3),
+            "fps": b3d_fps,
+            "acts": acts,
+            "events": sfx_events,
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        raw_3d = b3d_dir / "raw_3d.mp4"
+        print(f"==> Renderizando 3D Cinema con Blender Cycles CPU ({args.samples} samples + OIDN @ {b3d_fps}fps)...", flush=True)
+        b_cmd = [
+            "blender", "-b", "--factory-startup",
+            "--python", str(ROOT / "engine" / "blender_cinema.py"),
+            "--",
+            "--spec", str(spec_path),
+            "--out", str(raw_3d),
+            "--fps", str(b3d_fps),
+            "--samples", str(args.samples),
+        ]
+        b_proc = subprocess.run(b_cmd)
+        frames_dir = raw_3d.with_suffix("")
+        source_video_args: list[str] = []
+        if b_proc.returncode == 0 and raw_3d.exists() and raw_3d.stat().st_size > 50000:
+            source_video_args = ["-i", str(raw_3d)]
+        elif b_proc.returncode == 0 and frames_dir.exists() and any(frames_dir.glob("frame_*.png")):
+            source_video_args = ["-framerate", str(b3d_fps), "-i", str(frames_dir / "frame_%04d.png")]
+
+        if source_video_args:
+            overlay_ass = b3d_dir / "overlay.ass"
+            build_blender3d_overlay_ass(vtt_file, overlay_ass, data, total_dur, acts)
+            mixed_m4a = EXPORT_DIR / f"{stem}_mix.m4a"
+            final_audio = mix_audio_with_sfx(audio_mp3, sfx_events, mixed_m4a, total_dur)
+            run(
+                [
+                    "ffmpeg", "-y",
+                    *source_video_args,
+                    "-i", str(final_audio),
+                    "-vf", f"vignette=angle=PI/5,ass={overlay_ass}",
+                    "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+                    "-c:a", "copy" if final_audio == mixed_m4a else "aac",
+                    *([] if final_audio == mixed_m4a else ["-b:a", "192k"]),
+                    "-shortest",
+                    str(out_mp4),
+                ],
+                "Componiendo 3D Cinema + tipografía cinética + Heavy SFX"
+            )
+            mixed_m4a.unlink(missing_ok=True)
+            shutil.rmtree(b3d_dir, ignore_errors=True)
+            rendered_ok = True
+            print(f"LISTO (Blender 3D Cinema): {out_mp4}", flush=True)
+        else:
+            print(f"==> AVISO: Blender salió con código {b_proc.returncode}; cayendo a HyperFrames.", flush=True)
+
+    if not rendered_ok and args.engine in ("hyperframes", "blender3d"):
         hf_dir = EXPORT_DIR / f"_hf_{stem}"
         print(f"==> Construyendo composición HyperFrames en {hf_dir}...", flush=True)
         build_hyperframes_project(hf_dir, data, audio_mp3, vtt_file, total_dur, fps=args.fps)

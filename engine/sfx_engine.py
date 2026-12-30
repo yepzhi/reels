@@ -222,8 +222,81 @@ def _gen_impact(path: Path) -> None:
     _write_stereo_wav(path, out)
 
 
+def _gen_boom(path: Path) -> None:
+    """Sub-drop cinematográfico de tráiler (~0.75 s): 95 Hz -> 32 Hz + saturación cálida."""
+    dur = 0.75
+    n = int(SR * dur)
+    rng = random.Random(303)
+    phase = 0.0
+    lp = 0.0
+    out = []
+    for i in range(n):
+        t = i / SR
+        tn = i / max(1, n - 1)
+        freq = 32.0 + 63.0 * math.exp(-tn * 6.8)
+        phase += 2.0 * math.pi * freq / SR
+        att = min(1.0, t / 0.008)
+        dec = math.exp(-tn * 3.8)
+        raw_sub = math.sin(phase) * 0.95 + math.sin(phase * 2.0) * 0.22
+        sat = math.tanh(raw_sub * 1.45)
+        nz = rng.uniform(-1.0, 1.0)
+        lp += 0.08 * (nz - lp)
+        air = lp * math.exp(-tn * 14.0) * 0.26
+        out.append((sat * 0.80 + air) * att * dec * 0.78)
+    _write_stereo_wav(path, out)
+
+
+def _gen_laser(path: Path) -> None:
+    """Barrido sci-fi resonante (~0.36 s): 2400 Hz -> 260 Hz con amplitud estéreo."""
+    dur = 0.36
+    n = int(SR * dur)
+    p_l = p_r = 0.0
+    left, right = [], []
+    for i in range(n):
+        t = i / SR
+        tn = i / max(1, n - 1)
+        f = 260.0 + 2140.0 * math.exp(-tn * 7.2)
+        p_l += 2.0 * math.pi * f / SR
+        p_r += 2.0 * math.pi * (f * 1.012) / SR
+        env = min(1.0, t / 0.005) * math.exp(-tn * 5.8)
+        vl = (math.sin(p_l) * 0.65 + math.sin(2.0 * p_l) * 0.20) * env * 0.34
+        vr = (math.sin(p_r) * 0.65 + math.sin(2.0 * p_r) * 0.20) * env * 0.34
+        left.append(vl)
+        right.append(vr)
+    _write_stereo_wav(path, left, right)
+
+
+def _gen_sparkle(path: Path) -> None:
+    """Arpegio cristalino brillante (~0.52 s): C6 E6 G6 B6 D7."""
+    dur = 0.52
+    n = int(SR * dur)
+    notes = [
+        (1046.50, 0.00, 0.24),
+        (1318.51, 0.04, 0.22),
+        (1567.98, 0.08, 0.20),
+        (1975.53, 0.12, 0.18),
+        (2349.32, 0.16, 0.16),
+    ]
+    left, right = [], []
+    for i in range(n):
+        t = i / SR
+        sl = sr_v = 0.0
+        for idx, (f, dly, amp) in enumerate(notes):
+            td = t - dly
+            if td < 0.0:
+                continue
+            env = min(1.0, td / 0.005) * math.exp(-td * 8.4)
+            v = (math.sin(2.0 * math.pi * f * td) + 0.16 * math.sin(4.0 * math.pi * f * td)) * env * amp
+            pan = -0.5 + (idx / 4.0) * 1.0
+            sl += v * (0.5 - pan * 0.38)
+            sr_v += v * (0.5 + pan * 0.38)
+        left.append(sl * 0.62)
+        right.append(sr_v * 0.62)
+    _write_stereo_wav(path, left, right)
+
+
 def ensure_sfx_assets() -> dict[str, Path]:
-    """Garantiza que existan los 7 WAV 48 kHz estéreo cacheados en engine/sfx/."""
+    """Garantiza que existan los 10 WAV 48 kHz estéreo cacheados en engine/sfx/."""
     SFX_DIR.mkdir(parents=True, exist_ok=True)
     generators = {
         "whoosh": _gen_whoosh,
@@ -232,6 +305,9 @@ def ensure_sfx_assets() -> dict[str, Path]:
         "riser": _gen_riser,
         "chime": _gen_chime,
         "impact": _gen_impact,
+        "boom": _gen_boom,
+        "laser": _gen_laser,
+        "sparkle": _gen_sparkle,
         "bg_stem_pad": _gen_bg_stem_pad,
     }
     paths: dict[str, Path] = {}
@@ -267,16 +343,16 @@ def mix_audio_with_sfx(
         valid_events = []
         for ev in events or []:
             etype = str(ev.get("type") or "").strip().lower()
-            if etype not in ("whoosh", "pop", "tick", "riser", "chime", "impact"):
+            if etype not in ("whoosh", "pop", "tick", "riser", "chime", "impact", "boom", "laser", "sparkle"):
                 continue
             t = float(ev.get("t", 0.0))
             if t < 0.0 or t > dur - 0.05:
                 continue
-            vol = max(0.05, min(0.85, float(ev.get("vol", 0.35))))
+            vol = max(0.05, min(0.95, float(ev.get("vol", 0.42))))
             valid_events.append((t, etype, vol))
-        # Ordenar y limitar a 20 eventos para mantener FFmpeg rápido y ligero en RAM
+        # Ordenar y limitar a 24 eventos para mantener FFmpeg rápido y limpio
         valid_events.sort(key=lambda x: x[0])
-        valid_events = valid_events[:20]
+        valid_events = valid_events[:24]
 
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(voice_mp3)]
         cmd.extend(["-stream_loop", "-1", "-t", f"{dur:.3f}", "-i", str(assets["bg_stem_pad"])])
@@ -295,15 +371,15 @@ def mix_audio_with_sfx(
         if _has_sidechain_filter():
             filters.append(
                 f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-                f"volume=0.075,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.3f}:d=1.2[bg_raw]"
+                f"volume=0.105,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.3f}:d=1.2[bg_raw]"
             )
             filters.append(
-                "[bg_raw][v_sc]sidechaincompress=threshold=0.03:ratio=4:attack=25:release=300[bg_duck]"
+                "[bg_raw][v_sc]sidechaincompress=threshold=0.025:ratio=4.5:attack=20:release=260[bg_duck]"
             )
         else:
             filters.append(
                 f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-                f"volume=0.048,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.3f}:d=1.2[bg_duck]"
+                f"volume=0.068,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.3f}:d=1.2[bg_duck]"
             )
             filters.append("[v_sc]anullsink")
 

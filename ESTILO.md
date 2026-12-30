@@ -1,82 +1,44 @@
-# ESTILO.md
+# ESTILO.md — Guía Oficial VFX / 3D Cinema / Heavy SFX (JóvenesSTEM®)
 
-## 🎯 Objetivo
-Guía de estilo técnica y creativa para la producción de Reels educativos STEM (Ciencia, Tecnología, Ingeniería, Matemáticas) de **45-60 segundos**. El objetivo es maximizar la retención mediante un ritmo visual alto, claridad conceptual y una narrativa estructurada.
-
----
-
-## 1. Formato Técnico y Configuración de Salida
-
-*   **Resolución:** 1080x1920 px (Full HD Vertical).
-*   **Relación de Aspecto:** 9:16.
-*   **Frame Rate:** 30 fps (estándar para redes sociales, optimiza tamaño sin perder fluidez).
-*   **Códec de Video:** H.264 (MP4).
-*   **Códec de Audio:** AAC-LC, 48kHz, 128-192 kbps.
-*   **Herramientas de Procesamiento:**
-    *   Generación/Edición: FFmpeg.
-    *   Subtitulado/Transcripción: Whisper.
-    *   Voz en off: Edge TTS (Microsoft Azure).
+## Objetivo
+Estándar técnico y creativo para producir Reels educativos STEM (**45–60 s**, vertical `1080×1920`) con estética cinematográfica/videojuego **sin aspecto de plantilla plana**.
 
 ---
 
-## 2. Estructura Narrativa y Hook (0-3s)
+## 1. Motores de Render (Arquitectura Dual)
 
-El primer tercio de segundo es crítico. No se permite introducción lenta.
-
-*   **0s - 1s: Gancho Visual (Visual Hook)**
-    *   Mostrar el resultado final impactante o el error común inmediatamente.
-    *   *Ejemplo:* Una reacción química explosiva, un código fallando, o un gráfico matemático complejo.
-*   **1s - 3s: Gancho Verbal (Verbal Hook)**
-    *   Frase corta, directa y provocativa.
-    *   *Estructura:* "¿Sabías que [dato contraintuitivo]? Hoy te explico por qué [solución]."
-    *   *Voz:* Edge TTS debe usar una voz enérgica, clara y rápida (velocidad +10% a +20%).
-
----
-
-## 3. Ritmo de Cortes y Transiciones (HyperFrames)
-
-Basado en el análisis de los reels de referencia, se establece un ritmo dinámico pero no caótico.
-
-*   **Duración Total del Reel:** 45-60 segundos.
-*   **Cortes por Segundo (Ritmo):**
-    *   Promedio objetivo: **1 corte cada 4-6 segundos** (similar a `Video-26512.mp4` con ~5.8s promedio).
-    *   *Evitar:* Cortes cada 0.7s (demasiado rápido, causa fatiga visual) o quedarse en plano fijo por más de 10s (pérdida de atención).
-*   **Tipos de Transición:**
-    *   **Cortes Directos (Hard Cuts):** 80% del video. Mantienen el ritmo.
-    *   **Zoom In/Out (Ken Burns Effect):** Implementado vía FFmpeg para enfatizar detalles técnicos.
-    *   **Transiciones Suaves (Dissolve):** Solo al cambiar de concepto mayor (ej. de teoría a práctica).
-*   **Regla de los "HyperFrames":**
-    *   Cada frame debe contener una nueva información visual o un cambio de ángulo.
-    *   No dejar "tiempo muerto" visual.
+1. **`--engine blender3d` (Modo Ultra-Premium por defecto)**
+   - **Motor:** Blender 5.0.1 Python (`bpy`) + **Cycles CPU** (`OPENIMAGEDENOISE`, adaptive sampling `0.045`, color `AgX - High Contrast`, compositor `FOG_GLOW`).
+   - **Hardware objetivo:** Mini PC `yzai-local` (AMD Ryzen AI 9 HX 370 · 24 hilos CPU · Radeon 890M).
+   - **Resolución / FPS:** `1080×1920` (9:16), `30 fps` cinematográfico, H.264 High (`crf 18`, `yuv420p`).
+   - **4 Mundos 3D PBR Reales por Reel** (vuelo de cámara con *Depth of Field* `f/2.8` y `TRACK_TO`):
+     - **Acto 1 (`0 s → t1`):** Océano 3D subdividido (`56×56`) con olas animadas (`DISPLACE`), reflejos especulares de luna llena cálida, 14 capas de nubes 3D translúcidas, estrellas y **brújula hero de oro cepillado, obsidiana, cristal refractivo (`IOR 1.52`) y aguja rubí amortiguada**.
+     - **Acto 2 (`t1 → t2`):** Núcleo holográfico científico con 3 giroscopios neón contrarrotatorios, 4 nodos orbitales y partículas 3D flotantes.
+     - **Acto 3 (`t2 → t_cta`):** Prisma triangular de cristal refractivo (`IOR 1.54`) separando caos carmesí de 3 haces láser paralelos (oro, cian y esmeralda).
+     - **Acto 4 (`t_cta → fin`):** Emblema dorado JovenSTEM flotante con aro hexagonal cian y partículas bokeh cálidas.
+2. **`--engine hyperframes` (Modo Rápido v4 Cinema, 60 fps)**
+   - Escenas *full-canvas* sin tarjetas repetitivas, 5 atmósferas de color, 4 transiciones (`circle()` iris, `polygon()` diagonal blade, zoom-through, curtain lift), ilustraciones SVG multicapa (`compass_ocean`, `scientific_lab`, `truth_vs_rumor`, `cosmos_warp`, `quantum_atom`, `cyber_network`, `stem_rocket`) y mascotas v4 con coreografía *edge-peek*.
 
 ---
 
-## 4. Tipografía y Subtítulos Dinámicos
-
-Los subtítulos no son opcionales; son el 70% de la experiencia de consumo.
-
-*   **Fuente:** Sans-serif, gruesa y legible (ej. Montserrat Bold, Roboto Black).
-*   **Posición:** Centro-inferior (zona segura, evitando la UI de Instagram/TikTok).
-*   **Estilo Visual:**
-    *   Fondo semitransparente negro (opacidad 50%) detrás del texto para contraste.
-    *   Palabras clave resaltadas en color (Amarillo #FFD700 o Azul Eléctrico #00FFFF).
-*   **Animación:**
-    *   Aparecen palabra por palabra o frase por frase.
-    *   Sincronización exacta con la salida de audio de Edge TTS.
-*   **Herramienta:** Whisper para generar el `.srt` preciso, luego procesado con FFmpeg/ass para aplicar estilos.
+## 2. Tipografía Cinética y Zona Segura
+- **Encabezado minimalista:** pill flotante `JÓVENESSTEM · MÓDULO {id}` (`MarginV: 175`) + etiqueta sutil de acto (`01 · LA BRÚJULA`, etc.).
+- **Subtítulos *Highlight-Pop* palabra por palabra:** bloques cortos (3–4 palabras), alineación inferior segura (`MarginV: 355`), blanco puro con palabra activa resaltada en dorado `#facc15` (`\fscx114\fscy114`).
+- **Cierre CTA:** `Certifícate como JovenSTEM`, `jovenesstem.com ↗`, `@jovenesstem`, badges `Bluebook · Alberto Yépiz · NGSS · CSTA · SEP CONOCER` y pie luminoso `jovenesstem.com · creado por yepzhi.com`.
+- **Sincronización exacta:** Edge TTS `es-MX-DaliaNeural` (`+0%`) con `--write-subtitles` (VTT exacto, cero errores fonéticos).
 
 ---
 
-## 5. Mezcla de Audio y Voz (Edge TTS)
+## 3. Estándar **Heavy Cinema SFX** (48 kHz Estéreo)
+Sintetizados localmente en `engine/sfx/` por [sfx_engine.py](file:///Users/yepz/yepzDev/reels/engine/sfx_engine.py) (cero licencias externas):
+- **Cadena broadcast de voz:** `highpass=80 Hz` + `acompressor` (`-18 dB`, `3:1`) + `alimiter`.
+- **Cama musical ambient STEM:** loop 32 s (`Dm7 → Fmaj7 → Cmaj9 → Am7`) a `volume=0.105` con *sidechain ducking* (`threshold=0.025`, `ratio=4.5`) controlado por la voz de Dalia.
+- **10 Efectos sincronizados:** `boom` (sub-drop de tráiler en Hook/CTA), `impact`, `whoosh`, `laser` (barrido sci-fi en transiciones), `sparkle` (arpegio cristalino), `pop`, `tick`, `riser`, `chime`.
+- **Salida de audio:** AAC-LC **48 kHz estéreo, 192 kbps**.
 
-*   **Voz en Off (Narrador):**
-    *   Usar Edge TTS con voz masculina/femenina neutra y profesional (ej. `es-ES-AlvaroNeural` o `es-MX-DaliaNeural`).
-    *   Velocidad: 1.1x - 1.2x para mantener dinamismo.
-    *   Pausas estratégicas: 0.5s después de cada punto clave.
-*   **Música de Fondo:**
-    *   Género: Lo-fi hip hop, synthwave suave o música electrónica minimalista.
-    *   Volumen: -15dB a -20dB respecto a la voz.
-    *   *Regla:* La música debe bajar automáticamente (ducking) cuando hay voz.
-*   **Efectos de Sonido (SFX):**
-    *   Añadir sonidos sutiles en cada corte visual (whoosh, click, pop) para reforzar la percepción de movimiento.
-    *
+---
+
+## 4. Reglas Inmutables
+- Nunca alterar ni re-renderizar videos ya lanzados (`0.1_*`, `0.2_*`, `0.3_*`) salvo instrucción explícita.
+- Respetar el orden secuencial de publicación (`0.4_reel1 → 0.4_reel2 → ...`).
+- Nunca pronunciar `yepzhi.com` en el audio (solo crédito visual).
