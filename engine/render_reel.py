@@ -404,7 +404,7 @@ def main():
                     "ffmpeg", "-y",
                     *source_video_args,
                     "-i", str(final_audio),
-                    "-filter_complex", f"[0:v]split[v1][v2];[v2]lutyuv=y='max(0,val-145)',gblur=sigma=18[gl];[v1][gl]blend=all_mode=screen:all_opacity=0.42,vignette=angle=PI/5,ass={overlay_ass}[vout]",
+                    "-filter_complex", f"[0:v]split[v1][v2];[v2]lutyuv=y='max(0,val-160)':u=128:v=128,gblur=sigma=20[gl];[v1][gl]blend=all_mode=screen:all_opacity=0.38,vignette=angle=PI/5,ass={overlay_ass}[vout]",
                     "-map", "[vout]", "-map", "1:a:0",
                     "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
                     "-c:a", "copy" if final_audio == mixed_m4a else "aac",
