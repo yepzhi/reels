@@ -380,7 +380,7 @@ def configure_render(scene, fps=24, samples=16, res_scale=67, out_path="out.png"
             ("use_raytracing", True),
             ("use_shadows", True),
             ("use_volumetric_shadows", False),
-            ("volumetric_tile_size", '8'),
+            ("volumetric_tile_size", '4'),
             ("volumetric_samples", 24),
         ):
             if hasattr(ee, attr):

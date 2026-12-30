@@ -78,12 +78,16 @@ def main():
     back = _uv_plane("CertBack", 2.15, 1.52, (0, 0.02, 0), (math.pi / 2, 0, math.pi), cm.GEN_DIR / "certificado_muestra.png", emit=0.72)
     back.parent = piv
 
-    # Marco sutil de latón detrás
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0))
-    bk = bpy.context.active_object
-    bk.scale = (1.76, 0.03, 3.08)
-    bk.parent = piv
-    cm.assign_mat(bk, cm.make_pbr_mat("CardEdge", (0.72, 0.56, 0.24, 1.0), metallic=0.85, roughness=0.28))
+    # Oculta el frente vertical a la mitad del giro (90°) para que no sobresalga tras el certificado horizontal
+    f_mid = (f_flip0 + f_flip1) // 2
+    cm.kf_scale(front, 1, (1, 1, 1))
+    cm.kf_scale(front, f_mid - 1, (1, 1, 1))
+    cm.kf_scale(front, f_mid, (0.001, 0.001, 0.001))
+    cm.kf_scale(front, f_count, (0.001, 0.001, 0.001))
+    cm.kf_scale(back, 1, (0.001, 0.001, 0.001))
+    cm.kf_scale(back, f_mid - 1, (0.001, 0.001, 0.001))
+    cm.kf_scale(back, f_mid, (1, 1, 1))
+    cm.kf_scale(back, f_count, (1, 1, 1))
 
     # Animación 180° Card Flip
     cm.kf_rot(piv, 1, (0, 0, 0))

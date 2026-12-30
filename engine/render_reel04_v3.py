@@ -200,8 +200,8 @@ def main():
                 t0 = sc["F"]["start_sec"]
                 local_cues = {k: max(1, int(round((v - t0) * args.fps))) for k, v in fc.items()}
                 sp_json.write_text(json.dumps({"frame_count": sc["F"]["frame_count"], "local_cues": local_cues}), encoding="utf-8")
-                # Show Station 3 (control + music) & Station 4 clearly
-                tf = max(12, local_cues["validacion"] + 12)
+                # Show final wide shot of ALL 4 stations + cycle-back arrow
+                tf = sc["F"]["frame_count"]
             else:
                 sp_json.write_text(json.dumps(sc[sid]), encoding="utf-8")
                 tf = max(6, int(sc[sid]["frame_count"] * 0.62))

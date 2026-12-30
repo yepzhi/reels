@@ -124,7 +124,7 @@ def build_d(scene, f_count, fps):
     # Ruta punteada / sólida draw-on hacia el destino en niebla (Curve bevel_factor_end 0 -> 1)
     curve_data = bpy.data.curves.new("RouteCurve", type='CURVE')
     curve_data.dimensions = '3D'
-    curve_data.bevel_depth = 0.036
+    curve_data.bevel_depth = 0.026
     curve_data.bevel_resolution = 4
     spl = curve_data.splines.new('BEZIER')
     pts = [(-0.22, -0.62, 0.06), (0.08, -0.10, 0.06), (0.36, 0.58, 0.06), (0.76, 1.32, 0.06)]
@@ -137,18 +137,18 @@ def build_d(scene, f_count, fps):
     curve_data.bevel_factor_end = 0.02
     curve_data.keyframe_insert(data_path="bevel_factor_end", frame=max(1, int(f_count * 0.12)))
     curve_data.bevel_factor_end = 1.0
-    curve_data.keyframe_insert(data_path="bevel_factor_end", frame=max(4, int(f_count * 0.86)))
+    curve_data.keyframe_insert(data_path="bevel_factor_end", frame=max(4, int(f_count * 0.80)))
     route_obj = bpy.data.objects.new("RouteDrawOn", curve_data)
     bpy.context.collection.objects.link(route_obj)
-    cm.assign_mat(route_obj, cm.make_pbr_mat("RouteInk", (0.74, 0.14, 0.16, 1.0), roughness=0.45, emission=(0.82, 0.18, 0.18, 1.0), emission_strength=0.45))
+    cm.assign_mat(route_obj, cm.make_pbr_mat("RouteInk", (0.58, 0.08, 0.10, 1.0), roughness=0.45, emission=(0.68, 0.10, 0.12, 1.0), emission_strength=0.25))
 
     # Punta de flecha que aparece al final del trazado
     bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.14, depth=0.28, location=(0.76, 1.36, 0.07), rotation=(-math.pi / 2, 0, math.radians(-26)))
     arr = bpy.context.active_object
     cm.assign_mat(arr, cm.make_pbr_mat("RouteArrow", (0.96, 0.76, 0.16, 1.0), roughness=0.35, emission=(0.96, 0.76, 0.16, 1.0), emission_strength=0.55))
     cm.kf_scale(arr, 1, (0.001, 0.001, 0.001))
-    cm.kf_scale(arr, max(2, int(f_count * 0.76)), (0.001, 0.001, 0.001))
-    cm.kf_scale(arr, max(4, int(f_count * 0.88)), (1.0, 1.0, 1.0))
+    cm.kf_scale(arr, max(2, int(f_count * 0.70)), (0.001, 0.001, 0.001))
+    cm.kf_scale(arr, max(4, int(f_count * 0.82)), (1.0, 1.0, 1.0))
 
     # Iluminación cálida documental cenital
     cm.setup_lighting_warm(center=(0, 0.1, 0.0), scale=1.15)

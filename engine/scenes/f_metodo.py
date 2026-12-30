@@ -190,16 +190,16 @@ def main():
     cm.setup_lighting_warm(center=(0.0, 0.0, 0.5), scale=1.45)
 
     # Cámara con Whip Pan corto sincronizado a las 4 estaciones
-    cam, tgt = cm.make_camera(lens=48.0, fstop=4.2, loc=(xs[0], -3.15, 2.05), target=(xs[0], 0.0, 0.42))
+    cam, tgt = cm.make_camera(lens=42.0, fstop=4.5, loc=(xs[0], -3.6, 2.2), target=(xs[0], 0.0, 0.42))
     stops = [
-        (1, xs[0], -3.15, 2.05, 0.42),
-        (max(2, f_hip - 5), xs[0], -3.05, 1.95, 0.42),
-        (f_hip + 2, xs[1], -2.95, 2.15, 0.35),
-        (max(f_hip + 4, f_exp - 5), xs[1], -2.85, 2.05, 0.35),
-        (f_exp + 2, xs[2] + 0.1, -3.25, 1.85, 0.42),
-        (max(f_exp + 4, f_val - 5), xs[2] + 0.1, -3.15, 1.80, 0.42),
-        (f_val + 2, xs[3], -3.35, 2.00, 0.48),
-        (f_count, 0.65, -6.25, 3.05, 0.55),  # Plano amplio mostrando el ciclo de regreso
+        (1, xs[0], -3.55, 2.15, 0.42),
+        (max(2, f_hip - 5), xs[0], -3.45, 2.05, 0.42),
+        (f_hip + 2, xs[1], -3.35, 2.25, 0.35),
+        (max(f_hip + 4, f_exp - 5), xs[1], -3.25, 2.15, 0.35),
+        (f_exp + 2, xs[2] + 0.1, -3.75, 1.95, 0.42),
+        (max(f_exp + 4, f_val - 5), xs[2] + 0.1, -3.65, 1.90, 0.42),
+        (f_val + 2, xs[3], -3.85, 2.05, 0.48),
+        (f_count, 0.35, -7.8, 3.65, 0.55),  # Plano amplio mostrando las 4 estaciones + ciclo regreso
     ]
     for f, cx, cy, cz, tz in stops:
         cm.kf_loc(cam, f, (cx, cy, cz))

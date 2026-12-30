@@ -145,28 +145,29 @@ def main():
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     pv = nt.nodes.new("ShaderNodeVolumePrincipled")
     pv.inputs["Color"].default_value = (0.28, 0.38, 0.56, 1.0)
-    pv.inputs["Anisotropy"].default_value = 0.35
-    pv.inputs["Density"].default_value = 0.014
+    pv.inputs["Anisotropy"].default_value = 0.30
+    pv.inputs["Density"].default_value = 0.010
     pv.inputs["Density"].keyframe_insert(data_path="default_value", frame=1)
-    pv.inputs["Density"].default_value = 0.018
+    pv.inputs["Density"].default_value = 0.014
     pv.inputs["Density"].keyframe_insert(data_path="default_value", frame=f_split)
-    pv.inputs["Density"].default_value = 0.068
+    pv.inputs["Density"].default_value = 0.044
     pv.inputs["Density"].keyframe_insert(data_path="default_value", frame=f_count)
     nt.links.new(pv.outputs["Volume"], out.inputs["Volume"])
     cm.assign_mat(fog_box, fog_mat)
 
-    # Iluminación fría de incertidumbre + contraluz lunar en el agua
-    cm.setup_lighting_cool(center=(0, 2, 1.4), scale=1.2)
-    cm.add_light("MoonWaterSpec", 'SPOT', (0.0, 26.0, 8.2), 18500, (0.94, 0.90, 0.80), size=2.4, target=(0, 2.0, 0.0), spot_deg=42)
+    # Iluminación fría de incertidumbre + reflejo lunar suave (sin manchas blancas duras)
+    cm.setup_lighting_cool(center=(0, 2, 1.4), scale=1.15)
+    cm.add_light("MoonWaterSpec", 'SPOT', (0.0, 26.0, 8.2), 5200, (0.94, 0.90, 0.80), size=5.5, target=(0, 2.5, 0.0), spot_deg=56, glossy=False)
+    cm.add_light("MoonRimSoft", 'AREA', (0.0, 24.0, 6.5), 1400, (0.86, 0.90, 1.0), size=8.0, target=(0, 0.0, 1.0))
 
     # Cámara 35 mm: Escena A Dolly In -> Escena B Tilt Up lento hacia el cielo borrando horizonte
-    cam, tgt = cm.make_camera(lens=35.0, fstop=4.0, focus_obj=youth, loc=(0.45, -7.8, 1.85), target=(0.0, 2.0, 1.75))
-    cm.kf_loc(cam, 1, (0.45, -7.8, 1.85))
-    cm.kf_loc(tgt, 1, (0.0, 2.0, 1.75))
-    cm.kf_loc(cam, f_split, (0.18, -5.8, 1.65))
-    cm.kf_loc(tgt, f_split, (0.0, 4.0, 2.15))
-    cm.kf_loc(cam, f_count, (0.0, -5.3, 1.55))
-    cm.kf_loc(tgt, f_count, (0.0, 16.0, 6.2))
+    cam, tgt = cm.make_camera(lens=35.0, fstop=4.0, focus_obj=youth, loc=(0.35, -7.9, 1.85), target=(0.0, 2.5, 1.85))
+    cm.kf_loc(cam, 1, (0.35, -7.9, 1.85))
+    cm.kf_loc(tgt, 1, (0.0, 2.5, 1.85))
+    cm.kf_loc(cam, f_split, (0.15, -6.2, 1.65))
+    cm.kf_loc(tgt, f_split, (0.0, 5.0, 2.35))
+    cm.kf_loc(cam, f_count, (0.0, -5.8, 1.55))
+    cm.kf_loc(tgt, f_count, (0.0, 18.0, 6.4))
     cm.set_bezier_ease(cam, 'BEZIER', 'EASE_IN_OUT')
     cm.set_bezier_ease(tgt, 'BEZIER', 'EASE_IN_OUT')
 

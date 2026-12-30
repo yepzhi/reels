@@ -106,6 +106,9 @@ def smooth(obj):
     if obj.type == 'MESH':
         for p in obj.data.polygons:
             p.use_smooth = True
+        if len(obj.data.polygons) >= 12 and "EdgeSplit" not in obj.modifiers:
+            es = obj.modifiers.new("EdgeSplit", type='EDGE_SPLIT')
+            es.split_angle = math.radians(38)
 
 
 def new_col(name):
@@ -191,32 +194,36 @@ def main():
     m_ruler = make_img_mat("RulerFaceMat", GEN_DIR / "ruler_2k.png", roughness=0.46)
     m_thumb = make_img_mat("YTThumbMat", THUMB_PATH, roughness=0.22, emit=0.78)
 
-    # 1. Prop_YouthSilhouette (~1.72m tall, grounded at z=0)
+    # 1. Prop_YouthSilhouette (~1.72m tall, grounded at z=0, smooth shoulders)
     col = new_col("Prop_YouthSilhouette")
     parts = [
-        ("LegL", 'CYL', (-0.11, 0, 0.44), (0.085, 0.085, 0.88)),
-        ("LegR", 'CYL', (0.11, 0, 0.44), (0.085, 0.085, 0.88)),
-        ("Torso", 'CONE', (0, 0, 1.15), (0.18, 0.23, 0.62)),
-        ("CoatHem", 'CONE', (0, 0, 0.84), (0.24, 0.18, 0.28)),
-        ("ArmL", 'CYL', (-0.27, 0.02, 1.12), (0.06, 0.06, 0.54)),
-        ("ArmR", 'CYL', (0.27, 0.02, 1.12), (0.06, 0.06, 0.54)),
-        ("Neck", 'CYL', (0, 0, 1.48), (0.055, 0.055, 0.12)),
-        ("Head", 'SPH', (0, 0.02, 1.62), (0.125, 0.125, 0.14)),
+        ("LegL", 'CYL', (-0.105, 0, 0.44), (0.082, 0.082, 0.88)),
+        ("LegR", 'CYL', (0.105, 0, 0.44), (0.082, 0.082, 0.88)),
+        ("Torso", 'CONE', (0, 0, 1.13), (0.175, 0.225, 0.56)),
+        ("CoatHem", 'CONE', (0, 0, 0.84), (0.235, 0.175, 0.26)),
+        ("ChestCap", 'SPH', (0, 0, 1.38), (0.225, 0.15, 0.10)),
+        ("ShoulderL", 'SPH', (-0.235, 0.01, 1.36), (0.095, 0.095, 0.095)),
+        ("ShoulderR", 'SPH', (0.235, 0.01, 1.36), (0.095, 0.095, 0.095)),
+        ("ArmL", 'CYL', (-0.275, 0.01, 1.09), (0.058, 0.058, 0.54)),
+        ("ArmR", 'CYL', (0.275, 0.01, 1.09), (0.058, 0.058, 0.54)),
+        ("Neck", 'CYL', (0, 0, 1.48), (0.054, 0.054, 0.12)),
+        ("Head", 'SPH', (0, 0.02, 1.62), (0.125, 0.125, 0.145)),
+        ("Hair", 'SPH', (0, -0.01, 1.67), (0.132, 0.135, 0.115)),
     ]
     for nm, kind, loc, sz in parts:
         if kind == 'CYL':
-            bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=sz[0], depth=sz[2], location=loc)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=sz[0], depth=sz[2], location=loc)
         elif kind == 'CONE':
-            bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=sz[0], radius2=sz[1], depth=sz[2], location=loc)
+            bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=sz[0], radius2=sz[1], depth=sz[2], location=loc)
         else:
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=sz[0], location=loc)
-            bpy.context.active_object.scale = (1.0, 1.0, sz[2] / sz[0])
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=22, ring_count=14, radius=1.0, location=loc)
+            bpy.context.active_object.scale = sz
         o = bpy.context.active_object
         o.name = f"Youth_{nm}"
         if nm == "ArmL":
-            o.rotation_euler = (0.05, 0.14, 0)
+            o.rotation_euler = (0.04, 0.13, 0)
         elif nm == "ArmR":
-            o.rotation_euler = (0.05, -0.14, 0)
+            o.rotation_euler = (0.04, -0.13, 0)
         assign(o, m_silh)
         smooth(o)
         link_to_col(o, col)

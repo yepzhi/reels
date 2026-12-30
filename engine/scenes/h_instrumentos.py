@@ -92,11 +92,11 @@ def main():
         cm.kf_rot(card, min(f_count, fd + 20), (math.radians(15), 0.45 * (-1 if idx % 2 else 1), 0.65 * (1 if idx % 2 else -1)))
         cm.set_bezier_ease(card, 'BEZIER', 'EASE_IN')
 
-    # 3 instrumentos reales emergiendo al frente en Hero Shot
+    # 3 instrumentos reales compactos en Hero Shot (los 3 siempre en cuadro 9:16)
     insts = [
-        ("Prop_Microscope", (-1.18, -0.15, 0.0), 1.08, (0, 0, 0.42)),
-        ("Prop_Telescope", (0.12, 0.35, 0.0), 1.12, (0, 0, -0.25)),
-        ("Prop_Erlenmeyer", (1.22, -0.35, 0.0), 1.18, (0, 0, 0.0)),
+        ("Prop_Microscope", (-0.98, -0.10, 0.0), 0.96, (0, 0, 0.42)),
+        ("Prop_Telescope", (0.05, 0.42, 0.0), 0.98, (0, 0, -0.25)),
+        ("Prop_Erlenmeyer", (1.02, -0.22, 0.0), 1.05, (0, 0, 0.0)),
     ]
     for idx, (cn, loc, scl, rot) in enumerate(insts):
         o, _ = cm.load_blend_collection(cm.HERO_BLEND, cn, loc=loc, scale=scl)
@@ -108,9 +108,9 @@ def main():
         cm.set_bezier_ease(o, 'BEZIER', 'EASE_OUT')
 
     cm.setup_lighting_warm(center=(0, 0, 0.8), scale=1.2)
-    cam, tgt = cm.make_camera(lens=45.0, fstop=3.8, loc=(0.0, -5.2, 1.85), target=(0, 0.4, 1.05))
-    cm.kf_loc(cam, 1, (0.0, -5.2, 1.85))
-    cm.kf_loc(cam, f_count, (0.15, -3.75, 1.52))
+    cam, tgt = cm.make_camera(lens=35.0, fstop=4.2, loc=(0.0, -6.2, 2.0), target=(0, 0.2, 0.85))
+    cm.kf_loc(cam, 1, (0.0, -6.2, 2.0))
+    cm.kf_loc(cam, f_count, (0.08, -4.9, 1.65))
     cm.kf_loc(tgt, f_count, (0.0, 0.0, 0.72))
     cm.set_bezier_ease(cam, 'BEZIER', 'EASE_IN_OUT')
 

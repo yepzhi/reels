@@ -26,13 +26,14 @@ def render_split(dur: float, out_path: Path, fps: int = 24, test_frame: int = -1
     sweep_t = round(wipe_off + wipe_dur + 0.15, 2)
 
     if test_frame >= 0:
-        # Animatic frame: side-by-side split view (left PARECE | right SE COMPRUEBA)
+        # Animatic frame: both full cards scaled cleanly side-by-side (zero cropped text)
         subprocess.run(
             [
                 "ffmpeg", "-y", "-v", "error",
                 "-i", str(p_left), "-i", str(p_right),
                 "-filter_complex",
-                "[0:v]crop=540:1920:270:0[l];[1:v]crop=540:1920:270:0[r];"
+                "[0:v]scale=540:960,pad=540:1920:0:480:#18121c[l];"
+                "[1:v]scale=540:960,pad=540:1920:0:480:#0e1830[r];"
                 "[l][r]hstack,drawbox=x=536:y=0:w=8:h=1920:color=#f5c22a@1:t=fill",
                 "-frames:v", "1", str(out_path),
             ],

@@ -108,12 +108,12 @@ def main():
     cm.assign_mat(ring, cm.make_pbr_mat("CycleBrass", (0.82, 0.62, 0.24, 1.0), metallic=0.95, roughness=0.22))
     cm.smooth(ring)
 
-    # 4 estaciones reales dispuestas en los 4 puntos cardinales de la rosa
+    # 4 estaciones reales dispuestas en los 4 puntos cardinales de la rosa (sin clipping)
     stations = [
-        ("Prop_Magnifier", (-1.55, 0.0, 0.12), 0.72, (0, 0, 0.5)),
-        ("Prop_Notebook", (0.0, 1.55, 0.01), 0.72, (0, 0, -0.15)),
-        ("Prop_PottedPlant", (1.55, 0.0, 0.01), 0.92, (0, 0, 0.0)),
-        ("Prop_Ruler", (0.0, -1.55, 0.01), 0.85, (0, 0, 0.2)),
+        ("Prop_Magnifier", (-1.52, -0.1, 0.12), 0.72, (0, 0, 0.45)),
+        ("Prop_Notebook", (0.0, 1.56, 0.01), 0.76, (0, 0, -0.12)),
+        ("Prop_PottedPlant", (1.42, 0.05, 0.01), 0.90, (0, 0, 0.0)),
+        ("Prop_Ruler", (0.0, -1.86, 0.02), 0.88, (0, 0, 0.15)),
     ]
     for idx, (col_name, loc, scl, rot) in enumerate(stations):
         obj, _ = cm.load_blend_collection(cm.HERO_BLEND, col_name, loc=loc, scale=scl)
@@ -130,7 +130,7 @@ def main():
     pivot = bpy.data.objects.new("OrbitPivot", None)
     bpy.context.collection.objects.link(pivot)
     pivot.location = (0, 0, 0.1)
-    cam, _ = cm.make_camera(lens=38.0, fstop=4.2, loc=(0.0, -5.2, 4.1), target=(0, 0, 0.15))
+    cam, _ = cm.make_camera(lens=35.0, fstop=4.5, loc=(0.0, -6.2, 4.9), target=(0, 0, 0.15))
     cam.parent = pivot
     cm.kf_rot(pivot, 1, (0, 0, math.radians(-15)))
     cm.kf_rot(pivot, f_count, (0, 0, math.radians(15)))
