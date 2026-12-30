@@ -519,11 +519,9 @@ def _render_local_repo_html() -> bytes:
     files.sort(key=lambda x: x[0], reverse=True)
 
     cards = []
-    total_bytes = 0
     count_reel = 0
     count_yt = 0
     for mtime, name, size, title, ig_cap in files:
-        total_bytes += size
         mb = f"{size / (1024 * 1024):.2f} MB"
         ts = time.strftime("%Y-%m-%d %H:%M", time.localtime(mtime))
         enc = html.escape(name)
@@ -560,8 +558,7 @@ def _render_local_repo_html() -> bytes:
     disk = shutil.disk_usage(ROOT)
     free_gb = disk.free / (1024 ** 3)
     total_gb = disk.total / (1024 ** 3)
-    total_mb = f"{total_bytes / (1024 * 1024):.1f} MB"
-    body_cards = "".join(cards) or '<p class="muted empty-msg">No hay archivos MP4 aún en ~/reels/exportar/.</p>'
+    body_cards = "".join(cards) or '<p class="muted empty-msg">No hay archivos MP4 aún.</p>'
     page = f"""<!doctype html>
 <html lang="es">
 <head>
@@ -613,20 +610,11 @@ def _render_local_repo_html() -> bytes:
   }}
   .top {{ display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }}
   .top h1 {{
-    margin: 0 0 5px;
+    margin: 0;
     font-size: 25px;
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--ink);
-  }}
-  .stats-line {{ font-size: 13.5px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
-  .stats-line code {{
-    background: #efe0be;
-    color: #7c4a08;
-    border: 1px solid rgba(148, 108, 48, 0.22);
-    padding: 2px 7px;
-    border-radius: 6px;
-    font-size: 12.5px;
   }}
   .top-right {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }}
   .pill {{
@@ -883,16 +871,7 @@ def _render_local_repo_html() -> bytes:
 <div class="wrap">
   <header class="hero">
     <div class="top">
-      <div>
-        <h1>Repo local · Mini PC yzai SSD</h1>
-        <div class="stats-line">
-          <span>Descargas directas de <code>~/reels/exportar/</code></span>
-          <span>·</span>
-          <strong>{len(files)} MP4</strong>
-          <span>·</span>
-          <span>{total_mb}</span>
-        </div>
-      </div>
+      <h1>Repo local · Mini PC yzai</h1>
       <div class="top-right">
         <span class="pill ssd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 14h.01M11 14h.01M15 14h2"/></svg><span id="ssd-pill-txt">{free_gb:.1f} GB libres / {total_gb:.0f} GB</span></span>
         <span class="pill">● LAN directo · 0 MB Cloudflare</span>
