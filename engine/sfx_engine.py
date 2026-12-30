@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""
+Motor procedural de SFX libres de derechos + mezcla broadcast para Reels v3 Pro.
+- Sintetiza y cachea archivos WAV 48 kHz estéreo en engine/sfx/ usando solo stdlib
+  (sin dependencias pip adicionales).
+- Mezcla voz Edge TTS con cadena broadcast (highpass + compressor + limiter),
+  cama musical STEM ambient con sidechain ducking bajo la voz, y SFX sincronizados
+  a las transiciones y apariciones de tarjetas.
+"""
+import math
+import random
+import struct
+import subprocess
+import wave
+from pathlib import Path
+
+SFX_DIR = Path(__file__).resolve().parent / "sfx"
+SR = 48000
+
+
+def _write_stereo_wav(path: Path, left: list[float], right: list[float] | None = None) -> None:
+    if right is None:
+        right = left
+    n = min(len(left), len(right))
+    buf = bytearray(n * 4)
+    for i in range(n):
+        lv = max(-0.98, min(0.98, left[i]))
+        rv = max(-0.98, min(0.98, right[i]))
+        struct.pack_into("<hh", buf, i * 4, int(lv * 32767.0), int(rv * 32767.0))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(bytes(buf))
+
+
+def _gen_whoosh(path: Path) -> None:
+    """Barrido suave de ruido filtrado (~0.32 s) para transiciones de escena."""
+    dur = 0.32
+    n = int(SR * dur)
+    rng = random.Random(42)
+    lp_l, lp_r = 0.0, 0.0
+    hp_l, hp_r = 0.0, 0.0
+    left, right = [], []
+    for i in range(n):
+        t = i / max(1, n - 1)
+        env = math.sin(math.pi * t) ** 1.6
+        # Frecuencia de corte sube y baja suavemente (simula paso de aire)
+        alpha = 0.02 + 0.16 * (math.sin(math.pi * t) ** 1.3)
+        nl = rng.uniform(-1.0, 1.0)
+        nr = rng.uniform(-1.0, 1.0)
+        lp_l += alpha * (nl - lp_l)
+        lp_r += alpha * (nr - lp_r)
+        hp_l += 0.008 * (lp_l - hp_l)
+        hp_r += 0.008 * (lp_r - hp_r)
+        body = math.sin(2.0 * math.pi * (95.0 + 180.0 * t) * (i / SR)) * 0.12
+        left.append(((lp_l - hp_l) * 0.72 + body) * env * 0.55)
+        right.append(((lp_r - hp_r) * 0.72 + body) * env * 0.55)
+    _write_stereo_wav(path, left, right)
+
+
+def _gen_pop(path: Path) -> None:
+    """Impacto cálido descendente 520 Hz -> 180 Hz (~0.14 s) para tarjetas/cifras."""
+    dur = 0.14
+    n = int(SR * dur)
+    phase = 0.0
+    out = []
+    for i in range(n):
+        t = i / SR
+        tn = i / max(1, n - 1)
+        freq = 180.0 + 340.0 * math.exp(-tn * 9.0)
+        phase += 2.0 * math.pi * freq / SR
+        att = min(1.0, t / 0.004)
+        dec = math.exp(-tn * 8.5)
+        sig = (math.sin(phase) + 0.18 * math.sin(2.0 * phase)) * att * dec * 0.42
+        out.append(sig)
+    _write_stereo_wav(path, out)
+
+
+def _gen_tick(path: Path) -> None:
+    """Click UI tecnológico ultra sutil (~0.06 s) para elementos en cascada."""
+    dur = 0.06
+    n = int(SR * dur)
+    phase = 0.0
+    out = []
+    for i in range(n):
+        t = i / SR
+        tn = i / max(1, n - 1)
+        freq = 900.0 + 700.0 * math.exp(-tn * 16.0)
+        phase += 2.0 * math.pi * freq / SR
+        att = min(1.0, t / 0.002)
+        dec = math.exp(-tn * 14.0)
+        out.append(math.sin(phase) * att * dec * 0.24)
+    _write_stereo_wav(path, out)
+
+
+def _gen_riser(path: Path) -> None:
+    """Swell armónico ascendente suave (~0.55 s) previo al CTA final."""
+    dur = 0.55
+    n = int(SR * dur)
+    rng = random.Random(101)
+    p1 = p2 = 0.0
+    lp = 0.0
+    left, right = [], []
+    for i in range(n):
+        tn = i / max(1, n - 1)
+        f1 = 220.0 + 440.0 * (tn ** 1.7)
+        f2 = f1 * 1.5
+        p1 += 2.0 * math.pi * f1 / SR
+        p2 += 2.0 * math.pi * f2 / SR
+        env = (tn ** 1.9) * math.sin(math.pi * min(1.0, (1.0 - tn) * 14.0)) if tn > 0.928 else (tn ** 1.9)
+        lp += (0.015 + 0.09 * tn) * (rng.uniform(-1.0, 1.0) - lp)
+        base = (math.sin(p1) * 0.45 + math.sin(p2) * 0.25) * env * 0.28
+        left.append(base + lp * env * 0.14)
+        right.append(base * 0.96 - lp * env * 0.11)
+    _write_stereo_wav(path, left, right)
+
+
+def _gen_chime(path: Path) -> None:
+    """Acorde brillante maj9 (C5 + E5 + G5 + D6, ~0.45 s) para insignia CTA."""
+    dur = 0.45
+    n = int(SR * dur)
+    freqs = [(523.25, 0.30, 0.0), (659.25, 0.24, 0.03), (783.99, 0.22, 0.06), (1174.66, 0.16, 0.09)]
+    left, right = [], []
+    for i in range(n):
+        t = i / SR
+        sl = sr_val = 0.0
+        for idx, (f, amp, delay) in enumerate(freqs):
+            td = t - delay
+            if td < 0.0:
+                continue
+            env = min(1.0, td / 0.008) * math.exp(-td * 7.2)
+            v = (math.sin(2.0 * math.pi * f * td) + 0.12 * math.sin(4.0 * math.pi * f * td)) * env * amp
+            pan = -0.35 + (idx / 3.0) * 0.7
+            sl += v * (0.5 - pan * 0.4)
+            sr_val += v * (0.5 + pan * 0.4)
+        left.append(sl * 0.55)
+        right.append(sr_val * 0.55)
+    _write_stereo_wav(path, left, right)
+
+
+def _gen_bg_stem_pad(path: Path) -> None:
+    """Pad synth dark-ambient STEM en loop perfecto de 32 s (Dm -> F -> C -> Am)."""
+    dur = 32.0
+    n = int(SR * dur)
+    # Progresión suave 4 acordes x 8s (frecuencias exactas en Hz múltiplos suaves de ciclo)
+    chords = [
+        (146.83, 220.00, 261.63, 329.63),  # Dm7
+        (174.61, 220.00, 261.63, 329.63),  # Fmaj7
+        (130.81, 196.00, 246.94, 293.66),  # Cmaj9
+        (110.00, 164.81, 196.00, 261.63),  # Am7
+    ]
+    seg_n = n // len(chords)
+    fade_n = int(SR * 2.2)
+    left = [0.0] * n
+    right = [0.0] * n
+
+    def _tri(phase: float) -> float:
+        return (2.0 / math.pi) * math.asin(math.sin(phase))
+
+    for ci, chord in enumerate(chords):
+        start_i = ci * seg_n
+        # Extiende para crossfade circular limpio entre acordes
+        total_seg = seg_n + fade_n
+        for k in range(total_seg):
+            idx = (start_i + k) % n
+            t = k / SR
+            if k < fade_n:
+                env = 0.5 - 0.5 * math.cos(math.pi * (k / fade_n))
+            elif k >= seg_n:
+                env = 0.5 + 0.5 * math.cos(math.pi * ((k - seg_n) / fade_n))
+            else:
+                env = 1.0
+            lfo = 0.78 + 0.22 * math.sin(2.0 * math.pi * (t / 8.0))
+            sl = sr_val = 0.0
+            for fi, f in enumerate(chord):
+                det = 1.0 + (0.0018 if fi % 2 == 0 else -0.0018)
+                w1 = math.sin(2.0 * math.pi * f * t)
+                w2 = _tri(2.0 * math.pi * (f * det) * t)
+                # Suave sub-armónico solo en la tónica
+                sub = math.sin(2.0 * math.pi * (f * 0.5) * t) * 0.28 if fi == 0 else 0.0
+                v = (w1 * 0.62 + w2 * 0.20 + sub) * (0.28 / len(chord))
+                sl += v * (1.05 if fi % 2 == 0 else 0.85)
+                sr_val += v * (0.85 if fi % 2 == 0 else 1.05)
+            left[idx] += sl * env * lfo
+            right[idx] += sr_val * env * lfo
+
+    # Suavizado paso-bajo simple (1-polo) para calidez sedosa sin asperezas
+    lp_l = lp_r = 0.0
+    alpha = 0.08
+    for i in range(n):
+        lp_l += alpha * (left[i] - lp_l)
+        lp_r += alpha * (right[i] - lp_r)
+        left[i] = lp_l * 0.72
+        right[i] = lp_r * 0.72
+
+    _write_stereo_wav(path, left, right)
+
+
+def ensure_sfx_assets() -> dict[str, Path]:
+    """Garantiza que existan los 6 WAV 48 kHz estéreo cacheados en engine/sfx/."""
+    SFX_DIR.mkdir(parents=True, exist_ok=True)
+    generators = {
+        "whoosh": _gen_whoosh,
+        "pop": _gen_pop,
+        "tick": _gen_tick,
+        "riser": _gen_riser,
+        "chime": _gen_chime,
+        "bg_stem_pad": _gen_bg_stem_pad,
+    }
+    paths: dict[str, Path] = {}
+    for name, fn in generators.items():
+        p = SFX_DIR / f"{name}.wav"
+        if not p.exists() or p.stat().st_size < 1024:
+            fn(p)
+        paths[name] = p
+    return paths
+
+
+def _has_sidechain_filter() -> bool:
+    try:
+        res = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True, timeout=5)
+        return "sidechaincompress" in (res.stdout or "")
+    except Exception:
+        return False
+
+
+def mix_audio_with_sfx(
+    voice_mp3: Path,
+    events: list[dict],
+    out_m4a: Path,
+    total_dur: float,
+) -> Path:
+    """
+    Mezcla voz Edge TTS + pad ambiental duckeado + SFX sincronizados a eventos.
+    Devuelve out_m4a si tiene éxito; en caso de fallo, devuelve voice_mp3 sin abortar el render.
+    """
+    try:
+        assets = ensure_sfx_assets()
+        dur = max(2.0, float(total_dur))
+        valid_events = []
+        for ev in events or []:
+            etype = str(ev.get("type") or "").strip().lower()
+            if etype not in ("whoosh", "pop", "tick", "riser", "chime"):
+                continue
+            t = float(ev.get("t", 0.0))
+            if t < 0.0 or t > dur - 0.05:
+                continue
+            vol = max(0.05, min(0.85, float(ev.get("vol", 0.35))))
+            valid_events.append((t, etype, vol))
+        # Ordenar y limitar a 16 eventos para mantener FFmpeg rápido y ligero en RAM
+        valid_events.sort(key=lambda x: x[0])
+        valid_events = valid_events[:16]
+
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(voice_mp3)]
+        cmd.extend(["-stream_loop", "-1", "-t", f"{dur:.3f}", "-i", str(assets["bg_stem_pad"])])
+        for _t, etype, _vol in valid_events:
+            cmd.extend(["-i", str(assets[etype])])
+
+        fade_out_st = max(0.5, dur - 1.2)
+        filters = [
+            "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+            "highpass=f=80,"
+            "acompressor=threshold=-18dB:ratio=3:attack=8:release=120,"
+            "alimiter=limit=0.95,"
+            "asplit=2[v_main][v_sc]"
+        ]
+
+        if _has_sidechain_filter():
+            filters.append(
+                f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+                f"volume=0.075,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.3f}:d=1.2[bg_raw]"
+            )
+            filters.append(
+                "[bg_raw][v_sc]sidechaincompress=threshold=0.03:ratio=4:attack=25:release=300[bg_duck]"
+            )
+        else:
+            filters.append(
+                f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+                f"volume=0.048,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.3f}:d=1.2[bg_duck]"
+            )
+            filters.append("[v_sc]anullsink")
+
+        mix_inputs = ["[v_main]", "[bg_duck]"]
+        for i, (t, _etype, vol) in enumerate(valid_events):
+            inp_idx = 2 + i
+            ms = int(round(t * 1000.0))
+            label = f"[sfx{i}]"
+            filters.append(
+                f"[{inp_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+                f"adelay={ms}|{ms},volume={vol:.3f}{label}"
+            )
+            mix_inputs.append(label)
+
+        filters.append(
+            f"{''.join(mix_inputs)}amix=inputs={len(mix_inputs)}:duration=first:normalize=0,"
+            f"alimiter=limit=0.96[aout]"
+        )
+
+        cmd.extend([
+            "-filter_complex", ";".join(filters),
+            "-map", "[aout]",
+            "-t", f"{dur:.3f}",
+            "-c:a", "aac",
+            "-b:a", "192k",
+            "-ar", "48000",
+            "-ac", "2",
+            str(out_m4a),
+        ])
+
+        subprocess.run(cmd, check=True)
+        if out_m4a.exists() and out_m4a.stat().st_size > 10000:
+            print(f"==> Audio broadcast mezclado ({len(valid_events)} SFX + pad con sidechain): {out_m4a.name}", flush=True)
+            return out_m4a
+    except Exception as exc:
+        print(f"==> AVISO: fallo mezcla SFX ({exc}); usando voz limpia.", flush=True)
+    return voice_mp3

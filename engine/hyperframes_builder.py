@@ -25,6 +25,7 @@ import shutil
 import unicodedata
 from pathlib import Path
 
+from stem_visuals_v3 import build_topic_ambient_svg
 from topic_themes import build_reel_visual_spec, get_chapter_theme
 from tts_utils import normalize_subtitle_text
 from visual_scene_matcher import _match_all_rules, inline_icon_svg
@@ -269,6 +270,13 @@ def _pick_best_sb_scene(
         blob = _scene_text_blob(sc)
         blob_words = _extract_match_tokens(blob)
         overlap = len(seg_words & blob_words)
+        # Ligero emparejamiento por raíz (5+ chars) para plurales/conjugaciones (ej. cientifica/cientificas, validan/valida)
+        rem_seg = seg_words - blob_words
+        rem_blob = blob_words - seg_words
+        if rem_seg and rem_blob:
+            seg_stems = {w[:6] for w in rem_seg if len(w) >= 6}
+            blob_stems = {w[:6] for w in rem_blob if len(w) >= 6}
+            overlap += len(seg_stems & blob_stems)
         score += overlap
         if score == 0 and seg_idx == 0 and i == 0:
             score = 2
@@ -281,110 +289,237 @@ def _pick_best_sb_scene(
     return None, None
 
 
+def _parse_stat_counter(stat_raw: str) -> dict | None:
+    """Extrae prefijo, valor numérico, decimales, separador de miles y sufijo para contador animado."""
+    s = str(stat_raw or "").strip()
+    m = re.match(r"^([^0-9\-]*)(\d[\d,]*(?:\.\d+)?)(.*)$", s)
+    if not m:
+        return None
+    prefix, num_str, suffix = m.group(1), m.group(2), m.group(3)
+    # No animar años cortos sueltos con rangos o ratios como "68 / 27 / 5%"
+    if "/" in suffix and re.search(r"\d", suffix):
+        return None
+    use_commas = "," in num_str
+    decimals = len(num_str.split(".")[1]) if "." in num_str else 0
+    try:
+        target = float(num_str.replace(",", ""))
+    except ValueError:
+        return None
+    if target <= 0:
+        return None
+    return {
+        "prefix": prefix,
+        "target": target,
+        "decimals": decimals,
+        "use_commas": use_commas,
+        "suffix": suffix,
+        "is_year": (1500 <= target <= 2100 and decimals == 0 and not use_commas and not suffix.strip()),
+    }
+
+
 def _render_reel_sb_scene_html(
     sc: dict,
     seg_snippet: str,
     pal: dict,
     used_icons: set[tuple[str, str]],
-) -> str:
+    s_idx: int = 0,
+    t_in: float = 0.0,
+    t_out: float = 4.0,
+) -> tuple[str, list[str], list[dict]]:
     stype = str(sc.get("type") or "spotlight").strip().lower()
     acc = str(sc.get("accent") or pal["accent"])
     title_txt = html.escape(_clean_cut(str(sc.get("title") or ""), 42))
     sub_txt = html.escape(_clean_cut(str(sc.get("subtitle") or ""), 72))
+    sid = f"sc{s_idx}"
+    inner_tweens: list[str] = []
+    sfx_events: list[dict] = []
+    scene_dur = max(1.2, t_out - t_in)
 
     if stype == "stat_card":
         ico = sc.get("icon") or ["flat-color-icons", "bullish"]
         svg, pk = inline_icon_svg("", size=112, force=(str(ico[0]), str(ico[1])))
         used_icons.add(pk)
         stat_raw = _clean_cut(str(sc.get("stat") or ""), 16)
-        stat_fs = 112 if len(stat_raw) <= 7 else (86 if len(stat_raw) <= 11 else 68)
+        stat_fs = 116 if len(stat_raw) <= 7 else (88 if len(stat_raw) <= 11 else 70)
         stat = html.escape(stat_raw)
-        return f"""
-      <div class="sbv-card" style="border-color:{acc};">
-        <div class="sbv-ico-ring" style="border-color:{acc};width:152px;height:152px;">{svg}</div>
-        <div class="sbv-stat" style="color:{acc};font-size:{stat_fs}px;">{stat}</div>
+        counter = _parse_stat_counter(stat_raw)
+        sfx_events.append({"t": round(t_in + 0.14, 3), "type": "pop", "vol": 0.34})
+        inner_tweens.append(
+            f'tl.fromTo("#{sid}-ring-arc", {{ strokeDashoffset: 478 }}, {{ strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }}, {t_in + 0.08:.2f});'
+        )
+        inner_tweens.append(
+            f'tl.fromTo("#{sid}-ico", {{ scale: 0.6, rotation: -10 }}, {{ scale: 1, rotation: 0, duration: 0.52, ease: "back.out(2.0)" }}, {t_in + 0.12:.2f});'
+        )
+        inner_tweens.append(
+            f'tl.fromTo("#{sid}-bar", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.72, ease: "power3.out" }}, {t_in + 0.25:.2f});'
+        )
+        inner_tweens.append(
+            f'tl.fromTo("#{sid}-pill", {{ y: 18, opacity: 0, scale: 0.92 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.7)" }}, {t_in + 0.45:.2f});'
+        )
+        if counter:
+            start_val = max(0, int(counter["target"] - 40)) if counter["is_year"] else 0
+            c_pref = json.dumps(counter["prefix"], ensure_ascii=False)
+            c_suff = json.dumps(counter["suffix"], ensure_ascii=False)
+            dec = int(counter["decimals"])
+            use_c = "true" if counter["use_commas"] else "false"
+            inner_tweens.append(
+                f'{{ const _el = document.getElementById("{sid}-stat"); const _p = {{ v: {start_val} }}; '
+                f'tl.to(_p, {{ v: {counter["target"]}, duration: 1.05, ease: "power2.out", '
+                f'onUpdate: () => {{ if (!_el) return; let n = _p.v; '
+                f'let s = {dec} > 0 ? n.toFixed({dec}) : String(Math.round(n)); '
+                f'if ({use_c}) {{ const ps = s.split("."); ps[0] = ps[0].replace(/\\B(?=(\\d{{3}})+(?!\\d))/g, ","); s = ps.join("."); }} '
+                f'_el.textContent = {c_pref} + s + {c_suff}; }} }}, {t_in + 0.12:.2f}); }}'
+            )
+        card_html = f"""
+      <div class="sbv-card sbv-v3" style="border-color:{acc};">
+        <div class="sbv-ico-ring-wrap" style="width:168px;height:168px;">
+          <svg class="sbv-ring-svg" viewBox="0 0 168 168" width="168" height="168">
+            <circle cx="84" cy="84" r="76" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6"/>
+            <circle id="{sid}-ring-arc" cx="84" cy="84" r="76" fill="none" stroke="{acc}" stroke-width="6" stroke-linecap="round" stroke-dasharray="478" stroke-dashoffset="478" transform="rotate(-90 84 84)"/>
+          </svg>
+          <div id="{sid}-ico" class="sbv-ico-inner">{svg}</div>
+        </div>
+        <div id="{sid}-stat" class="sbv-stat" style="color:{acc};font-size:{stat_fs}px;">{stat}</div>
+        <div id="{sid}-bar" class="sbv-accent-bar" style="background:linear-gradient(90deg,{acc},{pal['sub']});"></div>
         <h2 class="sbv-title">{title_txt}</h2>
-        <div class="sbv-pill" style="border-color:{acc};color:{acc};">{sub_txt or html.escape(_trim_sentence_clean(seg_snippet, 72))}</div>
+        <div id="{sid}-pill" class="sbv-pill" style="border-color:{acc};color:{acc};">{sub_txt or html.escape(_trim_sentence_clean(seg_snippet, 72))}</div>
       </div>"""
+        return card_html, inner_tweens, sfx_events
 
     if stype == "equation_triad":
         nodes = list(sc.get("nodes") or [])[:3]
         rows = []
+        inner_tweens.append(
+            f'tl.fromTo("#{sid}-head", {{ y: -16, opacity: 0, scale: 0.9 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.7)" }}, {t_in + 0.05:.2f});'
+        )
         for idx, nd in enumerate(nodes):
             pk_nm = (str(nd.get("pack") or "flat-color-icons"), str(nd.get("icon") or "idea"))
-            svg, _ = inline_icon_svg("", size=58, force=pk_nm)
+            svg, _ = inline_icon_svg("", size=62, force=pk_nm)
             used_icons.add(pk_nm)
             nt = html.escape(_clean_cut(str(nd.get("title") or ""), 28))
             ns = html.escape(_clean_cut(str(nd.get("subtitle") or ""), 44))
             rows.append(
-                f'<div class="sbv-row" style="border-color:{acc if idx != 1 else pal["accent"]};">'
+                f'<div id="{sid}-row-{idx}" class="sbv-row" style="border-color:{acc if idx != 1 else pal["accent"]};">'
                 f'<div class="sbv-row-ico">{svg}</div>'
                 f'<div class="sbv-row-txt"><strong>{nt}</strong><span>{ns}</span></div>'
                 f'</div>'
             )
+            rt = t_in + 0.16 + idx * 0.28
+            x_off = -44 if idx % 2 == 0 else 44
+            inner_tweens.append(
+                f'tl.fromTo("#{sid}-row-{idx}", {{ x: {x_off}, opacity: 0, scale: 0.94 }}, {{ x: 0, opacity: 1, scale: 1, duration: 0.44, ease: "back.out(1.55)" }}, {rt:.2f});'
+            )
+            if idx >= 1:
+                sfx_events.append({"t": round(rt, 3), "type": "tick", "vol": 0.26})
             if idx < len(nodes) - 1:
-                rows.append(f'<div class="sbv-plus" style="color:{acc};">+</div>')
-        return f"""
-      <div class="sbv-panel" style="border-color:{acc};">
-        <div class="sbv-head" style="color:{acc};border-color:{acc};">{title_txt}</div>
+                rows.append(f'<div id="{sid}-plus-{idx}" class="sbv-plus" style="color:{acc};">+</div>')
+                inner_tweens.append(
+                    f'tl.fromTo("#{sid}-plus-{idx}", {{ scale: 0, opacity: 0, rotation: -45 }}, {{ scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "back.out(2.2)" }}, {rt + 0.14:.2f});'
+                )
+        card_html = f"""
+      <div class="sbv-panel sbv-v3" style="border-color:{acc};">
+        <div id="{sid}-head" class="sbv-head" style="color:{acc};border-color:{acc};">{title_txt}</div>
         <div class="sbv-stack">{"".join(rows)}</div>
       </div>"""
+        return card_html, inner_tweens, sfx_events
 
     if stype == "before_after":
         left = sc.get("left") or {"pack": "flat-color-icons", "icon": "factory", "title": "Antes", "subtitle": ""}
         right = sc.get("right") or {"pack": "noto", "icon": "rocket", "title": "Después", "subtitle": ""}
-        l_svg, l_k = inline_icon_svg("", size=90, force=(str(left.get("pack", "flat-color-icons")), str(left.get("icon", "factory"))))
-        r_svg, r_k = inline_icon_svg("", size=90, force=(str(right.get("pack", "noto")), str(right.get("icon", "rocket"))))
+        l_svg, l_k = inline_icon_svg("", size=94, force=(str(left.get("pack", "flat-color-icons")), str(left.get("icon", "factory"))))
+        r_svg, r_k = inline_icon_svg("", size=94, force=(str(right.get("pack", "noto")), str(right.get("icon", "rocket"))))
         used_icons.update([l_k, r_k])
-        return f"""
-      <div class="sbv-panel" style="border-color:{acc};">
+        inner_tweens.extend([
+            f'tl.fromTo("#{sid}-left", {{ x: -56, opacity: 0, scale: 0.92 }}, {{ x: 0, opacity: 1, scale: 1, duration: 0.44, ease: "power3.out" }}, {t_in + 0.10:.2f});',
+            f'tl.fromTo("#{sid}-arrow", {{ scale: 0.2, opacity: 0, rotation: -60 }}, {{ scale: 1, opacity: 1, rotation: 0, duration: 0.34, ease: "back.out(2.2)" }}, {t_in + 0.38:.2f});',
+            f'tl.fromTo("#{sid}-right", {{ x: 56, opacity: 0, scale: 0.92 }}, {{ x: 0, opacity: 1, scale: 1.03, duration: 0.44, ease: "back.out(1.8)" }}, {t_in + 0.50:.2f});',
+            f'tl.to("#{sid}-right", {{ scale: 1.0, duration: 0.28, ease: "sine.inOut" }}, {t_in + 0.94:.2f});',
+            f'tl.fromTo("#{sid}-cap", {{ y: 14, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.38 }}, {t_in + 0.62:.2f});',
+        ])
+        sfx_events.append({"t": round(t_in + 0.50, 3), "type": "pop", "vol": 0.32})
+        card_html = f"""
+      <div class="sbv-panel sbv-v3" style="border-color:{acc};">
         <div class="sbv-head" style="color:{acc};border-color:{acc};">{title_txt}</div>
         <div class="sbv-ba-row">
-          <div class="sbv-ba-box old">
+          <div id="{sid}-left" class="sbv-ba-box old">
             {l_svg}
             <strong>{html.escape(_clean_cut(str(left.get("title", "")), 26))}</strong>
             <span>{html.escape(_clean_cut(str(left.get("subtitle", "")), 38))}</span>
           </div>
-          <div class="sbv-arrow" style="color:{acc};border-color:{acc};">→</div>
-          <div class="sbv-ba-box new" style="border-color:{acc};">
+          <div id="{sid}-arrow" class="sbv-arrow" style="color:{acc};border-color:{acc};">→</div>
+          <div id="{sid}-right" class="sbv-ba-box new" style="border-color:{acc};box-shadow:0 0 34px rgba(56,189,248,0.22);">
             {r_svg}
             <strong>{html.escape(_clean_cut(str(right.get("title", "")), 26))}</strong>
             <span style="color:{acc};">{html.escape(_clean_cut(str(right.get("subtitle", "")), 38))}</span>
           </div>
         </div>
-        <div class="sbv-caption">{html.escape(_trim_sentence_clean(seg_snippet, 92))}</div>
+        <div id="{sid}-cap" class="sbv-caption">{html.escape(_trim_sentence_clean(seg_snippet, 92))}</div>
       </div>"""
+        return card_html, inner_tweens, sfx_events
 
     if stype == "device_grid":
         items = list(sc.get("items") or [])[:4]
         tiles = []
-        for it in items:
+        for idx, it in enumerate(items):
             if isinstance(it, dict):
                 pk_nm, lbl = (str(it.get("pack", "flat-color-icons")), str(it.get("icon", "idea"))), str(it.get("label", ""))
             else:
                 pk_nm, lbl = (str(it[0]), str(it[1])), str(it[2])
-            svg, _ = inline_icon_svg("", size=80, force=pk_nm)
+            svg, _ = inline_icon_svg("", size=84, force=pk_nm)
             used_icons.add(pk_nm)
             tiles.append(
-                f'<div class="sbv-tile" style="border-color:{acc};">{svg}<span>{html.escape(_clean_cut(lbl, 24))}</span></div>'
+                f'<div id="{sid}-tile-{idx}" class="sbv-tile" style="border-color:{acc};">{svg}<span>{html.escape(_clean_cut(lbl, 24))}</span></div>'
             )
-        return f"""
-      <div class="sbv-panel" style="border-color:{acc};">
+            rt = t_in + 0.10 + idx * 0.13
+            inner_tweens.append(
+                f'tl.fromTo("#{sid}-tile-{idx}", {{ scale: 0.72, y: 24, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.38, ease: "back.out(1.75)" }}, {rt:.2f});'
+            )
+        if items:
+            sfx_events.append({"t": round(t_in + 0.16, 3), "type": "tick", "vol": 0.22})
+            # Spotlight secuencial a lo largo de la escena para mantener dinamismo vivo
+            avail = max(1.0, scene_dur - 0.9)
+            step = avail / len(items)
+            for idx in range(len(items)):
+                st_p = t_in + 0.72 + idx * step
+                if st_p + 0.45 < t_out - 0.2:
+                    inner_tweens.append(
+                        f'tl.to("#{sid}-tile-{idx}", {{ scale: 1.055, boxShadow: "0 0 32px rgba(250,204,21,0.34)", duration: 0.24, ease: "power2.out" }}, {st_p:.2f});'
+                    )
+                    inner_tweens.append(
+                        f'tl.to("#{sid}-tile-{idx}", {{ scale: 1.0, boxShadow: "0 14px 32px rgba(0,0,0,0.38)", duration: 0.30, ease: "sine.inOut" }}, {min(t_out - 0.25, st_p + step * 0.65):.2f});'
+                    )
+        card_html = f"""
+      <div class="sbv-panel sbv-v3" style="border-color:{acc};">
         <div class="sbv-head" style="color:{acc};border-color:{acc};">{title_txt}</div>
         <div class="sbv-grid4">{"".join(tiles)}</div>
       </div>"""
+        return card_html, inner_tweens, sfx_events
 
     # Default spotlight
     ico = sc.get("icon") or ["flat-color-icons", "idea"]
-    svg, pk = inline_icon_svg("", size=128, force=(str(ico[0]), str(ico[1])))
+    svg, pk = inline_icon_svg("", size=132, force=(str(ico[0]), str(ico[1])))
     used_icons.add(pk)
-    return f"""
-      <div class="sbv-card" style="border-color:{acc};">
-        <div class="sbv-ico-ring" style="border-color:{acc};">{svg}</div>
-        <h2 class="sbv-title">{title_txt}</h2>
-        {f'<div class="sbv-pill" style="border-color:{acc};color:{acc};">{sub_txt}</div>' if sub_txt else ''}
+    inner_tweens.extend([
+        f'tl.fromTo("#{sid}-ring-arc", {{ strokeDashoffset: 534 }}, {{ strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }}, {t_in + 0.08:.2f});',
+        f'tl.fromTo("#{sid}-ico", {{ scale: 0.65, y: 12 }}, {{ scale: 1, y: 0, duration: 0.50, ease: "back.out(1.9)" }}, {t_in + 0.12:.2f});',
+        f'tl.to("#{sid}-ico", {{ y: -8, duration: {max(0.8, scene_dur * 0.45):.2f}, ease: "sine.inOut" }}, {t_in + 0.65:.2f});',
+        f'tl.fromTo("#{sid}-title", {{ y: 20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.40, ease: "power3.out" }}, {t_in + 0.22:.2f});',
+        f'tl.fromTo("#{sid}-pill", {{ scale: 0.86, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.8)" }}, {t_in + 0.38:.2f});',
+    ])
+    card_html = f"""
+      <div class="sbv-card sbv-v3" style="border-color:{acc};">
+        <div class="sbv-ico-ring-wrap" style="width:186px;height:186px;">
+          <svg class="sbv-ring-svg" viewBox="0 0 186 186" width="186" height="186">
+            <circle cx="93" cy="93" r="85" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6"/>
+            <circle id="{sid}-ring-arc" cx="93" cy="93" r="85" fill="none" stroke="{acc}" stroke-width="6" stroke-linecap="round" stroke-dasharray="534" stroke-dashoffset="534" transform="rotate(-90 93 93)"/>
+          </svg>
+          <div id="{sid}-ico" class="sbv-ico-inner">{svg}</div>
+        </div>
+        <h2 id="{sid}-title" class="sbv-title">{title_txt}</h2>
+        {f'<div id="{sid}-pill" class="sbv-pill" style="border-color:{acc};color:{acc};">{sub_txt}</div>' if sub_txt else ''}
         <p class="sbv-caption">{html.escape(_trim_sentence_clean(seg_snippet, 96))}</p>
       </div>"""
+    return card_html, inner_tweens, sfx_events
 
 
 def _render_reel_spoken_fallback_html(
@@ -392,7 +527,9 @@ def _render_reel_spoken_fallback_html(
     seg_text: str,
     pal: dict,
     used_icons: set[tuple[str, str]],
-) -> str:
+    t_in: float = 0.0,
+    t_out: float = 4.0,
+) -> tuple[str, list[str], list[dict]]:
     hits = _match_all_rules(seg_text)
     if hits:
         label = re.split(r"\s+y\s+|\s*·\s*", hits[0][2])[0].strip()[:26]
@@ -400,17 +537,30 @@ def _render_reel_spoken_fallback_html(
     else:
         label = f"Clave 0{seg_idx + 1}"
         acc = pal["sub"] if seg_idx % 2 == 0 else pal["accent"]
-    svg, chosen = inline_icon_svg(seg_text, size=124, fallback=("flat-color-icons", "idea"), avoid=used_icons)
+    svg, chosen = inline_icon_svg(seg_text, size=128, fallback=("flat-color-icons", "idea"), avoid=used_icons)
     used_icons.add(chosen)
     snippet = seg_text.strip()
     if len(snippet) > 96:
         snippet = snippet[:95].rsplit(" ", 1)[0] + "…"
-    return f"""
-      <div class="sbv-card" style="border-color:{acc};">
-        <div class="sbv-ico-ring" style="border-color:{acc};">{svg}</div>
+    sid = f"scf{seg_idx}"
+    inner_tweens = [
+        f'tl.fromTo("#{sid}-ring-arc", {{ strokeDashoffset: 534 }}, {{ strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }}, {t_in + 0.08:.2f});',
+        f'tl.fromTo("#{sid}-ico", {{ scale: 0.7 }}, {{ scale: 1, duration: 0.48, ease: "back.out(1.9)" }}, {t_in + 0.12:.2f});',
+        f'tl.fromTo("#{sid}-txt", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.42 }}, {t_in + 0.28:.2f});',
+    ]
+    card_html = f"""
+      <div class="sbv-card sbv-v3" style="border-color:{acc};">
+        <div class="sbv-ico-ring-wrap" style="width:186px;height:186px;">
+          <svg class="sbv-ring-svg" viewBox="0 0 186 186" width="186" height="186">
+            <circle cx="93" cy="93" r="85" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6"/>
+            <circle id="{sid}-ring-arc" cx="93" cy="93" r="85" fill="none" stroke="{acc}" stroke-width="6" stroke-linecap="round" stroke-dasharray="534" stroke-dashoffset="534" transform="rotate(-90 93 93)"/>
+          </svg>
+          <div id="{sid}-ico" class="sbv-ico-inner">{svg}</div>
+        </div>
         <div class="sbv-head" style="color:{acc};border-color:{acc};">{html.escape(label)}</div>
-        <p class="sbv-spoken">{html.escape(snippet)}</p>
+        <p id="{sid}-txt" class="sbv-spoken">{html.escape(snippet)}</p>
       </div>"""
+    return card_html, inner_tweens, []
 
 
 def build_hyperframes_project(
@@ -438,8 +588,8 @@ def build_hyperframes_project(
     title = html.escape(official_title_raw)
     t_len = len(official_title_raw)
     h1_size = 52 if t_len <= 36 else (40 if t_len <= 64 else 35)
-    stage_top = 530 if t_len <= 36 else 562
-    stage_h = 690 if t_len <= 36 else 665
+    stage_top = 516 if t_len <= 36 else 548
+    stage_h = 740 if t_len <= 36 else 710
     hook_raw = str(data.get("hook") or "").strip()
     subtitle_raw = title_raw if title_raw and title_raw.lower() != official_title_raw.lower() else hook_raw
     hook = html.escape(subtitle_raw)
@@ -506,63 +656,107 @@ def build_hyperframes_project(
         scene_intervals.append((st_k, max(st_k + 0.8, en_k)))
     t5 = t_cta
 
-    # Build audio-synced scenes directly from the module's Storyboard JSON + WHOLE spoken sentences
+    # Build audio-synced v3 Pro scenes directly from Storyboard JSON + micro-animations + SFX events
     sb_scenes = _load_module_storyboard(mod_id_raw)
     used_sb: set[int] = set()
     used_reel_icos: set[tuple[str, str]] = set()
     scene_nodes_html: list[str] = []
     scene_tweens: list[str] = []
+    sfx_events: list[dict] = []
     entrances = [
-        ("scale: 0.84, y: 46", "scale: 1, y: 0", "scale: 1.05, y: -24"),
-        ("x: 68, scale: 0.92", "x: 0, scale: 1", "x: -64"),
-        ("scale: 0.88, y: 36", "scale: 1, y: 0", "y: -34"),
-        ("x: -68, scale: 0.92", "x: 0, scale: 1", "scale: 0.95"),
-        ("y: 44, scale: 0.9", "y: 0, scale: 1", "y: -28"),
+        ("scale: 0.88, y: 42", "scale: 1, y: 0", "scale: 1.07, y: -18"),
+        ("x: 78, scale: 0.92", "x: 0, scale: 1", "x: -66, scale: 1.04"),
+        ("scale: 0.85, y: 26", "scale: 1, y: 0", "scale: 1.08, y: -20"),
+        ("x: -78, scale: 0.92", "x: 0, scale: 1", "scale: 1.05, y: -14"),
+        ("y: 44, scale: 0.88", "y: 0, scale: 1", "scale: 1.06, y: -20"),
     ]
     for s_idx, grp in enumerate(sent_groups):
         st_s, en_s = scene_intervals[s_idx]
         seg_text = " ".join(s[2] for s in grp).strip()
         # NEVER clip the start of a sentence — always start cleanly at word 1 of the first complete sentence!
         seg_snippet = _trim_sentence_clean(grp[0][2], max_chars=108)
+        t_in = 0.12 if s_idx == 0 else st_s
+        t_out = max(t_in + 0.55, round(en_s - 0.22, 2))
+        if s_idx > 0:
+            sfx_events.append({"t": round(max(0.0, t_in - 0.08), 3), "type": "whoosh", "vol": 0.30})
         picked_i, picked_sc = _pick_best_sb_scene(seg_text, sb_scenes, used_sb, s_idx)
         if picked_sc is not None and picked_i is not None:
             used_sb.add(picked_i)
-            sc_html = _render_reel_sb_scene_html(picked_sc, seg_snippet, pal, used_reel_icos)
+            sc_html, inner_tw, sc_sfx = _render_reel_sb_scene_html(
+                picked_sc, seg_snippet, pal, used_reel_icos, s_idx=s_idx, t_in=t_in, t_out=t_out
+            )
         else:
-            sc_html = _render_reel_spoken_fallback_html(s_idx, seg_snippet, pal, used_reel_icos)
+            sc_html, inner_tw, sc_sfx = _render_reel_spoken_fallback_html(
+                s_idx, seg_snippet, pal, used_reel_icos, t_in=t_in, t_out=t_out
+            )
+        sfx_events.extend(sc_sfx)
         scene_nodes_html.append(
-            f'    <!-- SCENE {s_idx + 1} ({st_s} -> {en_s}s): Whole-sentence synced -->\n'
+            f'    <!-- SCENE {s_idx + 1} ({st_s} -> {en_s}s): v3 Pro whole-sentence synced -->\n'
             f'    <div class="scene" id="scene-{s_idx + 1}">{sc_html}</div>'
         )
         in_from, in_to, out_to = entrances[s_idx % len(entrances)]
-        t_in = 0.12 if s_idx == 0 else st_s
-        t_out = max(t_in + 0.55, round(en_s - 0.22, 2))
         scene_tweens.append(
-            f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 0, {in_from} }}, {{ opacity: 1, {in_to}, duration: 0.42, ease: "back.out(1.65)" }}, {t_in:.2f});'
+            f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 0, {in_from} }}, {{ opacity: 1, {in_to}, duration: 0.42, ease: "back.out(1.6)" }}, {t_in:.2f});'
         )
+        # Subtle Ken Burns camera push across the active scene duration
+        if t_out - t_in > 1.2:
+            scene_tweens.append(
+                f'tl.to("#scene-{s_idx + 1}", {{ scale: 1.032, duration: {max(0.6, t_out - t_in - 0.45):.2f}, ease: "sine.inOut" }}, {t_in + 0.44:.2f});'
+            )
+        scene_tweens.extend(inner_tw)
         scene_tweens.append(
             f'tl.to("#scene-{s_idx + 1}", {{ opacity: 0, {out_to}, duration: 0.22 }}, {t_out:.2f});'
         )
+
+    # CTA SFX cues: subtle riser right before transition + warm maj9 chime on diploma pop
+    if t5 > 0.7:
+        sfx_events.append({"t": round(t5 - 0.50, 3), "type": "riser", "vol": 0.24})
+    sfx_events.append({"t": round(t5 + 0.18, 3), "type": "chime", "vol": 0.34})
+
+    # Living topic-matched animated STEM background SVG layer
+    ambient_blob = f"{mod_id_raw} {title_raw} {hook_raw} {' '.join(content_sentences)}"
+    ambient_svg_html, ambient_tweens = build_topic_ambient_svg(mod_id_raw, ambient_blob, pal, dur)
 
     # Copy audio into project dir
     audio_rel = audio_mp3.name
     shutil.copy2(audio_mp3, project_dir / audio_rel)
 
-    # Pre-render punchy kinetic caption chunks
+    # Pre-render word-by-word kinetic Highlight-Pop caption chunks
     caption_nodes = []
     caption_tweens = []
     for i, ch in enumerate(chunks):
         st = max(0.0, min(dur - 0.1, float(ch["start"])))
         en = max(st + 0.14, min(dur, float(ch["end"])))
-        caption_nodes.append(f'<div class="caption-text" id="cap-{i}">{_highlight_words_html(ch["words"])}</div>')
-        fi = min(0.08, (en - st) * 0.28)
-        fo = min(0.07, (en - st) * 0.22)
+        words = list(ch["words"])
+        word_spans = [
+            f'<span class="cw" id="cap-{i}-w-{wi}">{html.escape(w)}</span>'
+            for wi, w in enumerate(words)
+        ]
+        caption_nodes.append(f'<div class="caption-text" id="cap-{i}">{" ".join(word_spans)}</div>')
+        fi = min(0.08, (en - st) * 0.24)
+        fo = min(0.07, (en - st) * 0.20)
         caption_tweens.append(
-            f'tl.fromTo("#cap-{i}", {{ opacity: 0, y: 22, scale: 0.88 }}, '
-            f'{{ opacity: 1, y: 0, scale: 1.0, duration: {fi:.3f}, ease: "back.out(1.9)" }}, {st:.3f});'
+            f'tl.fromTo("#cap-{i}", {{ opacity: 0, y: 20, scale: 0.90 }}, '
+            f'{{ opacity: 1, y: 0, scale: 1.0, duration: {fi:.3f}, ease: "back.out(1.8)" }}, {st:.3f});'
         )
+        # Sequential per-word highlight-pop proportional to word length
+        total_chars = max(1, sum(max(2, len(w)) for w in words))
+        w_cur = st
+        c_span = max(0.14, en - st)
+        for wi, w in enumerate(words):
+            w_dur = c_span * (max(2, len(w)) / total_chars)
+            pop_in = min(0.07, w_dur * 0.35)
+            pop_out = min(0.08, w_dur * 0.30)
+            caption_tweens.append(
+                f'tl.to("#cap-{i}-w-{wi}", {{ color: "{pal["accent"]}", scale: 1.16, y: -4, duration: {pop_in:.3f}, ease: "back.out(2.2)" }}, {w_cur:.3f});'
+            )
+            if wi < len(words) - 1:
+                caption_tweens.append(
+                    f'tl.to("#cap-{i}-w-{wi}", {{ color: "#ffffff", scale: 1.0, y: 0, duration: {pop_out:.3f} }}, {max(w_cur + pop_in, w_cur + w_dur - pop_out * 0.4):.3f});'
+                )
+            w_cur += w_dur
         caption_tweens.append(
-            f'tl.to("#cap-{i}", {{ opacity: 0, y: -12, scale: 0.96, duration: {fo:.3f} }}, {max(st + fi, en - fo):.3f});'
+            f'tl.to("#cap-{i}", {{ opacity: 0, y: -10, scale: 0.96, duration: {fo:.3f} }}, {max(st + fi, en - fo):.3f});'
         )
 
     # Pre-render discrete countdown seconds
@@ -577,20 +771,25 @@ def build_hyperframes_project(
         if sec_left > 0:
             timer_tweens.append(f'tl.set("#tsec-{sec_left}", {{ opacity: 0 }}, {hide_t:.2f});')
 
-    # Expressive mascot motion (pop-in, float, tilt, enthusiastic wave, blink)
+    # Expressive mascot motion: visible in Hook (0..hook_end) & CTA finale (t5..dur) so middle diagrams breathe!
+    hook_end = min(3.4, scene_intervals[0][1] if scene_intervals else 3.4)
     mascot_tweens = [
-        'tl.fromTo("#mascot", { y: 120, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)" }, 0.1);'
+        'tl.fromTo("#mascot", { y: 120, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)" }, 0.1);',
     ]
+    if t5 > hook_end + 1.5:
+        mascot_tweens.append(f'tl.to("#mascot", {{ y: 95, opacity: 0, scale: 0.86, duration: 0.45, ease: "power2.in" }}, {hook_end:.2f});')
+        mascot_tweens.append(f'tl.fromTo("#mascot", {{ y: 95, opacity: 0, scale: 0.82 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.52, ease: "back.out(1.7)" }}, {t5:.2f});')
     s = 0.8
     idx_wave = 0
     while s + 1.8 <= dur:
-        tilt = -4 if idx_wave % 2 == 0 else 4
-        mascot_tweens.append(f'tl.to("#mascot", {{ y: -18, rotation: {tilt}, duration: 0.9, ease: "sine.inOut" }}, {s:.2f});')
-        mascot_tweens.append(f'tl.to("#mascot", {{ y: 0, rotation: 0, duration: 0.9, ease: "sine.inOut" }}, {s + 0.9:.2f});')
-        mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: -22, duration: 0.45, ease: "sine.inOut" }}, {s:.2f});')
-        mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: 8, duration: 0.45, ease: "sine.inOut" }}, {s + 0.45:.2f});')
-        mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: -12, duration: 0.45, ease: "sine.inOut" }}, {s + 0.9:.2f});')
-        mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: 0, duration: 0.45, ease: "sine.inOut" }}, {s + 1.35:.2f});')
+        if s < hook_end or s >= t5 - 0.1:
+            tilt = -4 if idx_wave % 2 == 0 else 4
+            mascot_tweens.append(f'tl.to("#mascot", {{ y: -16, rotation: {tilt}, duration: 0.9, ease: "sine.inOut" }}, {s:.2f});')
+            mascot_tweens.append(f'tl.to("#mascot", {{ y: 0, rotation: 0, duration: 0.9, ease: "sine.inOut" }}, {s + 0.9:.2f});')
+            mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: -22, duration: 0.45, ease: "sine.inOut" }}, {s:.2f});')
+            mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: 8, duration: 0.45, ease: "sine.inOut" }}, {s + 0.45:.2f});')
+            mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: -12, duration: 0.45, ease: "sine.inOut" }}, {s + 0.9:.2f});')
+            mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: 0, duration: 0.45, ease: "sine.inOut" }}, {s + 1.35:.2f});')
         s += 1.8
         idx_wave += 1
 
@@ -600,22 +799,26 @@ def build_hyperframes_project(
         mascot_tweens.append(f'tl.to("#mascot-eyes", {{ scaleY: 1, duration: 0.09 }}, {b + 0.07:.2f});')
         b += 3.5
 
-    # 2nd monito: Bot Tutor IA (bottom-left above waveform)
+    # 2nd monito: Bot Tutor IA (Hook & CTA only)
     bot_tweens = [
-        'tl.fromTo("#bot-mascot", { y: 90, opacity: 0, scale: 0.72 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)" }, 0.35);'
+        'tl.fromTo("#bot-mascot", { y: 90, opacity: 0, scale: 0.72 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)" }, 0.35);',
     ]
+    if t5 > hook_end + 1.5:
+        bot_tweens.append(f'tl.to("#bot-mascot", {{ y: 90, opacity: 0, scale: 0.80, duration: 0.45, ease: "power2.in" }}, {hook_end:.2f});')
+        bot_tweens.append(f'tl.fromTo("#bot-mascot", {{ y: 90, opacity: 0, scale: 0.76 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.52, ease: "back.out(1.7)" }}, {t5 + 0.12:.2f});')
     bs = 1.0
     b_idx = 0
     while bs + 2.0 <= dur:
-        btilt = 5 if b_idx % 2 == 0 else -5
-        bot_tweens.append(f'tl.to("#bot-mascot", {{ y: -14, rotation: {btilt}, duration: 1.0, ease: "sine.inOut" }}, {bs:.2f});')
-        bot_tweens.append(f'tl.to("#bot-mascot", {{ y: 0, rotation: 0, duration: 1.0, ease: "sine.inOut" }}, {bs + 1.0:.2f});')
-        bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 24, duration: 0.5, ease: "sine.inOut" }}, {bs:.2f});')
-        bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: -8, duration: 0.5, ease: "sine.inOut" }}, {bs + 0.5:.2f});')
-        bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 16, duration: 0.5, ease: "sine.inOut" }}, {bs + 1.0:.2f});')
-        bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 0, duration: 0.5, ease: "sine.inOut" }}, {bs + 1.5:.2f});')
-        bot_tweens.append(f'tl.to("#bot-beacon", {{ scale: 1.38, opacity: 1, duration: 0.5, ease: "sine.inOut" }}, {bs:.2f});')
-        bot_tweens.append(f'tl.to("#bot-beacon", {{ scale: 0.9, opacity: 0.55, duration: 0.5, ease: "sine.inOut" }}, {bs + 0.5:.2f});')
+        if bs < hook_end or bs >= t5 - 0.1:
+            btilt = 5 if b_idx % 2 == 0 else -5
+            bot_tweens.append(f'tl.to("#bot-mascot", {{ y: -14, rotation: {btilt}, duration: 1.0, ease: "sine.inOut" }}, {bs:.2f});')
+            bot_tweens.append(f'tl.to("#bot-mascot", {{ y: 0, rotation: 0, duration: 1.0, ease: "sine.inOut" }}, {bs + 1.0:.2f});')
+            bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 24, duration: 0.5, ease: "sine.inOut" }}, {bs:.2f});')
+            bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: -8, duration: 0.5, ease: "sine.inOut" }}, {bs + 0.5:.2f});')
+            bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 16, duration: 0.5, ease: "sine.inOut" }}, {bs + 1.0:.2f});')
+            bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 0, duration: 0.5, ease: "sine.inOut" }}, {bs + 1.5:.2f});')
+            bot_tweens.append(f'tl.to("#bot-beacon", {{ scale: 1.38, opacity: 1, duration: 0.5, ease: "sine.inOut" }}, {bs:.2f});')
+            bot_tweens.append(f'tl.to("#bot-beacon", {{ scale: 0.9, opacity: 0.55, duration: 0.5, ease: "sine.inOut" }}, {bs + 0.5:.2f});')
         bs += 2.0
         b_idx += 1
     bb = 3.2
@@ -774,18 +977,38 @@ def build_hyperframes_project(
     margin-top: 10px; padding: 0 36px; font-size: 25px; color: {pal["sub"]}; font-style: italic; font-weight: 600; line-height: 1.28;
   }}
 
-  /* Stage for 6 kinetic scenes (compact vertical safe zone) */
-  .stage {{
-    position: absolute; top: {stage_top}px; left: 60px; right: 60px; height: {stage_h}px; z-index: 12;
+  /* Stage for kinetic v3 Pro scenes (expanded safe zone) */
+  .amb-stem {{
+    position: absolute; left: 0; top: 430px; width: 1080px; height: 960px;
+    z-index: 3; pointer-events: none; opacity: 0.34;
   }}
-  /* Audio-synced Storyboard Vertical Cards (v9) */
+  #camera-rig {{
+    position: absolute; inset: 0; transform-origin: 540px 880px; z-index: 12;
+  }}
+  .stage {{
+    position: absolute; top: {stage_top}px; left: 48px; right: 48px; height: {stage_h}px; z-index: 12;
+  }}
+  /* Audio-synced Storyboard Vertical Cards (v3 Pro 2.5D glass) */
   .sbv-card, .sbv-panel {{
-    width: 920px; border-radius: 32px; padding: 36px 34px;
-    background: rgba(15, 23, 42, 0.90);
+    width: 940px; border-radius: 34px; padding: 38px 34px;
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(9, 14, 28, 0.92));
     border: 2.5px solid {pal["border"]};
-    box-shadow: 0 32px 84px rgba(0,0,0,0.58);
+    box-shadow: 0 36px 96px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.16);
     text-align: center;
     display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }}
+  .sbv-ico-ring-wrap {{
+    position: relative; display: flex; align-items: center; justify-content: center;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(250,204,21,0.18), rgba(56,189,248,0.06));
+    box-shadow: 0 20px 50px rgba(0,0,0,0.48);
+  }}
+  .sbv-ring-svg {{ position: absolute; inset: 0; pointer-events: none; }}
+  .sbv-ico-inner {{ position: relative; display: flex; align-items: center; justify-content: center; z-index: 2; }}
+  .sbv-accent-bar {{
+    width: 220px; height: 7px; border-radius: 999px;
+    transform-origin: center center; transform: scaleX(0);
+    box-shadow: 0 0 18px rgba(56,189,248,0.45);
   }}
   .sbv-ico-ring {{
     width: 170px; height: 170px; border-radius: 999px;
@@ -1114,6 +1337,7 @@ def build_hyperframes_project(
     opacity: 0;
   }}
   .caption-text .hi {{ color: {pal["accent"]}; }}
+  .caption-text .cw {{ display: inline-block; transform-origin: center bottom; color: #ffffff; }}
 
   .footer-brand {{
     position: absolute; left: 60px; bottom: 235px;
@@ -1135,6 +1359,9 @@ def build_hyperframes_project(
   <div class="glow glow-2" id="glow-2"></div>
   <div class="glow glow-3" id="glow-3"></div>
   {"".join(particle_nodes)}
+
+  <!-- Living topic-matched STEM procedural background -->
+  {ambient_svg_html}
 
   <!-- Floating Chapter-Themed STEM SVG Props -->
   <div class="rprop" id="rprop-atom">{p1_svg}</div>
@@ -1162,6 +1389,7 @@ def build_hyperframes_project(
     <div class="sub">{hook}</div>
   </div>
 
+  <div id="camera-rig">
   <div class="stage">
 {chr(10).join(scene_nodes_html)}
 
@@ -1185,6 +1413,7 @@ def build_hyperframes_project(
         <div class="cta-credit">Creado por yepzhi.com</div>
       </div>
     </div>
+  </div>
   </div>
 
   <!-- Kinetic Captions -->
@@ -1264,6 +1493,9 @@ def build_hyperframes_project(
   tl.fromTo("#progress-fill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {dur}, ease: "none" }}, 0);
   tl.fromTo("#headline", {{ y: -48, opacity: 0, scale: 0.94 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.6)" }}, 0);
 
+  // Living STEM background SVG
+  {chr(10).join("  " + ln for ln in ambient_tweens)}
+
   // Floating orbs & waveform
   {chr(10).join("  " + ln for ln in particle_tweens)}
   {chr(10).join("  " + ln for ln in wave_tweens)}
@@ -1298,4 +1530,6 @@ def build_hyperframes_project(
 """
     out_html = project_dir / "index.html"
     out_html.write_text(html_doc, encoding="utf-8")
+    events_payload = {"duration": dur, "events": sorted(sfx_events, key=lambda e: float(e.get("t", 0.0)))}
+    (project_dir / "scene_events.json").write_text(json.dumps(events_payload, ensure_ascii=False, indent=2), encoding="utf-8")
     return out_html

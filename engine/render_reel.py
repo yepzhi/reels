@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 from hyperframes_builder import build_hyperframes_project
+from sfx_engine import mix_audio_with_sfx
 from tts_utils import normalize_subtitle_text, prepare_tts_text
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -259,11 +260,38 @@ def main():
         print(f"==> Ejecutando HyperFrames: {' '.join(hf_cmd)}", flush=True)
         hf_proc = subprocess.run(hf_cmd, env=hf_env)
         if hf_proc.returncode == 0 and out_mp4.exists() and out_mp4.stat().st_size > 10000:
+            # Mezcla broadcast v3 Pro: Voz procesada + cama STEM con sidechain + SFX sincronizados
+            events_path = hf_dir / "scene_events.json"
+            sfx_events = []
+            if events_path.exists():
+                try:
+                    sfx_events = json.loads(events_path.read_text(encoding="utf-8")).get("events") or []
+                except Exception:
+                    sfx_events = []
+            mixed_m4a = EXPORT_DIR / f"{stem}_mix.m4a"
+            final_audio = mix_audio_with_sfx(audio_mp3, sfx_events, mixed_m4a, total_dur)
             probe = subprocess.run(
                 ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name", "-of", "csv=p=0", str(out_mp4)],
                 capture_output=True, text=True
             )
-            if not probe.stdout.strip():
+            if final_audio != audio_mp3 and final_audio.exists():
+                print("==> Muxing video HyperFrames + audio broadcast SFX...", flush=True)
+                tmp_mux = EXPORT_DIR / f"{stem}_mux.mp4"
+                run(
+                    [
+                        "ffmpeg", "-y",
+                        "-i", str(out_mp4),
+                        "-i", str(final_audio),
+                        "-map", "0:v:0", "-map", "1:a:0",
+                        "-c:v", "copy", "-c:a", "copy",
+                        "-shortest",
+                        str(tmp_mux),
+                    ],
+                    "Mezclando audio broadcast final"
+                )
+                tmp_mux.replace(out_mp4)
+                final_audio.unlink(missing_ok=True)
+            elif not probe.stdout.strip():
                 print("==> HyperFrames MP4 sin audio; mezclando voz Edge TTS con FFmpeg...", flush=True)
                 tmp_mux = EXPORT_DIR / f"{stem}_mux.mp4"
                 run(
@@ -271,7 +299,7 @@ def main():
                         "ffmpeg", "-y",
                         "-i", str(out_mp4),
                         "-i", str(audio_mp3),
-                        "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                         "-shortest",
                         str(tmp_mux),
                     ],
@@ -280,7 +308,7 @@ def main():
                 tmp_mux.replace(out_mp4)
             rendered_ok = True
             shutil.rmtree(hf_dir, ignore_errors=True)
-            print(f"LISTO (HyperFrames): {out_mp4}", flush=True)
+            print(f"LISTO (HyperFrames v3 Pro): {out_mp4}", flush=True)
         else:
             print(f"==> AVISO: HyperFrames salió con código {hf_proc.returncode}; usando fallback FFmpeg.", flush=True)
 

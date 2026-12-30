@@ -37,3 +37,4 @@ node_modules/
 .DS_Store
 data/
 engine/icons/
+engine/sfx/*.wav
