@@ -267,7 +267,7 @@ def smooth(obj):
         pass
 
 
-def add_light(name, ltype, loc, energy, color=(1, 1, 1), size=2.5, target=None, spot_deg=48.0):
+def add_light(name, ltype, loc, energy, color=(1, 1, 1), size=2.5, target=None, spot_deg=48.0, glossy=True):
     ld = bpy.data.lights.new(name=name, type=ltype)
     ld.energy = energy
     ld.color = color
@@ -282,6 +282,11 @@ def add_light(name, ltype, loc, energy, color=(1, 1, 1), size=2.5, target=None, 
     lo = bpy.data.objects.new(name=name, object_data=ld)
     bpy.context.collection.objects.link(lo)
     lo.location = loc
+    if not glossy:
+        try:
+            lo.visible_glossy = False
+        except Exception:
+            pass
     if target is not None:
         lo.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     return lo
@@ -751,7 +756,7 @@ def build_world_2_science_stations(x_base, f_start, f_end, rng):
 
     add_light("W2_Key", 'AREA', (x_base - 4.0, -7.0, 6.2), 1150, (0.35, 0.85, 1.0), size=5.5, target=(x_base, 0.2, 0.2))
     add_light("W2_Warm", 'AREA', (x_base + 5.0, -5.0, 5.0), 980, (1.0, 0.80, 0.28), size=4.8, target=(x_base, 0.2, 0.2))
-    add_light("W2_Rim", 'AREA', (x_base, 5.5, 4.5), 520, (0.45, 0.72, 1.0), size=6.0, target=(x_base, 0.2, 0.2))
+    add_light("W2_Rim", 'AREA', (x_base, 5.5, 4.5), 520, (0.45, 0.72, 1.0), size=6.0, target=(x_base, 0.2, 0.2), glossy=False)
 
 
 def build_world_3_filter_towers(x_base, f_start, f_end, rng):
@@ -879,7 +884,7 @@ def build_world_4_gold_finale(x_base, f_start, f_end, rng):
         kf_loc(bk, f_end, (bx, by, bz + rng.uniform(1.0, 2.8)))
 
     add_light("W4_Key", 'AREA', (x_base - 4.2, -6.0, 6.2), 1450, (1.0, 0.88, 0.62), size=5.0, target=(x_base, 0.0, 2.2))
-    add_light("W4_Rim", 'AREA', (x_base + 4.8, 4.5, 4.2), 1020, (0.08, 0.82, 1.0), size=4.0, target=(x_base, 0.0, 2.2))
+    add_light("W4_Rim", 'AREA', (x_base + 4.8, 4.5, 4.2), 1020, (0.08, 0.82, 1.0), size=4.0, target=(x_base, 0.0, 2.2), glossy=False)
     add_light("W4_Fill", 'POINT', (x_base, -4.8, 1.2), 360, (1.0, 0.82, 0.42), size=2.0)
 
 
