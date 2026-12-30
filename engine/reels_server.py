@@ -357,23 +357,30 @@ def _render_local_repo_html() -> bytes:
     files.sort(key=lambda x: x[0], reverse=True)
 
     cards = []
+    total_bytes = 0
     for mtime, name, size, title, ig_cap in files:
+        total_bytes += size
         mb = f"{size / (1024 * 1024):.2f} MB"
         ts = time.strftime("%Y-%m-%d %H:%M", time.localtime(mtime))
         enc = html.escape(name)
         enc_title = html.escape(title)
         enc_cap = html.escape(ig_cap or f"{title} — https://jovenesstem.com")
+        is_yt = name.lower().endswith("_youtube.mp4")
+        kind_cls = "yt" if is_yt else "reel"
+        kind_lbl = "YOUTUBE" if is_yt else "REEL"
+        search_val = html.escape(f"{name} {title}".lower())
         cards.append(f"""
-        <article class="card">
+        <article class="card" data-search="{search_val}">
           <div class="meta">
             <div class="row">
-              <strong>{enc}</strong>
+              <span class="kind-pill {kind_cls}">{kind_lbl}</span>
+              <strong class="fname">{enc}</strong>
               <span class="badge">{mb} · {ts}</span>
             </div>
             <div class="subtitle">{enc_title}</div>
           </div>
           <div class="actions">
-            <a class="btn" href="/api/file/{enc}?download=1">Descargar MP4</a>
+            <a class="btn primary" href="/api/file/{enc}?download=1">Descargar MP4</a>
             <div class="copy-wrap">
               <button class="btn ghost copy-btn" type="button" data-copy="{enc_cap}">Copy</button>
               <div class="copy-tip">{enc_cap}</div>
@@ -381,7 +388,8 @@ def _render_local_repo_html() -> bytes:
           </div>
         </article>""")
 
-    body_cards = "".join(cards) or '<p class="muted">No hay archivos MP4 aún en ~/reels/exportar/.</p>'
+    total_mb = f"{total_bytes / (1024 * 1024):.1f} MB"
+    body_cards = "".join(cards) or '<p class="muted empty-msg">No hay archivos MP4 aún en ~/reels/exportar/.</p>'
     page = f"""<!doctype html>
 <html lang="es">
 <head>
@@ -390,64 +398,234 @@ def _render_local_repo_html() -> bytes:
 <title>Repo local · Yepzhi Reels SSD (LAN)</title>
 <style>
   * {{ box-sizing: border-box; }}
-  body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #070b14; color: #f8fafc; padding: 24px; }}
-  .wrap {{ max-width: 1140px; margin: 0 auto; }}
-  .top {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }}
+  :root {{
+    --bg-top: #f8f0dd;
+    --bg-mid: #f1e3c4;
+    --bg-bot: #ead7b0;
+    --card: #fcf8ee;
+    --card-hover: #fffdf7;
+    --ink: #2a1e10;
+    --ink-soft: #6b563a;
+    --ink-muted: #8b7352;
+    --border: rgba(148, 108, 48, 0.22);
+    --border-strong: rgba(196, 134, 24, 0.55);
+    --gold-a: #d89218;
+    --gold-b: #b66e08;
+    --shadow-sm: 0 8px 24px rgba(82, 56, 18, 0.08);
+    --shadow-md: 0 14px 34px rgba(82, 56, 18, 0.14);
+  }}
+  html {{ min-height: 100%; }}
+  body {{
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(960px 420px at 18% -6%, rgba(235, 179, 66, 0.28), transparent 65%),
+      radial-gradient(760px 380px at 88% 4%, rgba(214, 152, 54, 0.20), transparent 60%),
+      linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+    background-attachment: fixed;
+    padding: 26px 20px calc(32px + env(safe-area-inset-bottom, 0px));
+    -webkit-font-smoothing: antialiased;
+  }}
+  .wrap {{ max-width: 1120px; margin: 0 auto; }}
+  .hero {{
+    background: rgba(252, 248, 238, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }}
+  .top {{ display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }}
+  .top h1 {{
+    margin: 0 0 5px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }}
+  .stats-line {{ font-size: 13.5px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
+  .stats-line code {{
+    background: #efe0be;
+    color: #7c4a08;
+    border: 1px solid rgba(148, 108, 48, 0.22);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }}
   .top-right {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }}
-  .pill {{ display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(52,211,153,0.16); border: 1px solid rgba(52,211,153,0.5); color: #6ee7b7; font-size: 13px; font-weight: 700; }}
-  .cmd-details {{ background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.35); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }}
-  .cmd-details summary {{ cursor: pointer; padding: 12px 16px; font-size: 13px; font-weight: 700; color: #bae6fd; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; user-select: none; }}
+  .pill {{
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 999px;
+    background: #fef3c7;
+    border: 1px solid rgba(182, 110, 8, 0.36);
+    color: #854d0e;
+    font-size: 12.5px; font-weight: 700;
+    letter-spacing: 0.01em;
+  }}
+  .toolbar {{
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid rgba(148, 108, 48, 0.16);
+  }}
+  .search-input {{
+    flex: 1; min-width: 220px;
+    background: #fffdf7;
+    color: var(--ink);
+    border: 1px solid rgba(148, 108, 48, 0.28);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }}
+  .search-input::placeholder {{ color: var(--ink-muted); }}
+  .search-input:focus {{
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 3px rgba(216, 146, 24, 0.18);
+  }}
+  .filter-count {{ font-size: 12.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }}
+  .cmd-details {{
+    background: #f7ecd4;
+    border: 1px solid rgba(148, 108, 48, 0.26);
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(82, 56, 18, 0.06);
+    overflow: hidden;
+  }}
+  .cmd-details summary {{
+    cursor: pointer; padding: 12px 18px;
+    font-size: 13px; font-weight: 700; color: #5c4018;
+    list-style: none; display: flex; align-items: center; justify-content: space-between;
+    min-height: 44px; user-select: none;
+    transition: background 0.15s ease;
+  }}
+  .cmd-details summary:hover {{ background: rgba(182, 110, 8, 0.06); }}
   .cmd-details summary::-webkit-details-marker {{ display: none; }}
-  .cmd-details summary::after {{ content: "▾"; color: #7dd3fc; transition: transform 0.16s ease; }}
+  .cmd-details summary::after {{ content: "▾"; color: #9a6612; font-size: 14px; transition: transform 0.16s ease; }}
   .cmd-details[open] summary::after {{ transform: rotate(180deg); }}
-  .cmd-bar {{ padding: 14px 16px; border-top: 1px solid rgba(56,189,248,0.2); display: grid; gap: 10px; }}
-  .cmd-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }}
-  code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #7dd3fc; word-break: break-all; }}
-  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }}
-  .card {{ background: rgba(15,23,42,0.88); border: 1px solid rgba(148,163,184,0.22); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; position: relative; }}
-  .meta {{ display: flex; flex-direction: column; gap: 3px; min-width: 0; }}
-  .row {{ display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }}
-  .subtitle {{ font-size: 13px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-  .badge {{ font-size: 12px; color: #94a3b8; white-space: nowrap; }}
-  .vid {{ width: 100%; max-height: 360px; border-radius: 10px; background: #000; }}
-  .vid.yt {{ max-height: 220px; }}
-  .actions {{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }}
-  .btn {{ text-decoration: none; cursor: pointer; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; background: #38bdf8; color: #090d16; transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease; }}
-  .btn:hover {{ filter: brightness(1.12); transform: translateY(-1px); }}
-  .btn.ghost {{ background: rgba(148,163,184,0.16); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.32); }}
-  .btn.ghost:hover {{ background: rgba(56,189,248,0.2); border-color: rgba(56,189,248,0.6); color: #fff; }}
-  .btn.ok {{ background: rgba(52,211,153,0.24) !important; border-color: #34d399 !important; color: #6ee7b7 !important; }}
+  .cmd-bar {{ padding: 14px 18px; border-top: 1px solid rgba(148, 108, 48, 0.18); display: grid; gap: 10px; }}
+  .cmd-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 13px; color: #4a3519; }}
+  code {{
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    background: #efe0be;
+    color: #7c4a08;
+    padding: 3px 8px;
+    border-radius: 7px;
+    word-break: break-all;
+  }}
+  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }}
+  .grid.compact {{ grid-template-columns: 1fr; gap: 10px; }}
+  .card {{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex; flex-direction: column; gap: 10px;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }}
+  .card:hover {{
+    transform: translateY(-2px);
+    background: var(--card-hover);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }}
+  .grid.compact .card {{ flex-direction: row; align-items: center; justify-content: space-between; padding: 13px 18px; }}
+  .meta {{ display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }}
+  .row {{ display: flex; justify-content: flex-start; gap: 9px; align-items: center; flex-wrap: wrap; }}
+  .kind-pill {{
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }}
+  .kind-pill.reel {{
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid rgba(180, 83, 9, 0.25);
+  }}
+  .kind-pill.yt {{
+    background: #fde8d7;
+    color: #9a3412;
+    border: 1px solid rgba(154, 52, 18, 0.24);
+  }}
+  .fname {{ font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }}
+  .subtitle {{ font-size: 13px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .badge {{
+    font-size: 12px; font-weight: 600; color: var(--ink-muted);
+    background: rgba(176, 128, 52, 0.10);
+    padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+  }}
+  .actions {{ display: flex; gap: 8px; flex-wrap: nowrap; align-items: center; flex-shrink: 0; }}
+  .btn {{
+    text-decoration: none; cursor: pointer;
+    border: none; border-radius: 11px;
+    padding: 9px 15px; font-size: 13px; font-weight: 700;
+    font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }}
+  .btn.primary {{
+    background: linear-gradient(135deg, var(--gold-a), var(--gold-b));
+    color: #fffdf7;
+    box-shadow: 0 6px 16px rgba(182, 110, 8, 0.26);
+  }}
+  .btn.primary:hover {{ filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(182, 110, 8, 0.34); }}
+  .btn.ghost {{
+    background: rgba(176, 128, 52, 0.11);
+    color: #3b2a14;
+    border: 1px solid rgba(148, 108, 48, 0.30);
+  }}
+  .btn.ghost:hover {{
+    background: rgba(196, 134, 24, 0.19);
+    border-color: rgba(182, 110, 8, 0.52);
+    color: #261808;
+    transform: translateY(-1px);
+  }}
+  .btn.ok {{
+    background: #e4f0d8 !important;
+    border-color: #65a30d !important;
+    color: #365314 !important;
+  }}
   .copy-wrap {{ position: relative; display: inline-flex; }}
   .copy-tip {{
     position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(4px);
-    width: 320px; max-width: 78vw; padding: 10px 12px; border-radius: 12px;
-    background: rgba(9, 13, 22, 0.97); color: #e2e8f0;
-    border: 1px solid rgba(56,189,248,0.45);
-    font-size: 12px; line-height: 1.4; white-space: pre-wrap;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    width: 330px; max-width: 78vw; padding: 11px 13px; border-radius: 12px;
+    background: #281c0f; color: #faf2e1;
+    border: 1px solid rgba(216, 146, 24, 0.55);
+    font-size: 12px; line-height: 1.45; white-space: pre-wrap;
+    box-shadow: 0 18px 42px rgba(40, 28, 15, 0.38);
     opacity: 0; visibility: hidden; pointer-events: none; z-index: 40;
     transition: opacity 0.16s ease, transform 0.16s ease;
   }}
   @media (hover: hover) and (pointer: fine) {{
     .copy-wrap:hover .copy-tip, .copy-wrap:focus-within .copy-tip {{ opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }}
   }}
-  .grid.compact {{ grid-template-columns: 1fr; gap: 10px; }}
-  .grid.compact .card {{ flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 16px; }}
-  .grid.compact .vid {{ display: none; }}
-  .grid.compact .meta {{ flex: 1; }}
-  .grid.compact .row {{ justify-content: flex-start; gap: 12px; }}
-  .grid.compact .actions {{ flex-shrink: 0; flex-wrap: nowrap; }}
-  .muted {{ color: #94a3b8; }}
+  .muted {{ color: var(--ink-muted); }}
+  .empty-msg {{ text-align: center; padding: 28px; background: var(--card); border: 1px dashed var(--border); border-radius: 16px; }}
+  .card.hidden {{ display: none !important; }}
   @media (max-width: 680px) {{
-    body {{ padding: 14px; }}
-    h1 {{ font-size: 21px !important; }}
+    body {{ padding: 14px 12px calc(24px + env(safe-area-inset-bottom, 0px)); }}
+    .hero {{ padding: 16px; border-radius: 16px; }}
+    .top h1 {{ font-size: 20px; }}
     .top-right {{ width: 100%; }}
-    .btn {{ min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }}
-    .grid {{ grid-template-columns: 1fr; }}
-    .grid.compact .card {{ flex-direction: column; align-items: stretch; gap: 10px; }}
-    .grid.compact .actions {{ width: 100%; }}
-    .actions .btn {{ flex: 1; text-align: center; }}
-    .copy-wrap {{ flex: 1; }}
+    .top-right .btn {{ flex: 1; }}
+    .btn {{ min-height: 44px; }}
+    .search-input {{ min-height: 44px; width: 100%; font-size: 16px; }}
+    .grid.compact .card {{ flex-direction: column; align-items: stretch; gap: 11px; padding: 14px; }}
+    .subtitle {{ white-space: normal; }}
+    .actions {{ width: 100%; }}
+    .actions .btn.primary {{ flex: 1.3; }}
+    .copy-wrap {{ flex: 0.9; }}
     .copy-wrap .copy-btn {{ width: 100%; }}
     .copy-tip {{ left: auto; right: 0; transform: translateY(4px); width: min(300px, 86vw); }}
     .cmd-row {{ flex-direction: column; align-items: stretch; }}
@@ -456,16 +634,28 @@ def _render_local_repo_html() -> bytes:
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div>
-      <h1 style="margin:0 0 6px;font-size:26px;">Repo local · Mini PC yzai SSD</h1>
-      <div class="muted">Descargas directas de <code>~/reels/exportar/</code> ({len(files)} MP4)</div>
+  <header class="hero">
+    <div class="top">
+      <div>
+        <h1>Repo local · Mini PC yzai SSD</h1>
+        <div class="stats-line">
+          <span>Descargas directas de <code>~/reels/exportar/</code></span>
+          <span>·</span>
+          <strong>{len(files)} MP4</strong>
+          <span>·</span>
+          <span>{total_mb}</span>
+        </div>
+      </div>
+      <div class="top-right">
+        <button class="btn ghost" type="button" onclick="location.reload()">↻ Actualizar</button>
+        <span class="pill">● LAN directo · 0 MB Cloudflare</span>
+      </div>
     </div>
-    <div class="top-right">
-      <button class="btn ghost" type="button" onclick="location.reload()">↻ Actualizar</button>
-      <span class="pill">● LAN directo · 0 MB Cloudflare</span>
+    <div class="toolbar">
+      <input class="search-input" id="search-box" type="search" placeholder="Buscar módulo o archivo (ej. 0.4, youtube, reel2)…" autocomplete="off" />
+      <span class="filter-count" id="filter-count">{len(files)} de {len(files)} visibles</span>
     </div>
-  </div>
+  </header>
   <details class="cmd-details">
     <summary>Comandos SSH / SFTP (Terminal / Finder)</summary>
     <div class="cmd-bar">
@@ -529,6 +719,22 @@ def _render_local_repo_html() -> bytes:
   document.querySelectorAll('.copy-btn').forEach(btn => {{
     btn.addEventListener('click', () => copyText(btn.dataset.copy || '', btn));
   }});
+  const searchBox = document.getElementById('search-box');
+  const filterCount = document.getElementById('filter-count');
+  const cards = Array.from(document.querySelectorAll('#repo-grid .card'));
+  const totalCards = cards.length;
+  if (searchBox) {{
+    searchBox.addEventListener('input', () => {{
+      const q = (searchBox.value || '').trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(c => {{
+        const match = !q || (c.dataset.search || '').includes(q);
+        c.classList.toggle('hidden', !match);
+        if (match) shown += 1;
+      }});
+      if (filterCount) filterCount.textContent = shown + ' de ' + totalCards + ' visibles';
+    }});
+  }}
 </script>
 </body>
 </html>"""
