@@ -216,16 +216,74 @@ def format_key_point_ass(kp: str) -> str:
     )
 
 
+def _short_module_title(title: str) -> str:
+    s = str(title or "JóvenesSTEM").strip()
+    if ":" in s:
+        s = s.split(":", 1)[0].strip()
+    if len(s) > 36:
+        s = s[:35].rsplit(" ", 1)[0].rstrip(",;:-·") + "…"
+    return s
+
+
+def build_youtube_3d_intro(mod_id: str, title: str, intro_out: Path, fps: int = 30, dur_sec: float = 12.0) -> Path | None:
+    """
+    Gold Standard YouTube: genera un intro visualmente rico (12 s, 1920×1080) usando
+    un clip pre-renderizado `engine/assets/intros/{mod_id}_youtube_intro3d.mp4` o
+    la tarjeta 3D `engine/assets/studio_3d/{mod_id}/hero_01_*.png` con zoompan lento.
+    """
+    assets_dir = ROOT / "engine" / "assets"
+    clip_src = assets_dir / "intros" / f"{mod_id}_youtube_intro3d.mp4"
+    if clip_src.exists() and clip_src.stat().st_size > 50_000:
+        return clip_src
+
+    studio_dir = assets_dir / "studio_3d" / mod_id
+    hero_files = sorted(studio_dir.glob("hero_01_*.png")) if studio_dir.exists() else []
+    if not hero_files:
+        return None
+
+    hero_img = hero_files[0]
+    frames = max(1, int(round(dur_sec * fps)))
+    short_t = _short_module_title(title).replace("'", "").replace(":", " -")
+    fc = (
+        f"[0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+        f"gblur=sigma=32,eq=brightness=-0.22:saturation=1.15[bg];"
+        f"[0:v]scale=1080:810:force_original_aspect_ratio=decrease,"
+        f"zoompan=z='min(zoom+0.0005,1.10)':d={frames}:s=1080x810:fps={fps},"
+        f"pad=1092:822:6:6:color=0x38bdf8@0.85[fg];"
+        f"[bg][fg]overlay=(W-w)/2:(H-h)/2-24,"
+        f"drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.7:t=fill,"
+        f"drawbox=x=0:y=0:w='iw*t/{dur_sec:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
+        f"drawtext=text='MODULO {mod_id}  ·  {short_t}':fontcolor=white:fontsize=54:"
+        f"x=(w-text_w)/2:y=h-120:shadowcolor=black@0.8:shadowx=2:shadowy=2,"
+        f"format=yuv420p[vout]"
+    )
+    intro_out.parent.mkdir(parents=True, exist_ok=True)
+    proc = subprocess.run(
+        [
+            "ffmpeg", "-y", "-loop", "1", "-t", f"{dur_sec:.2f}", "-i", str(hero_img),
+            "-filter_complex", fc, "-map", "[vout]",
+            "-r", str(fps), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+            str(intro_out),
+        ],
+        capture_output=True, text=True,
+    )
+    if proc.returncode == 0 and intro_out.exists() and intro_out.stat().st_size > 20_000:
+        print(f"==> Intro 3D YouTube Gold Standard listo: {intro_out.name}", flush=True)
+        return intro_out
+    print(f"==> AVISO: no se pudo generar intro 3D YouTube ({proc.stderr[-240:]})", flush=True)
+    return None
+
+
 def ensure_studio_loop(pal: dict, theme: dict, fps: int = 60) -> Path | None:
-    """Renderiza (y cachea en SSD) el studio loop animado de 15s en HyperFrames 1920×1080."""
+    """Renderiza (y cachea en SSD) el studio loop animado Gold Standard de 15s en HyperFrames 1920×1080."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    loop_mp4 = CACHE_DIR / f"yt_studio_v8_{theme['key']}_{pal['name']}_{fps}fps.mp4"
+    loop_mp4 = CACHE_DIR / f"yt_studio_v9_gold_{theme['key']}_{pal['name']}_{fps}fps.mp4"
     if loop_mp4.exists() and loop_mp4.stat().st_size > 150_000:
         print(f"==> Usando studio loop animado en caché: {loop_mp4.name}", flush=True)
         return loop_mp4
 
-    proj_dir = CACHE_DIR / f"_hf_yt_studio_v8_{theme['key']}_{pal['name']}"
-    print(f"==> Construyendo studio HyperFrames ({theme['key']} · {pal['name']} @ {fps}fps) en {proj_dir}...", flush=True)
+    proj_dir = CACHE_DIR / f"_hf_yt_studio_v9_gold_{theme['key']}_{pal['name']}"
+    print(f"==> Construyendo studio HyperFrames Gold Standard ({theme['key']} · {pal['name']} @ {fps}fps) en {proj_dir}...", flush=True)
     build_youtube_studio_project(proj_dir, pal, theme=theme, loop_dur=15.0)
 
     hf_env = os.environ.copy()
@@ -278,6 +336,7 @@ def build_srt_and_ass(
                 cur += gd
 
     mod_id = esc_ass(mod.get("id", ""))
+    short_title = esc_ass(_short_module_title(mod.get("title", "JóvenesSTEM")))
     title = esc_ass(mod.get("title", "JóvenesSTEM"))
     clean_ch = esc_ass(re.sub(r"\s+", " ", chapter_title)[:64])
     key_points = [normalize_subtitle_text(clean_for_tts(k)) for k in (mod.get("keyPoints") or []) if str(k).strip()][:5]
@@ -303,7 +362,7 @@ def build_srt_and_ass(
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-        f"Dialogue: 2,0:00:00.00,{end_ass},Pill,,0,0,0,,  JÓVENESSTEM · MÓDULO {mod_id}  ",
+        f"Dialogue: 2,0:00:00.00,{end_ass},Pill,,0,0,0,,  MÓDULO {mod_id} · {short_title}  ",
         f"Dialogue: 2,0:00:00.00,{end_ass},Chapter,,0,0,0,,{clean_ch}",
         f"Dialogue: 2,0:00:00.00,{end_ass},Title,,0,0,0,,{wrap_ass_text(title, 54)}",
     ]
@@ -320,7 +379,7 @@ def build_srt_and_ass(
             en = min(total_dur, (idx + 1) * seg)
             ass.append(
                 f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},CardLabel,,0,0,0,,"
-                f"{{\\pos(474,244)\\fad(320,300)}}CONCEPTO CLAVE {idx + 1} DE {len(key_points)}"
+                f"{{\\pos(474,244)\\fad(320,300)}}CONCEPTO CLAVE"
             )
             ass.append(
                 f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},Card,,0,0,0,,"
@@ -344,6 +403,7 @@ def main():
     parser.add_argument("--voice", default="es-MX-DaliaNeural", help="Voz Edge TTS (fija: Dalia Mujer MX)")
     parser.add_argument("--rate", default="+6%", help="Velocidad Edge TTS")
     parser.add_argument("--fps", type=int, default=60, help="FPS de salida (60 default)")
+    parser.add_argument("--no-intro3d", action="store_true", help="Omite el intro 3D Gold Standard de 12 s")
     args = parser.parse_args()
 
     mod, ch_title = load_module(args.module)
@@ -416,6 +476,12 @@ def main():
 
     build_srt_and_ass(all_entries, srt_file, ass_file, mod, ch_title, total_dur, use_studio_bg=use_studio)
 
+    intro3d_path = None
+    if not args.no_intro3d and total_dur > 24.0:
+        intro3d_path = build_youtube_3d_intro(
+            mod_id, title, CACHE_DIR / f"_yt_intro3d_{mod_id}.mp4", fps=args.fps, dur_sec=12.0
+        )
+
     dur_safe = max(1.0, total_dur)
     if use_studio:
         vis_dir = CACHE_DIR / f"_vis_{mod_id}"
@@ -427,7 +493,7 @@ def main():
                 f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
                 f"ass={ass_file}[vout]"
             )
-            print(f"==> Componiendo YouTube v8 split-screen @ {args.fps}fps ({pal['name']} + guion gráfico) con FFmpeg...", flush=True)
+            print(f"==> Componiendo YouTube Gold Standard split-screen @ {args.fps}fps ({pal['name']} + guion gráfico) con FFmpeg...", flush=True)
             subprocess.run(
                 [
                     "ffmpeg", "-y",
@@ -466,6 +532,30 @@ def main():
                 ],
                 check=True,
             )
+
+        # Gold Standard: empalma el intro 3D (0..12 s) al inicio manteniendo el audio continuo y 100% sincronizado
+        if intro3d_path is not None and out_mp4.exists():
+            tmp_spliced = EXPORT_DIR / f"_{mod_id}_yt_gold_spliced.mp4"
+            print(f"==> Empalmando intro 3D Gold Standard (12 s) en {out_mp4.name}...", flush=True)
+            subprocess.run(
+                [
+                    "ffmpeg", "-y",
+                    "-i", str(intro3d_path),
+                    "-i", str(out_mp4),
+                    "-filter_complex",
+                    "[0:v]trim=0:12.0,setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[iv];"
+                    "[1:v]trim=start=11.55,setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[bv];"
+                    "[iv][bv]xfade=transition=fade:duration=0.45:offset=11.55[vout]",
+                    "-map", "[vout]", "-map", "1:a:0",
+                    "-r", str(args.fps),
+                    "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                    "-c:a", "copy", "-movflags", "+faststart",
+                    "-shortest",
+                    str(tmp_spliced),
+                ],
+                check=True,
+            )
+            tmp_spliced.replace(out_mp4)
     else:
         vf = (
             "drawgrid=w=80:h=80:t=1:c=0x1e293b@0.55,"

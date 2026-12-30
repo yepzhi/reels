@@ -1,5 +1,7 @@
 # ESTILO.md — Guía Oficial VFX / 3D Cinema / Heavy SFX (JóvenesSTEM®)
 
+> **Modelo de producción vigente (`gold_standard_v1`):** ver [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md) — **intro 3D graphics-heavy → beats editoriales oscuros limpios**, HUD `MÓDULO {id} · {Título oficial}`, kickers temáticos sin numeración engañosa y segundero circular.
+
 ## Objetivo
 Estándar técnico y creativo para producir Reels educativos STEM (**45–60 s**, vertical `1080×1920`) con estética cinematográfica/videojuego **sin aspecto de plantilla plana**.
 

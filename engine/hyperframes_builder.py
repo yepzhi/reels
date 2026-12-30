@@ -1012,7 +1012,7 @@ def build_hyperframes_project(
                 pass
     if visual_profile == "light_editorial_youth_v1":
         return build_light_editorial_project(project_dir, data, audio_mp3, vtt_file, total_dur, fps=fps)
-    if visual_profile == "dark_editorial_hybrid_v1":
+    if visual_profile in ("dark_editorial_hybrid_v1", "gold_standard_v1"):
         return build_dark_editorial_hybrid_project(project_dir, data, audio_mp3, vtt_file, total_dur, fps=fps)
 
     if project_dir.exists():
