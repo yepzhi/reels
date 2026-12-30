@@ -51,7 +51,6 @@
             <span>📂 Repo local</span>
             <small>LAN · 0 MB CF</small>
           </a>
-          <button class="local-ssh-btn" id="btn-copy-local-ssh" type="button" title="Copiar comando scp para bajar todos los MP4 por SSH">Copiar SCP</button>
         </div>
         <div class="node-badge" id="sidebar-node">
           <span class="dot live" id="sidebar-dot" aria-hidden="true"></span>
@@ -390,22 +389,6 @@
             </div>
             <div class="tool-pills" id="tele-tools"></div>
             <pre class="verbose-console" id="verbose-console">Esperando telemetría de reels-api.yepzhi.com…</pre>
-
-            <details class="ssh-details">
-              <summary>Comandos SSH avanzados (solo respaldo)</summary>
-              <div class="cmd-block">
-                <span class="cmd-label">Copiar videos de referencia a Mini PC</span>
-                <code>scp referencias/*.mp4 yzai-local:~/reels/referencias/</code>
-              </div>
-              <div class="cmd-block">
-                <span class="cmd-label">Reiniciar servicio API</span>
-                <code>ssh yzai-local "systemctl --user restart yepzhi-reels.service"</code>
-              </div>
-              <div class="cmd-block">
-                <span class="cmd-label">Traer MP4 finales a tu Mac</span>
-                <code>scp yzai-local:~/reels/exportar/*.mp4 ./exportar/</code>
-              </div>
-            </details>
           </article>
         </div>
       </section>

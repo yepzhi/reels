@@ -721,27 +721,6 @@ def _render_local_repo_html() -> bytes:
     border-radius: 12px;
     background: #000;
   }}
-  .cmd-details {{
-    background: #f7ecd4;
-    border: 1px solid rgba(148, 108, 48, 0.26);
-    border-radius: 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 14px rgba(82, 56, 18, 0.06);
-    overflow: hidden;
-  }}
-  .cmd-details summary {{
-    cursor: pointer; padding: 12px 18px;
-    font-size: 13px; font-weight: 700; color: #5c4018;
-    list-style: none; display: flex; align-items: center; justify-content: space-between;
-    min-height: 44px; user-select: none;
-    transition: background 0.15s ease;
-  }}
-  .cmd-details summary:hover {{ background: rgba(182, 110, 8, 0.06); }}
-  .cmd-details summary::-webkit-details-marker {{ display: none; }}
-  .cmd-details summary::after {{ content: "▾"; color: #9a6612; font-size: 14px; transition: transform 0.16s ease; }}
-  .cmd-details[open] summary::after {{ transform: rotate(180deg); }}
-  .cmd-bar {{ padding: 14px 18px; border-top: 1px solid rgba(148, 108, 48, 0.18); display: grid; gap: 10px; }}
-  .cmd-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 13px; color: #4a3519; }}
   code {{
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12.5px;
@@ -890,7 +869,6 @@ def _render_local_repo_html() -> bytes:
     .preview-head .btn {{ min-height: 44px; flex-shrink: 0; }}
     .preview-body video {{ max-height: 68dvh; }}
     .copy-tip {{ left: auto; right: 0; transform: translateY(4px); width: min(300px, 86vw); }}
-    .cmd-row {{ flex-direction: column; align-items: stretch; }}
   }}
 </style>
 </head>
@@ -917,12 +895,12 @@ def _render_local_repo_html() -> bytes:
     <div class="toolbar">
       <input class="search-input" id="search-box" type="search" placeholder="Buscar módulo o archivo (ej. 0.4, youtube, reel2)…" autocomplete="off" />
       <div class="filter-group" role="group" aria-label="Filtrar por tipo">
-        <button class="filter-btn active" type="button" data-filter="all">Todos ({len(files)})</button>
-        <button class="filter-btn" type="button" data-filter="reel">Reels ({count_reel})</button>
+        <button class="filter-btn active" type="button" data-filter="reel">Reels ({count_reel})</button>
         <button class="filter-btn" type="button" data-filter="yt">YouTube ({count_yt})</button>
+        <button class="filter-btn" type="button" data-filter="all">Todos ({len(files)})</button>
       </div>
       <button class="btn ghost sort-btn" id="sort-btn" type="button" data-sort="desc">↓ Más recientes</button>
-      <span class="filter-count" id="filter-count">{len(files)} de {len(files)} visibles</span>
+      <span class="filter-count" id="filter-count">{count_reel} de {len(files)} visibles</span>
     </div>
   </header>
   <section class="live-bar" id="live-progress-card" hidden>
@@ -937,19 +915,6 @@ def _render_local_repo_html() -> bytes:
     </div>
     <div class="live-hw" id="live-hw-row" hidden></div>
   </section>
-  <details class="cmd-details">
-    <summary>Comandos SSH / SFTP (Terminal / Finder)</summary>
-    <div class="cmd-bar">
-      <div class="cmd-row">
-        <span><strong>Terminal SSH (bajar todos los MP4):</strong> <code>scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/</code></span>
-        <button class="btn ghost copy-btn" type="button" data-copy="scp yzai-local:~/reels/exportar/*.mp4 ~/Downloads/">Copiar</button>
-      </div>
-      <div class="cmd-row">
-        <span><strong>SFTP (Finder / Cyberduck):</strong> <code>sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar</code></span>
-        <button class="btn ghost copy-btn" type="button" data-copy="sftp://yepzhi@yzai.local/home/yepzhi/reels/exportar">Copiar</button>
-      </div>
-    </div>
-  </details>
   <div class="grid compact" id="repo-grid">{body_cards}</div>
 </div>
 <dialog id="preview-modal" class="preview-modal">
@@ -1019,7 +984,7 @@ def _render_local_repo_html() -> bytes:
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
   const cards = Array.from(document.querySelectorAll('#repo-grid .card'));
   const totalCards = cards.length;
-  let activeFilter = 'all';
+  let activeFilter = 'reel';
   let sortDir = 'desc';
 
   function applyFilters() {{
@@ -1064,6 +1029,7 @@ def _render_local_repo_html() -> bytes:
       applyFilters();
     }});
   }}
+  applyFilters();
 
   // On-demand Preview modal (0 bytes fetched until user clicks ▶ Preview)
   const previewModal = document.getElementById('preview-modal');
