@@ -742,15 +742,15 @@ def build_world_2_science_stations(x_base, f_start, f_end, rng):
     seal.parent = p3
     assign_mat(seal, gold_mat)
     smooth(seal)
-    # Checkmark 3D
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(-0.14, 0, 0.38), rotation=(0, 0.65, 0))
+    # Checkmark 3D (✓ orientado correctamente)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(-0.12, 0, 0.36), rotation=(0, -0.68, 0))
     c1 = bpy.context.active_object
-    c1.scale = (0.08, 0.06, 0.22)
+    c1.scale = (0.08, 0.06, 0.24)
     c1.parent = p3
     assign_mat(c1, emerald_em)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.14, 0, 0.48), rotation=(0, -0.68, 0))
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.11, 0, 0.45), rotation=(0, 0.66, 0))
     c2 = bpy.context.active_object
-    c2.scale = (0.08, 0.06, 0.44)
+    c2.scale = (0.08, 0.06, 0.46)
     c2.parent = p3
     assign_mat(c2, emerald_em)
 
