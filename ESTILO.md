@@ -1,33 +1,39 @@
 # ESTILO.md — Guía Oficial VFX / 3D Cinema / Heavy SFX (JóvenesSTEM®)
 
-> **Modelo de producción vigente (`gold_standard_v1`):** ver [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md) — **intro 3D graphics-heavy → beats editoriales oscuros limpios**, HUD `MÓDULO {id} · {Título oficial}`, kickers temáticos sin numeración engañosa y segundero circular.
+> **Modelo de producción vigente (`gold_standard_v2`):** ver [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md) — **Acto 1 (`0 → 13–15 s`): animación 3D REAL minimalista y limpia (sin subtítulos) → Acto 2: cartas editoriales oscuras en HyperFrames**, bajo **una sola capa continua de HUD (`MÓDULO {id} · {Título oficial}`), segundero circular y subtítulos uniformes (`42–52 px`) de `0.00 s` al final**.
 
 ## Objetivo
-Estándar técnico y creativo para producir Reels educativos STEM (**45–60 s**, vertical `1080×1920`) con estética cinematográfica/videojuego **sin aspecto de plantilla plana**.
+Estándar técnico y creativo para producir Reels educativos STEM (**45–60 s**, vertical `1080×1920`, `30 fps`) con apertura cinematográfica 3D limpia y cuerpo editorial claro, **sin aspecto de plantilla plana ni escenas abarrotadas**.
 
 ---
 
-## 1. Motores de Render (Arquitectura Dual)
+## 1. Arquitectura Oficial en 2 Actos (Flujo Unificado)
 
-1. **`--engine blender3d` (Modo Ultra-Premium por defecto)**
-   - **Motor:** Blender 5.0.1 Python (`bpy`) + **EEVEE Next (`BLENDER_EEVEE`)** con aceleración GPU **AMD Radeon 890M**, *raytracing*, `32 TAA samples`, color `AgX - Punchy` y librerías **CC0 Poly Haven** cacheadas en `engine/assets/` (HDRIs 2K de cielo nocturno y estudio + texturas PBR de cráteres y metal cepillado).
+1. **Acto 1 (`0.00 s → 13–15 s`): Blender 5.0.1 (`BLENDER_EEVEE`) — 3D REAL Minimalista y Limpio**
    - **Hardware objetivo:** Mini PC `yzai-local` (AMD Ryzen AI 9 HX 370 · 24 hilos CPU · Radeon 890M).
-   - **Resolución / FPS:** `1080×1920` (9:16), `30 fps` cinematográfico, H.264 High (`crf 18`, `yuv420p`).
-   - **4 Mundos 3D PBR Reales por Reel** (vuelo de cámara con *Depth of Field* `f/3.2` y `TRACK_TO`):
-     - **Acto 1 (`0 s → t1`):** Océano 3D subdividido (`64×64`) con olas animadas (`DISPLACE` + micro-ondas `Bump`), cielo nocturno HDRI + nubes atmosféricas procedurales, **luna llena texturizada con cráteres**, y **brújula hero de oro cepillado, obsidiana, cristal transparente y aguja rubí amortiguada**.
-     - **Acto 2 (`t1 → t2`):** Núcleo holográfico científico con 3 giroscopios neón saturados (sin quemar a blanco), 4 nodos orbitales y partículas 3D flotantes.
-     - **Acto 3 (`t2 → t_cta`):** Prisma triangular biselado de cristal separando caos carmesí suavizado de 3 haces láser paralelos (oro, cian y esmeralda).
-     - **Acto 4 (`t_cta → fin`):** Emblema dorado JovenSTEM con reflejos metálicos de estudio, aro hexagonal cian y partículas bokeh 3D.
-2. **`--engine hyperframes` (Modo Rápido v4 Cinema, 60 fps)**
-   - Escenas *full-canvas* sin tarjetas repetitivas, 5 atmósferas de color, 4 transiciones (`circle()` iris, `polygon()` diagonal blade, zoom-through, curtain lift), ilustraciones SVG multicapa (`compass_ocean`, `scientific_lab`, `truth_vs_rumor`, `cosmos_warp`, `quantum_atom`, `cyber_network`, `stem_rocket`) y mascotas v4 con coreografía *edge-peek*.
+   - **Resolución / FPS:** `1080×1920` (9:16), `30 fps`, H.264 `yuv420p`, *raytracing*, `AgX - Punchy`, librerías **CC0 Poly Haven** cacheadas en `engine/assets/`.
+   - **Regla de encuadre:** **1 a 2 objetos protagonistas por plano** (un solo foco visual), cámara suave (*Dolly In / Tilt / Orbit*, Bezier Ease In-Out, *Depth of Field*), atmósfera oscura/nocturna/futurista.
+   - **Prohibiciones:** cero imágenes estáticas sustituyendo el 3D, cero escenas saturadas de objetos (`hero_04_instruments.png`), cero piso/escritorio de madera, cero geometría coplanar/z-fighting y **cero subtítulos ASS quemados en el render 3D**.
+   - **Salida:** `engine/assets/intros/{id}_reel{n}_intro3d_clean.mp4` (solo video, limpio).
+
+2. **Acto 2 (`13–15 s → cierre`): HyperFrames (`gold_standard_v2`) — Cartas Editoriales Oscuras**
+   - Gradientes oscuros rotativos (`CINEMA_MOODS`), tarjetas *dark-glass* con ilustraciones SVG propias y **kickers temáticos sin numeración engañosa** (números `01–04` solo para pasos secuenciales reales).
+   - Mascotas `v4-bot` y `v4-profe` con coreografía *edge-peek* sobre la zona de subtítulos.
+   - Tarjeta YouTube (`CLASE COMPLETA`) y cierre CTA oscuro oficial de producción.
 
 ---
 
-## 2. Tipografía Cinética y Zona Segura
-- **Encabezado minimalista:** pill flotante `JÓVENESSTEM · MÓDULO {id}` (`MarginV: 175`) + etiqueta sutil de acto (`01 · LA BRÚJULA`, etc.).
-- **Subtítulos *Highlight-Pop* palabra por palabra:** bloques cortos (3–4 palabras), alineación inferior segura (`MarginV: 355`), blanco puro con palabra activa resaltada en dorado `#facc15` (`\fscx114\fscy114`).
-- **Cierre CTA:** `Certifícate como JovenSTEM`, `jovenesstem.com ↗`, `@jovenesstem`, badges `Bluebook · Alberto Yépiz · NGSS · CSTA · SEP CONOCER` y pie luminoso `jovenesstem.com · creado por yepzhi.com`.
-- **Sincronización exacta:** Edge TTS `es-MX-DaliaNeural` (`+0%`) con `--write-subtitles` (VTT exacto, cero errores fonéticos).
+## 2. Tipografía, HUD y Subtítulos Uniformes (`0.00 s → fin`)
+- **Capa única continua en HyperFrames** (idéntica sobre el 3D del Acto 1 y sobre las cartas del Acto 2):
+  - **Barra superior:** `9 px`, gradiente `#facc15 → #38bdf8`.
+  - **HUD superior (`top: 185px`):** pill dorado **`MÓDULO {id} · {Título oficial corto}`** (desde `public/jsweb_catalog.json`) + anillo segundero (`dur → 0 s`).
+  - **Subtítulos cinéticos uniformes (50% más pequeños que `78–104 px`):**
+    - **Tamaño exacto:** **`42–52 px`** (`52 px` ≤ 12 chars · `46 px` 13–22 chars · `42 px` > 22 chars).
+    - **Estilo único:** bloques de `3–4` palabras (`max_chars: 26`), blanco bold (`#ffffff`) con sombra nítida y palabra activa dentro de pill amarillo `#facc15` con texto `#070b14` (`border-radius: 12px`, `padding: 2px 10px`).
+    - **Zona segura:** `bottom: 245px` (libre de la UI de Reels/TikTok).
+    - **Prohibido mezclar subtítulos ASS distintos en el Acto 1.**
+  - **Cierre CTA:** `Certifícate como JovenSTEM`, `jovenesstem.com ↗`, `@jovenesstem`, badges `Bluebook · Alberto Yépiz · NGSS · CSTA · SEP CONOCER` y pie `jovenesstem.com · creado por yepzhi.com`.
+- **Sincronización exacta:** Edge TTS `es-MX-DaliaNeural` (`+0%`) con `--write-subtitles` (VTT exacto como reloj maestro).
 
 ---
 
@@ -44,3 +50,4 @@ Sintetizados localmente en `engine/sfx/` por [sfx_engine.py](file:///Users/yepz/
 - Nunca alterar ni re-renderizar videos ya lanzados (`0.1_*`, `0.2_*`, `0.3_*`) salvo instrucción explícita.
 - Respetar el orden secuencial de publicación (`0.4_reel1 → 0.4_reel2 → ...`).
 - Nunca pronunciar `yepzhi.com` en el audio (solo crédito visual).
+- Nunca usar imágenes abarrotadas de objetos, piso/escritorio de madera ni subtítulos desiguales entre actos.
