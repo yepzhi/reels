@@ -108,21 +108,28 @@ def build_safe_zone_ass(vtt_path: Path, ass_path: Path, tl: dict):
         "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Tag,Noto Sans,42,&H0015CCFA&,&H0015CCFA&,&H00080C18&,&HCC080C18&,-1,0,0,0,100,100,2,0,3,16,0,8,70,130,210,1",
+        "Style: TagCyan,Noto Sans,42,&H00080C18&,&H00080C18&,&H00D4B606&,&H00D4B606&,-1,0,0,0,100,100,2,0,3,16,0,8,70,130,210,1",
+        "Style: TagYellow,Noto Sans,42,&H00080C18&,&H00080C18&,&H0015CCFA&,&H0015CCFA&,-1,0,0,0,100,100,2,0,3,16,0,8,70,130,210,1",
+        "Style: TagCoral,Noto Sans,42,&H00FFFFFF&,&H00FFFFFF&,&H005E3FF4&,&H005E3FF4&,-1,0,0,0,100,100,2,0,3,16,0,8,70,130,210,1",
+        "Style: TagMint,Noto Sans,42,&H00080C18&,&H00080C18&,&H0081B910&,&H0081B910&,-1,0,0,0,100,100,2,0,3,16,0,8,70,130,210,1",
         "Style: TitleBig,Noto Sans,56,&H00FFFFFF&,&H00FFFFFF&,&H00080C18&,&H80000000,-1,0,0,0,100,100,1,0,1,5,3,8,70,130,200,1",
         "Style: Caption,Noto Sans,52,&H00FFFFFF&,&H00FFFFFF&,&H00080C18&,&HBB000000,-1,0,0,0,100,100,0,0,1,5,3,2,70,135,445,1",
-        "Style: FinalUrl,Noto Sans,58,&H00080C18&,&H00080C18&,&H0015CCFA&,&H0015CCFA&,-1,0,0,0,100,100,1.5,0,3,22,0,2,70,70,220,1",
+        "Style: CtaTitle,Noto Sans,58,&H00FFFFFF&,&H00FFFFFF&,&H00070B14&,&HCC000000,-1,0,0,0,100,100,0,0,1,5,3,5,70,70,0,1",
+        "Style: CtaUrl,Noto Sans,42,&H00070B14&,&H00070B14&,&H0015CCFA&,&H0015CCFA&,-1,0,0,0,100,100,1,0,3,18,0,2,80,80,710,1",
+        "Style: CtaMeta,Noto Sans,25,&H00E2E8F0&,&H00E2E8F0&,&H00070B14&,&H00000000&,-1,0,0,0,100,100,1,0,1,3,2,2,60,60,615,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-        # Etiqueta única y grande por etapa clave (máximo 1 a la vez, >= 42 px)
+        # Etiqueta escolar colorida por etapa (1 a la vez, >= 42 px)
         f"Dialogue: 2,{sec_to_ass(sc['E']['start_sec'])},{sec_to_ass(sc['E']['end_sec'])},TitleBig,,0,0,0,,{{\\fad(200,200)}}MÉTODO CIENTÍFICO",
-        f"Dialogue: 2,{sec_to_ass(fc['observacion'])},{sec_to_ass(fc['hipotesis'] - 0.05)},Tag,,0,0,0,,{{\\fad(120,120)}}1 · OBSERVACIÓN",
-        f"Dialogue: 2,{sec_to_ass(fc['hipotesis'])},{sec_to_ass(fc['experimentacion'] - 0.05)},Tag,,0,0,0,,{{\\fad(120,120)}}2 · HIPÓTESIS",
-        f"Dialogue: 2,{sec_to_ass(fc['experimentacion'])},{sec_to_ass(fc['validacion'] - 0.05)},Tag,,0,0,0,,{{\\fad(120,120)}}3 · EXPERIMENTACIÓN",
-        f"Dialogue: 2,{sec_to_ass(fc['validacion'])},{sec_to_ass(sc['F']['end_sec'])},Tag,,0,0,0,,{{\\fad(120,120)}}4 · VALIDACIÓN",
-        # Una sola URL grande al cierre (sin duplicar ni letra legal diminuta)
-        f"Dialogue: 3,{sec_to_ass(t_url_start)},{end_ass},FinalUrl,,0,0,0,,{{\\fad(220,100)}}  jovenesstem.com  ",
+        f"Dialogue: 2,{sec_to_ass(fc['observacion'])},{sec_to_ass(fc['hipotesis'] - 0.05)},TagCyan,,0,0,0,,{{\\fad(120,120)}}  1 · OBSERVACIÓN  ",
+        f"Dialogue: 2,{sec_to_ass(fc['hipotesis'])},{sec_to_ass(fc['experimentacion'] - 0.05)},TagYellow,,0,0,0,,{{\\fad(120,120)}}  2 · HIPÓTESIS  ",
+        f"Dialogue: 2,{sec_to_ass(fc['experimentacion'])},{sec_to_ass(fc['validacion'] - 0.05)},TagCoral,,0,0,0,,{{\\fad(120,120)}}  3 · EXPERIMENTACIÓN  ",
+        f"Dialogue: 2,{sec_to_ass(fc['validacion'])},{sec_to_ass(sc['F']['end_sec'])},TagMint,,0,0,0,,{{\\fad(120,120)}}  4 · VALIDACIÓN  ",
+        # Cierre favorito restaurado (sin footer duplicado debajo)
+        f"Dialogue: 3,{sec_to_ass(sc['K']['start_sec'])},{end_ass},CtaTitle,,0,0,0,,{{\\fad(300,150)\\pos(540,940)}}Certifícate como\\N{{\\c&H0015CCFA&}}JovenSTEM",
+        f"Dialogue: 3,{sec_to_ass(sc['K']['start_sec'] + 0.15)},{end_ass},CtaUrl,,0,0,0,,{{\\fad(280,150)}}  jovenesstem.com ↗  ",
+        f"Dialogue: 3,{sec_to_ass(sc['K']['start_sec'] + 0.25)},{end_ass},CtaMeta,,0,0,0,,{{\\fad(280,150)}}@jovenesstem · Bluebook · NGSS · CSTA · SEP CONOCER\\N{{\\c&H00FFE660&}}Creado por yepzhi.com",
     ]
 
     for ch in parse_vtt_chunks(vtt_path, group_size=4):

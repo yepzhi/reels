@@ -91,17 +91,23 @@ def main():
     cm.configure_render(scene, fps=args.fps, samples=args.samples, res_scale=args.res_scale,
                         out_path=args.out, test_frame=args.test_frame)
 
-    # Mesa de laboratorio madera PBR
+    # Mesa de laboratorio escolar madera roble claro miel PBR
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, -0.15))
     table = bpy.context.active_object
     table.scale = (14.0, 6.5, 0.30)
-    t_mat = cm.make_pbr_mat("F_WoodTable", (0.24, 0.14, 0.08, 1.0), roughness=0.45, coat=0.18)
+    t_mat = cm.make_pbr_mat("F_WoodTable", (0.78, 0.58, 0.36, 1.0), roughness=0.40, coat=0.20)
     diff = cm.TEX_DIR / "wood_table_diff.jpg"
     if diff.exists():
         nt = t_mat.node_tree
         td = nt.nodes.new("ShaderNodeTexImage")
         td.image = bpy.data.images.load(str(diff), check_existing=True)
-        nt.links.new(td.outputs["Color"], nt.nodes.get("Principled BSDF").inputs["Base Color"])
+        tint = nt.nodes.new("ShaderNodeMix")
+        tint.data_type = 'RGBA'
+        tint.blend_type = 'MIX'
+        tint.inputs["Factor"].default_value = 0.52
+        tint.inputs["B"].default_value = (0.86, 0.68, 0.44, 1.0)
+        nt.links.new(td.outputs["Color"], tint.inputs["A"])
+        nt.links.new(tint.outputs["Result"], nt.nodes.get("Principled BSDF").inputs["Base Color"])
     cm.assign_mat(table, t_mat)
 
     # 4 estaciones en línea para Whip Pan nítido y un plano limpio 50-70% de ancho
@@ -154,6 +160,25 @@ def main():
     cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", parent=r3, loc=(0.44, 0.0, 0.0), scale=1.02)
     spk, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Speaker", parent=r3, loc=(0.86, 0.12, 0.0), scale=0.88)
     spk.rotation_euler = (0, 0, math.radians(-38))
+    # 3 ondas sonoras pulsantes (cian/amarillo) saliendo de la bocina hacia la planta con música
+    wave_mats = [
+        cm.make_pbr_mat("WaveCyan", (0.04, 0.86, 1.0, 1.0), emission=(0.04, 0.86, 1.0, 1.0), emission_strength=2.2),
+        cm.make_pbr_mat("WaveYellow", (0.98, 0.82, 0.10, 1.0), emission=(0.98, 0.82, 0.10, 1.0), emission_strength=2.2),
+    ]
+    for wi in range(3):
+        bpy.ops.mesh.primitive_torus_add(
+            major_radius=0.18 + wi * 0.12, minor_radius=0.018,
+            major_segments=28, minor_segments=10,
+            location=(0.68 - wi * 0.08, -0.02, 0.36),
+            rotation=(0, math.pi / 2, math.radians(-38)),
+        )
+        wv = bpy.context.active_object
+        wv.parent = r3
+        cm.assign_mat(wv, wave_mats[wi % 2])
+        for fc in range(f_exp, f_count + 1, 14):
+            phase = ((fc - f_exp) + wi * 5) % 28
+            sc = 0.65 + 0.55 * (phase / 27.0)
+            cm.kf_scale(wv, fc, (sc, sc, sc))
     _pop_station(r3, f_exp, 1.0)
 
     # 4. VALIDACIÓN: regla + tabla de datos + gráfica comparativa + flecha ciclo regreso

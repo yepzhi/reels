@@ -129,50 +129,54 @@ def _load_font(size: int, bold: bool = False):
 def generate_pillow_assets():
     from PIL import Image, ImageDraw
     GEN_DIR.mkdir(parents=True, exist_ok=True)
-    NAVY = (14, 24, 48)
-    NIGHT = (10, 18, 36)
-    CREAM = (242, 232, 208)
-    PARCHMENT = (228, 212, 178)
-    INK = (26, 32, 48)
-    BRASS = (188, 142, 52)
-    ACCENT = (245, 194, 42)
-    RED = (178, 44, 48)
-    TEAL = (24, 118, 132)
-    GREEN = (36, 132, 86)
+    NAVY = (15, 29, 64)
+    NIGHT = (11, 22, 52)
+    COBALT = (29, 78, 216)
+    CYAN = (6, 182, 212)
+    MINT = (16, 185, 129)
+    CORAL = (244, 63, 94)
+    PURPLE = (124, 58, 237)
+    YELLOW = (250, 204, 21)
+    HIGHLIGHT = (254, 240, 138)
+    CREAM = (254, 252, 232)
+    WHITE = (255, 255, 255)
+    INK = (23, 32, 56)
+    GOLD = (217, 154, 28)
 
-    # 1. Compass Rose 2K (Scene C & E)
+    # 1. Compass Rose 2K (Scene C & E — vibrante escolar)
     sz = 1024
     im = Image.new("RGBA", (sz, sz), CREAM + (255,))
     dr = ImageDraw.Draw(im)
     cx = cy = sz // 2
-    for r in (485, 455, 360, 345, 120):
-        dr.ellipse((cx - r, cy - r, cx + r, cy + r), outline=INK, width=5 if r > 400 else 3)
+    dr.ellipse((cx - 492, cy - 492, cx + 492, cy + 492), fill=(224, 242, 254, 255), outline=COBALT, width=10)
+    dr.ellipse((cx - 455, cy - 455, cx + 455, cy + 455), fill=CREAM + (255,), outline=NAVY, width=6)
+    for r in (362, 344, 126):
+        dr.ellipse((cx - r, cy - r, cx + r, cy + r), outline=CYAN if r == 344 else NAVY, width=4)
     for deg in range(0, 360, 2):
         rad = math.radians(deg - 90)
         is_maj = deg % 30 == 0
         is_mid = deg % 10 == 0
-        r0 = 408 if is_maj else (428 if is_mid else 440)
-        r1 = 454
+        r0 = 406 if is_maj else (428 if is_mid else 440)
         dr.line(
             (cx + math.cos(rad) * r0, cy + math.sin(rad) * r0,
-             cx + math.cos(rad) * r1, cy + math.sin(rad) * r1),
-            fill=INK, width=5 if is_maj else (3 if is_mid else 2),
+             cx + math.cos(rad) * 454, cy + math.sin(rad) * 454),
+            fill=CORAL if deg == 0 else (COBALT if is_maj else NAVY),
+            width=7 if is_maj else (3 if is_mid else 2),
         )
-    # 8-point compass star
     for i in range(8):
         ang = math.radians(i * 45 - 90)
-        r_tip = 325 if i % 2 == 0 else 225
+        r_tip = 328 if i % 2 == 0 else 230
         a_l = ang - math.radians(15)
         a_r = ang + math.radians(15)
         p_tip = (cx + math.cos(ang) * r_tip, cy + math.sin(ang) * r_tip)
-        p_l = (cx + math.cos(a_l) * 65, cy + math.sin(a_l) * 65)
-        p_r = (cx + math.cos(a_r) * 65, cy + math.sin(a_r) * 65)
-        c1 = RED if i == 0 else (INK if i % 2 == 0 else BRASS)
-        c2 = (220, 108, 92) if i == 0 else (PARCHMENT if i % 2 == 0 else CREAM)
-        dr.polygon([(cx, cy), p_l, p_tip], fill=c1, outline=INK)
-        dr.polygon([(cx, cy), p_tip, p_r], fill=c2, outline=INK)
-    f_card = _load_font(62, bold=True)
-    for lbl, dx, dy, col in [("N", 0, -395, RED), ("S", 0, 395, INK), ("E", 395, 0, INK), ("O", -395, 0, INK)]:
+        p_l = (cx + math.cos(a_l) * 68, cy + math.sin(a_l) * 68)
+        p_r = (cx + math.cos(a_r) * 68, cy + math.sin(a_r) * 68)
+        c1 = CORAL if i == 0 else (COBALT if i % 2 == 0 else GOLD)
+        c2 = (253, 164, 175) if i == 0 else (CYAN if i % 2 == 0 else HIGHLIGHT)
+        dr.polygon([(cx, cy), p_l, p_tip], fill=c1, outline=NAVY)
+        dr.polygon([(cx, cy), p_tip, p_r], fill=c2, outline=NAVY)
+    f_card = _load_font(64, bold=True)
+    for lbl, dx, dy, col in [("N", 0, -395, CORAL), ("S", 0, 395, COBALT), ("E", 395, 0, MINT), ("O", -395, 0, GOLD)]:
         bb = dr.textbbox((0, 0), lbl, font=f_card)
         dr.text((cx + dx - (bb[2] - bb[0]) / 2, cy + dy - (bb[3] - bb[1]) / 2 - 6), lbl, fill=col, font=f_card)
     f_deg = _load_font(24, bold=True)
@@ -181,180 +185,209 @@ def generate_pillow_assets():
         txt = str(deg)
         bb = dr.textbbox((0, 0), txt, font=f_deg)
         dr.text((cx + math.cos(rad) * 380 - (bb[2] - bb[0]) / 2,
-                 cy + math.sin(rad) * 380 - (bb[3] - bb[1]) / 2), txt, fill=INK, font=f_deg)
+                 cy + math.sin(rad) * 380 - (bb[3] - bb[1]) / 2), txt, fill=NAVY, font=f_deg)
     im.convert("RGB").save(GEN_DIR / "compass_rose_2k.png", quality=95)
 
-    # 2. Nautical Chart 2K (Scene D)
+    # 2. Nautical Chart 2K (Scene D — mapa de aventura turquesa y menta)
     cw, ch = 1280, 1920
-    chart = Image.new("RGB", (cw, ch), PARCHMENT)
+    chart = Image.new("RGB", (cw, ch), (186, 230, 253))
     dr = ImageDraw.Draw(chart)
-    # Subtle rhumb lines + grid
     for x in range(80, cw, 160):
-        dr.line((x, 0, x, ch), fill=(186, 168, 134), width=2)
+        dr.line((x, 0, x, ch), fill=(125, 211, 252), width=3)
     for y in range(80, ch, 160):
-        dr.line((0, y, cw, y), fill=(186, 168, 134), width=2)
-    # Subtle coastline silhouettes (south & top-right fogged destination)
-    dr.polygon([(0, 1920), (0, 1520), (220, 1480), (410, 1590), (540, 1740), (720, 1920)], fill=(192, 174, 138), outline=(112, 92, 62))
-    dr.polygon([(780, 0), (1280, 0), (1280, 560), (1120, 480), (960, 340), (830, 170)], fill=(188, 172, 144), outline=(118, 98, 68))
-    # Rhumb star at bottom-left
+        dr.line((0, y, cw, y), fill=(125, 211, 252), width=3)
+    dr.polygon([(0, 1920), (0, 1500), (220, 1450), (420, 1560), (560, 1730), (740, 1920)], fill=(110, 231, 183), outline=(5, 150, 105), width=6)
+    dr.polygon([(780, 0), (1280, 0), (1280, 560), (1120, 480), (960, 340), (830, 170)], fill=(167, 243, 208), outline=(16, 185, 129), width=6)
     rx, ry = 310, 1280
     for i in range(16):
         rad = math.radians(i * 22.5)
-        dr.line((rx, ry, rx + math.cos(rad) * 1400, ry + math.sin(rad) * 1400), fill=(172, 152, 118), width=2)
-    dr.ellipse((rx - 95, ry - 95, rx + 95, ry + 95), outline=INK, width=4)
-    dr.text((rx - 18, ry - 128), "N", fill=RED, font=_load_font(42, bold=True))
-    # Fog gradient masking upper destination
+        dr.line((rx, ry, rx + math.cos(rad) * 1400, ry + math.sin(rad) * 1400), fill=(56, 189, 248), width=2)
+    dr.ellipse((rx - 95, ry - 95, rx + 95, ry + 95), fill=CREAM, outline=COBALT, width=6)
+    dr.text((rx - 18, ry - 128), "N", fill=CORAL, font=_load_font(44, bold=True))
+    # Friendly cloud fog over destination
     fog = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     fdr = ImageDraw.Draw(fog)
-    for y in range(0, 780):
-        a = int(215 * (1.0 - y / 780.0) ** 1.4)
-        fdr.line((0, y, cw, y), fill=(214, 222, 232, a))
+    for y in range(0, 760):
+        a = int(218 * (1.0 - y / 760.0) ** 1.35)
+        fdr.line((0, y, cw, y), fill=(240, 249, 255, a))
+    for cx_c, cy_c, r_c in [(880, 170, 140), (1040, 220, 130), (1180, 150, 125), (960, 310, 110)]:
+        fdr.ellipse((cx_c - r_c, cy_c - r_c, cx_c + r_c, cy_c + r_c), fill=(255, 255, 255, 195))
     chart = Image.alpha_composite(chart.convert("RGBA"), fog).convert("RGB")
     dr = ImageDraw.Draw(chart)
-    dr.text((780, 190), "DESTINO", fill=(78, 86, 102), font=_load_font(48, bold=True))
-    dr.text((810, 250), "(oculto en niebla)", fill=(98, 106, 122), font=_load_font(28))
+    dr.rounded_rectangle((740, 155, 1190, 295), radius=24, fill=COBALT)
+    dr.text((810, 175), "DESTINO", fill=YELLOW, font=_load_font(52, bold=True))
+    dr.text((815, 236), "(oculto en niebla)", fill=WHITE, font=_load_font(28, bold=True))
     chart.save(GEN_DIR / "nautical_chart_2k.png", quality=95)
 
-    # 3. Notebook Hypothesis Page (Scene F2)
+    # 3. Notebook Hypothesis Page (Scene F2 — cuaderno escolar con resaltador amarillo!)
     nb = Image.new("RGB", (1024, 1360), CREAM)
     dr = ImageDraw.Draw(nb)
-    dr.line((110, 0, 110, 1360), fill=(208, 116, 110), width=4)
-    for y in range(180, 1300, 66):
-        dr.line((40, y, 984, y), fill=(182, 196, 214), width=3)
-    dr.text((140, 70), "HIPÓTESIS", fill=NAVY, font=_load_font(68, bold=True))
-    dr.text((140, 200), "Pregunta:", fill=TEAL, font=_load_font(44, bold=True))
-    dr.text((140, 266), "¿Las plantas crecen", fill=INK, font=_load_font(48))
-    dr.text((140, 332), "más con música?", fill=INK, font=_load_font(48))
-    dr.text((140, 480), "Si las plantas escuchan", fill=INK, font=_load_font(50, bold=True))
-    dr.text((140, 546), "música cada día,", fill=INK, font=_load_font(50, bold=True))
-    dr.text((140, 612), "entonces crecerán", fill=RED, font=_load_font(50, bold=True))
-    dr.text((140, 678), "más rápido.", fill=RED, font=_load_font(50, bold=True))
-    dr.text((140, 860), "Control: misma luz,", fill=(72, 82, 98), font=_load_font(38))
-    dr.text((140, 926), "misma agua, misma tierra.", fill=(72, 82, 98), font=_load_font(38))
+    # Spiral rings on left margin
+    for ry in range(70, 1320, 88):
+        dr.ellipse((14, ry, 58, ry + 44), fill=(203, 213, 225), outline=NAVY, width=4)
+        dr.rectangle((42, ry + 14, 96, ry + 30), fill=COBALT)
+    dr.line((118, 0, 118, 1360), fill=CORAL, width=5)
+    for y in range(210, 1300, 68):
+        dr.line((88, y, 988, y), fill=(191, 219, 254), width=3)
+    # Colored badge header
+    dr.rounded_rectangle((144, 62, 590, 162), radius=26, fill=COBALT)
+    dr.text((186, 80), "HIPÓTESIS", fill=YELLOW, font=_load_font(62, bold=True))
+    dr.text((146, 210), "Pregunta:", fill=CYAN, font=_load_font(44, bold=True))
+    dr.text((146, 276), "¿Las plantas crecen", fill=INK, font=_load_font(48, bold=True))
+    dr.text((146, 344), "más con música?", fill=INK, font=_load_font(48, bold=True))
+    # Yellow highlighter bar behind the hypothesis!
+    dr.rounded_rectangle((136, 476, 940, 748), radius=20, fill=HIGHLIGHT)
+    dr.text((156, 492), "Si las plantas escuchan", fill=NAVY, font=_load_font(50, bold=True))
+    dr.text((156, 560), "música cada día,", fill=NAVY, font=_load_font(50, bold=True))
+    dr.text((156, 628), "entonces crecerán", fill=CORAL, font=_load_font(50, bold=True))
+    dr.text((156, 692), "más rápido.", fill=CORAL, font=_load_font(50, bold=True))
+    dr.rounded_rectangle((146, 854, 916, 1002), radius=20, fill=(209, 250, 229), outline=MINT, width=5)
+    dr.text((178, 876), "✓ Control: misma luz,", fill=(6, 95, 70), font=_load_font(40, bold=True))
+    dr.text((178, 934), "  misma agua y tierra.", fill=(6, 95, 70), font=_load_font(40, bold=True))
     nb.save(GEN_DIR / "notebook_hypothesis_2k.png", quality=95)
 
-    # 4. Data Table & Comparison Chart (Scene F4 — sin inventar resultado!)
-    dt = Image.new("RGB", (1024, 720), CREAM)
+    # 4. Data Table & Comparison Chart (Scene F4 — EdTech interactivo color-coded, sin resultado inventado!)
+    dt = Image.new("RGB", (1024, 720), WHITE)
     dr = ImageDraw.Draw(dt)
-    dr.rectangle((20, 20, 1004, 700), outline=INK, width=5)
-    dr.rectangle((20, 20, 1004, 128), fill=NAVY)
-    dr.text((54, 46), "TABLA · MEDIR Y COMPARAR", fill=ACCENT, font=_load_font(46, bold=True))
-    cols = [20, 260, 632, 1004]
+    dr.rounded_rectangle((18, 18, 1006, 702), radius=28, fill=CREAM, outline=COBALT, width=8)
+    dr.rounded_rectangle((18, 18, 1006, 134), radius=28, fill=COBALT)
+    dr.rectangle((18, 90, 1006, 134), fill=COBALT)
+    dr.text((54, 48), "TABLA · MEDIR Y COMPARAR", fill=YELLOW, font=_load_font(46, bold=True))
+    cols = [22, 265, 634, 1002]
+    dr.rectangle((265, 134, 634, 694), fill=(224, 242, 254))
+    dr.rectangle((634, 134, 1002, 694), fill=(254, 249, 195))
     for x in cols:
-        dr.line((x, 128, x, 700), fill=INK, width=4)
+        dr.line((x, 134, x, 698), fill=COBALT, width=4)
     rows = [("Día", "Sin música", "Con música"), ("Día 1", "___ cm", "___ cm"),
             ("Día 7", "___ cm", "___ cm"), ("Día 14", "___ cm", "___ cm")]
     for ri, row in enumerate(rows):
-        y0 = 128 + ri * 140
+        y0 = 134 + ri * 140
         if ri == 0:
-            dr.rectangle((22, y0, 1002, y0 + 138), fill=(214, 204, 182))
-        dr.line((20, y0, 1004, y0), fill=INK, width=3)
-        fnt = _load_font(42, bold=(ri == 0))
+            dr.rectangle((22, y0, 1002, y0 + 136), fill=(219, 234, 254))
+        dr.line((22, y0, 1002, y0), fill=COBALT, width=3)
+        fnt = _load_font(42, bold=True if ri == 0 else False)
         for ci, txt in enumerate(row):
-            dr.text((cols[ci] + 34, y0 + 44), txt, fill=INK, font=fnt)
+            col = NAVY if ci == 0 else (COBALT if ci == 1 else (180, 83, 9))
+            dr.text((cols[ci] + 32, y0 + 44), txt, fill=col, font=fnt)
     dt.save(GEN_DIR / "plant_data_table_2k.png", quality=95)
 
-    ct = Image.new("RGB", (1024, 720), CREAM)
+    ct = Image.new("RGB", (1024, 720), WHITE)
     dr = ImageDraw.Draw(ct)
-    dr.rectangle((20, 20, 1004, 700), outline=INK, width=5)
-    dr.text((64, 52), "GRÁFICA · COMPARAR ALTURA (cm)", fill=NAVY, font=_load_font(42, bold=True))
-    dr.line((150, 580, 920, 580), fill=INK, width=6)
-    dr.line((150, 180, 150, 580), fill=INK, width=6)
+    dr.rounded_rectangle((18, 18, 1006, 702), radius=28, fill=CREAM, outline=MINT, width=8)
+    dr.rounded_rectangle((18, 18, 1006, 126), radius=28, fill=MINT)
+    dr.rectangle((18, 86, 1006, 126), fill=MINT)
+    dr.text((54, 44), "GRÁFICA · COMPARAR ALTURA (cm)", fill=NAVY, font=_load_font(42, bold=True))
+    dr.line((150, 580, 920, 580), fill=NAVY, width=6)
+    dr.line((150, 180, 150, 580), fill=NAVY, width=6)
     for gy in (260, 340, 420, 500):
-        dr.line((150, gy, 920, gy), fill=(198, 188, 168), width=2)
-    # Neutral dashed outline bars ("?" — no invented winner)
-    for bx, lbl, col in [(290, "Control", TEAL), (620, "Música", BRASS)]:
-        dr.rectangle((bx, 310, bx + 160, 578), fill=(228, 220, 202), outline=col, width=7)
-        dr.text((bx + 54, 405), "?", fill=col, font=_load_font(92, bold=True))
-        dr.text((bx + 12, 600), lbl, fill=INK, font=_load_font(42, bold=True))
+        dr.line((150, gy, 920, gy), fill=(203, 213, 225), width=2)
+    for bx, lbl, fill_c, rim_c in [(275, "Control", (224, 242, 254), COBALT), (610, "Música", (254, 240, 138), CORAL)]:
+        dr.rounded_rectangle((bx, 290, bx + 175, 578), radius=18, fill=fill_c, outline=rim_c, width=8)
+        dr.text((bx + 62, 392), "?", fill=rim_c, font=_load_font(96, bold=True))
+        dr.text((bx + 18, 598), lbl, fill=NAVY, font=_load_font(42, bold=True))
     ct.save(GEN_DIR / "plant_chart_2k.png", quality=95)
 
-    # 5. Ruler texture (Scene F4)
-    rl = Image.new("RGB", (1200, 200), (218, 184, 126))
+    # 5. Ruler texture (Scene F4 — regla escolar amarilla vibrante!)
+    rl = Image.new("RGB", (1200, 200), YELLOW)
     dr = ImageDraw.Draw(rl)
-    f_rl = _load_font(36, bold=True)
+    dr.rectangle((0, 0, 1200, 200), outline=NAVY, width=6)
+    f_rl = _load_font(38, bold=True)
     for mm in range(0, 101):
         x = 60 + int(mm * 10.8)
-        h = 75 if mm % 10 == 0 else (50 if mm % 5 == 0 else 28)
-        dr.line((x, 0, x, h), fill=INK, width=4 if mm % 10 == 0 else 2)
+        h = 78 if mm % 10 == 0 else (52 if mm % 5 == 0 else 28)
+        dr.line((x, 0, x, h), fill=NAVY, width=5 if mm % 10 == 0 else 2)
         if mm % 10 == 0:
-            dr.text((x - 12, 92), str(mm // 10), fill=INK, font=f_rl)
+            dr.text((x - 14, 96), str(mm // 10), fill=NAVY, font=f_rl)
     rl.save(GEN_DIR / "ruler_2k.png", quality=95)
 
-    # 6. Scene G Split Screen cards (1080×1920)
-    def _make_split_card(fname: str, tag: str, bg, accent, title: str, lines: list[str], badge: str):
+    # 6. Scene G Split Screen cards (1080×1920 — chat juvenil vs checklist científico)
+    def _make_split_card(fname: str, tag: str, bg, accent, title: str, lines: list[str], badge: str, is_good: bool):
         card = Image.new("RGB", (1080, 1920), bg)
         dr = ImageDraw.Draw(card)
-        dr.rectangle((60, 290, 1020, 1360), fill=CREAM if bg == NAVY else (246, 236, 214), outline=accent, width=10)
-        dr.rectangle((60, 290, 1020, 445), fill=accent)
-        dr.text((100, 328), tag, fill=NIGHT if accent == ACCENT else CREAM, font=_load_font(62, bold=True))
-        dr.text((105, 505), title, fill=INK, font=_load_font(54, bold=True))
-        y = 630
-        for ln in lines:
-            dr.text((105, y), ln, fill=(52, 60, 78), font=_load_font(44))
-            y += 76
-        dr.rectangle((105, 1145, 975, 1285), fill=NIGHT)
-        dr.text((145, 1185), badge, fill=ACCENT if accent == ACCENT else (248, 128, 128), font=_load_font(42, bold=True))
+        dr.rounded_rectangle((56, 270, 1024, 1380), radius=42, fill=CREAM, outline=accent, width=12)
+        dr.rounded_rectangle((56, 270, 1024, 440), radius=42, fill=accent)
+        dr.rectangle((56, 390, 1024, 440), fill=accent)
+        dr.text((104, 318), tag, fill=NAVY if accent == YELLOW else WHITE, font=_load_font(64, bold=True))
+        dr.text((104, 496), title, fill=NAVY, font=_load_font(54, bold=True))
+        if not is_good:
+            dr.rounded_rectangle((96, 595, 984, 1010), radius=32, fill=(255, 228, 230), outline=CORAL, width=5)
+            y = 635
+            for ln in lines:
+                dr.text((130, y), ln, fill=INK, font=_load_font(44, bold=False))
+                y += 72
+        else:
+            y = 615
+            for ln in lines:
+                dr.rounded_rectangle((100, y - 8, 980, y + 70), radius=20, fill=(209, 250, 229))
+                dr.text((128, y + 4), ln, fill=(6, 78, 59), font=_load_font(40, bold=True))
+                y += 96
+        dr.rounded_rectangle((104, 1140, 976, 1295), radius=28, fill=NAVY if is_good else CORAL)
+        dr.text((146, 1185), badge, fill=YELLOW if is_good else WHITE, font=_load_font(44, bold=True))
         card.save(GEN_DIR / fname, quality=95)
 
     _make_split_card(
-        "split_parece.png", "PARECE", (36, 24, 34), RED,
-        "Mensaje reenviado",
-        ["«Me dijeron que poner", " música hace que todas", " las plantas crezcan el", " doble de rápido…»", "", "Sin datos · Sin control"],
-        "SOLO RUMOR / OPINIÓN",
+        "split_parece.png", "PARECE", (64, 18, 42), CORAL,
+        "Chat reenviado",
+        ["«Me dijeron que poner", "música hace que todas", "las plantas crezcan el", "doble de rápido…»", "Sin datos · Sin control"],
+        "✕  SOLO RUMOR / OPINIÓN", False,
     )
     _make_split_card(
-        "split_comprueba.png", "SE COMPRUEBA", NAVY, ACCENT,
-        "Registro controlado",
-        ["• 2 macetas (control + música)", "• Misma luz, agua y tierra", "• Medir altura día 1, 7 y 14", "• Comparar con tabla", "  y gráfica real"],
-        "MEDIR Y COMPARAR",
+        "split_comprueba.png", "SE COMPRUEBA", (12, 34, 82), MINT,
+        "Prueba controlada",
+        ["✓ 2 macetas (control + música)", "✓ Misma luz, agua y tierra", "✓ Medir días 1, 7 y 14", "✓ Comparar tabla y gráfica"],
+        "★  MEDIR Y COMPARAR", True,
     )
 
-    # 7. Scene H Chalkboard + 4 Step Cards
-    cb = Image.new("RGB", (1280, 820), (24, 52, 44))
+    # 7. Scene H Chalkboard + 4 Flashcards de colores!
+    cb = Image.new("RGB", (1280, 820), (16, 78, 68))
     dr = ImageDraw.Draw(cb)
-    dr.rectangle((22, 22, 1258, 798), outline=(146, 108, 62), width=18)
-    dr.text((90, 75), "PASOS PARA MEMORIZAR:", fill=(228, 232, 220), font=_load_font(54, bold=True))
+    dr.rounded_rectangle((18, 18, 1262, 802), radius=28, outline=(245, 194, 42), width=18)
+    dr.text((88, 72), "PASOS PARA MEMORIZAR:", fill=YELLOW, font=_load_font(56, bold=True))
     cb.save(GEN_DIR / "chalkboard_steps.png", quality=95)
 
-    for idx, word in enumerate(["1. Observar", "2. Hipótesis", "3. Experimentar", "4. Validar"], 1):
-        sc = Image.new("RGB", (512, 220), CREAM)
+    flash_colors = [
+        ("1. Observar", (253, 224, 71), NAVY),
+        ("2. Hipótesis", (103, 232, 249), NAVY),
+        ("3. Experimentar", (110, 231, 183), NAVY),
+        ("4. Validar", (253, 164, 175), NAVY),
+    ]
+    for idx, (word, bg_c, fg_c) in enumerate(flash_colors, 1):
+        sc = Image.new("RGB", (512, 220), bg_c)
         dr = ImageDraw.Draw(sc)
-        dr.rectangle((8, 8, 504, 212), outline=INK, width=6)
-        dr.text((38, 78), word, fill=INK, font=_load_font(52, bold=True))
+        dr.rounded_rectangle((8, 8, 504, 212), radius=26, outline=NAVY, width=8)
+        dr.text((34, 78), word, fill=fg_c, font=_load_font(50, bold=True))
         sc.save(GEN_DIR / f"card_step_{idx}.png", quality=95)
 
-    # 8. Scene I Rumor Speech Bubble with "?"
+    # 8. Scene I Rumor Speech Bubble (morado/coral moderno)
     rb = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     dr = ImageDraw.Draw(rb)
-    dr.rounded_rectangle((36, 70, 476, 360), radius=64, fill=(32, 40, 58, 238), outline=(228, 120, 112, 255), width=10)
-    dr.polygon([(190, 355), (270, 355), (165, 445)], fill=(32, 40, 58, 238), outline=(228, 120, 112, 255))
-    dr.text((196, 118), "?", fill=(248, 232, 210, 255), font=_load_font(192, bold=True))
+    dr.rounded_rectangle((36, 70, 476, 360), radius=68, fill=(88, 28, 135, 242), outline=(244, 63, 94, 255), width=12)
+    dr.polygon([(190, 355), (270, 355), (165, 445)], fill=(88, 28, 135, 242), outline=(244, 63, 94, 255))
+    dr.text((196, 114), "?", fill=(254, 240, 138, 255), font=_load_font(196, bold=True))
     rb.save(GEN_DIR / "rumor_bubble_q.png")
 
-    # 9. Scene K Certificate ("MUESTRA")
+    # 9. Scene K Certificate ("MUESTRA" — mantenido para compatibilidad)
     cert = Image.new("RGB", (1400, 990), CREAM)
     dr = ImageDraw.Draw(cert)
-    dr.rectangle((28, 28, 1372, 962), outline=NAVY, width=14)
-    dr.rectangle((56, 56, 1344, 934), outline=BRASS, width=6)
+    dr.rectangle((24, 24, 1376, 966), outline=COBALT, width=18)
+    dr.rectangle((56, 56, 1344, 934), outline=YELLOW, width=8)
     if LOGO_PATH.exists():
         lg = Image.open(LOGO_PATH).convert("RGBA")
         lg.thumbnail((170, 170))
         cert.paste(lg, (615, 92), lg)
     dr.text((335, 290), "JÓVENESSTEM", fill=NAVY, font=_load_font(88, bold=True))
-    dr.text((390, 410), "Certificado de Dominio · Módulo 0.4", fill=TEAL, font=_load_font(38, bold=True))
-    dr.line((260, 565, 1140, 565), fill=INK, width=4)
-    dr.text((465, 495), "Nombre del Estudiante", fill=(108, 114, 128), font=_load_font(44))
-    dr.text((345, 615), "La brújula · Método científico", fill=INK, font=_load_font(48, bold=True))
-    dr.text((485, 735), "jovenesstem.com", fill=BRASS, font=_load_font(46, bold=True))
-    # Watermark "MUESTRA"
+    dr.text((390, 410), "Certificado de Dominio · Módulo 0.4", fill=COBALT, font=_load_font(38, bold=True))
+    dr.line((260, 565, 1140, 565), fill=CYAN, width=5)
+    dr.text((465, 495), "Nombre del Estudiante", fill=(100, 116, 139), font=_load_font(44))
+    dr.text((345, 615), "La brújula · Método científico", fill=NAVY, font=_load_font(48, bold=True))
+    dr.text((485, 735), "jovenesstem.com", fill=GOLD, font=_load_font(46, bold=True))
     wm = Image.new("RGBA", cert.size, (0, 0, 0, 0))
     wdr = ImageDraw.Draw(wm)
-    wdr.text((295, 360), "MUESTRA", fill=(182, 48, 48, 72), font=_load_font(176, bold=True))
+    wdr.text((295, 360), "MUESTRA", fill=(244, 63, 94, 72), font=_load_font(176, bold=True))
     wm = wm.rotate(18, resample=Image.BICUBIC)
     Image.alpha_composite(cert.convert("RGBA"), wm).convert("RGB").save(GEN_DIR / "certificado_muestra.png", quality=95)
 
-    print(f"  [OK Pillow] Gráficos documentales 2K listos en {GEN_DIR}")
+    print(f"  [OK Pillow] Gráficos juveniles didácticos 2K listos en {GEN_DIR}")
 
 
 def capture_tutor_real():

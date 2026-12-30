@@ -168,23 +168,28 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
     metal_rough = TEX_DIR / "metal_rough.jpg"
-    m_brass = make_mat("AgedBrass", (0.76, 0.56, 0.22, 1.0), metallic=0.96, roughness=0.26, coat=0.2, rough_tex=metal_rough)
-    m_brass_dark = make_mat("DarkBrass", (0.34, 0.24, 0.11, 1.0), metallic=0.92, roughness=0.38, rough_tex=metal_rough)
-    m_iron = make_mat("MatteIron", (0.11, 0.12, 0.14, 1.0), metallic=0.85, roughness=0.36, rough_tex=metal_rough)
-    m_wood = make_mat("WalnutWood", (0.20, 0.11, 0.06, 1.0), roughness=0.44, coat=0.18)
-    m_wood_lt = make_mat("WarmOak", (0.58, 0.42, 0.24, 1.0), roughness=0.48)
-    m_cream = make_mat("PaperCream", (0.92, 0.88, 0.78, 1.0), roughness=0.72)
-    m_navy = make_mat("LinenNavy", (0.06, 0.10, 0.20, 1.0), roughness=0.78)
-    m_glass = make_mat("ClearGlass", (0.84, 0.94, 0.98, 1.0), roughness=0.04, alpha=0.22, coat=1.0)
-    m_liquid = make_mat("LabLiquid", (0.14, 0.62, 0.56, 1.0), roughness=0.08, alpha=0.72, emission=(0.12, 0.55, 0.50, 1.0), em_str=0.35)
-    m_ruby = make_mat("CompassRuby", (0.78, 0.14, 0.16, 1.0), metallic=0.4, roughness=0.22)
-    m_steel = make_mat("BrushedSteel", (0.78, 0.81, 0.85, 1.0), metallic=0.95, roughness=0.22, rough_tex=metal_rough)
-    m_terra = make_mat("Terracotta", (0.58, 0.26, 0.15, 1.0), roughness=0.74)
-    m_soil = make_mat("PottingSoil", (0.10, 0.07, 0.05, 1.0), roughness=0.92)
-    m_leaf = make_mat("BotanicalLeaf", (0.14, 0.44, 0.18, 1.0), roughness=0.42, coat=0.12)
-    m_silh = make_mat("SilhouetteDark", (0.03, 0.04, 0.06, 1.0), roughness=0.68)
-    m_skin = make_mat("WarmSilhouetteHand", (0.48, 0.34, 0.25, 1.0), roughness=0.58)
-    m_sail = make_mat("CanvasSail", (0.91, 0.87, 0.78, 1.0), roughness=0.78)
+    m_brass = make_mat("AgedBrass", (0.94, 0.72, 0.22, 1.0), metallic=0.95, roughness=0.22, coat=0.3, rough_tex=metal_rough)
+    m_brass_dark = make_mat("DarkBrass", (0.44, 0.30, 0.12, 1.0), metallic=0.90, roughness=0.32, rough_tex=metal_rough)
+    m_cobalt = make_mat("SchoolCobalt", (0.11, 0.31, 0.85, 1.0), metallic=0.18, roughness=0.34, coat=0.35)
+    m_yellow = make_mat("SchoolYellow", (0.98, 0.80, 0.08, 1.0), metallic=0.05, roughness=0.32, coat=0.35)
+    m_mint = make_mat("SchoolMint", (0.06, 0.72, 0.50, 1.0), roughness=0.36, coat=0.2)
+    m_coral = make_mat("SchoolCoral", (0.96, 0.25, 0.37, 1.0), roughness=0.36, coat=0.2)
+    m_white = make_mat("ObsWhite", (0.94, 0.96, 0.99, 1.0), roughness=0.28, coat=0.45)
+    m_iron = make_mat("MatteIron", (0.10, 0.16, 0.28, 1.0), metallic=0.72, roughness=0.32, rough_tex=metal_rough)
+    m_wood = make_mat("WalnutWood", (0.44, 0.26, 0.14, 1.0), roughness=0.42, coat=0.20)
+    m_wood_lt = make_mat("WarmOak", (0.98, 0.80, 0.08, 1.0), roughness=0.34, coat=0.30)
+    m_cream = make_mat("PaperCream", (0.99, 0.98, 0.90, 1.0), roughness=0.68)
+    m_navy = m_cobalt
+    m_glass = make_mat("ClearGlass", (0.84, 0.96, 1.0, 1.0), roughness=0.04, alpha=0.22, coat=1.0)
+    m_liquid = make_mat("LabLiquid", (0.04, 0.78, 0.84, 1.0), roughness=0.08, alpha=0.78, emission=(0.06, 0.82, 0.88, 1.0), em_str=0.65)
+    m_ruby = make_mat("CompassRuby", (0.96, 0.20, 0.30, 1.0), metallic=0.35, roughness=0.22)
+    m_steel = make_mat("BrushedSteel", (0.84, 0.88, 0.94, 1.0), metallic=0.95, roughness=0.20, rough_tex=metal_rough)
+    m_terra = make_mat("Terracotta", (0.82, 0.36, 0.20, 1.0), roughness=0.68)
+    m_soil = make_mat("PottingSoil", (0.14, 0.09, 0.06, 1.0), roughness=0.90)
+    m_leaf = make_mat("BotanicalLeaf", (0.14, 0.64, 0.26, 1.0), roughness=0.38, coat=0.18)
+    m_silh = make_mat("SilhouetteDark", (0.08, 0.20, 0.48, 1.0), roughness=0.54, coat=0.18)
+    m_skin = make_mat("WarmSilhouetteHand", (0.56, 0.40, 0.30, 1.0), roughness=0.54)
+    m_sail = make_mat("CanvasSail", (0.97, 0.97, 0.94, 1.0), roughness=0.72)
     m_red_brick = make_mat("LighthouseRed", (0.62, 0.15, 0.13, 1.0), roughness=0.68)
     m_rock = make_mat("CoastRock", (0.14, 0.15, 0.17, 1.0), roughness=0.88)
     m_beacon = make_mat("BeaconGlow", (1.0, 0.88, 0.54, 1.0), roughness=0.1, emission=(1.0, 0.86, 0.46, 1.0), em_str=3.5)
@@ -392,17 +397,23 @@ def main():
     pg.scale = (0.78, 1.04, 0.07)
     assign(pg, m_cream); link_to_col(pg, col)
     add_uv_plane("Notebook_TopPage", 0.76, 1.02, (0.02, 0, 0.102), (0, 0, 0), m_nb_pg, col)
+    # 3 colorful school index tabs sticking out the right side
+    for ti, (ty, tmat) in enumerate([(0.26, m_yellow), (0.02, m_mint), (-0.22, m_coral)]):
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.45, ty, 0.068))
+        tab = bpy.context.active_object
+        tab.scale = (0.10, 0.16, 0.018)
+        assign(tab, tmat); link_to_col(tab, col)
 
-    # 7. Prop_Speaker (grounded at z=0)
+    # 7. Prop_Speaker (grounded at z=0, moderno escolar teal + aro amarillo)
     col = new_col("Prop_Speaker")
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.28))
     cab = bpy.context.active_object
     cab.scale = (0.34, 0.30, 0.56)
-    add_bevel(cab, 0.02, 2)
-    assign(cab, m_wood); link_to_col(cab, col)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.105, minor_radius=0.018, major_segments=28, minor_segments=10, location=(0, -0.155, 0.20), rotation=(math.pi / 2, 0, 0))
+    add_bevel(cab, 0.025, 3)
+    assign(cab, m_cobalt); link_to_col(cab, col)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.105, minor_radius=0.020, major_segments=28, minor_segments=10, location=(0, -0.155, 0.20), rotation=(math.pi / 2, 0, 0))
     wr = bpy.context.active_object
-    assign(wr, m_brass); smooth(wr); link_to_col(wr, col)
+    assign(wr, m_yellow); smooth(wr); link_to_col(wr, col)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.095, location=(0, -0.145, 0.20))
     wc = bpy.context.active_object
     wc.scale = (1.0, 0.35, 1.0)
@@ -467,11 +478,15 @@ def main():
     bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.095, depth=1.10, location=(0, 0, 0))
     tb = bpy.context.active_object
     tb.parent = tpiv
-    assign(tb, m_brass); smooth(tb); link_to_col(tb, col)
+    assign(tb, m_white); smooth(tb); link_to_col(tb, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.099, depth=0.14, location=(0, 0, 0.16))
+    tband = bpy.context.active_object
+    tband.parent = tpiv
+    assign(tband, m_cobalt); smooth(tband); link_to_col(tband, col)
     bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.12, depth=0.26, location=(0, 0, 0.56))
     dew = bpy.context.active_object
     dew.parent = tpiv
-    assign(dew, m_brass_dark); smooth(dew); link_to_col(dew, col)
+    assign(dew, m_brass); smooth(dew); link_to_col(dew, col)
     bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.052, depth=0.28, location=(0, 0, -0.62))
     ep = bpy.context.active_object
     ep.parent = tpiv
@@ -492,13 +507,17 @@ def main():
     lq = bpy.context.active_object
     assign(lq, m_liquid); smooth(lq); link_to_col(lq, col)
 
-    # 12. Prop_Sailboat (waterline at z=0)
+    # 12. Prop_Sailboat (waterline at z=0, azul cobalto + franja amarilla)
     col = new_col("Prop_Sailboat")
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.18))
     hull = bpy.context.active_object
     hull.scale = (0.72, 2.25, 0.38)
     add_bevel(hull, 0.16, 3)
-    assign(hull, m_wood); smooth(hull); link_to_col(hull, col)
+    assign(hull, m_cobalt); smooth(hull); link_to_col(hull, col)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.34))
+    stripe = bpy.context.active_object
+    stripe.scale = (0.74, 2.15, 0.06)
+    assign(stripe, m_yellow); link_to_col(stripe, col)
     bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.045, depth=2.6, location=(0, 0.05, 1.55))
     mast = bpy.context.active_object
     assign(mast, m_wood_lt); smooth(mast); link_to_col(mast, col)

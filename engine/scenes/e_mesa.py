@@ -32,7 +32,7 @@ def parse_args():
 
 
 def make_wood_table_mat():
-    mat = cm.make_pbr_mat("LabWoodTable", (0.24, 0.14, 0.08, 1.0), roughness=0.46, coat=0.18)
+    mat = cm.make_pbr_mat("LabWoodTable", (0.76, 0.56, 0.34, 1.0), roughness=0.40, coat=0.20)
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
     diff = cm.TEX_DIR / "wood_table_diff.jpg"
@@ -41,7 +41,13 @@ def make_wood_table_mat():
     if diff.exists():
         td = nt.nodes.new("ShaderNodeTexImage")
         td.image = bpy.data.images.load(str(diff), check_existing=True)
-        nt.links.new(td.outputs["Color"], bsdf.inputs["Base Color"])
+        tint = nt.nodes.new("ShaderNodeMix")
+        tint.data_type = 'RGBA'
+        tint.blend_type = 'MIX'
+        tint.inputs["Factor"].default_value = 0.52
+        tint.inputs["B"].default_value = (0.86, 0.68, 0.44, 1.0)
+        nt.links.new(td.outputs["Color"], tint.inputs["A"])
+        nt.links.new(tint.outputs["Result"], bsdf.inputs["Base Color"])
     if rough.exists():
         tr = nt.nodes.new("ShaderNodeTexImage")
         tr.image = bpy.data.images.load(str(rough), check_existing=True)

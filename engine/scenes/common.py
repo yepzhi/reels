@@ -264,8 +264,8 @@ def setup_world_night(bg_strength=0.45, refl_strength=0.22):
     nt.links.new(mix_cam.outputs["Shader"], out.inputs["Surface"])
 
 
-def setup_world_studio_warm(bg_color=(0.018, 0.028, 0.056, 1.0), refl_strength=0.35):
-    """Fondo documental azul noche profundo con reflejos cálidos de estudio."""
+def setup_world_studio_warm(bg_color=(0.032, 0.082, 0.21, 1.0), refl_strength=0.40):
+    """Fondo juvenil EdTech azul cobalto luminoso con reflejos cálidos."""
     world = bpy.data.worlds.new("WarmDocWorld")
     bpy.context.scene.world = world
     try:
@@ -400,7 +400,7 @@ def configure_render(scene, fps=24, samples=16, res_scale=67, out_path="out.png"
         scene.view_settings.look = 'AgX - Punchy'
     except Exception:
         pass
-    scene.view_settings.exposure = 0.12
+    scene.view_settings.exposure = 0.24
 
     out_p = Path(out_path)
     out_p.parent.mkdir(parents=True, exist_ok=True)

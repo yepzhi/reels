@@ -66,11 +66,11 @@ def main():
     cm.configure_render(scene, fps=args.fps, samples=args.samples, res_scale=args.res_scale,
                         out_path=args.out, test_frame=args.test_frame)
 
-    # Mesa oscura cálida donde reposan los instrumentos
+    # Mesa escolar roble claro miel donde reposan los instrumentos
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, -0.15))
     table = bpy.context.active_object
     table.scale = (10.0, 6.0, 0.30)
-    cm.assign_mat(table, cm.make_pbr_mat("H_WoodDesk", (0.16, 0.10, 0.06, 1.0), roughness=0.40, coat=0.22))
+    cm.assign_mat(table, cm.make_pbr_mat("H_WoodDesk", (0.72, 0.52, 0.30, 1.0), roughness=0.38, coat=0.22))
 
     # Pizarrón de fondo que se retira / baja ligeramente al revelar instrumentos
     board = _uv_plane("Chalkboard", 3.6, 2.3, (0, 1.9, 1.35), (math.pi / 2, 0, 0), cm.GEN_DIR / "chalkboard_steps.png")
@@ -106,6 +106,15 @@ def main():
         cm.kf_scale(o, fi, (0.001, 0.001, 0.001))
         cm.kf_scale(o, min(f_count, fi + 14), (scl, scl, scl))
         cm.set_bezier_ease(o, 'BEZIER', 'EASE_OUT')
+
+    # 3 burbujas turquesa subiendo dentro del matraz Erlenmeyer
+    b_mat = cm.make_pbr_mat("FlaskBubble", (0.18, 0.94, 0.96, 1.0), emission=(0.18, 0.94, 0.96, 1.0), emission_strength=1.8, alpha=0.85)
+    for bi in range(3):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.045 + bi * 0.008, location=(1.02 + (bi - 1) * 0.08, -0.22, 0.28))
+        bb = bpy.context.active_object
+        cm.assign_mat(bb, b_mat); cm.smooth(bb)
+        cm.kf_loc(bb, f_drop + 16, (1.02 + (bi - 1) * 0.06, -0.22, 0.28))
+        cm.kf_loc(bb, f_count, (1.02 + (bi - 1) * 0.05, -0.22, 0.96 + bi * 0.12))
 
     cm.setup_lighting_warm(center=(0, 0, 0.8), scale=1.2)
     cam, tgt = cm.make_camera(lens=35.0, fstop=4.2, loc=(0.0, -6.2, 2.0), target=(0, 0.2, 0.85))
