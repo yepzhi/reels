@@ -255,7 +255,7 @@ def build_youtube_manim_intro(
     chapter_title: str,
     key_points: list[str],
     intro_out: Path,
-    fps: int = 30,
+    fps: int = 60,
     dur_sec: float = 12.5,
 ) -> Path | None:
     """
@@ -433,7 +433,7 @@ def main():
     parser.add_argument("--module", required=True, help="ID del módulo JSweb, ej. 0.1")
     parser.add_argument("--voice", default="es-MX-DaliaNeural", help="Voz Edge TTS (fija: Dalia Mujer MX)")
     parser.add_argument("--rate", default="+6%", help="Velocidad Edge TTS")
-    parser.add_argument("--fps", type=int, default=30, help="FPS de salida (30 default gold_standard_v2)")
+    parser.add_argument("--fps", type=int, default=60, help="FPS de salida (60 default permanente)")
     parser.add_argument("--no-intro3d", action="store_true", help="Omite el intro 3D real Gold Standard v2")
     args = parser.parse_args()
 

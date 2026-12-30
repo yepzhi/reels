@@ -199,7 +199,7 @@ def _detect_live_progress() -> dict:
             stem = bdir.name[len("_b3d_"):]
             spec = json.loads((bdir / "spec.json").read_text(encoding="utf-8"))
             dur = max(1.0, float(spec.get("duration") or 48.0))
-            fps = max(1, int(spec.get("fps") or 30))
+            fps = max(1, int(spec.get("fps") or 60))
             total_frames = max(1, int(round(dur * fps)))
             raw_dir = bdir / "raw_3d"
             done_frames = 0
@@ -1576,9 +1576,9 @@ class ReelsHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/render":
             mod_id = str(body.get("moduleId") or "").strip()
             slot = str(body.get("slot") or "1").strip()
-            # Locked Reel render settings (gold_standard_v2 · HyperFrames · 30fps · Normal +0% · Dalia MX)
+            # Locked Reel render settings (gold_standard_v3 · HyperFrames · 60fps permanente · Normal +0% · Dalia MX)
             engine = "hyperframes"
-            fps = 30
+            fps = 60
             rate = "+0%"
             if not SAFE_MOD_RE.match(mod_id) or not SAFE_SLOT_RE.match(slot) or int(slot) > 20:
                 return self._json({"ok": False, "error": "Parámetros inválidos"}, 400)
@@ -1601,11 +1601,11 @@ class ReelsHandler(BaseHTTPRequestHandler):
             mod_id = str(body.get("moduleId") or "").strip()
             voice = "es-MX-DaliaNeural"
             rate = str(body.get("rate") or "+6%").strip()
-            fps = int(body.get("fps") or 30)
+            fps = int(body.get("fps") or 60)
             if not SAFE_MOD_RE.match(mod_id):
                 return self._json({"ok": False, "error": "moduleId inválido (ej. 0.1)"}, 400)
             if fps not in (24, 30, 60):
-                fps = 30
+                fps = 60
             if not SAFE_RATE_RE.match(rate):
                 rate = "+6%"
             cmd = [

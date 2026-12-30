@@ -22,7 +22,7 @@ config.pixel_width = 1080
 config.pixel_height = 1920
 config.frame_width = 9.0
 config.frame_height = 16.0
-config.fps = 30
+config.fps = 60
 config.background_color = "#050914"
 
 CYAN = "#38bdf8"

@@ -1286,7 +1286,7 @@ def build_dark_editorial_hybrid_project(
     audio_mp3: Path,
     vtt_file: Path,
     total_dur: float,
-    fps: int = 30,
+    fps: int = 60,
 ) -> Path:
     """Enrutador principal Gold Standard (`gold_standard_v2` / `gold_standard_v1` / `dark_editorial_hybrid_v1`)."""
     if project_dir.exists():

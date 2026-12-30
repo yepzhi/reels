@@ -276,7 +276,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--script", required=True, help="Ruta al JSON del guion, ej. exportar/0.4_reel1.json")
     parser.add_argument("--rate", default="+0%", help="Velocidad Edge TTS (fija: +0%% Normal)")
-    parser.add_argument("--fps", type=int, default=30, help="FPS de salida (30 fps Blender 3D / 60 fps HyperFrames)")
+    parser.add_argument("--fps", type=int, default=60, help="FPS de salida (60 fps default permanente)")
     parser.add_argument("--engine", choices=["blender3d", "hyperframes", "ffmpeg"], default="blender3d", help="Motor de render")
     parser.add_argument("--samples", type=int, default=32, help="Muestras EEVEE Next TAA (blender3d)")
     parser.add_argument("--hybrid", action="store_true", help="Modo híbrido rápido: GPU 67%% @ 24fps/16TAA + 24 hilos CPU Lanczos upscale 1080p")

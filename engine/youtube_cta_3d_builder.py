@@ -31,7 +31,7 @@ def render_youtube_cta_3d(
     out_mp4: Path,
     work_dir: Path,
     duration: float = 10.0,
-    fps: int = 30,
+    fps: int = 60,
 ) -> Path | None:
     """Renderiza el cierre 16:9 con click 3D colorido en HyperFrames -> out_mp4."""
     if not (GSAP_VENDOR.exists() and BRAND_HERO.exists() and BRAND_PORTRAIT.exists()):

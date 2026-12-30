@@ -34,7 +34,7 @@ from dark_editorial_hybrid_builder import _chunk_vtt_bold, _svg_youtube_dark
 from light_editorial_builder import _parse_vtt_cues
 from sfx_engine import mix_audio_with_sfx
 
-FPS = 30
+FPS = 60
 MODULE_ID = "0.5"
 MODULE_TITLE = "Ética en la Ciencia"
 

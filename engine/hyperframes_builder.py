@@ -992,7 +992,7 @@ def build_hyperframes_project(
     audio_mp3: Path,
     vtt_file: Path,
     total_dur: float,
-    fps: int = 30,
+    fps: int = 60,
 ) -> Path:
     """HyperFrames v4 Cinema: escenas full-canvas, transiciones iris/diagonal/zoom y mascotas edge-peek."""
     mod_id_raw = str(data.get("module_id") or "0.1")

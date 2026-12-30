@@ -299,7 +299,7 @@ def build_light_editorial_project(
     audio_mp3: Path,
     vtt_file: Path,
     total_dur: float,
-    fps: int = 30,
+    fps: int = 60,
 ) -> Path:
     """Construye la composición HyperFrames `light_editorial_youth_v1` (7 beats claros, SVG propios)."""
     if project_dir.exists():
