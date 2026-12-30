@@ -295,8 +295,98 @@ def _gen_sparkle(path: Path) -> None:
     _write_stereo_wav(path, left, right)
 
 
+def _gen_ocean_wind(path: Path) -> None:
+    """Ambiente suave de olas rompiendo + viento nocturno (~6.0 s loopable)."""
+    dur = 6.0
+    n = int(SR * dur)
+    rng = random.Random(512)
+    lp_l = lp_r = 0.0
+    b_l = b_r = 0.0
+    left, right = [], []
+    for i in range(n):
+        t = i / SR
+        swell = 0.48 + 0.52 * (0.5 - 0.5 * math.cos(2.0 * math.pi * (t / 6.0)))
+        swell2 = 0.72 + 0.28 * math.sin(2.0 * math.pi * (t / 2.9 + 0.6))
+        nl = rng.uniform(-1.0, 1.0)
+        nr = rng.uniform(-1.0, 1.0)
+        # Brownish low ocean body
+        b_l = 0.985 * b_l + 0.035 * nl
+        b_r = 0.985 * b_r + 0.035 * nr
+        # Soft wind hiss
+        alpha = 0.015 + 0.045 * swell
+        lp_l += alpha * (nl - lp_l)
+        lp_r += alpha * (nr - lp_r)
+        env = min(1.0, t / 0.35, (dur - t) / 0.45)
+        left.append((b_l * 1.15 * swell2 + lp_l * 0.28 * swell) * env * 0.58)
+        right.append((b_r * 1.15 * swell2 + lp_r * 0.28 * swell) * env * 0.58)
+    _write_stereo_wav(path, left, right)
+
+
+def _gen_compass_click(path: Path) -> None:
+    """Clic metálico nítido de tapa/seguro de brújula de latón (~0.12 s)."""
+    dur = 0.12
+    n = int(SR * dur)
+    rng = random.Random(707)
+    out = []
+    for i in range(n):
+        t = i / SR
+        tn = i / max(1, n - 1)
+        # Transiente metálico doble (pestillo + bisagra)
+        c1 = (math.sin(2.0 * math.pi * 2480.0 * t) * 0.45 + math.sin(2.0 * math.pi * 3920.0 * t) * 0.30) * math.exp(-t * 95.0)
+        t2 = max(0.0, t - 0.022)
+        c2 = (math.sin(2.0 * math.pi * 1720.0 * t2) * 0.35 + math.sin(2.0 * math.pi * 3140.0 * t2) * 0.22) * math.exp(-t2 * 70.0) if t >= 0.022 else 0.0
+        nz = rng.uniform(-1.0, 1.0) * math.exp(-tn * 36.0) * 0.18
+        out.append((c1 + c2 + nz) * 0.65)
+    _write_stereo_wav(path, out)
+
+
+def _gen_pencil_write(path: Path) -> None:
+    """Trazos suaves de lápiz sobre papel de cuaderno (~0.65 s)."""
+    dur = 0.65
+    n = int(SR * dur)
+    rng = random.Random(818)
+    hp = lp = 0.0
+    left, right = [], []
+    # 3 trazos cortos de escritura
+    strokes = [(0.02, 0.18), (0.23, 0.40), (0.44, 0.62)]
+    for i in range(n):
+        t = i / SR
+        env = 0.0
+        for s0, s1 in strokes:
+            if s0 <= t <= s1:
+                u = (t - s0) / (s1 - s0)
+                env = max(env, math.sin(math.pi * u) ** 0.75)
+        nz = rng.uniform(-1.0, 1.0)
+        hp = 0.72 * (hp + nz - (lp))
+        lp = nz
+        grain = 0.65 + 0.35 * math.sin(2.0 * math.pi * 24.0 * t)
+        sig = hp * env * grain * 0.22
+        left.append(sig * 0.92)
+        right.append(sig * 1.04)
+    _write_stereo_wav(path, left, right)
+
+
+def _gen_soft_bell(path: Path) -> None:
+    """Campana cálida académica (~1.15 s) para validación y cierre documental."""
+    dur = 1.15
+    n = int(SR * dur)
+    partials = [(587.33, 0.42, 3.2), (1174.66, 0.22, 4.8), (1760.0, 0.10, 6.8), (2349.32, 0.05, 8.5)]
+    left, right = [], []
+    for i in range(n):
+        t = i / SR
+        att = min(1.0, t / 0.006)
+        sl = sr_v = 0.0
+        for idx, (f, amp, dec) in enumerate(partials):
+            v = math.sin(2.0 * math.pi * f * t) * math.exp(-t * dec) * amp * att
+            sl += v * (1.0 if idx % 2 == 0 else 0.90)
+            sr_v += v * (0.90 if idx % 2 == 0 else 1.0)
+        left.append(sl * 0.58)
+        right.append(sr_v * 0.58)
+    _write_stereo_wav(path, left, right)
+
+
 def ensure_sfx_assets() -> dict[str, Path]:
-    """Garantiza que existan los 10 WAV 48 kHz estéreo cacheados en engine/sfx/."""
+    """Garantiza que existan los 14 WAV 48 kHz estéreo cacheados en engine/sfx/."""
     SFX_DIR.mkdir(parents=True, exist_ok=True)
     generators = {
         "whoosh": _gen_whoosh,
@@ -309,6 +399,10 @@ def ensure_sfx_assets() -> dict[str, Path]:
         "laser": _gen_laser,
         "sparkle": _gen_sparkle,
         "bg_stem_pad": _gen_bg_stem_pad,
+        "ocean_wind": _gen_ocean_wind,
+        "compass_click": _gen_compass_click,
+        "pencil_write": _gen_pencil_write,
+        "soft_bell": _gen_soft_bell,
     }
     paths: dict[str, Path] = {}
     for name, fn in generators.items():
@@ -332,6 +426,7 @@ def mix_audio_with_sfx(
     events: list[dict],
     out_m4a: Path,
     total_dur: float,
+    pad_vol: float = 0.105,
 ) -> Path:
     """
     Mezcla voz Edge TTS + pad ambiental duckeado + SFX sincronizados a eventos.
@@ -340,10 +435,14 @@ def mix_audio_with_sfx(
     try:
         assets = ensure_sfx_assets()
         dur = max(2.0, float(total_dur))
+        allowed = (
+            "whoosh", "pop", "tick", "riser", "chime", "impact", "boom", "laser", "sparkle",
+            "ocean_wind", "compass_click", "pencil_write", "soft_bell",
+        )
         valid_events = []
         for ev in events or []:
             etype = str(ev.get("type") or "").strip().lower()
-            if etype not in ("whoosh", "pop", "tick", "riser", "chime", "impact", "boom", "laser", "sparkle"):
+            if etype not in allowed:
                 continue
             t = float(ev.get("t", 0.0))
             if t < 0.0 or t > dur - 0.05:
@@ -371,7 +470,7 @@ def mix_audio_with_sfx(
         if _has_sidechain_filter():
             filters.append(
                 f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-                f"volume=0.105,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.3f}:d=1.2[bg_raw]"
+                f"volume={pad_vol:.3f},afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.3f}:d=1.2[bg_raw]"
             )
             filters.append(
                 "[bg_raw][v_sc]sidechaincompress=threshold=0.025:ratio=4.5:attack=20:release=260[bg_duck]"
@@ -379,7 +478,7 @@ def mix_audio_with_sfx(
         else:
             filters.append(
                 f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-                f"volume=0.068,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.3f}:d=1.2[bg_duck]"
+                f"volume={pad_vol * 0.65:.3f},afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_st:.3f}:d=1.2[bg_duck]"
             )
             filters.append("[v_sc]anullsink")
 

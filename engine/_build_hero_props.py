@@ -1,0 +1,549 @@
+#!/usr/bin/env python3
+"""
+engine/_build_hero_props.py — Construye la biblioteca reusable hero_props.blend (Blender 5.0.1).
+Cada objeto principal vive en su propia Collection nombrada (Prop_*) para importarse desde
+las escenas A–K mediante bpy.data.libraries.load.
+"""
+import math
+import sys
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parent.parent
+GEN_DIR = ROOT / "engine" / "assets" / "generated"
+TEX_DIR = ROOT / "engine" / "assets" / "textures"
+THUMB_PATH = ROOT / "exportar" / "miniaturas" / "0.4_youtube_thumb.png"
+
+
+def parse_out():
+    argv = sys.argv
+    argv = argv[argv.index("--") + 1:] if "--" in argv else []
+    if "--out" in argv:
+        return Path(argv[argv.index("--out") + 1])
+    return ROOT / "engine" / "assets" / "models" / "hero_props.blend"
+
+
+def set_bsdf(bsdf, names, value):
+    for n in names:
+        if n in bsdf.inputs:
+            bsdf.inputs[n].default_value = value
+            return
+
+
+def make_mat(name, color=(0.8, 0.8, 0.8, 1.0), metallic=0.0, roughness=0.4,
+             coat=0.0, alpha=1.0, emission=None, em_str=0.0, rough_tex=None):
+    mat = bpy.data.materials.get(name)
+    if mat:
+        return mat
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    set_bsdf(bsdf, ["Base Color"], color)
+    set_bsdf(bsdf, ["Metallic"], metallic)
+    set_bsdf(bsdf, ["Roughness"], roughness)
+    set_bsdf(bsdf, ["Coat Weight", "Clearcoat"], coat)
+    set_bsdf(bsdf, ["Alpha"], alpha)
+    if emission is not None and em_str > 0:
+        set_bsdf(bsdf, ["Emission Color", "Emission"], emission)
+        set_bsdf(bsdf, ["Emission Strength"], em_str)
+    if rough_tex and Path(rough_tex).exists():
+        img = bpy.data.images.load(str(rough_tex), check_existing=True)
+        img.colorspace_settings.name = 'Non-Color'
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = img
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["To Min"].default_value = max(0.08, roughness - 0.14)
+        mr.inputs["To Max"].default_value = min(0.75, roughness + 0.16)
+        nt.links.new(tn.outputs["Color"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+    if alpha < 0.99:
+        for attr, val in (("blend_method", "BLEND"), ("surface_render_method", "BLENDED")):
+            if hasattr(mat, attr):
+                try:
+                    setattr(mat, attr, val)
+                except Exception:
+                    pass
+    return mat
+
+
+def make_img_mat(name, path: Path, roughness=0.48, emit=0.0):
+    mat = bpy.data.materials.get(name)
+    if mat:
+        return mat
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    set_bsdf(bsdf, ["Roughness"], roughness)
+    if path.exists():
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = bpy.data.images.load(str(path), check_existing=True)
+        nt.links.new(tn.outputs["Color"], bsdf.inputs["Base Color"])
+        if emit > 0:
+            nt.links.new(tn.outputs["Color"], bsdf.inputs["Emission Color"])
+            set_bsdf(bsdf, ["Emission Strength"], emit)
+    return mat
+
+
+def link_to_col(obj, col):
+    for c in list(obj.users_collection):
+        c.objects.unlink(obj)
+    col.objects.link(obj)
+
+
+def assign(obj, mat):
+    if obj.data.materials:
+        obj.data.materials[0] = mat
+    else:
+        obj.data.materials.append(mat)
+
+
+def smooth(obj):
+    if obj.type == 'MESH':
+        for p in obj.data.polygons:
+            p.use_smooth = True
+
+
+def new_col(name):
+    col = bpy.data.collections.new(name)
+    bpy.context.scene.collection.children.link(col)
+    return col
+
+
+def add_uv_plane(name, w, h, loc, rot, mat, col):
+    mesh = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    v1 = bm.verts.new((-w / 2, -h / 2, 0))
+    v2 = bm.verts.new((w / 2, -h / 2, 0))
+    v3 = bm.verts.new((w / 2, h / 2, 0))
+    v4 = bm.verts.new((-w / 2, h / 2, 0))
+    face = bm.faces.new((v1, v2, v3, v4))
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    for lp, uv in zip(face.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
+        lp[uv_layer].uv = uv
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = loc
+    obj.rotation_euler = rot
+    assign(obj, mat)
+    link_to_col(obj, col)
+    return obj
+
+
+def add_uv_disc(name, radius, loc, mat, col, segs=48):
+    mesh = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    verts = [bm.verts.new((math.cos(2 * math.pi * i / segs) * radius,
+                           math.sin(2 * math.pi * i / segs) * radius, 0)) for i in range(segs)]
+    face = bm.faces.new(verts)
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    for lp in face.loops:
+        co = lp.vert.co
+        lp[uv_layer].uv = (0.5 + co.x / (2 * radius), 0.5 + co.y / (2 * radius))
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = loc
+    assign(obj, mat)
+    link_to_col(obj, col)
+    return obj
+
+
+def add_bevel(obj, w=0.015, segs=2):
+    m = obj.modifiers.new("Bevel", type='BEVEL')
+    m.width = w
+    m.segments = segs
+
+
+def main():
+    out_path = parse_out()
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+    metal_rough = TEX_DIR / "metal_rough.jpg"
+    m_brass = make_mat("AgedBrass", (0.76, 0.56, 0.22, 1.0), metallic=0.96, roughness=0.26, coat=0.2, rough_tex=metal_rough)
+    m_brass_dark = make_mat("DarkBrass", (0.34, 0.24, 0.11, 1.0), metallic=0.92, roughness=0.38, rough_tex=metal_rough)
+    m_iron = make_mat("MatteIron", (0.11, 0.12, 0.14, 1.0), metallic=0.85, roughness=0.36, rough_tex=metal_rough)
+    m_wood = make_mat("WalnutWood", (0.20, 0.11, 0.06, 1.0), roughness=0.44, coat=0.18)
+    m_wood_lt = make_mat("WarmOak", (0.58, 0.42, 0.24, 1.0), roughness=0.48)
+    m_cream = make_mat("PaperCream", (0.92, 0.88, 0.78, 1.0), roughness=0.72)
+    m_navy = make_mat("LinenNavy", (0.06, 0.10, 0.20, 1.0), roughness=0.78)
+    m_glass = make_mat("ClearGlass", (0.84, 0.94, 0.98, 1.0), roughness=0.04, alpha=0.22, coat=1.0)
+    m_liquid = make_mat("LabLiquid", (0.14, 0.62, 0.56, 1.0), roughness=0.08, alpha=0.72, emission=(0.12, 0.55, 0.50, 1.0), em_str=0.35)
+    m_ruby = make_mat("CompassRuby", (0.78, 0.14, 0.16, 1.0), metallic=0.4, roughness=0.22)
+    m_steel = make_mat("BrushedSteel", (0.78, 0.81, 0.85, 1.0), metallic=0.95, roughness=0.22, rough_tex=metal_rough)
+    m_terra = make_mat("Terracotta", (0.58, 0.26, 0.15, 1.0), roughness=0.74)
+    m_soil = make_mat("PottingSoil", (0.10, 0.07, 0.05, 1.0), roughness=0.92)
+    m_leaf = make_mat("BotanicalLeaf", (0.14, 0.44, 0.18, 1.0), roughness=0.42, coat=0.12)
+    m_silh = make_mat("SilhouetteDark", (0.03, 0.04, 0.06, 1.0), roughness=0.68)
+    m_skin = make_mat("WarmSilhouetteHand", (0.48, 0.34, 0.25, 1.0), roughness=0.58)
+    m_sail = make_mat("CanvasSail", (0.91, 0.87, 0.78, 1.0), roughness=0.78)
+    m_red_brick = make_mat("LighthouseRed", (0.62, 0.15, 0.13, 1.0), roughness=0.68)
+    m_rock = make_mat("CoastRock", (0.14, 0.15, 0.17, 1.0), roughness=0.88)
+    m_beacon = make_mat("BeaconGlow", (1.0, 0.88, 0.54, 1.0), roughness=0.1, emission=(1.0, 0.86, 0.46, 1.0), em_str=3.5)
+    m_ti = make_mat("DarkTitanium", (0.09, 0.10, 0.13, 1.0), metallic=0.9, roughness=0.22, coat=0.35)
+    m_rose = make_img_mat("CompassRoseMat", GEN_DIR / "compass_rose_2k.png", roughness=0.35)
+    m_nb_pg = make_img_mat("NotebookPageMat", GEN_DIR / "notebook_hypothesis_2k.png", roughness=0.68)
+    m_ruler = make_img_mat("RulerFaceMat", GEN_DIR / "ruler_2k.png", roughness=0.46)
+    m_thumb = make_img_mat("YTThumbMat", THUMB_PATH, roughness=0.22, emit=0.78)
+
+    # 1. Prop_YouthSilhouette (~1.72m tall, grounded at z=0)
+    col = new_col("Prop_YouthSilhouette")
+    parts = [
+        ("LegL", 'CYL', (-0.11, 0, 0.44), (0.085, 0.085, 0.88)),
+        ("LegR", 'CYL', (0.11, 0, 0.44), (0.085, 0.085, 0.88)),
+        ("Torso", 'CONE', (0, 0, 1.15), (0.18, 0.23, 0.62)),
+        ("CoatHem", 'CONE', (0, 0, 0.84), (0.24, 0.18, 0.28)),
+        ("ArmL", 'CYL', (-0.27, 0.02, 1.12), (0.06, 0.06, 0.54)),
+        ("ArmR", 'CYL', (0.27, 0.02, 1.12), (0.06, 0.06, 0.54)),
+        ("Neck", 'CYL', (0, 0, 1.48), (0.055, 0.055, 0.12)),
+        ("Head", 'SPH', (0, 0.02, 1.62), (0.125, 0.125, 0.14)),
+    ]
+    for nm, kind, loc, sz in parts:
+        if kind == 'CYL':
+            bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=sz[0], depth=sz[2], location=loc)
+        elif kind == 'CONE':
+            bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=sz[0], radius2=sz[1], depth=sz[2], location=loc)
+        else:
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=sz[0], location=loc)
+            bpy.context.active_object.scale = (1.0, 1.0, sz[2] / sz[0])
+        o = bpy.context.active_object
+        o.name = f"Youth_{nm}"
+        if nm == "ArmL":
+            o.rotation_euler = (0.05, 0.14, 0)
+        elif nm == "ArmR":
+            o.rotation_euler = (0.05, -0.14, 0)
+        assign(o, m_silh)
+        smooth(o)
+        link_to_col(o, col)
+
+    # Helper to build detailed hinged compass into any collection
+    def build_compass_into(col_c, prefix="C"):
+        root = bpy.data.objects.new(f"{prefix}_CompassRoot", None)
+        link_to_col(root, col_c)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.46, depth=0.14, location=(0, 0, 0))
+        body = bpy.context.active_object
+        body.name = f"{prefix}_Body"
+        add_bevel(body, 0.02, 3)
+        assign(body, m_brass)
+        smooth(body)
+        body.parent = root
+        link_to_col(body, col_c)
+
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.44, minor_radius=0.045, major_segments=48, minor_segments=16, location=(0, 0, 0.065))
+        rim = bpy.context.active_object
+        rim.name = f"{prefix}_Rim"
+        assign(rim, m_brass_dark)
+        smooth(rim)
+        rim.parent = root
+        link_to_col(rim, col_c)
+
+        dial = add_uv_disc(f"{prefix}_Dial", 0.40, (0, 0, 0.072), m_rose, col_c, segs=48)
+        dial.parent = root
+
+        # Needle pivot
+        npiv = bpy.data.objects.new(f"{prefix}_Compass_Needle", None)
+        npiv.location = (0, 0, 0.095)
+        npiv.parent = root
+        link_to_col(npiv, col_c)
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.055, depth=0.33, location=(0, 0.165, 0), rotation=(-math.pi / 2, 0, 0))
+        nn = bpy.context.active_object
+        nn.scale = (1.0, 0.25, 1.0)
+        nn.parent = npiv
+        assign(nn, m_ruby)
+        link_to_col(nn, col_c)
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.055, depth=0.33, location=(0, -0.165, 0), rotation=(math.pi / 2, 0, 0))
+        ns = bpy.context.active_object
+        ns.scale = (1.0, 0.25, 1.0)
+        ns.parent = npiv
+        assign(ns, m_steel)
+        link_to_col(ns, col_c)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.042, location=(0, 0, 0.012))
+        cap = bpy.context.active_object
+        cap.parent = npiv
+        assign(cap, m_brass)
+        smooth(cap)
+        link_to_col(cap, col_c)
+
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.41, depth=0.015, location=(0, 0, 0.118))
+        gl = bpy.context.active_object
+        gl.name = f"{prefix}_Glass"
+        assign(gl, m_glass)
+        smooth(gl)
+        gl.parent = root
+        link_to_col(gl, col_c)
+
+        # Hanging bail loop at +Y (North)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.11, minor_radius=0.018, major_segments=24, minor_segments=10, location=(0, 0.56, 0.0))
+        bail = bpy.context.active_object
+        bail.name = f"{prefix}_Bail"
+        assign(bail, m_brass)
+        smooth(bail)
+        bail.parent = root
+        link_to_col(bail, col_c)
+
+        # Hinged lid pivoted cleanly at -Y edge (opens toward viewer/back)
+        lpiv = bpy.data.objects.new(f"{prefix}_Compass_Lid", None)
+        lpiv.location = (0, 0.45, 0.085)
+        lpiv.parent = root
+        link_to_col(lpiv, col_c)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.45, depth=0.045, location=(0, -0.45, 0.02))
+        lid = bpy.context.active_object
+        lid.name = f"{prefix}_LidMesh"
+        add_bevel(lid, 0.012, 2)
+        assign(lid, m_brass)
+        smooth(lid)
+        lid.parent = lpiv
+        link_to_col(lid, col_c)
+        return root
+
+    # 2. Prop_Compass
+    col = new_col("Prop_Compass")
+    build_compass_into(col, prefix="Solo")
+
+    # 3. Prop_HandWithCompass
+    col = new_col("Prop_HandWithCompass")
+    c_root = build_compass_into(col, prefix="Hand")
+    c_root.location = (0, 0, 0.14)
+    # Palm + wrist + forearm + curved fingers cradling compass
+    h_parts = [
+        ("Forearm", 'CYL', (0, -1.18, -0.18), (0.24, 0.24, 1.35), (math.radians(78), 0, 0)),
+        ("Palm", 'CUBE', (0, -0.14, -0.05), (0.92, 0.86, 0.22), (0.05, 0, 0)),
+        ("Thumb", 'CYL', (-0.54, -0.06, 0.06), (0.10, 0.10, 0.56), (math.radians(66), 0, -0.35)),
+        ("Finger1", 'CYL', (-0.34, 0.36, 0.02), (0.08, 0.08, 0.44), (math.radians(64), 0, 0.12)),
+        ("Finger2", 'CYL', (-0.11, 0.43, 0.02), (0.08, 0.08, 0.48), (math.radians(62), 0, 0.04)),
+        ("Finger3", 'CYL', (0.13, 0.41, 0.02), (0.075, 0.075, 0.44), (math.radians(64), 0, -0.06)),
+        ("Finger4", 'CYL', (0.35, 0.33, 0.02), (0.068, 0.068, 0.36), (math.radians(68), 0, -0.14)),
+    ]
+    for nm, kind, loc, sz, rot in h_parts:
+        if kind == 'CYL':
+            bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=sz[0], depth=sz[2], location=loc, rotation=rot)
+        else:
+            bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc, rotation=rot)
+            bpy.context.active_object.scale = sz
+            add_bevel(bpy.context.active_object, 0.08, 3)
+        o = bpy.context.active_object
+        o.name = f"Hand_{nm}"
+        assign(o, m_skin if nm != "Forearm" else m_silh)
+        smooth(o)
+        link_to_col(o, col)
+
+    # 4. Prop_Magnifier
+    col = new_col("Prop_Magnifier")
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.34, minor_radius=0.036, major_segments=48, minor_segments=16, location=(0, 0, 0))
+    fr = bpy.context.active_object
+    assign(fr, m_brass); smooth(fr); link_to_col(fr, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=0.32, location=(0, 0, 0))
+    ln = bpy.context.active_object
+    ln.scale = (1.0, 1.0, 0.14)
+    assign(ln, m_glass); smooth(ln); link_to_col(ln, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.048, depth=0.14, location=(0, -0.42, 0), rotation=(math.pi / 2, 0, 0))
+    fer = bpy.context.active_object
+    assign(fer, m_brass_dark); smooth(fer); link_to_col(fer, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.056, depth=0.62, location=(0, -0.78, 0), rotation=(math.pi / 2, 0, 0))
+    hdl = bpy.context.active_object
+    assign(hdl, m_wood); smooth(hdl); link_to_col(hdl, col)
+
+    # 5. Prop_PottedPlant (grounded at z=0)
+    col = new_col("Prop_PottedPlant")
+    bpy.ops.mesh.primitive_cone_add(vertices=28, radius1=0.20, radius2=0.27, depth=0.40, location=(0, 0, 0.20))
+    pot = bpy.context.active_object
+    assign(pot, m_terra); smooth(pot); link_to_col(pot, col)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.265, minor_radius=0.032, major_segments=28, minor_segments=12, location=(0, 0, 0.39))
+    pr = bpy.context.active_object
+    assign(pr, m_terra); smooth(pr); link_to_col(pr, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.23, depth=0.06, location=(0, 0, 0.37))
+    soil = bpy.context.active_object
+    assign(soil, m_soil); link_to_col(soil, col)
+    for li in range(7):
+        ang = li * (2 * math.pi / 7.0)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.016, depth=0.38,
+                                            location=(math.cos(ang) * 0.06, math.sin(ang) * 0.06, 0.56),
+                                            rotation=(math.sin(ang) * 0.34, -math.cos(ang) * 0.34, 0))
+        st = bpy.context.active_object
+        assign(st, m_leaf); smooth(st); link_to_col(st, col)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.14,
+                                             location=(math.cos(ang) * 0.19, math.sin(ang) * 0.19, 0.72 + (li % 2) * 0.10),
+                                             rotation=(0.45, 0.2, ang))
+        lf = bpy.context.active_object
+        lf.scale = (1.35, 0.58, 0.14)
+        assign(lf, m_leaf); smooth(lf); link_to_col(lf, col)
+
+    # 6. Prop_Notebook (grounded at z=0)
+    col = new_col("Prop_Notebook")
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.04))
+    cv = bpy.context.active_object
+    cv.scale = (0.86, 1.12, 0.08)
+    add_bevel(cv, 0.012, 2)
+    assign(cv, m_navy); link_to_col(cv, col)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.02, 0, 0.065))
+    pg = bpy.context.active_object
+    pg.scale = (0.78, 1.04, 0.07)
+    assign(pg, m_cream); link_to_col(pg, col)
+    add_uv_plane("Notebook_TopPage", 0.76, 1.02, (0.02, 0, 0.102), (0, 0, 0), m_nb_pg, col)
+
+    # 7. Prop_Speaker (grounded at z=0)
+    col = new_col("Prop_Speaker")
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.28))
+    cab = bpy.context.active_object
+    cab.scale = (0.34, 0.30, 0.56)
+    add_bevel(cab, 0.02, 2)
+    assign(cab, m_wood); link_to_col(cab, col)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.105, minor_radius=0.018, major_segments=28, minor_segments=10, location=(0, -0.155, 0.20), rotation=(math.pi / 2, 0, 0))
+    wr = bpy.context.active_object
+    assign(wr, m_brass); smooth(wr); link_to_col(wr, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.095, location=(0, -0.145, 0.20))
+    wc = bpy.context.active_object
+    wc.scale = (1.0, 0.35, 1.0)
+    assign(wc, m_iron); smooth(wc); link_to_col(wc, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.048, depth=0.03, location=(0, -0.155, 0.42), rotation=(math.pi / 2, 0, 0))
+    tw = bpy.context.active_object
+    assign(tw, m_brass_dark); smooth(tw); link_to_col(tw, col)
+
+    # 8. Prop_Ruler (grounded at z=0)
+    col = new_col("Prop_Ruler")
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.02))
+    rb = bpy.context.active_object
+    rb.scale = (1.18, 0.20, 0.04)
+    add_bevel(rb, 0.008, 2)
+    assign(rb, m_wood_lt); link_to_col(rb, col)
+    add_uv_plane("Ruler_Face", 1.16, 0.19, (0, 0, 0.042), (0, 0, 0), m_ruler, col)
+
+    # 9. Prop_Microscope (grounded at z=0)
+    col = new_col("Prop_Microscope")
+    m_parts = [
+        ("Base", 'CUBE', (0, 0, 0.05), (0.62, 0.78, 0.10), (0, 0, 0), m_iron),
+        ("Pillar", 'CUBE', (0, 0.24, 0.46), (0.14, 0.18, 0.76), (0.18, 0, 0), m_iron),
+        ("Stage", 'CUBE', (0, -0.02, 0.48), (0.46, 0.42, 0.045), (0, 0, 0), m_iron),
+        ("ArmUpper", 'CUBE', (0, 0.08, 0.88), (0.14, 0.42, 0.12), (-0.35, 0, 0), m_brass),
+        ("BodyTube", 'CYL', (0, -0.08, 0.94), (0.09, 0.09, 0.62), (0.34, 0, 0), m_brass),
+        ("Eyepiece", 'CYL', (0, 0.02, 1.24), (0.065, 0.065, 0.20), (0.34, 0, 0), m_iron),
+        ("Obj1", 'CYL', (0, -0.15, 0.63), (0.036, 0.036, 0.18), (0.34, 0, 0), m_steel),
+        ("Obj2", 'CYL', (-0.07, -0.11, 0.65), (0.032, 0.032, 0.15), (0.28, 0.2, 0), m_steel),
+        ("KnobL", 'CYL', (-0.11, 0.24, 0.42), (0.075, 0.075, 0.08), (0, math.pi / 2, 0), m_brass),
+        ("KnobR", 'CYL', (0.11, 0.24, 0.42), (0.075, 0.075, 0.08), (0, math.pi / 2, 0), m_brass),
+        ("Mirror", 'CYL', (0, -0.02, 0.22), (0.11, 0.11, 0.025), (0.65, 0, 0), m_steel),
+    ]
+    for nm, kind, loc, sz, rot, mat in m_parts:
+        if kind == 'CUBE':
+            bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc, rotation=rot)
+            bpy.context.active_object.scale = sz
+            add_bevel(bpy.context.active_object, 0.014, 2)
+        else:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=sz[0], depth=sz[2], location=loc, rotation=rot)
+        o = bpy.context.active_object
+        o.name = f"Micro_{nm}"
+        assign(o, mat); smooth(o); link_to_col(o, col)
+
+    # 10. Prop_Telescope (grounded at z=0)
+    col = new_col("Prop_Telescope")
+    for ti in range(3):
+        ang = ti * (2 * math.pi / 3.0) + 0.3
+        bpy.ops.mesh.primitive_cylinder_add(
+            vertices=14, radius=0.032, depth=1.18,
+            location=(math.cos(ang) * 0.22, math.sin(ang) * 0.22, 0.52),
+            rotation=(math.sin(ang) * 0.34, -math.cos(ang) * 0.34, 0),
+        )
+        leg = bpy.context.active_object
+        assign(leg, m_wood); smooth(leg); link_to_col(leg, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.11, depth=0.18, location=(0, 0, 1.06))
+    mnt = bpy.context.active_object
+    assign(mnt, m_iron); smooth(mnt); link_to_col(mnt, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.105, depth=1.15, location=(0, -0.05, 1.24), rotation=(math.radians(66), 0, 0))
+    tb = bpy.context.active_object
+    assign(tb, m_brass); smooth(tb); link_to_col(tb, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.125, depth=0.22, location=(0, 0.45, 1.46), rotation=(math.radians(66), 0, 0))
+    dew = bpy.context.active_object
+    assign(dew, m_brass_dark); smooth(dew); link_to_col(dew, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.048, depth=0.26, location=(0, -0.58, 1.01), rotation=(math.radians(66), 0, 0))
+    ep = bpy.context.active_object
+    assign(ep, m_iron); smooth(ep); link_to_col(ep, col)
+
+    # 11. Prop_Erlenmeyer (grounded at z=0)
+    col = new_col("Prop_Erlenmeyer")
+    bpy.ops.mesh.primitive_cone_add(vertices=36, radius1=0.36, radius2=0.11, depth=0.68, location=(0, 0, 0.34))
+    fk = bpy.context.active_object
+    assign(fk, m_glass); smooth(fk); link_to_col(fk, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.108, depth=0.26, location=(0, 0, 0.78))
+    nk = bpy.context.active_object
+    assign(nk, m_glass); smooth(nk); link_to_col(nk, col)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.115, minor_radius=0.016, major_segments=32, minor_segments=12, location=(0, 0, 0.91))
+    lip = bpy.context.active_object
+    assign(lip, m_glass); smooth(lip); link_to_col(lip, col)
+    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.33, radius2=0.20, depth=0.34, location=(0, 0, 0.19))
+    lq = bpy.context.active_object
+    assign(lq, m_liquid); smooth(lq); link_to_col(lq, col)
+
+    # 12. Prop_Sailboat (waterline at z=0)
+    col = new_col("Prop_Sailboat")
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.18))
+    hull = bpy.context.active_object
+    hull.scale = (0.72, 2.25, 0.38)
+    add_bevel(hull, 0.16, 3)
+    assign(hull, m_wood); smooth(hull); link_to_col(hull, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.045, depth=2.6, location=(0, 0.05, 1.55))
+    mast = bpy.context.active_object
+    assign(mast, m_wood_lt); smooth(mast); link_to_col(mast, col)
+    bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.82, radius2=0.04, depth=2.05, location=(0.04, -0.58, 1.62), rotation=(0.05, math.pi / 2, 0))
+    sail = bpy.context.active_object
+    sail.scale = (0.95, 0.06, 0.95)
+    assign(sail, m_sail); smooth(sail); link_to_col(sail, col)
+    bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.52, radius2=0.03, depth=1.65, location=(0.04, 0.52, 1.44), rotation=(-0.05, -math.pi / 2, 0))
+    jib = bpy.context.active_object
+    jib.scale = (0.92, 0.05, 0.92)
+    assign(jib, m_sail); smooth(jib); link_to_col(jib, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.08, location=(0, 1.08, 0.52))
+    lnt = bpy.context.active_object
+    assign(lnt, m_beacon); link_to_col(lnt, col)
+
+    # 13. Prop_Lighthouse (base grounded at z=0)
+    col = new_col("Prop_Lighthouse")
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=18, ring_count=10, radius=1.35, location=(0, 0, -0.35))
+    rk = bpy.context.active_object
+    rk.scale = (1.3, 1.2, 0.65)
+    assign(rk, m_rock); link_to_col(rk, col)
+    for si in range(4):
+        z0 = 0.2 + si * 0.95
+        r1 = 0.56 - si * 0.065
+        r2 = r1 - 0.065
+        bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=r1, radius2=r2, depth=0.98, location=(0, 0, z0 + 0.48))
+        st = bpy.context.active_object
+        assign(st, m_cream if si % 2 == 0 else m_red_brick); smooth(st); link_to_col(st, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.40, depth=0.10, location=(0, 0, 4.02))
+    dk = bpy.context.active_object
+    assign(dk, m_iron); smooth(dk); link_to_col(dk, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.28, depth=0.58, location=(0, 0, 4.35))
+    lr = bpy.context.active_object
+    assign(lr, m_glass); smooth(lr); link_to_col(lr, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.20, location=(0, 0, 4.35))
+    bn = bpy.context.active_object
+    assign(bn, m_beacon); smooth(bn); link_to_col(bn, col)
+    bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=0.38, radius2=0.04, depth=0.52, location=(0, 0, 4.88))
+    rf = bpy.context.active_object
+    assign(rf, m_iron); smooth(rf); link_to_col(rf, col)
+
+    # 14. Prop_Smartphone (vertical facing -Y, 16:9 YouTube thumb framed nicely inside)
+    col = new_col("Prop_Smartphone")
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0))
+    body = bpy.context.active_object
+    body.scale = (1.10, 0.09, 2.22)
+    add_bevel(body, 0.06, 4)
+    assign(body, m_ti); smooth(body); link_to_col(body, col)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, -0.047, 0))
+    scr = bpy.context.active_object
+    scr.scale = (0.98, 0.01, 2.08)
+    assign(scr, make_mat("PhoneDarkGlass", (0.04, 0.05, 0.08, 1.0), roughness=0.14, coat=0.8))
+    link_to_col(scr, col)
+    add_uv_plane("Phone_ThumbScreen", 0.94, 0.54, (0, -0.055, 0.24), (math.pi / 2, 0, 0), m_thumb, col)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out_path))
+    print(f"HERO_PROPS_OK: {out_path} ({len(bpy.data.collections)} cols)")
+
+
+if __name__ == "__main__":
+    main()
