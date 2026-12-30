@@ -243,12 +243,22 @@ def _detect_live_progress() -> dict:
 
 def _run_job(job: dict, cmd: list[str]):
     t0 = time.time()
+    is_youtube = (job.get("kind") == "youtube")
     expected_dur_sec = None
     last_ffmpeg_log_ts = 0.0
+    in_yt_studio_hf = False
+    in_yt_compose = False
+    in_reel_hud_hf = False
+    compose_t0 = None
+    blender_t0 = None
+    yt_blender_part = 1
+    yt_part_frames = 0
     blender_total_frames = 1440
     re_audio_dur = re.compile(r"==> Audio completo:\s*(\d+(?:\.\d+)?)s|==> Duración de audio:\s*(\d+(?:\.\d+)?)s")
     re_ffmpeg_time = re.compile(r"time=(\d+):(\d+):(\d+(?:\.\d+)?)")
     re_blender_frame = re.compile(r"Saved:\s+'.*frame_(\d+)\.png'")
+    re_tts_seg = re.compile(r"==> Edge TTS segmento (\d+)/(\d+)")
+    re_yt_b3d_part = re.compile(r"==> Blender 3D YouTube 16:9 limpio:.*parte\s+(\d+)\s+\((\d+)\s+frames")
 
     def append_log(msg: str):
         ts = time.strftime("%H:%M:%S")
@@ -277,39 +287,114 @@ def _run_job(job: dict, cmd: list[str]):
             clean = line.rstrip()
             if not clean:
                 continue
-            # Parse live HyperFrames progress events
+            # Parse live HyperFrames progress events scaled to the active stage
             pm = HF_PROGRESS_RE.search(clean)
             if pm:
                 try:
                     evt = json.loads(pm.group(1))
-                    with JOBS_LOCK:
-                        if "pct" in evt:
-                            job["progress"] = max(0, min(100, int(evt["pct"])))
-                        if "code" in evt:
-                            job["stage"] = str(evt["code"])
+                    if "pct" in evt:
+                        hf_pct = max(0.0, min(100.0, float(evt["pct"])))
+                        with JOBS_LOCK:
+                            if is_youtube and in_yt_studio_hf:
+                                pct = round(12.0 + (hf_pct / 100.0) * 13.0, 1)
+                                job["progress"] = max(float(job["progress"]), pct)
+                                job["stage"] = f"studio-loop ({int(round(hf_pct))}%)"
+                            elif (not is_youtube) and in_reel_hud_hf:
+                                pct = round(82.0 + (hf_pct / 100.0) * 11.0, 1)
+                                job["progress"] = max(float(job["progress"]), pct)
+                                job["stage"] = f"hud-alpha ({int(round(hf_pct))}%)"
+                            elif not is_youtube:
+                                pct = round(10.0 + (hf_pct / 100.0) * 72.0, 1)
+                                job["progress"] = max(float(job["progress"]), pct)
+                                if "code" in evt:
+                                    job["stage"] = str(evt["code"])
                 except Exception:
                     pass
                 continue
+            # YouTube Edge TTS segment progress (0% -> 12%)
+            if is_youtube:
+                tm_seg = re_tts_seg.search(clean)
+                if tm_seg:
+                    try:
+                        seg_i = int(tm_seg.group(1))
+                        seg_tot = max(1, int(tm_seg.group(2)))
+                        pct = round(2.0 + (seg_i / seg_tot) * 10.0, 1)
+                        with JOBS_LOCK:
+                            job["progress"] = max(float(job["progress"]), pct)
+                            job["stage"] = f"edge-tts ({seg_i}/{seg_tot})"
+                            job["doneFrames"] = None
+                            job["totalFrames"] = None
+                            job["etaSec"] = None
+                    except Exception:
+                        pass
             am = re_audio_dur.search(clean)
             if am:
                 try:
                     expected_dur_sec = float(am.group(1) or am.group(2))
-                    blender_total_frames = max(1, int(round(expected_dur_sec * 30)))
+                    if is_youtube:
+                        with JOBS_LOCK:
+                            job["progress"] = max(float(job["progress"]), 12.0)
+                    else:
+                        blender_total_frames = max(1, int(round(expected_dur_sec * 30)))
                 except Exception:
                     pass
+            # YouTube Studio Loop stage transitions (12% -> 25%)
+            if is_youtube:
+                if "==> Construyendo studio HyperFrames" in clean:
+                    in_yt_studio_hf = True
+                    with JOBS_LOCK:
+                        job["stage"] = "studio-loop"
+                        job["progress"] = max(float(job["progress"]), 13.0)
+                elif "==> Studio loop listo" in clean or "==> Usando studio loop animado en caché" in clean:
+                    in_yt_studio_hf = False
+                    with JOBS_LOCK:
+                        job["progress"] = max(float(job["progress"]), 25.0)
+                ypm = re_yt_b3d_part.search(clean)
+                if ypm:
+                    try:
+                        yt_blender_part = int(ypm.group(1))
+                        yt_part_frames = max(1, int(ypm.group(2)))
+                        blender_total_frames = yt_part_frames * 2
+                        if yt_blender_part == 1 or blender_t0 is None:
+                            blender_t0 = time.time()
+                        with JOBS_LOCK:
+                            job["stage"] = f"intro3d {yt_blender_part}/2 (0/{blender_total_frames})"
+                            job["doneFrames"] = (yt_blender_part - 1) * yt_part_frames
+                            job["totalFrames"] = blender_total_frames
+                    except Exception:
+                        pass
+                elif "==> Reutilizando intro 3D YouTube limpio" in clean or "YT_INTRO_CLEAN_OK:" in clean:
+                    with JOBS_LOCK:
+                        job["progress"] = max(float(job["progress"]), 65.0)
+                        job["doneFrames"] = None
+                        job["totalFrames"] = None
+                        job["etaSec"] = None
             bm = re_blender_frame.search(clean)
             if bm:
                 try:
                     fn = int(bm.group(1))
-                    pct = min(94.0, 4.0 + (fn / max(1, blender_total_frames)) * 90.0)
-                    elapsed = max(0.5, time.time() - t0)
-                    eta = int(max(0, (blender_total_frames - fn) * (elapsed / max(1, fn)))) if fn >= 2 else None
-                    with JOBS_LOCK:
-                        job["progress"] = round(max(float(job["progress"]), pct), 1)
-                        job["stage"] = f"blender3d ({fn}/{blender_total_frames})"
-                        job["doneFrames"] = fn
-                        job["totalFrames"] = blender_total_frames
-                        job["etaSec"] = eta
+                    if is_youtube and yt_part_frames > 0:
+                        global_done = min(blender_total_frames, ((yt_blender_part - 1) * yt_part_frames) + fn)
+                        ratio = min(1.0, global_done / max(1, blender_total_frames))
+                        pct = round(25.0 + ratio * 40.0, 1)
+                        elapsed_b = max(0.5, time.time() - (blender_t0 or t0))
+                        eta = int(max(0, (blender_total_frames - global_done) * (elapsed_b / max(1, global_done)))) if global_done >= 2 else None
+                        with JOBS_LOCK:
+                            job["progress"] = max(float(job["progress"]), pct)
+                            job["stage"] = f"intro3d {yt_blender_part}/2 ({global_done}/{blender_total_frames})"
+                            job["doneFrames"] = global_done
+                            job["totalFrames"] = blender_total_frames
+                            job["etaSec"] = eta
+                    else:
+                        pct = min(94.0, 4.0 + (fn / max(1, blender_total_frames)) * 90.0)
+                        elapsed = max(0.5, time.time() - t0)
+                        eta = int(max(0, (blender_total_frames - fn) * (elapsed / max(1, fn)))) if fn >= 2 else None
+                        with JOBS_LOCK:
+                            job["progress"] = round(max(float(job["progress"]), pct), 1)
+                            job["stage"] = f"blender3d ({fn}/{blender_total_frames})"
+                            job["doneFrames"] = fn
+                            job["totalFrames"] = blender_total_frames
+                            job["etaSec"] = eta
                 except Exception:
                     pass
                 now_ts = time.time()
@@ -319,24 +404,54 @@ def _run_job(job: dict, cmd: list[str]):
             if "==> Generando voz" in clean:
                 with JOBS_LOCK:
                     job["stage"] = "edge-tts"
-                    job["progress"] = max(job["progress"], 8)
+                    job["progress"] = max(float(job["progress"]), 8.0)
             elif "==> Construyendo composición HyperFrames" in clean:
                 with JOBS_LOCK:
                     job["stage"] = "hyperframes"
-                    job["progress"] = max(job["progress"], 15)
-            elif "==> Renderizando reel viral" in clean or "==> Componiendo YouTube" in clean or "==> Renderizando YouTube" in clean:
+                    job["progress"] = max(float(job["progress"]), 10.0)
+            elif "==> Renderizando HUD transparente unificado" in clean:
+                in_reel_hud_hf = True
                 with JOBS_LOCK:
-                    job["stage"] = "youtube-compose" if "YouTube" in clean else "ffmpeg"
-                    job["progress"] = max(job["progress"], 45)
+                    job["stage"] = "hud-alpha"
+                    job["progress"] = max(float(job["progress"]), 82.0)
+            elif "==> Componiendo Acto 1 3D limpio" in clean or "==> Mezclando audio broadcast final" in clean:
+                in_reel_hud_hf = False
+                with JOBS_LOCK:
+                    job["stage"] = "compositing + SFX"
+                    job["progress"] = max(float(job["progress"]), 95.0)
+            elif "==> Renderizando reel viral" in clean or "==> Componiendo YouTube" in clean or "==> Renderizando YouTube" in clean:
+                if is_youtube:
+                    in_yt_compose = True
+                    compose_t0 = time.time()
+                    with JOBS_LOCK:
+                        job["stage"] = "youtube-compose"
+                        job["progress"] = max(float(job["progress"]), 65.0)
+                        job["doneFrames"] = None
+                        job["totalFrames"] = None
+                        job["etaSec"] = None
+                else:
+                    with JOBS_LOCK:
+                        job["stage"] = "ffmpeg"
+                        job["progress"] = max(float(job["progress"]), 45.0)
             if clean.startswith("frame=") or " time=" in clean:
                 tm = re_ffmpeg_time.search(clean)
                 if tm and expected_dur_sec and expected_dur_sec > 0:
                     cur_sec = int(tm.group(1)) * 3600 + int(tm.group(2)) * 60 + float(tm.group(3))
-                    pct = 45 + int(min(1.0, cur_sec / expected_dur_sec) * 53)
-                    with JOBS_LOCK:
-                        job["progress"] = max(job["progress"], pct)
-                        base_stage = "youtube-compose" if job["kind"] == "youtube" else "ffmpeg"
-                        job["stage"] = f"{base_stage} ({int(cur_sec)}s/{int(expected_dur_sec)}s)"
+                    if is_youtube:
+                        if in_yt_compose:
+                            ratio = min(1.0, cur_sec / expected_dur_sec)
+                            pct = round(65.0 + ratio * 34.0, 1)
+                            elapsed_c = max(0.5, time.time() - (compose_t0 or t0))
+                            eta = int(max(0, (1.0 - ratio) * (elapsed_c / max(0.01, ratio)))) if ratio >= 0.02 else None
+                            with JOBS_LOCK:
+                                job["progress"] = max(float(job["progress"]), pct)
+                                job["stage"] = f"youtube-compose ({int(cur_sec)}s/{int(expected_dur_sec)}s)"
+                                job["etaSec"] = eta
+                    else:
+                        pct = 45 + int(min(1.0, cur_sec / expected_dur_sec) * 53)
+                        with JOBS_LOCK:
+                            job["progress"] = max(float(job["progress"]), float(pct))
+                            job["stage"] = f"ffmpeg ({int(cur_sec)}s/{int(expected_dur_sec)}s)"
                 now_ts = time.time()
                 if now_ts - last_ffmpeg_log_ts < 3.0:
                     continue

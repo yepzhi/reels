@@ -1157,7 +1157,7 @@
         moduleId: state.selectedModuleId,
         voice: document.getElementById("yt-voice").value,
         rate: document.getElementById("yt-rate").value,
-        fps: 60
+        fps: 30
       });
       const qMsg = (yRes?.queueLength || 0) > 1 ? ` (en cola #${yRes.queueLength})` : "";
       showToast(`📺 Renderizando clase de YouTube (${state.selectedModuleId})${qMsg}`);
