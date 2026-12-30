@@ -1,50 +1,19 @@
-# ESTILO.md — Guía Oficial VFX / 3D Cinema / Heavy SFX (JóvenesSTEM®)
+# ESTILO.md — Guía Oficial Multi-Motor (`gold_standard_v3` · 7 Herramientas)
 
-> **Estándar maestro definitivo (`gold_standard_v2`):** ver [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md) — **Acto 1 (`0 → 13–15 s`): animación 3D REAL minimalista y limpia (sin subtítulos) → Acto 2: cartas editoriales oscuras en HyperFrames**, bajo **una sola capa continua de HUD (`MÓDULO {id} · {Título oficial}`), barra de progreso y subtítulos uniformes de `0.00 s` al final**.
+> **Estándar maestro completo:** [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md)
 >
 > **Guías por módulo:** [CAP 0 (`0.1`–`0.10`)](file:///Users/yepz/yepzDev/reels/docs/GUIA_GRAFICA_CAP0_GOLD.md) · [CAP 1 (`1.1`–`1.41`)](file:///Users/yepz/yepzDev/reels/docs/GUIA_GRAFICA_CAP1_GOLD.md) · [Índice JSON](file:///Users/yepz/yepzDev/reels/engine/gold_guides_cap0_cap1.json)
 
-## Objetivo
-Estándar técnico y creativo unificado para **Reels (`1080×1920 @ 30 fps`, 45–60 s)** y **YouTube (`1920×1080 @ 30 fps`, clase completa)** con apertura cinematográfica 3D limpia y cuerpo editorial oscuro legible.
+## Arsenal Oficial (7 herramientas open-source en `yzai-local`)
+1. **Manim v0.22.1** (`~/reels/.venv_motion`) — ecuaciones, vectores, diagramas y demostraciones estilo 3Blue1Brown.
+2. **Lemo-Opuscar** (`engine/tools/lemo-opuscar`) — 99 estilos cinematográficos en Canvas/WebGL (`lidar-survey`, `blueprint`, `watercolor`, `dark-documentary`, `oscilloscope-math`, `ink-wash`).
+3. **Blender 5.0.1 + MCP for Blender** (`engine/tools/mcp-for-blender`) — 3D PBR minimalista (1–2 objetos por plano, sin madera, sin texto quemado).
+4. **Video Shotcraft** (`engine/tools/video-shotcraft`) — planos 2.5D con perspectiva y showcase real de UI (`jovenesstem.com`).
+5. **React Three Rapier / Rapier3D** (`engine/tools/rapier_lab`) — física rígida real determinística (gravedad, colisiones, balanzas, órbitas).
+6. **PixelFX v0.3.1** (`engine/tools/pixelfx`) — 244 efectos procedurales 16-bit en spritesheets PNG (especiales retro/arcade/programación).
+7. **Librosa 1.0.1** ([librosa_beats.py](file:///Users/yepz/yepzDev/reels/engine/librosa_beats.py)) — análisis de cadencia y beats musicales para sincronizar pulsos y micro-SFX en todos los Reels.
 
----
-
-## 1. Arquitectura Oficial en 2 Actos (Reels y YouTube)
-
-1. **Acto 1 (`0.00 s → 12–15 s`): Blender 5.0.1 (`BLENDER_EEVEE`) — 3D REAL Minimalista y Limpio**
-   - **Hardware:** Mini PC `yzai-local` (AMD Ryzen AI 9 HX 370 · Radeon 890M).
-   - **Reels:** `1080×1920`, `30 fps`, H.264 `yuv420p` → `engine/assets/intros/{id}_reel{n}_intro3d_clean.mp4`.
-   - **YouTube:** `1920×1080` nativo 16:9, `30 fps` → `engine/assets/intros/{id}_youtube_intro3d_clean.mp4` ([yt_intro3d_generic.py](file:///Users/yepz/yepzDev/reels/engine/scenes/yt_intro3d_generic.py)).
-   - **Encuadre:** **1 a 2 objetos protagonistas por plano**, cámara Bezier Ease In-Out (*Dolly In / Tilt / Orbit*), *Depth of Field* sutil, atmósfera oscura/nocturna/espacial o pedestal obsidiana.
-   - **Prohibido:** imágenes estáticas sustituyendo el 3D, escenas abarrotadas (`hero_04_instruments.png`), piso/escritorio de madera, z-fighting y **subtítulos ASS quemados en el render 3D**.
-
-2. **Acto 2 (`12–15 s → cierre`): Cartas Editoriales Oscuras**
-   - **Reels:** HyperFrames `gold_standard_v2` (`CINEMA_MOODS`, tarjetas *dark-glass*, kickers temáticos **sin números engañosos**, mascotas *edge-peek* `v4-bot`/`v4-profe`, CTA oscuro oficial).
-   - **YouTube:** `yt_studio_v9_gold` (`CONCEPTO CLAVE` sin números engañosos en panel izq. + storyboards SVG en panel der. + 2 mascotas exteriores).
-
----
-
-## 2. Tipografía, HUD y Subtítulos Uniformes (`0.00 s → fin`)
-- **Reels (`1080×1920`):**
-  - Barra superior `9 px` (`#facc15 → #38bdf8`), HUD `MÓDULO {id} · {Título oficial corto}` + anillo segundero animado (`dur → 0 s`).
-  - Subtítulos uniformes **`42–52 px`** (`intro_hud.mov` transparente sobre 3D + mismo CSS en cartas): `3–4` palabras (`max_chars: 26`), blanco bold + pill amarillo `#facc15` (`#070b14` ink), `bottom: 245px`.
-- **YouTube (`1920×1080`):**
-  - Pill superior continuo `MÓDULO {id} · {Título oficial corto}` + barra de progreso `#facc15`.
-  - Subtítulos uniformes **`54 px`**: blanco bold con contorno nítido y palabra activa amarilla `#facc15`, idénticos sobre intro 3D y sobre cartas (`MarginV: 148`).
-- **Sincronización:** Edge TTS `es-MX-DaliaNeural` con VTT exacto como reloj maestro.
-
----
-
-## 3. Estándar **Heavy Cinema SFX** (Reels, `48 kHz` Estéreo)
-Sintetizados localmente en `engine/sfx/` por [sfx_engine.py](file:///Users/yepz/yepzDev/reels/engine/sfx_engine.py):
-- **Voz broadcast:** `highpass=80 Hz` + `acompressor` (`-18 dB`, `3:1`) + `alimiter`.
-- **Música ambient STEM:** loop 32 s (`Dm7 → Fmaj7 → Cmaj9 → Am7`) con *sidechain ducking*.
-- **Salida de audio:** AAC-LC **48 kHz estéreo, 192 kbps**, `+faststart`.
-
----
-
-## 4. Reglas Inmutables
-- Nunca alterar ni re-renderizar videos ya lanzados (`0.1_*`, `0.2_*`, `0.3_*`).
-- Respetar el orden secuencial de publicación.
-- Nunca pronunciar `yepzhi.com` en el audio (solo crédito visual).
-- Nunca usar madera, imágenes abarrotadas ni subtítulos desiguales entre actos.
+## Reglas Comunes e Inmutables
+- **Reels (`1080×1920 @ 30 fps`):** HUD `MÓDULO {id} · {Título oficial corto}`, anillo segundero, **subtítulos uniformes `42–52 px` con pill `#facc15` de `0.00 s` al final**, AAC `48 kHz`, `+faststart`.
+- **YouTube (`1920×1080 @ 30 fps`):** intro 3D real 16:9 limpia (`12–16 s`) → `xfade 0.45 s` → estudio oscuro `yt_studio_v9_gold` + **subtítulos uniformes `54 px` de `0.00 s` al final**.
+- **Prohibiciones:** cero madera, cero imágenes saturadas de objetos, cero subtítulos desiguales entre actos, nunca pronunciar `yepzhi.com` en audio, nunca tocar `0.1_*`–`0.3_*`.

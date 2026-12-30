@@ -560,28 +560,67 @@ def fmt_beats(beats: list[tuple[str, str]]) -> str:
     return " → ".join(f"`{k}` {v}" for k, v in beats)
 
 
+def assign_tools(mid: str, title: str, r1_text: str, r2_text: str) -> dict:
+    """Asigna inteligentemente la herramienta principal y secundaria de las 7 disponibles según el guion."""
+    import re as _re
+    low = f"{title} {r1_text} {r2_text}".lower().replace("tutor de ia", "")
+    has = lambda pat: bool(_re.search(pat, low))
+    if mid == "0.4":
+        r1_tool = ("Blender 5.0.1 3D", "HyperFrames dark-glass + Librosa")
+        r2_tool = ("Blender 5.0.1 3D", "HyperFrames dark-glass + Librosa")
+    elif mid in ("0.5", "0.7", "0.10", "1.1", "1.2", "1.3", "1.10", "1.11", "1.12", "1.29", "1.39"):
+        r1_tool = ("Manim + Librosa", "Lemo-Opuscar (lidar-survey / blueprint)")
+        r2_tool = ("Lemo-Opuscar (oscilloscope-math / watercolor)", "Manim")
+    elif mid in ("1.6", "1.8", "1.9", "1.17", "1.18", "1.20", "1.21", "1.24", "1.28", "1.33", "1.34", "1.35"):
+        r1_tool = ("Rapier 3D + Three.js", "Blender 5.0.1 3D")
+        r2_tool = ("Blender 5.0.1 3D + Manim", "Librosa")
+    elif mid in ("0.1", "0.2", "0.3", "0.6", "0.8", "0.9") or has(r"\b(algoritmo|software|programaci[oó]n|inteligencia artificial)\b"):
+        r1_tool = ("Video Shotcraft 2.5D UI", "Lemo-Opuscar (dark-documentary / blueprint)")
+        r2_tool = ("Blender 5.0.1 3D / Manim", "Librosa")
+    elif has(r"\b(clima|sostenibilidad|aire|p[aá]lido punto|eco del universo|habitabilidad|venus|enfriamiento|corteza|supernova|hierro|gigantes rojas|magnet[oó]sfera|ex[oó]sfera)\b"):
+        r1_tool = ("Lemo-Opuscar (watercolor / lidar-survey)", "Blender 5.0.1 3D")
+        r2_tool = ("Blender 5.0.1 3D", "Manim + Librosa")
+    else:
+        r1_tool = ("Blender 5.0.1 3D", "Lemo-Opuscar (blueprint)")
+        r2_tool = ("Manim + Lemo-Opuscar", "Librosa")
+    # Especiales donde PixelFX encaja genial como variante energética / retro
+    if mid in ("0.5", "1.26", "1.28", "1.31", "1.34", "1.40"):
+        r2_tool = (r2_tool[0], "PixelFX v0.3.1 (energía/retro) + Librosa")
+    return {
+        "r1_primary": r1_tool[0],
+        "r1_secondary": r1_tool[1],
+        "r2_primary": r2_tool[0],
+        "r2_secondary": r2_tool[1],
+        "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme",
+    }
+
+
 def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: dict, by_kp: dict) -> str:
     lines = [
-        f"# GUÍA GRÁFICA OFICIAL — CAPÍTULO {ch_num}: {ch_label} (`gold_standard_v2`)",
+        f"# GUÍA GRÁFICA OFICIAL — CAPÍTULO {ch_num}: {ch_label} (`gold_standard_v3` · 7 Herramientas)",
         "",
         "> **Estándar maestro obligatorio:** [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md)",
         "> ",
-        "> - **Reels (`1080×1920 @ 30 fps`):** Acto 1 (`0 → 13–15 s`, **3D REAL minimalista** en Blender 5.0.1, máx. 1–2 objetos por plano, **sin madera, sin imágenes abarrotadas, sin ASS quemados**) → Acto 2 (**cartas oscuras** HyperFrames con kickers temáticos **sin números engañosos**) → CTA oscuro de producción. **Subtítulos uniformes `42–52 px` con pill `#facc15` de `0.00 s` al final.**",
-        "> - **YouTube (`1920×1080 @ 30 fps`):** Intro 3D real minimalista widescreen (`12–15 s`, **sin texto quemado**) → `xfade 0.45 s` → estudio oscuro `yt_studio_v9_gold` (`CONCEPTO CLAVE` sin números engañosos, 2 mascotas exteriores) + **subtítulos uniformes `54 px` de `0.00 s` al final.**",
+        "> **Arsenal multi-motor asignado por guion:** `Manim v0.22.1` (ecuaciones/diagramas 3B1B) · `Lemo-Opuscar` (lidar-survey / blueprint / watercolor / dark-documentary) · `Blender 5.0.1 + MCP` (3D PBR minimalista) · `Video Shotcraft` (UI 2.5D real) · `Rapier 3D` (física rígida real) · `PixelFX v0.3.1` (244 FX 16-bit) · `Librosa 1.0.1` (beats/cadencia en todos).",
+        "> ",
+        "> - **Reels (`1080×1920 @ 30 fps`):** HUD `MÓDULO {id} · {Título oficial corto}` + anillo segundero + **subtítulos uniformes `42–52 px` con pill `#facc15` de `0.00 s` al final.**",
+        "> - **YouTube (`1920×1080 @ 30 fps`):** Intro 3D real minimalista widescreen (`12–16 s`, sin texto quemado) → `xfade 0.45 s` → estudio oscuro `yt_studio_v9_gold` + **subtítulos uniformes `54 px` de `0.00 s` al final.**",
         "> - **Regla de audio:** `yepzhi.com` **nunca** se pronuncia (solo crédito visual `creado por yepzhi.com`).",
         "",
         "---",
         "",
         "## Índice rápido",
         "",
-        "| Módulo | HUD Oficial (`MÓDULO {id} · ...`) | Estado | YouTube Intro 3D |",
+        "| Módulo | HUD Oficial | Motor Principal R1 / R2 | Estado |",
         "|---|---|---|---|",
     ]
     for m in mods:
         mid = m["id"]
         c = CURATED[mid]
-        yt_p1, yt_p2, yt_acc = c["yt_assets"]
-        lines.append(f"| `{mid}` | `MÓDULO {mid} · {short_title(m['title'])}` | {c['status']} | `{yt_p1}` → `{yt_p2}` (`{yt_acc}`) |")
+        r1 = by_script.get(mid, {}).get(1, {})
+        r2 = by_script.get(mid, {}).get(2, {})
+        tl = assign_tools(mid, m["title"], r1.get("script", ""), r2.get("script", ""))
+        lines.append(f"| `{mid}` | `MÓDULO {mid} · {short_title(m['title'])}` | {tl['r1_primary']} / {tl['r2_primary']} | {c['status']} |")
 
     lines.extend(["", "---", ""])
     for m in mods:
@@ -591,6 +630,7 @@ def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: d
         c = CURATED[mid]
         r1 = by_script.get(mid, {}).get(1, {})
         r2 = by_script.get(mid, {}).get(2, {})
+        tl = assign_tools(mid, title, r1.get("script", ""), r2.get("script", ""))
         kps = by_kp.get(mid, [])[:4]
         yt_p1, yt_p2, yt_acc = c["yt_assets"]
 
@@ -599,21 +639,23 @@ def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: d
             f"- **HUD:** `MÓDULO {mid} · {st}` · **Estado:** `{c['status']}`",
             "",
             f"### Reel `{mid}_reel1` — *{r1.get('title', 'Slot 1')}*",
-            f"- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**",
+            f"- **Herramientas:** Principal: **`{tl['r1_primary']}`** · Apoyo: `{tl['r1_secondary']}` · Base: `{tl['always']}`",
+            f"- **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**",
             f"  - *Plano 1:* {c['r1_p1']}",
             f"  - *Plano 2:* {c['r1_p2']}",
-            f"- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** {fmt_beats(c['r1_beats'])}",
-            f"- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.",
+            f"- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** {fmt_beats(c['r1_beats'])}",
+            f"- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oficial `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.",
             "",
             f"### Reel `{mid}_reel2` — *{r2.get('title', 'Slot 2')}*",
-            f"- **Acto 1 (3D real minimalista limpio `0 → 13–15 s`, sin ASS):**",
+            f"- **Herramientas:** Principal: **`{tl['r2_primary']}`** · Apoyo: `{tl['r2_secondary']}` · Base: `{tl['always']}`",
+            f"- **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**",
             f"  - *Plano 1:* {c['r2_p1']}",
             f"  - *Plano 2:* {c['r2_p2']}",
-            f"- **Acto 2 (cartas oscuras HyperFrames `42–52 px`):** {fmt_beats(c['r2_beats'])}",
-            f"- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oscuro `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.",
+            f"- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** {fmt_beats(c['r2_beats'])}",
+            f"- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oficial `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.",
             "",
             f"### YouTube `{mid}_youtube` (`1920×1080 @ 30 fps`)",
-            f"- **Intro 3D minimalista (12–15 s, sin texto quemado):** `{yt_p1}` → `{yt_p2}` (acento `{yt_acc}`, `engine/scenes/yt_intro3d_generic.py --module {mid}`).",
+            f"- **Intro 3D minimalista (12–16 s, sin texto quemado):** `{yt_p1}` → `{yt_p2}` (acento `{yt_acc}`, `engine/scenes/yt_intro3d_generic.py --module {mid}`).",
             f"- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/{mid}.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.",
         ])
         if kps:
@@ -669,18 +711,24 @@ def main():
         r1 = by_script.get(mid, {}).get(1, {})
         r2 = by_script.get(mid, {}).get(2, {})
         yt_p1, yt_p2, yt_acc = c["yt_assets"]
+        tl = assign_tools(mid, m["title"], r1.get("script", ""), r2.get("script", ""))
         json_payload["modules"][mid] = {
             "id": mid,
             "title": m["title"],
             "hud_title": f"MÓDULO {mid} · {short_title(m['title'])}",
             "status": c["status"],
+            "tools": tl,
             "reel1": {
                 "title": r1.get("title", ""),
+                "primary_tool": tl["r1_primary"],
+                "secondary_tool": tl["r1_secondary"],
                 "act1_3d": [c["r1_p1"], c["r1_p2"]],
                 "act2_cards": [{"kicker": k, "label": v} for k, v in c["r1_beats"]],
             },
             "reel2": {
                 "title": r2.get("title", ""),
+                "primary_tool": tl["r2_primary"],
+                "secondary_tool": tl["r2_secondary"],
                 "act1_3d": [c["r2_p1"], c["r2_p2"]],
                 "act2_cards": [{"kicker": k, "label": v} for k, v in c["r2_beats"]],
             },

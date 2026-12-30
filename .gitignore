@@ -29,6 +29,7 @@ exportar/*.json
 .env.*
 !.env.example
 .venv/
+.venv_motion/
 venv/
 __pycache__/
 *.pyc
@@ -39,3 +40,4 @@ data/
 engine/icons/
 engine/sfx/*.wav
 engine/assets/
+engine/tools/
