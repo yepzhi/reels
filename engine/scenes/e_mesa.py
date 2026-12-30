@@ -95,11 +95,12 @@ def main():
     cm.configure_render(scene, fps=args.fps, samples=args.samples, res_scale=args.res_scale,
                         out_path=args.out, test_frame=args.test_frame)
 
-    # Mesa de laboratorio de madera PBR
+    # Mesa de laboratorio de madera roble miel PBR + fondo real de salón STEM
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, -0.15))
     table = bpy.context.active_object
-    table.scale = (8.5, 8.5, 0.30)
-    cm.assign_mat(table, make_wood_table_mat())
+    table.scale = (10.5, 8.5, 0.30)
+    cm.assign_mat(table, cm.make_rich_oak_desk_mat("E_OakDesk"))
+    cm.add_lab_backdrop(width=18.0, y_wall=3.6, z_base=-0.2)
 
     # Rosa de los vientos en el centro que cede protagonismo a los 4 puntos del ciclo
     rose_mat = cm.make_image_mat("LabRoseMat", cm.GEN_DIR / "compass_rose_2k.png", roughness=0.42)
@@ -114,7 +115,7 @@ def main():
     cm.assign_mat(ring, cm.make_pbr_mat("CycleBrass", (0.82, 0.62, 0.24, 1.0), metallic=0.95, roughness=0.22))
     cm.smooth(ring)
 
-    # El doble de elementos (más pequeños ~0.58–0.78×) alrededor de la rosa + 2 monitos animados!
+    # Triple de elementos (16+ props high-poly) alrededor de la rosa + 2 monitos animados!
     stations = [
         ("Prop_Magnifier", (-1.52, -0.10, 0.12), 0.62, (0, 0, 0.45)),
         ("Prop_Notebook", (-0.10, 1.60, 0.01), 0.64, (0, 0, -0.12)),
@@ -125,6 +126,11 @@ def main():
         ("Prop_Pencil", (-1.22, -1.45, 0.01), 0.78, (0, 0, 0.55)),
         ("Prop_AtomModel", (1.58, -1.38, 0.01), 0.66, (0, 0, 0.22)),
         ("Prop_Globe", (-2.25, -0.95, 0.01), 0.72, (0, 0, 0.30)),
+        ("Prop_DeskLamp", (2.35, 0.72, 0.01), 0.88, (0, 0, 0.35)),
+        ("Prop_PencilCup", (-2.15, 0.42, 0.01), 0.76, (0, 0, 0.20)),
+        ("Prop_Beaker", (1.92, -0.58, 0.01), 0.72, (0, 0, -0.12)),
+        ("Prop_PetriDish", (-0.82, -1.78, 0.01), 0.76, (0, 0, 0.40)),
+        ("Prop_StickyCluster", (0.98, -1.72, 0.01), 0.72, (0, 0, -0.18)),
     ]
     for idx, (col_name, loc, scl, rot) in enumerate(stations):
         obj, _ = cm.load_blend_collection(cm.HERO_BLEND, col_name, loc=loc, scale=scl)

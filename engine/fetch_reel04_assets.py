@@ -33,6 +33,10 @@ POLYHAVEN_TEX = {
     "wood_table_rough.jpg": (["wood_table_001", "fine_grained_wood", "dark_wooden_planks"], "Rough"),
     "wood_table_nor.jpg": (["wood_table_001", "fine_grained_wood", "dark_wooden_planks"], "nor_gl"),
     "slate_diff.jpg": (["slate_driveway", "black_painted_planks", "rock_face_03"], "Diffuse"),
+    "fabric_diff.jpg": (["fabric_pattern_07", "denim_fabric_02", "grey_canvas"], "Diffuse"),
+    "fabric_nor.jpg": (["fabric_pattern_07", "denim_fabric_02", "grey_canvas"], "nor_gl"),
+    "plaster_wall_diff.jpg": (["blue_painted_plaster", "painted_plaster_wall", "concrete_wall_003"], "Diffuse"),
+    "plaster_wall_nor.jpg": (["blue_painted_plaster", "painted_plaster_wall", "concrete_wall_003"], "nor_gl"),
 }
 
 
@@ -242,8 +246,8 @@ def generate_pillow_assets():
     dr.text((156, 628), "entonces crecerán", fill=CORAL, font=_load_font(50, bold=True))
     dr.text((156, 692), "más rápido.", fill=CORAL, font=_load_font(50, bold=True))
     dr.rounded_rectangle((146, 854, 916, 1002), radius=20, fill=(209, 250, 229), outline=MINT, width=5)
-    dr.text((178, 876), "✓ Control: misma luz,", fill=(6, 95, 70), font=_load_font(40, bold=True))
-    dr.text((178, 934), "  misma agua y tierra.", fill=(6, 95, 70), font=_load_font(40, bold=True))
+    dr.text((178, 876), "Control: misma luz,", fill=(6, 95, 70), font=_load_font(40, bold=True))
+    dr.text((178, 934), "misma agua y tierra.", fill=(6, 95, 70), font=_load_font(40, bold=True))
     nb.save(GEN_DIR / "notebook_hypothesis_2k.png", quality=95)
 
     # 4. Data Table & Comparison Chart (Scene F4 — EdTech interactivo color-coded, sin resultado inventado!)
@@ -317,9 +321,10 @@ def generate_pillow_assets():
                 y += 72
         else:
             y = 615
-            for ln in lines:
+            for idx_ln, ln in enumerate(lines, 1):
                 dr.rounded_rectangle((100, y - 8, 980, y + 70), radius=20, fill=(209, 250, 229))
-                dr.text((128, y + 4), ln, fill=(6, 78, 59), font=_load_font(40, bold=True))
+                dr.ellipse((118, y + 14, 154, y + 50), fill=MINT)
+                dr.text((170, y + 4), ln, fill=(6, 78, 59), font=_load_font(40, bold=True))
                 y += 96
         dr.rounded_rectangle((104, 1140, 976, 1295), radius=28, fill=NAVY if is_good else CORAL)
         dr.text((146, 1185), badge, fill=YELLOW if is_good else WHITE, font=_load_font(44, bold=True))
@@ -329,13 +334,13 @@ def generate_pillow_assets():
         "split_parece.png", "PARECE", (64, 18, 42), CORAL,
         "Chat reenviado",
         ["«Me dijeron que poner", "música hace que todas", "las plantas crezcan el", "doble de rápido…»", "Sin datos · Sin control"],
-        "✕  SOLO RUMOR / OPINIÓN", False,
+        "SOLO RUMOR / OPINIÓN", False,
     )
     _make_split_card(
         "split_comprueba.png", "SE COMPRUEBA", (12, 34, 82), MINT,
         "Prueba controlada",
-        ["✓ 2 macetas (control + música)", "✓ Misma luz, agua y tierra", "✓ Medir días 1, 7 y 14", "✓ Comparar tabla y gráfica"],
-        "★  MEDIR Y COMPARAR", True,
+        ["1. 2 macetas (control + música)", "2. Misma luz, agua y tierra", "3. Medir días 1, 7 y 14", "4. Comparar tabla y gráfica"],
+        "MEDIR Y COMPARAR", True,
     )
 
     # 7. Scene H Chalkboard + 4 Flashcards de colores!
@@ -387,7 +392,43 @@ def generate_pillow_assets():
     wm = wm.rotate(18, resample=Image.BICUBIC)
     Image.alpha_composite(cert.convert("RGBA"), wm).convert("RGB").save(GEN_DIR / "certificado_muestra.png", quality=95)
 
-    print(f"  [OK Pillow] Gráficos juveniles didácticos 2K listos en {GEN_DIR}")
+    # 10. Classroom STEM Wall Posters (Latin-1 safe, zero tofu glyphs!)
+    p1 = Image.new("RGB", (760, 1020), CREAM)
+    dr = ImageDraw.Draw(p1)
+    dr.rectangle((16, 16, 744, 1004), outline=COBALT, width=14)
+    dr.rectangle((16, 16, 744, 170), fill=COBALT)
+    dr.text((76, 62), "EL ATOMO Y LA CIENCIA", fill=YELLOW, font=_load_font(48, bold=True))
+    cx_p, cy_p = 380, 510
+    for ang_d in (0, 60, 120):
+        ov = Image.new("RGBA", (760, 1020), (0, 0, 0, 0))
+        odr = ImageDraw.Draw(ov)
+        odr.ellipse((cx_p - 210, cy_p - 75, cx_p + 210, cy_p + 75), outline=CYAN + (255,), width=12)
+        ov = ov.rotate(ang_d, center=(cx_p, cy_p), resample=Image.BICUBIC)
+        p1 = Image.alpha_composite(p1.convert("RGBA"), ov).convert("RGB")
+    dr = ImageDraw.Draw(p1)
+    dr.ellipse((cx_p - 52, cy_p - 52, cx_p + 52, cy_p + 52), fill=YELLOW, outline=CORAL, width=8)
+    for px, py, pc in [(200, 440, CORAL), (556, 560, MINT), (390, 315, COBALT)]:
+        dr.ellipse((px - 20, py - 20, px + 20, py + 20), fill=pc)
+    dr.rounded_rectangle((70, 770, 690, 920), radius=24, fill=(219, 234, 254))
+    dr.text((104, 800), "OBSERVA  ·  PREGUNTA", fill=NAVY, font=_load_font(40, bold=True))
+    dr.text((146, 855), "PRUEBA  ·  COMPARA", fill=COBALT, font=_load_font(38, bold=True))
+    p1.save(GEN_DIR / "poster_stem_1.png", quality=95)
+
+    p2 = Image.new("RGB", (760, 1020), NAVY)
+    dr = ImageDraw.Draw(p2)
+    dr.rectangle((16, 16, 744, 1004), outline=YELLOW, width=14)
+    dr.text((112, 62), "EXPLORA EL COSMOS", fill=YELLOW, font=_load_font(48, bold=True))
+    sx, sy = 380, 520
+    for r_orb in (130, 210, 290):
+        dr.ellipse((sx - r_orb, sy - r_orb, sx + r_orb, sy + r_orb), outline=(56, 189, 248), width=4)
+    dr.ellipse((sx - 66, sy - 66, sx + 66, sy + 66), fill=YELLOW, outline=(249, 115, 22), width=8)
+    for (ox, oy, rr, col) in [(sx + 130, sy - 20, 22, CORAL), (sx - 150, sy + 146, 32, MINT), (sx + 210, sy + 200, 36, CYAN)]:
+        dr.ellipse((ox - rr, oy - rr, ox + rr, oy + rr), fill=col)
+    dr.rounded_rectangle((90, 860, 670, 955), radius=22, fill=COBALT)
+    dr.text((168, 886), "JOVENESSTEM.COM", fill=YELLOW, font=_load_font(40, bold=True))
+    p2.save(GEN_DIR / "poster_stem_2.png", quality=95)
+
+    print(f"  [OK Pillow] Gráficos juveniles didácticos 2K + posters listos en {GEN_DIR}")
 
 
 def capture_tutor_real():

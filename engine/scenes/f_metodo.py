@@ -91,24 +91,12 @@ def main():
     cm.configure_render(scene, fps=args.fps, samples=args.samples, res_scale=args.res_scale,
                         out_path=args.out, test_frame=args.test_frame)
 
-    # Mesa de laboratorio escolar madera roble claro miel PBR
+    # Mesa de laboratorio escolar madera roble miel PBR + fondo real de salón STEM
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, -0.15))
     table = bpy.context.active_object
-    table.scale = (14.0, 6.5, 0.30)
-    t_mat = cm.make_pbr_mat("F_WoodTable", (0.78, 0.58, 0.36, 1.0), roughness=0.40, coat=0.20)
-    diff = cm.TEX_DIR / "wood_table_diff.jpg"
-    if diff.exists():
-        nt = t_mat.node_tree
-        td = nt.nodes.new("ShaderNodeTexImage")
-        td.image = bpy.data.images.load(str(diff), check_existing=True)
-        tint = nt.nodes.new("ShaderNodeMix")
-        tint.data_type = 'RGBA'
-        tint.blend_type = 'MIX'
-        tint.inputs["Factor"].default_value = 0.52
-        tint.inputs["B"].default_value = (0.86, 0.68, 0.44, 1.0)
-        nt.links.new(td.outputs["Color"], tint.inputs["A"])
-        nt.links.new(tint.outputs["Result"], nt.nodes.get("Principled BSDF").inputs["Base Color"])
-    cm.assign_mat(table, t_mat)
+    table.scale = (14.5, 6.8, 0.30)
+    cm.assign_mat(table, cm.make_rich_oak_desk_mat("F_OakDesk"))
+    cm.add_lab_backdrop(width=22.0, y_wall=3.6, z_base=-0.2)
 
     # 4 estaciones en línea para Whip Pan nítido y un plano limpio 50-70% de ancho
     xs = [-3.9, -1.3, 1.3, 3.9]
@@ -125,6 +113,8 @@ def main():
     cm.kf_loc(mag, f_hip, (-0.12, -0.44, 0.56))
     cm.set_bezier_ease(mag, 'BEZIER', 'EASE_IN_OUT')
     cm.load_blend_collection(cm.HERO_BLEND, "Prop_BookStack", parent=r1, loc=(-0.72, 0.35, 0.0), scale=0.66)
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_PetriDish", parent=r1, loc=(0.68, 0.28, 0.0), scale=0.72)
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_PencilCup", parent=r1, loc=(-0.82, -0.46, 0.0), scale=0.68)
     p1, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Pencil", parent=r1, loc=(0.66, -0.42, 0.0), scale=0.65)
     p1.rotation_euler = (0, 0, 0.45)
     k1, k1c = cm.load_blend_collection(cm.HERO_BLEND, "Prop_StemKid", parent=r1, loc=(-0.58, -0.18, 0.0), scale=0.76)
@@ -179,6 +169,9 @@ def main():
     cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", parent=r3, loc=(-0.44, 0.0, 0.0), scale=0.84)
     cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", parent=r3, loc=(0.36, 0.0, 0.0), scale=0.84)
     cm.load_blend_collection(cm.HERO_BLEND, "Prop_TestTubeRack", parent=r3, loc=(-0.82, 0.42, 0.0), scale=0.68)
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_Beaker", parent=r3, loc=(-0.05, 0.62, 0.0), scale=0.66)
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_DeskLamp", parent=r3, loc=(1.05, 0.58, 0.0), scale=0.92)
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_StickyCluster", parent=r3, loc=(-0.58, -0.68, 0.0), scale=0.68)
     spk, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Speaker", parent=r3, loc=(0.82, 0.12, 0.0), scale=0.72)
     spk.rotation_euler = (0, 0, math.radians(-38))
     for ni in range(3):

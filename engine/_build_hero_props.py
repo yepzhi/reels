@@ -34,7 +34,8 @@ def set_bsdf(bsdf, names, value):
 
 
 def make_mat(name, color=(0.8, 0.8, 0.8, 1.0), metallic=0.0, roughness=0.4,
-             coat=0.0, alpha=1.0, emission=None, em_str=0.0, rough_tex=None):
+             coat=0.0, alpha=1.0, emission=None, em_str=0.0, rough_tex=None,
+             bump_scale=0.0, bump_str=0.0, use_ao=True):
     mat = bpy.data.materials.get(name)
     if mat:
         return mat
@@ -47,6 +48,29 @@ def make_mat(name, color=(0.8, 0.8, 0.8, 1.0), metallic=0.0, roughness=0.4,
     set_bsdf(bsdf, ["Roughness"], roughness)
     set_bsdf(bsdf, ["Coat Weight", "Clearcoat"], coat)
     set_bsdf(bsdf, ["Alpha"], alpha)
+    if use_ao and alpha > 0.98 and em_str == 0.0:
+        ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+        ao.samples = 8
+        ao.inputs["Distance"].default_value = 0.28
+        ao.inputs["Color"].default_value = color
+        mix_ao = nt.nodes.new("ShaderNodeMix")
+        mix_ao.data_type = 'RGBA'
+        mix_ao.blend_type = 'MULTIPLY'
+        mix_ao.inputs["Factor"].default_value = 0.36
+        mix_ao.inputs["A"].default_value = color
+        nt.links.new(ao.outputs["AO"], mix_ao.inputs["B"])
+        nt.links.new(mix_ao.outputs["Result"], bsdf.inputs["Base Color"])
+    if bump_scale > 0.0 and bump_str > 0.0:
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        nz = nt.nodes.new("ShaderNodeTexNoise")
+        nz.inputs["Scale"].default_value = bump_scale
+        nz.inputs["Detail"].default_value = 6.0
+        bp = nt.nodes.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = bump_str
+        bp.inputs["Distance"].default_value = 0.02
+        nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+        nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+        nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
     if emission is not None and em_str > 0:
         set_bsdf(bsdf, ["Emission Color", "Emission"], emission)
         set_bsdf(bsdf, ["Emission Strength"], em_str)
@@ -179,24 +203,24 @@ def main():
     metal_rough = TEX_DIR / "metal_rough.jpg"
     m_brass = make_mat("AgedBrass", (0.94, 0.72, 0.22, 1.0), metallic=0.95, roughness=0.22, coat=0.3, rough_tex=metal_rough)
     m_brass_dark = make_mat("DarkBrass", (0.44, 0.30, 0.12, 1.0), metallic=0.90, roughness=0.32, rough_tex=metal_rough)
-    m_cobalt = make_mat("SchoolCobalt", (0.11, 0.31, 0.85, 1.0), metallic=0.18, roughness=0.34, coat=0.35)
-    m_yellow = make_mat("SchoolYellow", (0.98, 0.80, 0.08, 1.0), metallic=0.05, roughness=0.32, coat=0.35)
-    m_mint = make_mat("SchoolMint", (0.06, 0.72, 0.50, 1.0), roughness=0.36, coat=0.2)
-    m_coral = make_mat("SchoolCoral", (0.96, 0.25, 0.37, 1.0), roughness=0.36, coat=0.2)
-    m_white = make_mat("ObsWhite", (0.94, 0.96, 0.99, 1.0), roughness=0.28, coat=0.45)
+    m_cobalt = make_mat("SchoolCobalt", (0.11, 0.31, 0.85, 1.0), metallic=0.14, roughness=0.38, coat=0.32, bump_scale=55.0, bump_str=0.06)
+    m_yellow = make_mat("SchoolYellow", (0.98, 0.80, 0.08, 1.0), metallic=0.05, roughness=0.32, coat=0.38, bump_scale=42.0, bump_str=0.04)
+    m_mint = make_mat("SchoolMint", (0.06, 0.72, 0.50, 1.0), roughness=0.36, coat=0.24, bump_scale=42.0, bump_str=0.04)
+    m_coral = make_mat("SchoolCoral", (0.96, 0.25, 0.37, 1.0), roughness=0.36, coat=0.24, bump_scale=42.0, bump_str=0.04)
+    m_white = make_mat("ObsWhite", (0.94, 0.96, 0.99, 1.0), roughness=0.26, coat=0.50, bump_scale=35.0, bump_str=0.03)
     m_iron = make_mat("MatteIron", (0.10, 0.16, 0.28, 1.0), metallic=0.72, roughness=0.32, rough_tex=metal_rough)
-    m_wood = make_mat("WalnutWood", (0.44, 0.26, 0.14, 1.0), roughness=0.42, coat=0.20)
+    m_wood = make_mat("WalnutWood", (0.44, 0.26, 0.14, 1.0), roughness=0.42, coat=0.22, bump_scale=28.0, bump_str=0.14)
     m_wood_lt = make_mat("WarmOak", (0.98, 0.80, 0.08, 1.0), roughness=0.34, coat=0.30)
-    m_cream = make_mat("PaperCream", (0.99, 0.98, 0.90, 1.0), roughness=0.68)
+    m_cream = make_mat("PaperCream", (0.99, 0.98, 0.90, 1.0), roughness=0.72, bump_scale=90.0, bump_str=0.05)
     m_navy = m_cobalt
     m_glass = make_mat("ClearGlass", (0.84, 0.96, 1.0, 1.0), roughness=0.04, alpha=0.22, coat=1.0)
     m_liquid = make_mat("LabLiquid", (0.04, 0.78, 0.84, 1.0), roughness=0.08, alpha=0.78, emission=(0.06, 0.82, 0.88, 1.0), em_str=0.65)
     m_ruby = make_mat("CompassRuby", (0.96, 0.20, 0.30, 1.0), metallic=0.35, roughness=0.22)
     m_steel = make_mat("BrushedSteel", (0.84, 0.88, 0.94, 1.0), metallic=0.95, roughness=0.20, rough_tex=metal_rough)
-    m_terra = make_mat("Terracotta", (0.82, 0.36, 0.20, 1.0), roughness=0.68)
-    m_soil = make_mat("PottingSoil", (0.14, 0.09, 0.06, 1.0), roughness=0.90)
-    m_leaf = make_mat("BotanicalLeaf", (0.14, 0.64, 0.26, 1.0), roughness=0.38, coat=0.18)
-    m_silh = make_mat("SilhouetteDark", (0.08, 0.20, 0.48, 1.0), roughness=0.54, coat=0.18)
+    m_terra = make_mat("Terracotta", (0.82, 0.36, 0.20, 1.0), roughness=0.74, bump_scale=65.0, bump_str=0.18)
+    m_soil = make_mat("PottingSoil", (0.14, 0.09, 0.06, 1.0), roughness=0.94, bump_scale=80.0, bump_str=0.32)
+    m_leaf = make_mat("BotanicalLeaf", (0.14, 0.64, 0.26, 1.0), roughness=0.38, coat=0.22, bump_scale=48.0, bump_str=0.10)
+    m_silh = make_mat("SilhouetteDark", (0.08, 0.22, 0.52, 1.0), roughness=0.58, coat=0.14, bump_scale=85.0, bump_str=0.08)
     m_skin = make_mat("WarmSilhouetteHand", (0.56, 0.40, 0.30, 1.0), roughness=0.54)
     m_sail = make_mat("CanvasSail", (0.97, 0.97, 0.94, 1.0), roughness=0.72)
     m_red_brick = make_mat("LighthouseRed", (0.62, 0.15, 0.13, 1.0), roughness=0.68)
@@ -214,11 +238,11 @@ def main():
     m_jeans = make_mat("ExplorerJeans", (0.09, 0.14, 0.28, 1.0), roughness=0.72)
     m_pack = make_mat("ExplorerPack", (0.16, 0.22, 0.36, 1.0), roughness=0.66)
     y_parts = [
-        ("LegL", 'CYL', (-0.105, 0, 0.44), (0.082, 0.082, 0.84), m_jeans, 1),
-        ("LegR", 'CYL', (0.105, 0, 0.44), (0.082, 0.082, 0.84), m_jeans, 1),
+        ("LegL", 'CYL', (-0.105, 0, 0.50), (0.088, 0.088, 0.90), m_jeans, 1),
+        ("LegR", 'CYL', (0.105, 0, 0.50), (0.088, 0.088, 0.90), m_jeans, 1),
         ("ShoeL", 'SPH', (-0.105, 0.06, 0.06), (0.085, 0.14, 0.065), m_white, 2),
         ("ShoeR", 'SPH', (0.105, 0.06, 0.06), (0.085, 0.14, 0.065), m_white, 2),
-        ("Torso", 'SPH', (0, 0, 1.12), (0.23, 0.15, 0.34), m_silh, 2),
+        ("Torso", 'SPH', (0, 0, 1.08), (0.245, 0.165, 0.36), m_silh, 2),
         ("Hood", 'SPH', (0, -0.07, 1.41), (0.18, 0.12, 0.10), m_silh, 2),
         ("Pack", 'CUBE', (0, -0.18, 1.14), (0.30, 0.16, 0.38), m_pack, 2),
         ("StrapL", 'CUBE', (-0.12, -0.02, 1.24), (0.045, 0.24, 0.28), m_yellow, 1),
@@ -737,6 +761,84 @@ def main():
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.16, 0, 0.59), rotation=(0, 0.45, 0))
     nf = bpy.context.active_object; nf.scale = (0.24, 0.05, 0.08); add_bevel(nf, 0.015, 2)
     assign(nf, m_coral); subsurf(nf, 1); link_to_col(nf, col)
+
+    # ── EXTRA ULTRA-DETAIL SCHOOL/LAB PROPS (23–29) ──
+    m_lamp_bulb = make_mat("LampBulbGlow", (1.0, 0.92, 0.68, 1.0), emission=(1.0, 0.90, 0.62, 1.0), em_str=3.2)
+    m_amber = make_mat("AmberLiquid", (0.98, 0.64, 0.14, 1.0), alpha=0.80, emission=(0.98, 0.62, 0.12, 1.0), em_str=0.65)
+    m_p1 = make_img_mat("Poster1Mat", GEN_DIR / "poster_stem_1.png", roughness=0.58)
+    m_p2 = make_img_mat("Poster2Mat", GEN_DIR / "poster_stem_2.png", roughness=0.58)
+
+    # 23. Prop_DeskLamp (Pixar-style cobalt & brass articulated study lamp)
+    col = new_col("Prop_DeskLamp")
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.22, depth=0.05, location=(0, 0, 0.025))
+    lb = bpy.context.active_object; assign(lb, m_cobalt); smooth(lb); link_to_col(lb, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.025, depth=0.52, location=(0.06, 0, 0.28), rotation=(0, 0.28, 0))
+    la1 = bpy.context.active_object; assign(la1, m_brass); smooth(la1); link_to_col(la1, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.042, location=(0.13, 0, 0.52))
+    lj = bpy.context.active_object; assign(lj, m_yellow); smooth(lj); link_to_col(lj, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.022, depth=0.46, location=(-0.03, 0, 0.68), rotation=(0, -0.78, 0))
+    la2 = bpy.context.active_object; assign(la2, m_brass); smooth(la2); link_to_col(la2, col)
+    bpy.ops.mesh.primitive_cone_add(vertices=28, radius1=0.22, radius2=0.075, depth=0.26, location=(-0.22, 0, 0.74), rotation=(0, math.radians(32), 0))
+    ls = bpy.context.active_object; assign(ls, m_cobalt); smooth(ls); link_to_col(ls, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=18, ring_count=12, radius=0.075, location=(-0.26, 0, 0.66))
+    lbb = bpy.context.active_object; assign(lbb, m_lamp_bulb); smooth(lbb); link_to_col(lbb, col)
+
+    # 24. Prop_Beaker (graduated glass lab beaker + amber liquid + stirring rod)
+    col = new_col("Prop_Beaker")
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.19, depth=0.46, location=(0, 0, 0.23))
+    bk = bpy.context.active_object; assign(bk, m_glass); smooth(bk); link_to_col(bk, col)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.192, minor_radius=0.015, major_segments=32, minor_segments=10, location=(0, 0, 0.46))
+    br = bpy.context.active_object; assign(br, m_glass); smooth(br); link_to_col(br, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.172, depth=0.26, location=(0, 0, 0.14))
+    blq = bpy.context.active_object; assign(blq, m_amber); smooth(blq); link_to_col(blq, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.014, depth=0.58, location=(0.04, 0, 0.30), rotation=(0.12, -0.24, 0))
+    rod = bpy.context.active_object; assign(rod, m_steel); smooth(rod); link_to_col(rod, col)
+
+    # 25. Prop_PetriDish (glass dish + colorful agar + tiny 3-leaf sprout)
+    col = new_col("Prop_PetriDish")
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.24, depth=0.055, location=(0, 0, 0.028))
+    pd = bpy.context.active_object; assign(pd, m_glass); smooth(pd); link_to_col(pd, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.22, depth=0.032, location=(0, 0, 0.024))
+    ag = bpy.context.active_object; assign(ag, m_mint); smooth(ag); link_to_col(ag, col)
+    for si in range(3):
+        ang = si * (2 * math.pi / 3.0)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.068,
+                                             location=(math.cos(ang) * 0.07, math.sin(ang) * 0.07, 0.09), rotation=(0.35, 0, ang))
+        sl = bpy.context.active_object; sl.scale = (1.3, 0.65, 0.18)
+        assign(sl, m_leaf); subsurf(sl, 1); link_to_col(sl, col)
+
+    # 26. Prop_PencilCup (ceramic cup filled w/ 6 colorful pencils)
+    col = new_col("Prop_PencilCup")
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.14, depth=0.28, location=(0, 0, 0.14))
+    cp = bpy.context.active_object; assign(cp, m_white); smooth(cp); link_to_col(cp, col)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.14, minor_radius=0.016, major_segments=28, minor_segments=10, location=(0, 0, 0.28))
+    cr = bpy.context.active_object; assign(cr, m_coral); smooth(cr); link_to_col(cr, col)
+    p_cols = [m_yellow, m_coral, m_cobalt, m_mint, m_pink, m_brass]
+    for pi in range(6):
+        ang = pi * (2 * math.pi / 6.0)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.018, depth=0.44,
+                                            location=(math.cos(ang) * 0.06, math.sin(ang) * 0.06, 0.26),
+                                            rotation=(math.sin(ang) * 0.22, -math.cos(ang) * 0.22, 0))
+        pn = bpy.context.active_object; assign(pn, p_cols[pi]); smooth(pn); link_to_col(pn, col)
+
+    # 27. Prop_StickyCluster (5 colorful sticky notes w/ brass pushpins)
+    col = new_col("Prop_StickyCluster")
+    scols = [m_yellow, m_coral, m_mint, m_cobalt, m_white]
+    for si in range(5):
+        ang = (si - 2) * 0.22
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=((si - 2) * 0.12, (si % 2) * 0.08, 0.008 + si * 0.003), rotation=(0, 0, ang))
+        sn = bpy.context.active_object; sn.scale = (0.24, 0.24, 0.008); add_bevel(sn, 0.006, 2)
+        assign(sn, scols[si]); link_to_col(sn, col)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=0.018, location=((si - 2) * 0.12, (si % 2) * 0.08 + 0.08, 0.022 + si * 0.003))
+        pp = bpy.context.active_object; assign(pp, m_brass); smooth(pp); link_to_col(pp, col)
+
+    # 28 & 29. Prop_FramedPoster1 / Prop_FramedPoster2 (classroom wall posters)
+    for pidx, (pname, pmat) in enumerate([("Prop_FramedPoster1", m_p1), ("Prop_FramedPoster2", m_p2)], 1):
+        col = new_col(pname)
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0.03, 0))
+        fr = bpy.context.active_object; fr.scale = (1.58, 0.06, 2.08); add_bevel(fr, 0.02, 2)
+        assign(fr, m_wood); link_to_col(fr, col)
+        add_uv_plane(f"Poster_{pidx}_Art", 1.42, 1.92, (0, -0.006, 0), (math.pi / 2, 0, 0), pmat, col)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_path))

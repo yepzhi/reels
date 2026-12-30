@@ -66,11 +66,12 @@ def main():
     cm.configure_render(scene, fps=args.fps, samples=args.samples, res_scale=args.res_scale,
                         out_path=args.out, test_frame=args.test_frame)
 
-    # Mesa escolar roble claro miel donde reposan los instrumentos
+    # Mesa escolar roble miel PBR + fondo real de salón STEM
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, -0.15))
     table = bpy.context.active_object
-    table.scale = (10.0, 6.0, 0.30)
-    cm.assign_mat(table, cm.make_pbr_mat("H_WoodDesk", (0.72, 0.52, 0.30, 1.0), roughness=0.38, coat=0.22))
+    table.scale = (12.0, 7.0, 0.30)
+    cm.assign_mat(table, cm.make_rich_oak_desk_mat("H_OakDesk"))
+    cm.add_lab_backdrop(width=18.0, y_wall=3.4, z_base=-0.2)
 
     # Pizarrón de fondo que se retira / baja ligeramente al revelar instrumentos
     board = _uv_plane("Chalkboard", 3.6, 2.3, (0, 1.9, 1.35), (math.pi / 2, 0, 0), cm.GEN_DIR / "chalkboard_steps.png")
@@ -92,7 +93,7 @@ def main():
         cm.kf_rot(card, min(f_count, fd + 20), (math.radians(15), 0.45 * (-1 if idx % 2 else 1), 0.65 * (1 if idx % 2 else -1)))
         cm.set_bezier_ease(card, 'BEZIER', 'EASE_IN')
 
-    # El doble de instrumentos y props escolares (más pequeños ~0.58–0.80×) + MiniBot AI!
+    # Triple de instrumentos y props escolares (14+ high-poly) + MiniBot AI!
     insts = [
         ("Prop_Microscope", (-1.12, -0.12, 0.0), 0.78, (0, 0, 0.42)),
         ("Prop_Telescope", (0.04, 0.36, 0.0), 0.80, (0, 0, -0.25)),
@@ -102,6 +103,11 @@ def main():
         ("Prop_Globe", (-1.52, 0.56, 0.0), 0.72, (0, 0, 0.30)),
         ("Prop_BookStack", (1.42, 0.58, 0.0), 0.74, (0, 0, -0.28)),
         ("Prop_Pencil", (0.08, -0.96, 0.0), 0.68, (0, 0, 0.14)),
+        ("Prop_DeskLamp", (1.82, -0.05, 0.0), 0.88, (0, 0, 0.22)),
+        ("Prop_Beaker", (-0.02, -0.32, 0.0), 0.66, (0, 0, -0.15)),
+        ("Prop_PetriDish", (-1.38, -0.82, 0.0), 0.72, (0, 0, 0.35)),
+        ("Prop_PencilCup", (-1.78, 0.05, 0.0), 0.72, (0, 0, 0.18)),
+        ("Prop_StickyCluster", (1.32, -0.92, 0.0), 0.68, (0, 0, -0.20)),
     ]
     for idx, (cn, loc, scl, rot) in enumerate(insts):
         o, _ = cm.load_blend_collection(cm.HERO_BLEND, cn, loc=loc, scale=scl)

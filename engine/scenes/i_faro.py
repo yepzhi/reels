@@ -129,6 +129,16 @@ def main():
     om.keyframe_insert(data_path="time", frame=f_count)
     cm.assign_mat(sea, cm.make_pbr_mat("I_DarkSea", (0.004, 0.016, 0.044, 1.0), metallic=0.14, roughness=0.12))
 
+    # Campo estelar nocturno + 2 islotes costeros con luces cálidas
+    cm.add_starfield_sky(90, y_min=18.0, y_max=32.0, z_min=2.5, z_max=16.0)
+    rk_mat = cm.make_pbr_mat("IsletRock", (0.12, 0.15, 0.20, 1.0), roughness=0.88)
+    cb_glow = cm.make_pbr_mat("CabinLight", (1.0, 0.82, 0.40, 1.0), emission=(1.0, 0.82, 0.40, 1.0), emission_strength=2.6)
+    for ix, iy, isz in [(-5.4, 14.0, 1.4), (6.2, 13.5, 1.2)]:
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=isz, location=(ix, iy, -0.4))
+        il = bpy.context.active_object; il.scale = (1.6, 1.1, 0.72); cm.assign_mat(il, rk_mat)
+        bpy.ops.mesh.primitive_cube_add(size=0.22, location=(ix, iy - 0.2, 0.58))
+        cb = bpy.context.active_object; cm.assign_mat(cb, cb_glow)
+
     # Barco de vela mecido suavemente con monito STEMKid en cubierta
     boat, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Sailboat", loc=(-0.55, 0.0, 0.0), scale=0.96)
     cm.load_blend_collection(cm.HERO_BLEND, "Prop_StemKid", parent=boat, loc=(0.0, -0.45, 0.36), scale=0.62)
@@ -153,13 +163,13 @@ def main():
     # Spot Light cálido real saliendo del faro hacia el barco
     cm.add_light("LH_RealSpot", 'SPOT', (3.2, 8.2, 4.55), 14000, (1.0, 0.88, 0.56), size=0.6, target=(-0.55, 0.0, 1.2), spot_deg=34)
 
-    # 12 globos de rumor '?' más pequeños que flotan con drift y se disuelven por Noise Texture
+    # 14 globos de rumor '?' más pequeños que flotan con drift y se disuelven por Noise Texture
     bub_img = cm.GEN_DIR / "rumor_bubble_q.png"
-    for bi in range(12):
+    for bi in range(14):
         bx = rng.uniform(-2.8, 2.0)
         by = rng.uniform(-0.8, 3.8)
         bz = rng.uniform(0.9, 4.0)
-        f_dis = max(8, int(f_count * (0.24 + bi * 0.055)))
+        f_dis = max(8, int(f_count * (0.22 + bi * 0.048)))
         bmat = make_dissolve_bubble_mat(f"RumorBub_{bi}", bub_img, f_dis, min(f_count, f_dis + 16))
         bo = _uv_bubble(f"Rumor_{bi}", rng.uniform(0.55, 0.85), (bx, by, bz), bmat)
         cm.kf_loc(bo, 1, (bx, by, bz))

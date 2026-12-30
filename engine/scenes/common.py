@@ -412,6 +412,109 @@ def configure_render(scene, fps=24, samples=16, res_scale=67, out_path="out.png"
         out_p.with_suffix("").mkdir(parents=True, exist_ok=True)
 
 
+def make_rich_oak_desk_mat(name="RichOakDeskMat"):
+    """Madera roble miel PBR con veta real (wood_table_diff/rough/nor) + Ambient Occlusion."""
+    mat = make_pbr_mat(name, color=(0.54, 0.36, 0.20, 1.0), roughness=0.42, coat=0.22)
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    diff = TEX_DIR / "wood_table_diff.jpg"
+    rough = TEX_DIR / "wood_table_rough.jpg"
+    nor = TEX_DIR / "wood_table_nor.jpg"
+    if diff.exists():
+        td = nt.nodes.new("ShaderNodeTexImage")
+        td.image = bpy.data.images.load(str(diff), check_existing=True)
+        hsv = nt.nodes.new("ShaderNodeHueSaturation")
+        hsv.inputs["Saturation"].default_value = 1.18
+        hsv.inputs["Value"].default_value = 2.05
+        ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+        ao.samples = 8
+        ao.inputs["Distance"].default_value = 0.55
+        mix_ao = nt.nodes.new("ShaderNodeMix")
+        mix_ao.data_type = 'RGBA'
+        mix_ao.blend_type = 'MULTIPLY'
+        mix_ao.inputs["Factor"].default_value = 0.45
+        nt.links.new(td.outputs["Color"], hsv.inputs["Color"])
+        nt.links.new(hsv.outputs["Color"], mix_ao.inputs["A"])
+        nt.links.new(ao.outputs["AO"], mix_ao.inputs["B"])
+        nt.links.new(mix_ao.outputs["Result"], bsdf.inputs["Base Color"])
+    if rough.exists():
+        tr = nt.nodes.new("ShaderNodeTexImage")
+        tr.image = bpy.data.images.load(str(rough), check_existing=True)
+        tr.image.colorspace_settings.name = 'Non-Color'
+        nt.links.new(tr.outputs["Color"], bsdf.inputs["Roughness"])
+    if nor.exists():
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = bpy.data.images.load(str(nor), check_existing=True)
+        tn.image.colorspace_settings.name = 'Non-Color'
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nm.inputs["Strength"].default_value = 0.72
+        nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat
+
+
+def add_lab_backdrop(width=18.0, y_wall=3.5, z_base=-0.3):
+    """Pared real de salón/laboratorio STEM con estantes flotantes, pósters y libros en bokeh."""
+    bpy.ops.mesh.primitive_plane_add(size=1.0, location=(0.0, y_wall, z_base + 4.2), rotation=(math.pi / 2, 0, 0))
+    wall = bpy.context.active_object
+    wall.scale = (width, 9.0, 1.0)
+    w_mat = make_pbr_mat("LabWallMat", color=(0.06, 0.14, 0.30, 1.0), roughness=0.82)
+    p_nor = TEX_DIR / "plaster_wall_nor.jpg"
+    if p_nor.exists():
+        nt = w_mat.node_tree
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = bpy.data.images.load(str(p_nor), check_existing=True)
+        tn.image.colorspace_settings.name = 'Non-Color'
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nm.inputs["Strength"].default_value = 0.55
+        nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], nt.nodes.get("Principled BSDF").inputs["Normal"])
+    assign_mat(wall, w_mat)
+
+    # Zoclo madera cálida en la base de la pared
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, y_wall - 0.08, z_base + 0.55))
+    wain = bpy.context.active_object
+    wain.scale = (width, 0.12, 1.1)
+    assign_mat(wain, make_pbr_mat("WainscotOak", (0.28, 0.18, 0.10, 1.0), roughness=0.58))
+
+    # 2 estantes flotantes con libros, matraces y globo
+    shelf_mat = make_pbr_mat("ShelfOak", (0.58, 0.38, 0.20, 1.0), roughness=0.46)
+    for sx, sz in [(-3.0, z_base + 2.55), (3.0, z_base + 2.55)]:
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx, y_wall - 0.42, sz))
+        sh = bpy.context.active_object
+        sh.scale = (3.6, 0.72, 0.12)
+        assign_mat(sh, shelf_mat)
+    try:
+        load_blend_collection(HERO_BLEND, "Prop_BookStack", loc=(-3.9, y_wall - 0.42, z_base + 2.61), scale=1.05)
+        load_blend_collection(HERO_BLEND, "Prop_Beaker", loc=(-2.6, y_wall - 0.40, z_base + 2.61), scale=1.05)
+        load_blend_collection(HERO_BLEND, "Prop_Globe", loc=(2.5, y_wall - 0.42, z_base + 2.61), scale=1.18)
+        load_blend_collection(HERO_BLEND, "Prop_PottedPlant", loc=(3.8, y_wall - 0.42, z_base + 2.61), scale=1.05)
+        load_blend_collection(HERO_BLEND, "Prop_FramedPoster1", loc=(-1.3, y_wall - 0.08, z_base + 4.35), scale=1.05)
+        load_blend_collection(HERO_BLEND, "Prop_FramedPoster2", loc=(1.3, y_wall - 0.08, z_base + 4.35), scale=1.05)
+    except Exception:
+        pass
+    # Luz cálida rasante iluminando el fondo del salón sin competir con el frente
+    add_light("BackdropGlow", 'AREA', (0.0, y_wall - 2.0, z_base + 5.2), 380, (0.55, 0.78, 1.0), size=6.0, target=(0, y_wall, z_base + 3.2), glossy=False)
+
+
+def add_starfield_sky(count=110, y_min=20.0, y_max=34.0, z_min=3.0, z_max=19.0):
+    """Campo estelar fino variado para escenas nocturnas oceánicas."""
+    import random as _rnd
+    rng = _rnd.Random(909)
+    sm = make_pbr_mat("SkyStar", (0.86, 0.94, 1.0, 1.0), emission=(0.86, 0.94, 1.0, 1.0), em_str=2.6, use_ao=False) if False else bpy.data.materials.new("SkyStar")
+    sm.use_nodes = True
+    nt = sm.node_tree; nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (0.84, 0.92, 1.0, 1.0)
+    em.inputs["Strength"].default_value = 2.6
+    nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+    for _ in range(count):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=6, ring_count=4, radius=rng.uniform(0.025, 0.075),
+                                             location=(rng.uniform(-18.0, 18.0), rng.uniform(y_min, y_max), rng.uniform(z_min, z_max)))
+        assign_mat(bpy.context.active_object, sm)
+
+
 def finish_render(scene, test_frame: int, out_path: str):
     if test_frame >= 0:
         f = max(scene.frame_start, min(scene.frame_end, int(test_frame)))

@@ -55,21 +55,28 @@ def main():
     cm.kf_rot(phone, f_count, (0.02, 0.0, 0.08))
     cm.set_bezier_ease(phone, 'BEZIER', 'EASE_IN_OUT')
 
-    # MiniBot saludando al teléfono + AtomModel y MusicalNote flotando
-    bot, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MiniBot", loc=(0.82, -0.20, 0.55), scale=0.72)
+    # MiniBot saludando al teléfono + AtomModel y MusicalNote flotando (sin recorte lateral)
+    bot, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MiniBot", loc=(0.70, -0.20, 0.55), scale=0.64)
     bot.rotation_euler = (0, 0, math.radians(-22))
     for fi in range(1, f_count + 1, 14):
-        cm.kf_loc(bot, fi, (0.82, -0.20, 0.55 + math.sin(fi / 6.0) * 0.10))
-    at, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_AtomModel", loc=(-0.92, -0.15, 0.85), scale=0.52)
+        cm.kf_loc(bot, fi, (0.70, -0.20, 0.55 + math.sin(fi / 6.0) * 0.10))
+    at, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_AtomModel", loc=(-0.76, -0.15, 0.85), scale=0.46)
     cm.kf_rot(at, 1, (0, 0, 0)); cm.kf_rot(at, f_count, (0, 0, math.pi * 2.0))
-    mn, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MusicalNote", loc=(-0.86, -0.12, -0.65), scale=0.58)
+    mn, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MusicalNote", loc=(-0.72, -0.12, -0.62), scale=0.52)
     for fi in range(1, f_count + 1, 12):
-        cm.kf_loc(mn, fi, (-0.86, -0.12, -0.65 + math.sin(fi / 5.0) * 0.08))
+        cm.kf_loc(mn, fi, (-0.72, -0.12, -0.62 + math.sin(fi / 5.0) * 0.08))
+    # Extra floating parallax props (pencil, beaker, bookstack) framing the phone
+    px_o, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Pencil", loc=(0.76, 0.25, -0.82), scale=0.58)
+    px_o.rotation_euler = (0.3, -0.45, 0.5)
+    bk_o, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Beaker", loc=(-0.82, 0.35, 0.05), scale=0.48)
+    bk_o.rotation_euler = (0.12, 0.20, -0.18)
+    bs_o, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_BookStack", loc=(0.78, 0.45, -0.15), scale=0.50)
+    bs_o.rotation_euler = (0.22, -0.20, 0.35)
 
     cm.setup_lighting_warm(center=(0, 0, 0.2), scale=0.95)
-    cam, _ = cm.make_camera(lens=52.0, fstop=4.0, loc=(0, -5.2, 0.3), target=(0, 0, 0.15))
-    cm.kf_loc(cam, 1, (0, -5.2, 0.3))
-    cm.kf_loc(cam, f_count, (0, -4.65, 0.22))
+    cam, _ = cm.make_camera(lens=46.0, fstop=4.0, loc=(0, -5.65, 0.3), target=(0, 0, 0.15))
+    cm.kf_loc(cam, 1, (0, -5.65, 0.3))
+    cm.kf_loc(cam, f_count, (0, -5.10, 0.22))
     cm.set_bezier_ease(cam, 'BEZIER', 'EASE_IN_OUT')
 
     cm.finish_render(scene, args.test_frame, args.out)

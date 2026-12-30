@@ -103,7 +103,7 @@ def main():
     ocean.name = "OceanSurface"
     om = ocean.modifiers.new("Ocean", type='OCEAN')
     om.geometry_mode = 'GENERATE'
-    om.resolution = 10
+    om.resolution = 12
     om.viewport_resolution = 6
     om.spatial_size = 38
     om.choppiness = 1.25
@@ -124,7 +124,8 @@ def main():
     shore.rotation_euler = (-0.06, 0, 0)
     cm.assign_mat(shore, cm.make_pbr_mat("WetShore", (0.04, 0.05, 0.07, 1.0), roughness=0.22, coat=0.45))
 
-    # Luna con mapa NASA / cráteres reales reflejándose en el agua
+    # Luna con mapa NASA / cráteres reales reflejándose en el agua + campo estelar
+    cm.add_starfield_sky(110)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=44, ring_count=24, radius=2.3, location=(0.0, 29.0, 7.6))
     moon = bpy.context.active_object
     moon.name = "Moon"
@@ -143,7 +144,11 @@ def main():
         for fi in range(1, f_count + 1, 14):
             cm.kf_loc(b_arm, fi, (0.25, 0.0, 0.24 + (0.06 if (fi // 14) % 2 else -0.04)))
     peb_mat = cm.make_pbr_mat("WetPebble", (0.14, 0.18, 0.24, 1.0), roughness=0.32, coat=0.4)
-    for pi, (px, py, ps) in enumerate([(-1.2, -3.4, 0.12), (-0.8, -3.9, 0.09), (0.9, -3.5, 0.11), (1.3, -3.1, 0.08), (-0.3, -4.1, 0.07), (0.4, -3.8, 0.10)]):
+    for pi, (px, py, ps) in enumerate([
+        (-1.2, -3.4, 0.12), (-0.8, -3.9, 0.09), (0.9, -3.5, 0.11), (1.3, -3.1, 0.08),
+        (-0.3, -4.1, 0.07), (0.4, -3.8, 0.10), (-1.7, -3.0, 0.10), (1.7, -3.4, 0.09),
+        (-0.5, -3.3, 0.06), (0.2, -3.2, 0.07), (1.1, -4.0, 0.11), (-1.4, -4.1, 0.08),
+    ]):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=ps, location=(px, py, 0.14))
         pb = bpy.context.active_object
         pb.scale = (1.3, 1.0, 0.55)

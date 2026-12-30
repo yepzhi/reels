@@ -306,8 +306,10 @@ def main():
         [
             "ffmpeg", "-y", "-v", "error",
             "-i", str(raw_concat), "-i", str(final_audio),
-            "-vf", f"ass={ass_path}",
-            "-map", "0:v:0", "-map", "1:a:0",
+            "-filter_complex",
+            f"[0:v]format=gbrp,split[v1][v2];[v2]curves=all='0/0 0.65/0 1/1',gblur=sigma=16[gl];"
+            f"[v1][gl]blend=all_mode=screen:all_opacity=0.22,format=yuv420p,vignette=angle=PI/6,ass={ass_path}[vout]",
+            "-map", "[vout]", "-map", "1:a:0",
             "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
             "-c:a", "copy" if final_audio == mixed_m4a else "aac",
             "-shortest", "-movflags", "+faststart",
