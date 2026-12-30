@@ -345,15 +345,15 @@ def render_hero_01_compass(out_path: Path, samples: int):
         assign_mat(tk, gold_ring_mat if ti % 3 == 0 else cyan_ring_mat)
         tk.parent = h1
 
-    # Lighting: warm gold key on brass + cool cyan moonlight fill + crisp rim
-    add_light("CompassKeyGold", 'AREA', (-2.4, -2.8, 3.0), 420, (1.0, 0.88, 0.64), size=2.2, target=(-0.1, 0.0, 0.95))
-    add_light("CompassFillCyan", 'AREA', (3.0, -2.0, 2.2), 210, (0.34, 0.80, 1.0), size=2.8, target=(-0.1, 0.0, 0.95), glossy=False)
-    add_light("CompassRimMoon", 'AREA', (2.6, 3.2, 3.4), 320, (0.58, 0.84, 1.0), size=2.6, target=(-0.1, 0.0, 0.95), glossy=False)
+    # Lighting: balanced warm gold key off-axis (no glare wash on compass dial) + cool cyan rim
+    add_light("CompassKeyGold", 'AREA', (-3.2, -1.6, 3.2), 250, (1.0, 0.86, 0.58), size=2.2, target=(-0.1, 0.0, 0.95))
+    add_light("CompassFillCyan", 'AREA', (3.0, -2.0, 2.2), 180, (0.30, 0.78, 1.0), size=2.8, target=(-0.1, 0.0, 0.95), glossy=False)
+    add_light("CompassRimMoon", 'AREA', (2.6, 3.2, 3.4), 340, (0.58, 0.84, 1.0), size=2.6, target=(-0.1, 0.0, 0.95), glossy=False)
 
-    cam, _ = make_camera("CardCam1", lens=48.0, fstop=3.8, focus_obj=comp_root, loc=(0.05, -3.55, 1.55), target=(-0.06, 0.0, 0.98))
+    cam, _ = make_camera("CardCam1", lens=46.0, fstop=4.0, focus_obj=comp_root, loc=(0.08, -4.55, 1.72), target=(-0.02, 0.0, 1.06))
     scene = bpy.context.scene
     scene.camera = cam
-    configure_card_render(scene, out_path, samples=samples, exposure=0.28)
+    configure_card_render(scene, out_path, samples=samples, exposure=-0.10)
     bpy.ops.render.render(write_still=True)
     print(f"CARD_OK: {out_path}", flush=True)
 
@@ -409,13 +409,13 @@ def render_hero_02_method(out_path: Path, samples: int):
         ln.rotation_euler = Vector((dx, dy, dz)).to_track_quat('Z', 'Y').to_euler()
         assign_mat(ln, link_mat)
 
-    setup_lighting_warm(center=(0.0, 0.0, 0.55), scale=1.05)
-    add_light("MethodCyanKey", 'AREA', (0.0, -3.5, 3.2), 260, (0.48, 0.86, 1.0), size=4.2, target=(0, 0, 0.6), glossy=False)
+    setup_lighting_warm(center=(0.0, 0.0, 0.55), scale=1.0)
+    add_light("MethodCyanKey", 'AREA', (0.0, -3.5, 3.2), 200, (0.44, 0.84, 1.0), size=4.2, target=(0, 0, 0.6), glossy=False)
 
-    cam, _ = make_camera("CardCam2", lens=46.0, fstop=4.0, loc=(0.05, -5.05, 2.25), target=(0.02, 0.0, 0.62))
+    cam, _ = make_camera("CardCam2", lens=44.0, fstop=4.0, loc=(0.08, -5.75, 2.42), target=(0.08, 0.0, 0.62))
     scene = bpy.context.scene
     scene.camera = cam
-    configure_card_render(scene, out_path, samples=samples, exposure=0.22)
+    configure_card_render(scene, out_path, samples=samples, exposure=-0.02)
     bpy.ops.render.render(write_still=True)
     print(f"CARD_OK: {out_path}", flush=True)
 
@@ -435,17 +435,17 @@ def render_hero_03_vs(out_path: Path, samples: int):
     assign_mat(div, div_mat)
     smooth(div)
 
-    # LEFT ZONE: Floating coral/violet rumor question bubbles (well-separated depths, zero overlap)
+    # LEFT ZONE: Floating coral/violet rumor question bubbles (well-separated depths, cleanly framed)
     bubble_img = GEN_DIR / "rumor_bubble_q.png"
-    bubble_mat = make_image_mat("RumorBubbleHolo", bubble_img, roughness=0.28, emit_strength=0.72, alpha_blend=True)
+    bubble_mat = make_image_mat("RumorBubbleHolo", bubble_img, roughness=0.28, emit_strength=0.65, alpha_blend=True)
     for bi, (bx, by, bz, bw, bh, rz) in enumerate([
-        (-1.55, 0.05, 1.15, 1.08, 1.08, -0.14),
-        (-0.82, 0.55, 1.52, 0.82, 0.82, 0.18),
-        (-1.82, 0.92, 0.62, 0.72, 0.72, 0.08),
-        (-0.88, -0.30, 0.56, 0.78, 0.78, -0.22),
+        (-1.26, 0.08, 1.18, 0.98, 0.98, -0.14),
+        (-0.68, 0.55, 1.56, 0.78, 0.78, 0.16),
+        (-1.55, 0.88, 0.64, 0.68, 0.68, 0.08),
+        (-0.76, -0.25, 0.56, 0.74, 0.74, -0.20),
     ]):
         add_uv_plane_local(f"RumorBubble_{bi}", bw, bh, (bx, by, bz), (math.pi / 2, rz, 0), bubble_mat)
-    add_light("RumorCrimsonRim", 'AREA', (-2.4, -2.0, 2.0), 340, (0.96, 0.30, 0.52), size=2.6, target=(-1.3, 0.2, 1.0), glossy=False)
+    add_light("RumorCrimsonRim", 'AREA', (-2.4, -2.0, 2.0), 260, (0.96, 0.30, 0.52), size=2.6, target=(-1.2, 0.2, 1.0), glossy=False)
 
     # RIGHT ZONE: Verified Science holo-pedestal + lab glass + floating holographic data chart
     zr = add_holo_pedestal((1.18, 0.05, 0.0), radius=1.08, height=0.18, ring_rgb=(0.06, 0.88, 1.0, 1.0), name="Science")
@@ -456,9 +456,9 @@ def render_hero_03_vs(out_path: Path, samples: int):
     mag.rotation_euler = (math.radians(74), math.radians(-12), math.radians(16))
 
     # Floating holographic data chart screen framed in glowing cyan bezel
-    chart_mat = make_image_mat("PlantChartHolo", GEN_DIR / "plant_chart_2k.png", roughness=0.22, emit_strength=0.48)
+    chart_mat = make_image_mat("PlantChartHolo", GEN_DIR / "plant_chart_2k.png", roughness=0.22, emit_strength=0.40)
     add_uv_plane_local("HoloChartScreen", 1.38, 0.92, (1.26, 0.72, 1.48), (math.pi / 2, 0, math.radians(-12)), chart_mat)
-    bezel_mat = make_pbr_mat("ChartCyanBezel", (0.06, 0.86, 1.0, 1.0), emission=(0.06, 0.86, 1.0, 1.0), emission_strength=2.6)
+    bezel_mat = make_pbr_mat("ChartCyanBezel", (0.06, 0.86, 1.0, 1.0), emission=(0.06, 0.86, 1.0, 1.0), emission_strength=2.4)
     for b_nm, b_loc, b_sc in [
         ("Top", (1.26, 0.73, 1.96), (1.44, 0.03, 0.03)),
         ("Bot", (1.26, 0.73, 1.00), (1.44, 0.03, 0.03)),
@@ -469,13 +469,13 @@ def render_hero_03_vs(out_path: Path, samples: int):
         bz.scale = b_sc
         assign_mat(bz, bezel_mat)
 
-    add_light("ScienceKeyGold", 'AREA', (2.6, -2.6, 2.8), 460, (1.0, 0.92, 0.72), size=2.8, target=(1.18, 0.1, 0.85))
-    add_light("ScienceFillCyan", 'AREA', (0.8, -2.8, 1.8), 260, (0.28, 0.86, 1.0), size=2.5, target=(1.18, 0.1, 0.85), glossy=False)
+    add_light("ScienceKeyGold", 'AREA', (2.6, -2.6, 2.8), 250, (1.0, 0.90, 0.68), size=2.8, target=(1.18, 0.1, 0.85))
+    add_light("ScienceFillCyan", 'AREA', (0.8, -2.8, 1.8), 180, (0.24, 0.84, 1.0), size=2.5, target=(1.18, 0.1, 0.85), glossy=False)
 
-    cam, _ = make_camera("CardCam3", lens=46.0, fstop=4.0, loc=(0.0, -4.85, 1.65), target=(0.0, 0.15, 0.95))
+    cam, _ = make_camera("CardCam3", lens=44.0, fstop=4.0, loc=(0.0, -5.55, 1.78), target=(0.0, 0.15, 0.96))
     scene = bpy.context.scene
     scene.camera = cam
-    configure_card_render(scene, out_path, samples=samples, exposure=0.26)
+    configure_card_render(scene, out_path, samples=samples, exposure=-0.04)
     bpy.ops.render.render(write_still=True)
     print(f"CARD_OK: {out_path}", flush=True)
 
@@ -504,7 +504,7 @@ def render_hero_04_instruments(out_path: Path, samples: int):
     tel.rotation_euler = (0, 0, math.radians(-38))
 
     erl, _ = load_blend_collection(HERO_BLEND, "Prop_Erlenmeyer", loc=(0.12, -0.52, z_base), scale=0.88)
-    atom, _ = load_blend_collection(HERO_BLEND, "Prop_AtomModel", loc=(-0.62, -0.42, z_base + 0.06), scale=0.78)
+    atom, _ = load_blend_collection(HERO_BLEND, "Prop_AtomModel", loc=(-0.82, -0.58, z_base + 0.06), scale=0.72)
     atom.rotation_euler = (0, 0, math.radians(20))
 
     # Flanking mascots + globe
@@ -525,13 +525,13 @@ def render_hero_04_instruments(out_path: Path, samples: int):
     assign_mat(hr, halo_mat)
     smooth(hr)
 
-    setup_lighting_warm(center=(0.0, 0.1, 0.85), scale=1.15)
-    add_light("HeroRimCyan", 'AREA', (2.6, 2.5, 2.8), 320, (0.28, 0.86, 1.0), size=3.4, target=(0, 0.1, 0.9), glossy=False)
+    setup_lighting_warm(center=(0.0, 0.1, 0.85), scale=1.05)
+    add_light("HeroRimCyan", 'AREA', (2.6, 2.5, 2.8), 260, (0.28, 0.86, 1.0), size=3.4, target=(0, 0.1, 0.9), glossy=False)
 
-    cam, _ = make_camera("CardCam4", lens=48.0, fstop=4.0, loc=(0.0, -5.05, 1.82), target=(0.0, 0.12, 0.88))
+    cam, _ = make_camera("CardCam4", lens=45.0, fstop=4.0, loc=(0.0, -5.60, 1.98), target=(0.0, 0.12, 0.92))
     scene = bpy.context.scene
     scene.camera = cam
-    configure_card_render(scene, out_path, samples=samples, exposure=0.25)
+    configure_card_render(scene, out_path, samples=samples, exposure=0.02)
     bpy.ops.render.render(write_still=True)
     print(f"CARD_OK: {out_path}", flush=True)
 
