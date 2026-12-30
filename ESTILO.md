@@ -8,14 +8,14 @@ Estándar técnico y creativo para producir Reels educativos STEM (**45–60 s**
 ## 1. Motores de Render (Arquitectura Dual)
 
 1. **`--engine blender3d` (Modo Ultra-Premium por defecto)**
-   - **Motor:** Blender 5.0.1 Python (`bpy`) + **Cycles CPU** (`OPENIMAGEDENOISE`, adaptive sampling `0.045`, color `AgX - High Contrast`, compositor `FOG_GLOW`).
+   - **Motor:** Blender 5.0.1 Python (`bpy`) + **EEVEE Next (`BLENDER_EEVEE`)** con aceleración GPU **AMD Radeon 890M**, *raytracing*, `32 TAA samples`, color `AgX - Punchy` y librerías **CC0 Poly Haven** cacheadas en `engine/assets/` (HDRIs 2K de cielo nocturno y estudio + texturas PBR de cráteres y metal cepillado).
    - **Hardware objetivo:** Mini PC `yzai-local` (AMD Ryzen AI 9 HX 370 · 24 hilos CPU · Radeon 890M).
    - **Resolución / FPS:** `1080×1920` (9:16), `30 fps` cinematográfico, H.264 High (`crf 18`, `yuv420p`).
-   - **4 Mundos 3D PBR Reales por Reel** (vuelo de cámara con *Depth of Field* `f/2.8` y `TRACK_TO`):
-     - **Acto 1 (`0 s → t1`):** Océano 3D subdividido (`56×56`) con olas animadas (`DISPLACE`), reflejos especulares de luna llena cálida, 14 capas de nubes 3D translúcidas, estrellas y **brújula hero de oro cepillado, obsidiana, cristal refractivo (`IOR 1.52`) y aguja rubí amortiguada**.
-     - **Acto 2 (`t1 → t2`):** Núcleo holográfico científico con 3 giroscopios neón contrarrotatorios, 4 nodos orbitales y partículas 3D flotantes.
-     - **Acto 3 (`t2 → t_cta`):** Prisma triangular de cristal refractivo (`IOR 1.54`) separando caos carmesí de 3 haces láser paralelos (oro, cian y esmeralda).
-     - **Acto 4 (`t_cta → fin`):** Emblema dorado JovenSTEM flotante con aro hexagonal cian y partículas bokeh cálidas.
+   - **4 Mundos 3D PBR Reales por Reel** (vuelo de cámara con *Depth of Field* `f/3.2` y `TRACK_TO`):
+     - **Acto 1 (`0 s → t1`):** Océano 3D subdividido (`64×64`) con olas animadas (`DISPLACE` + micro-ondas `Bump`), cielo nocturno HDRI + nubes atmosféricas procedurales, **luna llena texturizada con cráteres**, y **brújula hero de oro cepillado, obsidiana, cristal transparente y aguja rubí amortiguada**.
+     - **Acto 2 (`t1 → t2`):** Núcleo holográfico científico con 3 giroscopios neón saturados (sin quemar a blanco), 4 nodos orbitales y partículas 3D flotantes.
+     - **Acto 3 (`t2 → t_cta`):** Prisma triangular biselado de cristal separando caos carmesí suavizado de 3 haces láser paralelos (oro, cian y esmeralda).
+     - **Acto 4 (`t_cta → fin`):** Emblema dorado JovenSTEM con reflejos metálicos de estudio, aro hexagonal cian y partículas bokeh 3D.
 2. **`--engine hyperframes` (Modo Rápido v4 Cinema, 60 fps)**
    - Escenas *full-canvas* sin tarjetas repetitivas, 5 atmósferas de color, 4 transiciones (`circle()` iris, `polygon()` diagonal blade, zoom-through, curtain lift), ilustraciones SVG multicapa (`compass_ocean`, `scientific_lab`, `truth_vs_rumor`, `cosmos_warp`, `quantum_atom`, `cyber_network`, `stem_rocket`) y mascotas v4 con coreografía *edge-peek*.
 

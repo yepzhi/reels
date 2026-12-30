@@ -38,3 +38,4 @@ node_modules/
 data/
 engine/icons/
 engine/sfx/*.wav
+engine/assets/

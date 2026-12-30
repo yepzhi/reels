@@ -278,7 +278,7 @@ def main():
     parser.add_argument("--rate", default="+0%", help="Velocidad Edge TTS (fija: +0%% Normal)")
     parser.add_argument("--fps", type=int, default=30, help="FPS de salida (30 fps Blender 3D / 60 fps HyperFrames)")
     parser.add_argument("--engine", choices=["blender3d", "hyperframes", "ffmpeg"], default="blender3d", help="Motor de render")
-    parser.add_argument("--samples", type=int, default=16, help="Muestras Cycles CPU + OIDN (blender3d)")
+    parser.add_argument("--samples", type=int, default=32, help="Muestras EEVEE Next TAA (blender3d)")
     args = parser.parse_args()
 
     script_path = Path(args.script)
@@ -370,7 +370,13 @@ def main():
         }, ensure_ascii=False, indent=2), encoding="utf-8")
 
         raw_3d = b3d_dir / "raw_3d.mp4"
-        print(f"==> Renderizando 3D Cinema con Blender Cycles CPU ({args.samples} samples + OIDN @ {b3d_fps}fps)...", flush=True)
+        if not (ROOT / "engine" / "assets" / "hdris" / "night_sky.hdr").exists():
+            try:
+                from fetch_assets import ensure_assets
+                ensure_assets(verbose=True)
+            except Exception as exc:
+                print(f"==> AVISO: no se pudieron descargar assets CC0 ({exc}); usando fallback procedural.", flush=True)
+        print(f"==> Renderizando 3D Cinema con Blender EEVEE Next ({args.samples} TAA samples @ {b3d_fps}fps)...", flush=True)
         b_cmd = [
             "blender", "-b", "--factory-startup",
             "--python", str(ROOT / "engine" / "blender_cinema.py"),
