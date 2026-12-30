@@ -139,22 +139,22 @@ class EthicsManimReel(Scene):
         self.play(FadeOut(VGroup(kicker2, title2, fulcrum, base_line, scale_arm, eq_label)), run_time=0.35)
 
         # ── ESCENA 3: Grafo Ética (Diseña -> Realiza -> Comunica) (t_etica -> t_limite) ──
-        kicker3 = Text("ÉTICA EN LA CIENCIA", font="Noto Sans", font_size=28, color=EMERALD, weight=BOLD).move_to([0, 4.35, 0])
-        title3 = Text("Código moral estricto", font="Noto Sans", font_size=46, color=WHITE, weight=BOLD).move_to([0, 3.35, 0])
+        kicker3 = Text("ÉTICA EN LA CIENCIA", font="Noto Sans", font_size=28, color=EMERALD, weight=BOLD).move_to([0, 4.55, 0])
+        title3 = Text("Código moral estricto", font="Noto Sans", font_size=46, color=WHITE, weight=BOLD).move_to([0, 3.55, 0])
 
-        n_pts = [[-2.35, 1.0, 0], [0.0, -0.55, 0], [2.35, 1.0, 0]]
+        n_pts = [[-2.15, 0.70, 0], [0.0, -0.80, 0], [2.15, 0.70, 0]]
         n_labels = ["DISEÑA", "REALIZA", "COMUNICA"]
         n_cols = [CYAN, GOLD, VIOLET]
         nodes = VGroup()
         for pt, lbl, col in zip(n_pts, n_labels, n_cols):
-            c = Circle(radius=0.95, color=col, fill_color="#0b1528", fill_opacity=0.95, stroke_width=6).move_to(pt)
-            t = Text(lbl, font="Noto Sans", font_size=20, color=col, weight=BOLD).move_to(pt)
+            c = Circle(radius=0.88, color=col, fill_color="#0b1528", fill_opacity=0.95, stroke_width=6).move_to(pt)
+            t = Text(lbl, font="Noto Sans", font_size=19, color=col, weight=BOLD).move_to(pt)
             nodes.add(VGroup(c, t))
 
-        a1 = Arrow([-1.58, 0.45, 0], [-0.72, -0.10, 0], color=CYAN, buff=0.08, stroke_width=6)
-        a2 = Arrow([0.72, -0.10, 0], [1.58, 0.45, 0], color=GOLD, buff=0.08, stroke_width=6)
-        shield = RegularPolygon(n=6, radius=3.35, color=EMERALD, stroke_width=5, stroke_opacity=0.72).move_to([0, 0.35, 0])
-        caption_node = Text("Protege derechos y biósfera", font="Noto Sans", font_size=30, color=SLATE).move_to([0, -2.95, 0])
+        a1 = Arrow([-1.42, 0.18, 0], [-0.66, -0.35, 0], color=CYAN, buff=0.08, stroke_width=6)
+        a2 = Arrow([0.66, -0.35, 0], [1.42, 0.18, 0], color=GOLD, buff=0.08, stroke_width=6)
+        shield = RegularPolygon(n=6, radius=3.05, color=EMERALD, stroke_width=5, stroke_opacity=0.72).move_to([0, 0.05, 0])
+        caption_node = Text("Protege derechos y biósfera", font="Noto Sans", font_size=30, color=SLATE).move_to([0, -3.40, 0])
 
         self.play(FadeIn(kicker3), Write(title3), run_time=0.8)
         self.play(FadeIn(nodes[0], scale=0.8), run_time=0.6)

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 engine/render_05_reel1_gold_blend.py — Versión definitiva oficial `exportar/0.5_reel1.mp4`:
-  - ~15% Hook 3D Blender 5.0.1 PBR (0.00 -> 6.85 s): matraz Erlenmeyer único en aro esmeralda -> carmesí.
-  - ~70–80% Cuerpo Manim v0.22.1 3Blue1Brown (6.60 -> 37.50 s): método neutral + balanza + ética + ¿PUEDE? vs ¿DEBE?
-  - Transición / YouTube / CTA estilo Video Shotcraft 2.5D:
-      * Tarjeta YouTube inclinada en perspectiva (37.04 -> 40.09 s)
+  - 100% cuerpo Manim v0.22.1 3Blue1Brown (0.00 -> 37.64 s): fórmula dual NH3 -> método neutral +
+    balanza -> ética -> ¿PUEDE? vs ¿DEBE? (sin hook 3D del matraz).
+  - Cierre Shotcraft 2.5D / 3D intacto:
+      * Tarjeta YouTube inclinada en perspectiva (37.04 -> 40.09 s) con canal `youtube.com/@jovenesstem`
       * Cierre CTA oficial con MINIATURA REAL de jovenesstem.com en 2.5D,
         ANIMACIÓN 3D COLORIDA DE CLICK sobre "¡Comienza gratis hoy! →" + FOTO CIRCULAR de Alberto
   - Capa única HyperFrames de 0.00 s al final: HUD `MÓDULO 0.5 · Ética en la Ciencia`, anillo segundero,
@@ -63,11 +63,11 @@ def main():
     parser.add_argument(
         "--reuse-base",
         action="store_true",
-        help="Reutiliza exportar/_gold_blend_05_r1/base_3d_manim.mp4 y solo rehace HyperFrames + mux",
+        help="Reutiliza exportar/_gold_blend_05_r1/base_manim.mp4 y solo rehace HyperFrames + mux",
     )
     args = parser.parse_args()
 
-    base_mp4 = WORK_DIR / "base_3d_manim.mp4"
+    base_mp4 = WORK_DIR / "base_manim.mp4"
     reuse_base = args.reuse_base and base_mp4.exists()
 
     if reuse_base:
@@ -79,7 +79,7 @@ def main():
                 stale.unlink()
     else:
         if args.reuse_base:
-            print("==> --reuse-base solicitado pero no existe base_3d_manim.mp4; haciendo render completo.", flush=True)
+            print("==> --reuse-base solicitado pero no existe base_manim.mp4; haciendo render completo.", flush=True)
         if WORK_DIR.exists():
             shutil.rmtree(WORK_DIR)
         WORK_DIR.mkdir(parents=True, exist_ok=True)
@@ -90,36 +90,10 @@ def main():
     print(f"==> Audio 0.5_reel1: {dur:.2f}s | {len(beats)} beats Librosa", flush=True)
 
     if not reuse_base:
-        # 1. Blender 5.0.1 Hook 3D minimalista (0 -> 6.87 s, 206 frames @ 30 fps)
-        b_spec = WORK_DIR / "b_hook.json"
-        b_png = WORK_DIR / "b_hook.png"
-        b_frames = WORK_DIR / "b_hook"
-        b_frames.mkdir(parents=True, exist_ok=True)
-        b_spec.write_text(json.dumps({"frame_count": 206}), encoding="utf-8")
-        run(
-            [
-                "blender", "-b", "--factory-startup",
-                "--python", str(ROOT / "engine" / "scenes" / "r05_1_intro3d.py"),
-                "--", "--spec", str(b_spec), "--out", str(b_png),
-                "--fps", str(FPS), "--samples", "16", "--res-scale", "67", "--part", "1",
-            ],
-            "Blender 5.0.1 Hook 3D limpio (206 frames)",
-        )
-        hook_mp4 = WORK_DIR / "hook3d.mp4"
-        run(
-            [
-                "ffmpeg", "-y", "-framerate", str(FPS), "-i", str(b_frames / "frame_%04d.png"),
-                "-vf", "scale=1080:1920:flags=lanczos,unsharp=5:5:0.35:5:5:0.0,vignette=angle=PI/6",
-                "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p",
-                str(hook_mp4),
-            ],
-            "Empaquetando Hook 3D Blender",
-        )
-
-        # 2. Manim v0.22.1 3Blue1Brown cuerpo principal (6.60 -> 37.50 s)
+        # 1. Manim v0.22.1 3Blue1Brown cuerpo completo (0.00 -> 37.64 s)
         timing_json = WORK_DIR / "manim_timing.json"
         timing_json.write_text(json.dumps({
-            "start_offset": T_HOOK_SPLIT,
+            "start_offset": 0.0,
             "t_dual": T_HOOK_SPLIT,
             "t_etica": 13.75,
             "t_limite": 23.22,
@@ -135,27 +109,13 @@ def main():
                 "-r", "1080,1920", "--fps", str(FPS),
                 str(ROOT / "engine" / "scenes" / "manim_05_reel1.py"), "EthicsManimReel",
             ],
-            "Manim v0.22.1 cuerpo principal (6.60 -> 37.50 s)",
+            "Manim v0.22.1 cuerpo completo (0.00 -> 37.64 s)",
             env=manim_env,
         )
         manim_mp4 = next(m_dir.rglob("EthicsManimReel.mp4"))
+        shutil.copy2(manim_mp4, base_mp4)
 
-        # 3. Empalme limpio Blender 3D -> Manim (xfade 0.25 s)
-        xf = 0.25
-        fc_base = (
-            f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=2,trim=0:{T_HOOK_SPLIT + xf:.3f},setpts=PTS-STARTPTS,format=yuv420p[h];"
-            f"[1:v]fps={FPS},tpad=stop_mode=clone:stop_duration=12,trim=0:{dur - T_HOOK_SPLIT:.3f},setpts=PTS-STARTPTS,format=yuv420p[m];"
-            f"[h][m]xfade=transition=fade:duration={xf:.2f}:offset={T_HOOK_SPLIT:.2f},format=yuv420p[v]"
-        )
-        run(
-            ["ffmpeg", "-y", "-i", str(hook_mp4), "-i", str(manim_mp4),
-             "-filter_complex", fc_base, "-map", "[v]",
-             "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
-             str(base_mp4)],
-            "Uniendo Blender 3D + Manim 3Blue1Brown",
-        )
-
-    # 4. Capa unificada HyperFrames (ProRes 4444 alpha): HUD + subtítulos uniformes 42-52px + YouTube 2.5D + CTA 3D colorido con click real y avatar
+    # 2. Capa unificada HyperFrames (ProRes 4444 alpha): HUD + subtítulos uniformes 42-52px + YouTube 2.5D (@jovenesstem) + CTA 3D colorido con click real y avatar
     hf_dir = WORK_DIR / "hf_overlay"
     hf_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(GSAP_VENDOR, hf_dir / "gsap.min.js")
@@ -282,6 +242,11 @@ def main():
   }}
   .dyt-kicker {{ padding: 8px 24px; border-radius: 999px; border: 2px solid #ff6b5e; color: #ff8a80; font-size: 21px; font-weight: 900; letter-spacing: 0.12em; margin-bottom: 18px; }}
   .dyt-pill {{ padding: 13px 32px; border-radius: 999px; background: rgba(255,107,94,0.18); border: 2px solid rgba(255,107,94,0.55); color: #fecaca; font-size: 28px; font-weight: 800; }}
+  .dyt-channel {{
+    font-size: 30px; font-weight: 900; color: #ffffff; letter-spacing: 0.02em;
+    padding: 10px 28px; border-radius: 999px;
+    background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.28);
+  }}
 
   /* New Gold CTA Finale: real jovenesstem.com 2.5D preview + Alberto circular portrait */
   .cta-scene {{
@@ -440,6 +405,7 @@ def main():
       <div>{_svg_youtube_dark()}</div>
       <h2 style="font-size:58px;font-weight:900;">Sigue explorando</h2>
       <div class="dyt-pill">Módulo completo en YouTube</div>
+      <div class="dyt-channel">youtube.com/@jovenesstem</div>
     </div>
   </section>
 
