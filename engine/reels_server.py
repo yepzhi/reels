@@ -101,12 +101,86 @@ def _record_job(kind: str, target: str, cmd: list[str] = None) -> dict:
     return job
 
 
+def _detect_live_progress() -> dict:
+    """Devuelve progreso compacto (~180 bytes) de jobs en cola/ejecución o renders Blender CLI (_b3d_*)."""
+    queued_count = 0
+    with JOBS_LOCK:
+        running = next((j for j in JOBS if j.get("status") == "running"), None)
+        queued_count = sum(1 for j in JOBS if j.get("status") == "queued")
+        if running:
+            return {
+                "ok": True,
+                "active": True,
+                "target": str(running.get("target") or ""),
+                "stage": str(running.get("stage") or "procesando"),
+                "pct": round(float(running.get("progress") or 0), 1),
+                "doneFrames": running.get("doneFrames"),
+                "totalFrames": running.get("totalFrames"),
+                "etaSec": running.get("etaSec"),
+                "queued": queued_count,
+                "source": "job",
+            }
+
+    # Detectar renders Blender 3D lanzados por CLI (exportar/_b3d_<stem>/)
+    try:
+        candidates = [
+            p for p in EXPORT_DIR.iterdir()
+            if p.is_dir() and p.name.startswith("_b3d_") and (p / "spec.json").exists()
+        ]
+        candidates.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+        for bdir in candidates:
+            stem = bdir.name[len("_b3d_"):]
+            spec = json.loads((bdir / "spec.json").read_text(encoding="utf-8"))
+            dur = max(1.0, float(spec.get("duration") or 48.0))
+            fps = max(1, int(spec.get("fps") or 30))
+            total_frames = max(1, int(round(dur * fps)))
+            raw_dir = bdir / "raw_3d"
+            done_frames = 0
+            eta_sec = None
+            stage = "blender3d"
+            pct = 3.0
+            if (bdir / "raw_3d.mp4").exists() or (EXPORT_DIR / f"{stem}_mix.m4a").exists():
+                done_frames = total_frames
+                pct = 96.0
+                stage = "compositing + Heavy SFX"
+                eta_sec = 20
+            elif raw_dir.exists():
+                pngs = list(raw_dir.glob("frame_*.png"))
+                done_frames = len(pngs)
+                if done_frames > 0:
+                    pct = round(min(94.0, 4.0 + (done_frames / total_frames) * 90.0), 1)
+                    if done_frames >= 2:
+                        mtimes = [f.stat().st_mtime for f in pngs]
+                        elapsed = max(0.5, max(mtimes) - min(mtimes))
+                        spf = elapsed / max(1, done_frames - 1)
+                        eta_sec = int(max(0, (total_frames - done_frames) * spf))
+                    stage = f"blender3d ({done_frames}/{total_frames})"
+            return {
+                "ok": True,
+                "active": True,
+                "target": stem,
+                "stage": stage,
+                "pct": pct,
+                "doneFrames": done_frames,
+                "totalFrames": total_frames,
+                "etaSec": eta_sec,
+                "queued": queued_count,
+                "source": "cli",
+            }
+    except Exception:
+        pass
+
+    return {"ok": True, "active": False, "queued": queued_count}
+
+
 def _run_job(job: dict, cmd: list[str]):
     t0 = time.time()
     expected_dur_sec = None
     last_ffmpeg_log_ts = 0.0
-    re_audio_dur = re.compile(r"==> Audio completo:\s*(\d+(?:\.\d+)?)s")
+    blender_total_frames = 1440
+    re_audio_dur = re.compile(r"==> Audio completo:\s*(\d+(?:\.\d+)?)s|==> Duración de audio:\s*(\d+(?:\.\d+)?)s")
     re_ffmpeg_time = re.compile(r"time=(\d+):(\d+):(\d+(?:\.\d+)?)")
+    re_blender_frame = re.compile(r"Saved:\s+'.*frame_(\d+)\.png'")
 
     def append_log(msg: str):
         ts = time.strftime("%H:%M:%S")
@@ -151,9 +225,29 @@ def _run_job(job: dict, cmd: list[str]):
             am = re_audio_dur.search(clean)
             if am:
                 try:
-                    expected_dur_sec = float(am.group(1))
+                    expected_dur_sec = float(am.group(1) or am.group(2))
+                    blender_total_frames = max(1, int(round(expected_dur_sec * 30)))
                 except Exception:
                     pass
+            bm = re_blender_frame.search(clean)
+            if bm:
+                try:
+                    fn = int(bm.group(1))
+                    pct = min(94.0, 4.0 + (fn / max(1, blender_total_frames)) * 90.0)
+                    elapsed = max(0.5, time.time() - t0)
+                    eta = int(max(0, (blender_total_frames - fn) * (elapsed / max(1, fn)))) if fn >= 2 else None
+                    with JOBS_LOCK:
+                        job["progress"] = round(max(float(job["progress"]), pct), 1)
+                        job["stage"] = f"blender3d ({fn}/{blender_total_frames})"
+                        job["doneFrames"] = fn
+                        job["totalFrames"] = blender_total_frames
+                        job["etaSec"] = eta
+                except Exception:
+                    pass
+                now_ts = time.time()
+                if now_ts - last_ffmpeg_log_ts < 4.0:
+                    continue
+                last_ffmpeg_log_ts = now_ts
             if "==> Generando voz" in clean:
                 with JOBS_LOCK:
                     job["stage"] = "edge-tts"
@@ -688,6 +782,23 @@ def _render_local_repo_html() -> bytes:
     .copy-wrap:hover .copy-tip, .copy-wrap:focus-within .copy-tip {{ opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }}
   }}
   .muted {{ color: var(--ink-muted); }}
+  .live-bar {{
+    background: linear-gradient(135deg, #fff9e8, #f7e6bd);
+    border: 1.5px solid rgba(196, 134, 24, 0.58);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }}
+  .live-bar[hidden] {{ display: none; }}
+  .live-head {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 9px; font-size: 13.5px; color: #3b2a14; }}
+  .live-title {{ display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }}
+  .live-dot {{ width: 9px; height: 9px; border-radius: 999px; background: #d97706; box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.22); animation: pulseLive 1.4s ease-in-out infinite; }}
+  @keyframes pulseLive {{ 0%,100% {{ opacity: 1; transform: scale(1); }} 50% {{ opacity: 0.45; transform: scale(0.85); }} }}
+  .live-meta {{ font-weight: 700; color: #7c4a08; font-size: 12.5px; }}
+  .live-track {{ width: 100%; height: 11px; border-radius: 999px; background: rgba(148, 108, 48, 0.18); overflow: hidden; }}
+  .live-fill {{ height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #d97706, #b45309); transition: width 0.5s ease; }}
+  .live-sub {{ margin-top: 7px; font-size: 12px; font-weight: 600; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }}
   .empty-msg {{ text-align: center; padding: 28px; background: var(--card); border: 1px dashed var(--border); border-radius: 16px; }}
   .card.hidden {{ display: none !important; }}
   @media (max-width: 680px) {{
@@ -750,6 +861,17 @@ def _render_local_repo_html() -> bytes:
       <span class="filter-count" id="filter-count">{len(files)} de {len(files)} visibles</span>
     </div>
   </header>
+  <section class="live-bar" id="live-progress-card" hidden>
+    <div class="live-head">
+      <span class="live-title"><span class="live-dot"></span><span id="live-title-txt">Renderizando…</span></span>
+      <span class="live-meta" id="live-pct-txt">0%</span>
+    </div>
+    <div class="live-track"><div class="live-fill" id="live-fill"></div></div>
+    <div class="live-sub">
+      <span id="live-stage-txt">Etapa: iniciando</span>
+      <span id="live-eta-txt"></span>
+    </div>
+  </section>
   <details class="cmd-details">
     <summary>Comandos SSH / SFTP (Terminal / Finder)</summary>
     <div class="cmd-bar">
@@ -919,6 +1041,59 @@ def _render_local_repo_html() -> bytes:
       if (e.target === previewModal) closePreview();
     }});
   }}
+
+  // Live render progress poller (ultra-light ~180 bytes; pauses when tab hidden)
+  const liveCard = document.getElementById('live-progress-card');
+  const liveTitle = document.getElementById('live-title-txt');
+  const livePct = document.getElementById('live-pct-txt');
+  const liveFill = document.getElementById('live-fill');
+  const liveStage = document.getElementById('live-stage-txt');
+  const liveEta = document.getElementById('live-eta-txt');
+  let _wasLiveActive = false;
+  let _liveTimer = null;
+
+  function fmtEta(sec) {{
+    if (sec == null || !isFinite(sec) || sec <= 0) return '';
+    const m = Math.floor(sec / 60);
+    const s = Math.round(sec % 60);
+    return m > 0 ? ('ETA ~' + m + 'm ' + (s < 10 ? '0' : '') + s + 's') : ('ETA ~' + s + 's');
+  }}
+
+  async function pollLiveLocal() {{
+    if (document.hidden) {{
+      _liveTimer = setTimeout(pollLiveLocal, 6000);
+      return;
+    }}
+    let active = false;
+    try {{
+      const r = await fetch('/api/live-progress', {{ cache: 'no-store' }});
+      if (r.ok) {{
+        const d = await r.json();
+        active = Boolean(d.active);
+        if (active && liveCard) {{
+          liveCard.hidden = false;
+          const pct = Math.max(1, Math.min(100, Number(d.pct || 0)));
+          if (liveTitle) liveTitle.textContent = 'Renderizando: ' + (d.target || '') + (d.queued ? ' (+' + d.queued + ' en cola)' : '');
+          if (livePct) livePct.textContent = pct.toFixed(1) + '%';
+          if (liveFill) liveFill.style.width = pct + '%';
+          if (liveStage) liveStage.textContent = 'Etapa: ' + (d.stage || 'procesando') + (d.totalFrames ? (' · frame ' + (d.doneFrames || 0) + '/' + d.totalFrames) : '');
+          if (liveEta) liveEta.textContent = fmtEta(d.etaSec);
+        }} else if (liveCard) {{
+          liveCard.hidden = true;
+          if (_wasLiveActive) {{
+            location.reload();
+            return;
+          }}
+        }}
+        _wasLiveActive = active;
+      }}
+    }} catch (e) {{}}
+    _liveTimer = setTimeout(pollLiveLocal, active ? 1500 : 8000);
+  }}
+  pollLiveLocal();
+  document.addEventListener('visibilitychange', () => {{
+    if (!document.hidden) {{ clearTimeout(_liveTimer); pollLiveLocal(); }}
+  }});
 </script>
 </body>
 </html>"""
@@ -1021,9 +1196,28 @@ class ReelsHandler(BaseHTTPRequestHandler):
             except Exception as exc:
                 return self._json({"ok": False, "error": f"JSON inválido: {exc}"}, 500)
 
+        if path == "/api/live-progress":
+            return self._json(_detect_live_progress())
+
         if path == "/api/jobs":
             with JOBS_LOCK:
-                return self._json({"ok": True, "jobs": list(JOBS)})
+                jobs_copy = list(JOBS)
+            lp = _detect_live_progress()
+            if lp.get("active") and lp.get("source") == "cli":
+                if not any(j.get("status") == "running" and j.get("target") == lp.get("target") for j in jobs_copy):
+                    jobs_copy.insert(0, {
+                        "id": f"cli_{lp.get('target')}",
+                        "kind": "reel-3d",
+                        "target": lp.get("target"),
+                        "status": "running",
+                        "progress": lp.get("pct") or 0,
+                        "stage": lp.get("stage") or "blender3d",
+                        "doneFrames": lp.get("doneFrames"),
+                        "totalFrames": lp.get("totalFrames"),
+                        "etaSec": lp.get("etaSec"),
+                        "log": [f"Blender 3D EEVEE Next: {lp.get('doneFrames')}/{lp.get('totalFrames')} frames ({lp.get('pct')}%)"],
+                    })
+            return self._json({"ok": True, "jobs": jobs_copy})
 
         if path == "/api/style":
             content = STYLE_PATH.read_text(encoding="utf-8") if STYLE_PATH.exists() else ""

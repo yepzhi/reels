@@ -846,13 +846,57 @@
     updateInlineVerbose(ytKey, "yt-verbose-log", "yt-verbose-status", "Sin actividad reciente para este video.");
   }
 
+  // Ultra-low-bandwidth live progress poller (~180 bytes/req: ~0.36 MB/hora solo mientras renderiza)
+  let _liveProgTimer = null;
+  let _wasLiveActive = false;
+  function fmtEtaShort(sec) {
+    if (sec == null || !isFinite(sec) || sec <= 0) return "";
+    const m = Math.floor(sec / 60);
+    const s = Math.round(sec % 60);
+    return m > 0 ? ` · ETA ~${m}m ${String(s).padStart(2, "0")}s` : ` · ETA ~${s}s`;
+  }
+  async function pollLiveProgress() {
+    if (document.hidden) {
+      _liveProgTimer = setTimeout(pollLiveProgress, 8000);
+      return;
+    }
+    let active = false;
+    try {
+      const r = await fetch(`${MINIPC_API}/api/live-progress`, { cache: "no-store" });
+      if (r.ok) {
+        const d = await r.json();
+        active = Boolean(d.active);
+        const bar = document.getElementById("global-job-bar");
+        if (active && bar) {
+          const pct = Math.max(1, Math.min(100, Number(d.pct || 0)));
+          bar.hidden = false;
+          bar.classList.remove("error");
+          const tEl = document.getElementById("job-bar-title");
+          const mEl = document.getElementById("job-bar-meta");
+          const fEl = document.getElementById("job-bar-fill");
+          const sEl = document.getElementById("job-bar-stage");
+          if (tEl) tEl.textContent = `⏳ Renderizando: ${d.target || ""}${d.queued ? ` (+${d.queued} en cola)` : ""}`;
+          if (mEl) mEl.textContent = `${pct.toFixed(1)}%`;
+          if (fEl) fEl.style.width = `${pct}%`;
+          if (sEl) sEl.textContent = `Etapa: ${d.stage || "procesando"}${d.totalFrames ? ` · ${d.doneFrames || 0}/${d.totalFrames} frames` : ""}${fmtEtaShort(d.etaSec)}`;
+        } else if (_wasLiveActive) {
+          _wasLiveActive = false;
+          syncFromMiniPC(false);
+        }
+        _wasLiveActive = active;
+      }
+    } catch {}
+    _liveProgTimer = setTimeout(pollLiveProgress, active ? 2000 : 15000);
+  }
+
   let _pollTimer = null;
   let _prevActiveIds = new Set();
   function schedulePoll(hasRunning, retryDelayMs = 0) {
     clearTimeout(_pollTimer);
     const auto = document.getElementById("toggle-auto-logs")?.checked;
     if (hasRunning || auto) {
-      const delay = retryDelayMs || (hasRunning ? 1500 : 12000);
+      // Con /api/live-progress ya cubriendo el % en vivo, solo refrescamos la lista pesada cada 12s
+      const delay = retryDelayMs || (hasRunning ? 12000 : 30000);
       _pollTimer = setTimeout(syncFromMiniPC, delay);
     }
   }
@@ -1194,10 +1238,15 @@
       document.getElementById("module-list").innerHTML = `<div class="empty-state">Error cargando catálogo JSweb (${escapeHtml(err.message)}).</div>`;
     }
     await Promise.all([syncFromMiniPC(true), loadStyleFromMiniPC()]);
+    pollLiveProgress();
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) syncFromMiniPC(false);
+    if (!document.hidden) {
+      clearTimeout(_liveProgTimer);
+      pollLiveProgress();
+      syncFromMiniPC(false);
+    }
   });
   window.addEventListener("focus", () => syncFromMiniPC(false));
   window.addEventListener("pageshow", () => syncFromMiniPC(false));
