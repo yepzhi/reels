@@ -358,6 +358,8 @@ def _render_local_repo_html() -> bytes:
 
     cards = []
     total_bytes = 0
+    count_reel = 0
+    count_yt = 0
     for mtime, name, size, title, ig_cap in files:
         total_bytes += size
         mb = f"{size / (1024 * 1024):.2f} MB"
@@ -366,11 +368,15 @@ def _render_local_repo_html() -> bytes:
         enc_title = html.escape(title)
         enc_cap = html.escape(ig_cap or f"{title} — https://jovenesstem.com")
         is_yt = name.lower().endswith("_youtube.mp4")
+        if is_yt:
+            count_yt += 1
+        else:
+            count_reel += 1
         kind_cls = "yt" if is_yt else "reel"
         kind_lbl = "YOUTUBE" if is_yt else "REEL"
         search_val = html.escape(f"{name} {title}".lower())
         cards.append(f"""
-        <article class="card" data-search="{search_val}">
+        <article class="card" data-kind="{kind_cls}" data-mtime="{mtime:.3f}" data-search="{search_val}">
           <div class="meta">
             <div class="row">
               <span class="kind-pill {kind_cls}">{kind_lbl}</span>
@@ -380,6 +386,7 @@ def _render_local_repo_html() -> bytes:
             <div class="subtitle">{enc_title}</div>
           </div>
           <div class="actions">
+            <button class="btn ghost preview-btn" type="button" data-src="/api/file/{enc}" data-name="{enc}" data-title="{enc_title}" data-kind="{kind_cls}">▶ Preview</button>
             <a class="btn primary" href="/api/file/{enc}?download=1">Descargar MP4</a>
             <div class="copy-wrap">
               <button class="btn ghost copy-btn" type="button" data-copy="{enc_cap}">Copy</button>
@@ -388,6 +395,9 @@ def _render_local_repo_html() -> bytes:
           </div>
         </article>""")
 
+    disk = shutil.disk_usage(ROOT)
+    free_gb = disk.free / (1024 ** 3)
+    total_gb = disk.total / (1024 ** 3)
     total_mb = f"{total_bytes / (1024 * 1024):.1f} MB"
     body_cards = "".join(cards) or '<p class="muted empty-msg">No hay archivos MP4 aún en ~/reels/exportar/.</p>'
     page = f"""<!doctype html>
@@ -465,6 +475,12 @@ def _render_local_repo_html() -> bytes:
     color: #854d0e;
     font-size: 12.5px; font-weight: 700;
     letter-spacing: 0.01em;
+    white-space: nowrap;
+  }}
+  .pill.ssd {{
+    background: #f5e6c4;
+    border-color: rgba(148, 108, 48, 0.34);
+    color: #5c3d12;
   }}
   .toolbar {{
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
@@ -489,6 +505,67 @@ def _render_local_repo_html() -> bytes:
     box-shadow: 0 0 0 3px rgba(216, 146, 24, 0.18);
   }}
   .filter-count {{ font-size: 12.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }}
+  .filter-group {{
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(176, 128, 52, 0.12);
+    border: 1px solid rgba(148, 108, 48, 0.24);
+    border-radius: 12px;
+    padding: 3px;
+  }}
+  .filter-btn {{
+    cursor: pointer; border: none; background: transparent;
+    color: var(--ink-soft); font-family: inherit;
+    font-size: 12.5px; font-weight: 700;
+    padding: 7px 12px; border-radius: 9px;
+    transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    white-space: nowrap;
+  }}
+  .filter-btn:hover {{ color: var(--ink); background: rgba(255, 253, 247, 0.55); }}
+  .filter-btn.active {{
+    background: linear-gradient(135deg, var(--gold-a), var(--gold-b));
+    color: #fffdf7;
+    box-shadow: 0 3px 10px rgba(182, 110, 8, 0.26);
+  }}
+  .sort-btn {{ white-space: nowrap; }}
+  .preview-modal {{
+    width: min(92vw, 880px);
+    max-width: 92vw;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 28px 70px rgba(40, 28, 15, 0.42);
+    overflow: hidden;
+  }}
+  .preview-modal.is-reel {{ width: min(92vw, 440px); }}
+  .preview-modal::backdrop {{
+    background: rgba(34, 23, 11, 0.62);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }}
+  .preview-head {{
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 18px;
+    background: #f7ecd4;
+    border-bottom: 1px solid var(--border);
+  }}
+  .preview-meta {{ min-width: 0; }}
+  .preview-meta strong {{ display: block; font-size: 15px; color: var(--ink); }}
+  .preview-meta span {{ display: block; font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .preview-body {{
+    background: #1a1209;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+  }}
+  .preview-body video {{
+    display: block;
+    max-width: 100%;
+    max-height: 76vh;
+    width: 100%;
+    border-radius: 12px;
+    background: #000;
+  }}
   .cmd-details {{
     background: #f7ecd4;
     border: 1px solid rgba(148, 108, 48, 0.26);
@@ -617,16 +694,26 @@ def _render_local_repo_html() -> bytes:
     body {{ padding: 14px 12px calc(24px + env(safe-area-inset-bottom, 0px)); }}
     .hero {{ padding: 16px; border-radius: 16px; }}
     .top h1 {{ font-size: 20px; }}
-    .top-right {{ width: 100%; }}
-    .top-right .btn {{ flex: 1; }}
+    .top-right {{ width: 100%; justify-content: flex-start; gap: 8px; }}
+    .top-right .btn {{ flex: 1 1 auto; }}
+    .pill {{ flex: 1 1 auto; justify-content: center; font-size: 12px; padding: 8px 11px; }}
     .btn {{ min-height: 44px; }}
     .search-input {{ min-height: 44px; width: 100%; font-size: 16px; }}
     .grid.compact .card {{ flex-direction: column; align-items: stretch; gap: 11px; padding: 14px; }}
     .subtitle {{ white-space: normal; }}
-    .actions {{ width: 100%; }}
+    .actions {{ width: 100%; flex-wrap: wrap; }}
+    .actions .preview-btn {{ flex: 1 1 100%; }}
     .actions .btn.primary {{ flex: 1.3; }}
     .copy-wrap {{ flex: 0.9; }}
     .copy-wrap .copy-btn {{ width: 100%; }}
+    .filter-group {{ width: 100%; justify-content: space-between; }}
+    .filter-btn {{ flex: 1; min-height: 44px; text-align: center; padding: 8px 6px; }}
+    .sort-btn {{ flex: 1 1 auto; min-height: 44px; }}
+    .filter-count {{ width: 100%; text-align: right; }}
+    .preview-modal, .preview-modal.is-reel {{ width: calc(100vw - 20px); max-width: calc(100vw - 20px); max-height: 90dvh; border-radius: 16px; }}
+    .preview-head {{ padding: 12px 14px; }}
+    .preview-head .btn {{ min-height: 44px; flex-shrink: 0; }}
+    .preview-body video {{ max-height: 68dvh; }}
     .copy-tip {{ left: auto; right: 0; transform: translateY(4px); width: min(300px, 86vw); }}
     .cmd-row {{ flex-direction: column; align-items: stretch; }}
   }}
@@ -647,12 +734,19 @@ def _render_local_repo_html() -> bytes:
         </div>
       </div>
       <div class="top-right">
-        <button class="btn ghost" type="button" onclick="location.reload()">↻ Actualizar</button>
+        <span class="pill ssd">💾 {free_gb:.1f} GB libres / {total_gb:.0f} GB</span>
         <span class="pill">● LAN directo · 0 MB Cloudflare</span>
+        <button class="btn ghost" type="button" onclick="location.reload()">↻ Actualizar</button>
       </div>
     </div>
     <div class="toolbar">
       <input class="search-input" id="search-box" type="search" placeholder="Buscar módulo o archivo (ej. 0.4, youtube, reel2)…" autocomplete="off" />
+      <div class="filter-group" role="group" aria-label="Filtrar por tipo">
+        <button class="filter-btn active" type="button" data-filter="all">Todos ({len(files)})</button>
+        <button class="filter-btn" type="button" data-filter="reel">Reels ({count_reel})</button>
+        <button class="filter-btn" type="button" data-filter="yt">YouTube ({count_yt})</button>
+      </div>
+      <button class="btn ghost sort-btn" id="sort-btn" type="button" data-sort="desc">↓ Más recientes</button>
       <span class="filter-count" id="filter-count">{len(files)} de {len(files)} visibles</span>
     </div>
   </header>
@@ -671,6 +765,18 @@ def _render_local_repo_html() -> bytes:
   </details>
   <div class="grid compact" id="repo-grid">{body_cards}</div>
 </div>
+<dialog id="preview-modal" class="preview-modal">
+  <div class="preview-head">
+    <div class="preview-meta">
+      <strong id="preview-name"></strong>
+      <span id="preview-title"></span>
+    </div>
+    <button class="btn ghost" id="preview-close" type="button">✕ Cerrar</button>
+  </div>
+  <div class="preview-body">
+    <video id="preview-video" controls playsinline webkit-playsinline preload="none"></video>
+  </div>
+</dialog>
 <script>
   function copyText(text, btn) {{
     const done = (ok) => {{
@@ -721,18 +827,96 @@ def _render_local_repo_html() -> bytes:
   }});
   const searchBox = document.getElementById('search-box');
   const filterCount = document.getElementById('filter-count');
+  const sortBtn = document.getElementById('sort-btn');
+  const repoGrid = document.getElementById('repo-grid');
+  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
   const cards = Array.from(document.querySelectorAll('#repo-grid .card'));
   const totalCards = cards.length;
-  if (searchBox) {{
-    searchBox.addEventListener('input', () => {{
-      const q = (searchBox.value || '').trim().toLowerCase();
-      let shown = 0;
-      cards.forEach(c => {{
-        const match = !q || (c.dataset.search || '').includes(q);
-        c.classList.toggle('hidden', !match);
-        if (match) shown += 1;
-      }});
-      if (filterCount) filterCount.textContent = shown + ' de ' + totalCards + ' visibles';
+  let activeFilter = 'all';
+  let sortDir = 'desc';
+
+  function applyFilters() {{
+    const q = (searchBox ? searchBox.value : '').trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {{
+      const matchKind = activeFilter === 'all' || c.dataset.kind === activeFilter;
+      const matchText = !q || (c.dataset.search || '').includes(q);
+      const visible = matchKind && matchText;
+      c.classList.toggle('hidden', !visible);
+      if (visible) shown += 1;
+    }});
+    if (filterCount) filterCount.textContent = shown + ' de ' + totalCards + ' visibles';
+  }}
+
+  function applySort() {{
+    if (!repoGrid) return;
+    cards.sort((a, b) => {{
+      const ta = parseFloat(a.dataset.mtime || '0');
+      const tb = parseFloat(b.dataset.mtime || '0');
+      return sortDir === 'desc' ? (tb - ta) : (ta - tb);
+    }});
+    cards.forEach(c => repoGrid.appendChild(c));
+    if (sortBtn) {{
+      sortBtn.dataset.sort = sortDir;
+      sortBtn.textContent = sortDir === 'desc' ? '↓ Más recientes' : '↑ Más antiguos';
+    }}
+  }}
+
+  if (searchBox) searchBox.addEventListener('input', applyFilters);
+  filterBtns.forEach(btn => {{
+    btn.addEventListener('click', () => {{
+      activeFilter = btn.dataset.filter || 'all';
+      filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      applyFilters();
+    }});
+  }});
+  if (sortBtn) {{
+    sortBtn.addEventListener('click', () => {{
+      sortDir = sortDir === 'desc' ? 'asc' : 'desc';
+      applySort();
+      applyFilters();
+    }});
+  }}
+
+  // On-demand Preview modal (0 bytes fetched until user clicks ▶ Preview)
+  const previewModal = document.getElementById('preview-modal');
+  const previewVideo = document.getElementById('preview-video');
+  const previewName = document.getElementById('preview-name');
+  const previewTitle = document.getElementById('preview-title');
+  const previewClose = document.getElementById('preview-close');
+
+  function closePreview() {{
+    if (previewVideo) {{
+      previewVideo.pause();
+      previewVideo.removeAttribute('src');
+      previewVideo.load();
+    }}
+    if (previewModal && previewModal.open) previewModal.close();
+  }}
+
+  document.querySelectorAll('.preview-btn').forEach(btn => {{
+    btn.addEventListener('click', () => {{
+      if (!previewModal || !previewVideo) return;
+      const isReel = btn.dataset.kind === 'reel';
+      previewModal.classList.toggle('is-reel', isReel);
+      if (previewName) previewName.textContent = btn.dataset.name || '';
+      if (previewTitle) previewTitle.textContent = btn.dataset.title || '';
+      previewVideo.src = btn.dataset.src || '';
+      previewModal.showModal();
+      previewVideo.play().catch(() => {{}});
+    }});
+  }});
+  if (previewClose) previewClose.addEventListener('click', closePreview);
+  if (previewModal) {{
+    previewModal.addEventListener('close', () => {{
+      if (previewVideo) {{
+        previewVideo.pause();
+        previewVideo.removeAttribute('src');
+        previewVideo.load();
+      }}
+    }});
+    previewModal.addEventListener('click', (e) => {{
+      if (e.target === previewModal) closePreview();
     }});
   }}
 </script>
