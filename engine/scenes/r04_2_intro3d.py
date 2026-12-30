@@ -122,7 +122,7 @@ def build_part2(scene, f_count: int, fps: int):
     cm.add_starfield_sky(42, y_min=15.0, y_max=25.0, z_min=0.0, z_max=10.0)
 
     # Pedestal circular minimalista de obsidiana oscura mate (CERO madera)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=1.45, depth=0.10, location=(0.0, 0.0, 0.0))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=1.06, depth=0.10, location=(-0.38, 0.26, 0.0))
     ped = bpy.context.active_object
     ped.name = "ObsidianPedestal"
     cm.smooth(ped)
@@ -131,8 +131,8 @@ def build_part2(scene, f_count: int, fps: int):
     # Borde emisivo cian muy fino alrededor del pedestal
     bpy.ops.mesh.primitive_torus_add(
         major_segments=72, minor_segments=12,
-        major_radius=1.455, minor_radius=0.010,
-        location=(0.0, 0.0, 0.048),
+        major_radius=1.065, minor_radius=0.010,
+        location=(-0.38, 0.26, 0.048),
     )
     edge = bpy.context.active_object
     edge.name = "PedestalCyanEdge"
@@ -143,17 +143,17 @@ def build_part2(scene, f_count: int, fps: int):
     ))
 
     # Objeto 1: Planta en maceta (ya sin parpadeo de tierra en hero_props.blend)
-    plant, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", loc=(-0.40, 0.25, 0.05), scale=1.18)
+    plant, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", loc=(-0.38, 0.26, 0.05), scale=1.22)
 
-    # Objeto 2: Lupa entrando suavemente por delante a la derecha (CERO interpenetración con la maceta/hojas)
-    mag, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Magnifier", loc=(2.10, -1.05, 1.05), scale=1.08)
+    # Objeto 2: Lupa flotando suavemente por delante a la derecha (CERO clipping con pedestal ni hojas)
+    mag, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Magnifier", loc=(2.15, -1.08, 1.18), scale=1.05)
     f_arrive = max(12, int(f_count * 0.44))
-    cm.kf_loc(mag, 1, (2.10, -1.05, 1.08))
-    cm.kf_loc(mag, f_arrive, (0.48, -1.02, 0.84))
-    cm.kf_loc(mag, f_count, (0.40, -0.96, 0.88))
-    cm.kf_rot(mag, 1, (math.radians(84), math.radians(-16), math.radians(-30)))
-    cm.kf_rot(mag, f_arrive, (math.radians(80), math.radians(-10), math.radians(-18)))
-    cm.kf_rot(mag, f_count, (math.radians(78), math.radians(-8), math.radians(-10)))
+    cm.kf_loc(mag, 1, (2.15, -1.08, 1.18))
+    cm.kf_loc(mag, f_arrive, (0.48, -1.04, 0.98))
+    cm.kf_loc(mag, f_count, (0.38, -0.98, 1.02))
+    cm.kf_rot(mag, 1, (math.radians(82), math.radians(-26), math.radians(-24)))
+    cm.kf_rot(mag, f_arrive, (math.radians(78), math.radians(-22), math.radians(-16)))
+    cm.kf_rot(mag, f_count, (math.radians(76), math.radians(-18), math.radians(-10)))
     cm.set_bezier_ease(mag, 'BEZIER', 'EASE_OUT')
 
     # 6 partículas doradas diminutas flotando suavemente alrededor de la planta
