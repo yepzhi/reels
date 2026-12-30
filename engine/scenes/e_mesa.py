@@ -114,21 +114,36 @@ def main():
     cm.assign_mat(ring, cm.make_pbr_mat("CycleBrass", (0.82, 0.62, 0.24, 1.0), metallic=0.95, roughness=0.22))
     cm.smooth(ring)
 
-    # 4 estaciones reales dispuestas en los 4 puntos cardinales de la rosa (sin clipping)
+    # El doble de elementos (más pequeños ~0.58–0.78×) alrededor de la rosa + 2 monitos animados!
     stations = [
-        ("Prop_Magnifier", (-1.52, -0.1, 0.12), 0.72, (0, 0, 0.45)),
-        ("Prop_Notebook", (0.0, 1.56, 0.01), 0.76, (0, 0, -0.12)),
-        ("Prop_PottedPlant", (1.42, 0.05, 0.01), 0.90, (0, 0, 0.0)),
-        ("Prop_Ruler", (0.0, -1.86, 0.02), 0.88, (0, 0, 0.15)),
+        ("Prop_Magnifier", (-1.52, -0.10, 0.12), 0.62, (0, 0, 0.45)),
+        ("Prop_Notebook", (-0.10, 1.60, 0.01), 0.64, (0, 0, -0.12)),
+        ("Prop_PottedPlant", (1.42, 0.08, 0.01), 0.72, (0, 0, 0.0)),
+        ("Prop_Ruler", (0.05, -1.86, 0.02), 0.72, (0, 0, 0.15)),
+        ("Prop_BookStack", (-1.75, 1.25, 0.01), 0.72, (0, 0, 0.28)),
+        ("Prop_TestTubeRack", (1.65, 1.32, 0.01), 0.82, (0, 0, -0.35)),
+        ("Prop_Pencil", (-1.22, -1.45, 0.01), 0.78, (0, 0, 0.55)),
+        ("Prop_AtomModel", (1.58, -1.38, 0.01), 0.66, (0, 0, 0.22)),
+        ("Prop_Globe", (-2.25, -0.95, 0.01), 0.72, (0, 0, 0.30)),
     ]
     for idx, (col_name, loc, scl, rot) in enumerate(stations):
         obj, _ = cm.load_blend_collection(cm.HERO_BLEND, col_name, loc=loc, scale=scl)
         obj.rotation_euler = rot
-        f0 = 1 + int(f_count * (0.14 + idx * 0.14))
+        f0 = 1 + int(f_count * (0.08 + idx * 0.07))
         cm.kf_scale(obj, 1, (0.001, 0.001, 0.001))
         cm.kf_scale(obj, f0, (0.001, 0.001, 0.001))
-        cm.kf_scale(obj, min(f_count, f0 + 14), (scl, scl, scl))
+        cm.kf_scale(obj, min(f_count, f0 + 12), (scl, scl, scl))
         cm.set_bezier_ease(obj, 'BEZIER', 'EASE_OUT')
+
+    # Monitos animados saludando desde el borde trasero de la mesa
+    kid, kcol = cm.load_blend_collection(cm.HERO_BLEND, "Prop_StemKid", loc=(-0.95, 2.25, 0.01), scale=0.88)
+    karm = cm.find_obj_by_prefix(kcol, "Kid_ArmR")
+    if karm:
+        for fi in range(1, f_count + 1, 12):
+            cm.kf_rot(karm, fi, (0, 0, math.radians(-115 if (fi // 12) % 2 else -75)))
+    bot, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MiniBot", loc=(0.95, 2.15, 0.78), scale=0.76)
+    for fi in range(1, f_count + 1, 16):
+        cm.kf_loc(bot, fi, (0.95, 2.15, 0.78 + math.sin(fi / 8.0) * 0.10))
 
     cm.setup_lighting_warm(center=(0, 0, 0.3), scale=1.2)
 

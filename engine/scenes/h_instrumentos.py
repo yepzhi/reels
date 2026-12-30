@@ -92,29 +92,38 @@ def main():
         cm.kf_rot(card, min(f_count, fd + 20), (math.radians(15), 0.45 * (-1 if idx % 2 else 1), 0.65 * (1 if idx % 2 else -1)))
         cm.set_bezier_ease(card, 'BEZIER', 'EASE_IN')
 
-    # 3 instrumentos reales compactos en Hero Shot (los 3 siempre en cuadro 9:16)
+    # El doble de instrumentos y props escolares (más pequeños ~0.58–0.80×) + MiniBot AI!
     insts = [
-        ("Prop_Microscope", (-0.98, -0.10, 0.0), 0.96, (0, 0, 0.42)),
-        ("Prop_Telescope", (0.05, 0.42, 0.0), 0.98, (0, 0, -0.25)),
-        ("Prop_Erlenmeyer", (1.02, -0.22, 0.0), 1.05, (0, 0, 0.0)),
+        ("Prop_Microscope", (-1.12, -0.12, 0.0), 0.78, (0, 0, 0.42)),
+        ("Prop_Telescope", (0.04, 0.36, 0.0), 0.80, (0, 0, -0.25)),
+        ("Prop_Erlenmeyer", (1.02, -0.22, 0.0), 0.82, (0, 0, 0.0)),
+        ("Prop_TestTubeRack", (-0.52, -0.68, 0.0), 0.72, (0, 0, 0.20)),
+        ("Prop_AtomModel", (0.62, -0.64, 0.0), 0.62, (0, 0, -0.15)),
+        ("Prop_Globe", (-1.52, 0.56, 0.0), 0.72, (0, 0, 0.30)),
+        ("Prop_BookStack", (1.42, 0.58, 0.0), 0.74, (0, 0, -0.28)),
+        ("Prop_Pencil", (0.08, -0.96, 0.0), 0.68, (0, 0, 0.14)),
     ]
     for idx, (cn, loc, scl, rot) in enumerate(insts):
         o, _ = cm.load_blend_collection(cm.HERO_BLEND, cn, loc=loc, scale=scl)
         o.rotation_euler = rot
-        fi = f_drop + 8 + idx * 5
+        fi = f_drop + 4 + idx * 3
         cm.kf_scale(o, 1, (0.001, 0.001, 0.001))
         cm.kf_scale(o, fi, (0.001, 0.001, 0.001))
-        cm.kf_scale(o, min(f_count, fi + 14), (scl, scl, scl))
+        cm.kf_scale(o, min(f_count, fi + 12), (scl, scl, scl))
         cm.set_bezier_ease(o, 'BEZIER', 'EASE_OUT')
+
+    bot, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MiniBot", loc=(1.15, 0.12, 1.32), scale=0.66)
+    for fi in range(1, f_count + 1, 14):
+        cm.kf_loc(bot, fi, (1.15, 0.12, 1.32 + math.sin(fi / 7.0) * 0.10))
 
     # 3 burbujas turquesa subiendo dentro del matraz Erlenmeyer
     b_mat = cm.make_pbr_mat("FlaskBubble", (0.18, 0.94, 0.96, 1.0), emission=(0.18, 0.94, 0.96, 1.0), emission_strength=1.8, alpha=0.85)
     for bi in range(3):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.045 + bi * 0.008, location=(1.02 + (bi - 1) * 0.08, -0.22, 0.28))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.036 + bi * 0.006, location=(1.02 + (bi - 1) * 0.06, -0.22, 0.22))
         bb = bpy.context.active_object
         cm.assign_mat(bb, b_mat); cm.smooth(bb)
-        cm.kf_loc(bb, f_drop + 16, (1.02 + (bi - 1) * 0.06, -0.22, 0.28))
-        cm.kf_loc(bb, f_count, (1.02 + (bi - 1) * 0.05, -0.22, 0.96 + bi * 0.12))
+        cm.kf_loc(bb, f_drop + 16, (1.02 + (bi - 1) * 0.05, -0.22, 0.22))
+        cm.kf_loc(bb, f_count, (1.02 + (bi - 1) * 0.04, -0.22, 0.78 + bi * 0.10))
 
     cm.setup_lighting_warm(center=(0, 0, 0.8), scale=1.2)
     cam, tgt = cm.make_camera(lens=35.0, fstop=4.2, loc=(0.0, -6.2, 2.0), target=(0, 0.2, 0.85))

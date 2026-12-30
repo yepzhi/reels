@@ -131,8 +131,23 @@ def main():
     cm.smooth(moon)
     cm.assign_mat(moon, make_moon_mat())
 
-    # Silueta del joven en la orilla (desde hero_props.blend)
-    youth, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_YouthSilhouette", loc=(0.0, -2.6, 0.16), scale=1.08)
+    # Silueta high-poly del joven explorador + MiniBot AI flotando + piedritas en la orilla
+    youth, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_YouthSilhouette", loc=(-0.18, -2.6, 0.14), scale=0.98)
+    bot, bcol = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MiniBot", loc=(0.56, -2.4, 1.38), scale=0.68)
+    bot.rotation_euler = (0, 0, math.radians(-18))
+    for fi in range(1, f_count + 1, 18):
+        t = fi / 24.0
+        cm.kf_loc(bot, fi, (0.56, -2.4, 1.38 + math.sin(t * 2.2) * 0.10))
+    b_arm = cm.find_obj_by_prefix(bcol, "Bot_ArmR")
+    if b_arm:
+        for fi in range(1, f_count + 1, 14):
+            cm.kf_loc(b_arm, fi, (0.25, 0.0, 0.24 + (0.06 if (fi // 14) % 2 else -0.04)))
+    peb_mat = cm.make_pbr_mat("WetPebble", (0.14, 0.18, 0.24, 1.0), roughness=0.32, coat=0.4)
+    for pi, (px, py, ps) in enumerate([(-1.2, -3.4, 0.12), (-0.8, -3.9, 0.09), (0.9, -3.5, 0.11), (1.3, -3.1, 0.08), (-0.3, -4.1, 0.07), (0.4, -3.8, 0.10)]):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=ps, location=(px, py, 0.14))
+        pb = bpy.context.active_object
+        pb.scale = (1.3, 1.0, 0.55)
+        cm.assign_mat(pb, peb_mat); cm.smooth(pb)
 
     # Niebla volumétrica baja (Principled Volume) que en la escena B sube y borra el horizonte
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 14.0, 2.2))

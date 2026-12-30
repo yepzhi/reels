@@ -43,17 +43,28 @@ def main():
     cm.configure_render(scene, fps=args.fps, samples=args.samples, res_scale=args.res_scale,
                         out_path=args.out, test_frame=args.test_frame)
 
-    phone, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Smartphone", loc=(0, 0, 0.1), scale=1.18)
+    phone, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Smartphone", loc=(-0.10, 0, 0.1), scale=1.08)
     # Scale-In Ease Out Back real en keyframes
     in_f = min(f_count - 4, 18)
     for fi in range(1, in_f + 1, 2):
         u = (fi - 1) / max(1, in_f - 1)
-        s = max(0.05, 1.18 * cm.ease_out_back(u))
+        s = max(0.05, 1.08 * cm.ease_out_back(u))
         cm.kf_scale(phone, fi, (s, s, s))
     cm.kf_rot(phone, 1, (0.04, 0.0, -0.32))
     cm.kf_rot(phone, in_f, (0.0, 0.0, -0.06))
     cm.kf_rot(phone, f_count, (0.02, 0.0, 0.08))
     cm.set_bezier_ease(phone, 'BEZIER', 'EASE_IN_OUT')
+
+    # MiniBot saludando al teléfono + AtomModel y MusicalNote flotando
+    bot, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MiniBot", loc=(0.82, -0.20, 0.55), scale=0.72)
+    bot.rotation_euler = (0, 0, math.radians(-22))
+    for fi in range(1, f_count + 1, 14):
+        cm.kf_loc(bot, fi, (0.82, -0.20, 0.55 + math.sin(fi / 6.0) * 0.10))
+    at, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_AtomModel", loc=(-0.92, -0.15, 0.85), scale=0.52)
+    cm.kf_rot(at, 1, (0, 0, 0)); cm.kf_rot(at, f_count, (0, 0, math.pi * 2.0))
+    mn, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MusicalNote", loc=(-0.86, -0.12, -0.65), scale=0.58)
+    for fi in range(1, f_count + 1, 12):
+        cm.kf_loc(mn, fi, (-0.86, -0.12, -0.65 + math.sin(fi / 5.0) * 0.08))
 
     cm.setup_lighting_warm(center=(0, 0, 0.2), scale=0.95)
     cam, _ = cm.make_camera(lens=52.0, fstop=4.0, loc=(0, -5.2, 0.3), target=(0, 0, 0.15))

@@ -113,26 +113,46 @@ def main():
     # 4 estaciones en línea para Whip Pan nítido y un plano limpio 50-70% de ancho
     xs = [-3.9, -1.3, 1.3, 3.9]
 
-    # 1. OBSERVACIÓN: planta + lupa inspeccionándola
+    # 1. OBSERVACIÓN: planta + lupa + monito curioso + libros + lápiz (más pequeños, doble densidad!)
     c1 = _make_station_col("Station_1_Observacion")
     r1 = bpy.data.objects.new("S1_Root", None)
     c1.objects.link(r1)
     r1.location = (xs[0], 0.0, 0.0)
-    cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", parent=r1, loc=(0.0, 0.0, 0.0), scale=1.25)
-    mag, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Magnifier", parent=r1, loc=(-0.28, -0.58, 0.78), scale=0.95)
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", parent=r1, loc=(0.12, 0.0, 0.0), scale=0.92)
+    mag, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Magnifier", parent=r1, loc=(-0.22, -0.52, 0.62), scale=0.72)
     mag.rotation_euler = (math.radians(52), 0.12, -0.35)
-    cm.kf_loc(mag, f_obs, (-0.36, -0.64, 0.85))
-    cm.kf_loc(mag, f_hip, (-0.18, -0.48, 0.72))
+    cm.kf_loc(mag, f_obs, (-0.30, -0.58, 0.70))
+    cm.kf_loc(mag, f_hip, (-0.12, -0.44, 0.56))
     cm.set_bezier_ease(mag, 'BEZIER', 'EASE_IN_OUT')
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_BookStack", parent=r1, loc=(-0.72, 0.35, 0.0), scale=0.66)
+    p1, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Pencil", parent=r1, loc=(0.66, -0.42, 0.0), scale=0.65)
+    p1.rotation_euler = (0, 0, 0.45)
+    k1, k1c = cm.load_blend_collection(cm.HERO_BLEND, "Prop_StemKid", parent=r1, loc=(-0.58, -0.18, 0.0), scale=0.76)
+    k1.rotation_euler = (0, 0, math.radians(-26))
+    kh1 = cm.find_obj_by_prefix(k1c, "Kid_Head")
+    if kh1:
+        for fi in range(f_obs, f_hip + 4, 10):
+            cm.kf_rot(kh1, fi, (0.14 if (fi // 10) % 2 else -0.05, 0, 0))
     _pop_station(r1, f_obs, 1.0)
 
-    # 2. HIPÓTESIS: cuaderno abierto + línea de subrayado animada (write-on)
+    # 2. HIPÓTESIS: cuaderno + lápiz escribiendo + MiniBot + modelo de átomo
     c2 = _make_station_col("Station_2_Hipotesis")
     r2 = bpy.data.objects.new("S2_Root", None)
     c2.objects.link(r2)
     r2.location = (xs[1], 0.0, 0.0)
-    nb, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Notebook", parent=r2, loc=(0.0, 0.0, 0.0), scale=1.28)
+    nb, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Notebook", parent=r2, loc=(0.0, 0.0, 0.0), scale=1.08)
     nb.rotation_euler = (math.radians(22), 0, 0)
+    pen, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Pencil", parent=nb, loc=(-0.32, 0.05, 0.30), scale=0.72)
+    pen.rotation_euler = (0, math.radians(52), -0.35)
+    cm.kf_loc(pen, f_hip, (-0.34, 0.02, 0.32))
+    cm.kf_loc(pen, min(f_count, f_hip + 18), (0.38, 0.02, 0.32))
+    cm.set_bezier_ease(pen, 'BEZIER', 'EASE_IN_OUT')
+    at2, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_AtomModel", parent=r2, loc=(-0.82, 0.42, 0.0), scale=0.62)
+    cm.kf_rot(at2, 1, (0, 0, 0)); cm.kf_rot(at2, f_count, (0, 0, math.pi * 2.5))
+    b2, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MiniBot", parent=r2, loc=(0.76, 0.25, 0.65), scale=0.68)
+    b2.rotation_euler = (0, 0, math.radians(22))
+    for fi in range(f_hip, f_exp + 4, 12):
+        cm.kf_loc(b2, fi, (0.76, 0.25, 0.65 + math.sin(fi / 6.0) * 0.08))
     # Write-on bevel curve subrayando "Si..., entonces..."
     cd = bpy.data.curves.new("HypWriteOn", type='CURVE')
     cd.dimensions = '3D'
@@ -151,15 +171,21 @@ def main():
     cm.assign_mat(wo, cm.make_pbr_mat("RedPen", (0.78, 0.16, 0.16, 1.0), roughness=0.4))
     _pop_station(r2, f_hip, 1.0)
 
-    # 3. EXPERIMENTACIÓN: dos macetas (control vs música) + bocina + misma lámpara
+    # 3. EXPERIMENTACIÓN: dos macetas + bocina + ondas sonoras + 3 notas musicales ♪ + gradilla tubos
     c3 = _make_station_col("Station_3_Experimentacion")
     r3 = bpy.data.objects.new("S3_Root", None)
     c3.objects.link(r3)
     r3.location = (xs[2], 0.0, 0.0)
-    cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", parent=r3, loc=(-0.44, 0.0, 0.0), scale=1.02)
-    cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", parent=r3, loc=(0.44, 0.0, 0.0), scale=1.02)
-    spk, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Speaker", parent=r3, loc=(0.86, 0.12, 0.0), scale=0.88)
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", parent=r3, loc=(-0.44, 0.0, 0.0), scale=0.84)
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", parent=r3, loc=(0.36, 0.0, 0.0), scale=0.84)
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_TestTubeRack", parent=r3, loc=(-0.82, 0.42, 0.0), scale=0.68)
+    spk, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Speaker", parent=r3, loc=(0.82, 0.12, 0.0), scale=0.72)
     spk.rotation_euler = (0, 0, math.radians(-38))
+    for ni in range(3):
+        nt_o, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MusicalNote", parent=r3, loc=(0.64 - ni * 0.18, -0.05, 0.56 + ni * 0.14), scale=0.40)
+        for fi in range(f_exp, f_count + 1, 14):
+            phase = ((fi - f_exp) + ni * 5) % 28
+            cm.kf_loc(nt_o, fi, (0.64 - ni * 0.18, -0.05, 0.52 + ni * 0.12 + math.sin(phase / 4.5) * 0.10))
     # 3 ondas sonoras pulsantes (cian/amarillo) saliendo de la bocina hacia la planta con música
     wave_mats = [
         cm.make_pbr_mat("WaveCyan", (0.04, 0.86, 1.0, 1.0), emission=(0.04, 0.86, 1.0, 1.0), emission_strength=2.2),
@@ -181,16 +207,26 @@ def main():
             cm.kf_scale(wv, fc, (sc, sc, sc))
     _pop_station(r3, f_exp, 1.0)
 
-    # 4. VALIDACIÓN: regla + tabla de datos + gráfica comparativa + flecha ciclo regreso
+    # 4. VALIDACIÓN: regla + tabla + gráfica + monito celebrando + MiniBot + flecha ciclo regreso
     c4 = _make_station_col("Station_4_Validacion")
     r4 = bpy.data.objects.new("S4_Root", None)
     c4.objects.link(r4)
     r4.location = (xs[3], 0.0, 0.0)
-    rl, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Ruler", parent=r4, loc=(0.0, -0.52, 0.01), scale=1.05)
+    rl, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Ruler", parent=r4, loc=(0.0, -0.52, 0.01), scale=0.86)
     rl.rotation_euler = (0, 0, 0.04)
-    dt_p = _add_card_plane("DataTableCard", 1.12, 0.78, (-0.30, 0.25, 0.45), (math.radians(52), 0, 0.06), cm.GEN_DIR / "plant_data_table_2k.png")
+    k4, k4c = cm.load_blend_collection(cm.HERO_BLEND, "Prop_StemKid", parent=r4, loc=(-0.86, -0.18, 0.0), scale=0.72)
+    k4.rotation_euler = (0, 0, math.radians(-22))
+    for nm_a, deg_a in (("Kid_ArmL", 130), ("Kid_ArmR", -130)):
+        ka = cm.find_obj_by_prefix(k4c, nm_a)
+        if ka:
+            for fi in range(f_val, f_count + 1, 10):
+                cm.kf_rot(ka, fi, (0, 0, math.radians(deg_a + (18 if (fi // 10) % 2 else -18))))
+    b4, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_MiniBot", parent=r4, loc=(0.94, 0.18, 0.72), scale=0.62)
+    for fi in range(f_val, f_count + 1, 10):
+        cm.kf_loc(b4, fi, (0.94, 0.18, 0.72 + math.sin(fi / 5.0) * 0.10))
+    dt_p = _add_card_plane("DataTableCard", 1.00, 0.70, (-0.30, 0.25, 0.45), (math.radians(52), 0, 0.06), cm.GEN_DIR / "plant_data_table_2k.png")
     dt_p.parent = r4
-    ct_p = _add_card_plane("ChartCard", 1.04, 0.73, (0.38, 0.34, 0.56), (math.radians(52), 0, -0.10), cm.GEN_DIR / "plant_chart_2k.png")
+    ct_p = _add_card_plane("ChartCard", 0.94, 0.66, (0.38, 0.34, 0.56), (math.radians(52), 0, -0.10), cm.GEN_DIR / "plant_chart_2k.png")
     ct_p.parent = r4
     # Flecha curva de regreso: Validación -> Hipótesis (el método es un ciclo)
     cyc = bpy.data.curves.new("CycleBackArrow", type='CURVE')

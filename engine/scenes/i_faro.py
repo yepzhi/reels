@@ -129,8 +129,9 @@ def main():
     om.keyframe_insert(data_path="time", frame=f_count)
     cm.assign_mat(sea, cm.make_pbr_mat("I_DarkSea", (0.004, 0.016, 0.044, 1.0), metallic=0.14, roughness=0.12))
 
-    # Barco de vela mecido suavemente en primer plano
-    boat, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Sailboat", loc=(-0.55, 0.0, 0.0), scale=1.05)
+    # Barco de vela mecido suavemente con monito STEMKid en cubierta
+    boat, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Sailboat", loc=(-0.55, 0.0, 0.0), scale=0.96)
+    cm.load_blend_collection(cm.HERO_BLEND, "Prop_StemKid", parent=boat, loc=(0.0, -0.45, 0.36), scale=0.62)
     for fi in range(1, f_count + 1, 14):
         t = fi / float(args.fps)
         cm.kf_rot(boat, fi, (math.sin(t * 1.4) * 0.05, math.cos(t * 1.1) * 0.07, 0.32))
@@ -152,15 +153,15 @@ def main():
     # Spot Light cálido real saliendo del faro hacia el barco
     cm.add_light("LH_RealSpot", 'SPOT', (3.2, 8.2, 4.55), 14000, (1.0, 0.88, 0.56), size=0.6, target=(-0.55, 0.0, 1.2), spot_deg=34)
 
-    # 8 globos de rumor '?' que flotan con drift y se disuelven por Noise Texture cuando pasa el haz
+    # 12 globos de rumor '?' más pequeños que flotan con drift y se disuelven por Noise Texture
     bub_img = cm.GEN_DIR / "rumor_bubble_q.png"
-    for bi in range(8):
-        bx = rng.uniform(-2.6, 1.8)
-        by = rng.uniform(-0.8, 3.6)
-        bz = rng.uniform(1.0, 3.8)
-        f_dis = max(8, int(f_count * (0.28 + bi * 0.075)))
-        bmat = make_dissolve_bubble_mat(f"RumorBub_{bi}", bub_img, f_dis, min(f_count, f_dis + 18))
-        bo = _uv_bubble(f"Rumor_{bi}", rng.uniform(0.75, 1.15), (bx, by, bz), bmat)
+    for bi in range(12):
+        bx = rng.uniform(-2.8, 2.0)
+        by = rng.uniform(-0.8, 3.8)
+        bz = rng.uniform(0.9, 4.0)
+        f_dis = max(8, int(f_count * (0.24 + bi * 0.055)))
+        bmat = make_dissolve_bubble_mat(f"RumorBub_{bi}", bub_img, f_dis, min(f_count, f_dis + 16))
+        bo = _uv_bubble(f"Rumor_{bi}", rng.uniform(0.55, 0.85), (bx, by, bz), bmat)
         cm.kf_loc(bo, 1, (bx, by, bz))
         cm.kf_loc(bo, f_count, (bx + rng.uniform(-0.4, 0.4), by + 0.3, bz + rng.uniform(0.3, 0.9)))
         cm.set_bezier_ease(bo, 'BEZIER', 'EASE_IN_OUT')

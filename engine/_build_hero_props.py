@@ -163,6 +163,15 @@ def add_bevel(obj, w=0.015, segs=2):
     m.segments = segs
 
 
+def subsurf(obj, levels=2):
+    if obj.type == 'MESH':
+        m = obj.modifiers.new("Subsurf", type='SUBSURF')
+        m.levels = levels
+        m.render_levels = levels
+        for p in obj.data.polygons:
+            p.use_smooth = True
+
+
 def main():
     out_path = parse_out()
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -199,29 +208,40 @@ def main():
     m_ruler = make_img_mat("RulerFaceMat", GEN_DIR / "ruler_2k.png", roughness=0.46)
     m_thumb = make_img_mat("YTThumbMat", THUMB_PATH, roughness=0.22, emit=0.78)
 
-    # 1. Prop_YouthSilhouette (~1.72m tall, grounded at z=0, smooth shoulders)
+    # 1. Prop_YouthSilhouette (~1.72m tall, grounded at z=0, HIGH-POLY young explorer w/ hoodie & backpack)
     col = new_col("Prop_YouthSilhouette")
-    parts = [
-        ("LegL", 'CYL', (-0.105, 0, 0.44), (0.082, 0.082, 0.88)),
-        ("LegR", 'CYL', (0.105, 0, 0.44), (0.082, 0.082, 0.88)),
-        ("Torso", 'CONE', (0, 0, 1.13), (0.175, 0.225, 0.56)),
-        ("CoatHem", 'CONE', (0, 0, 0.84), (0.235, 0.175, 0.26)),
-        ("ChestCap", 'SPH', (0, 0, 1.38), (0.225, 0.15, 0.10)),
-        ("ShoulderL", 'SPH', (-0.235, 0.01, 1.36), (0.095, 0.095, 0.095)),
-        ("ShoulderR", 'SPH', (0.235, 0.01, 1.36), (0.095, 0.095, 0.095)),
-        ("ArmL", 'CYL', (-0.275, 0.01, 1.09), (0.058, 0.058, 0.54)),
-        ("ArmR", 'CYL', (0.275, 0.01, 1.09), (0.058, 0.058, 0.54)),
-        ("Neck", 'CYL', (0, 0, 1.48), (0.054, 0.054, 0.12)),
-        ("Head", 'SPH', (0, 0.02, 1.62), (0.125, 0.125, 0.145)),
-        ("Hair", 'SPH', (0, -0.01, 1.67), (0.132, 0.135, 0.115)),
+    m_hair = make_mat("ExplorerHair", (0.12, 0.08, 0.06, 1.0), roughness=0.62)
+    m_jeans = make_mat("ExplorerJeans", (0.09, 0.14, 0.28, 1.0), roughness=0.72)
+    m_pack = make_mat("ExplorerPack", (0.16, 0.22, 0.36, 1.0), roughness=0.66)
+    y_parts = [
+        ("LegL", 'CYL', (-0.105, 0, 0.44), (0.082, 0.082, 0.84), m_jeans, 1),
+        ("LegR", 'CYL', (0.105, 0, 0.44), (0.082, 0.082, 0.84), m_jeans, 1),
+        ("ShoeL", 'SPH', (-0.105, 0.06, 0.06), (0.085, 0.14, 0.065), m_white, 2),
+        ("ShoeR", 'SPH', (0.105, 0.06, 0.06), (0.085, 0.14, 0.065), m_white, 2),
+        ("Torso", 'SPH', (0, 0, 1.12), (0.23, 0.15, 0.34), m_silh, 2),
+        ("Hood", 'SPH', (0, -0.07, 1.41), (0.18, 0.12, 0.10), m_silh, 2),
+        ("Pack", 'CUBE', (0, -0.18, 1.14), (0.30, 0.16, 0.38), m_pack, 2),
+        ("StrapL", 'CUBE', (-0.12, -0.02, 1.24), (0.045, 0.24, 0.28), m_yellow, 1),
+        ("StrapR", 'CUBE', (0.12, -0.02, 1.24), (0.045, 0.24, 0.28), m_yellow, 1),
+        ("ShoulderL", 'SPH', (-0.235, 0.0, 1.32), (0.095, 0.095, 0.095), m_silh, 2),
+        ("ShoulderR", 'SPH', (0.235, 0.0, 1.32), (0.095, 0.095, 0.095), m_silh, 2),
+        ("ArmL", 'CYL', (-0.27, 0.01, 1.07), (0.062, 0.062, 0.48), m_silh, 1),
+        ("ArmR", 'CYL', (0.27, 0.01, 1.07), (0.062, 0.062, 0.48), m_silh, 1),
+        ("HandL", 'SPH', (-0.30, 0.02, 0.81), (0.055, 0.055, 0.065), m_skin, 2),
+        ("HandR", 'SPH', (0.30, 0.02, 0.81), (0.055, 0.055, 0.065), m_skin, 2),
+        ("Neck", 'CYL', (0, 0, 1.46), (0.056, 0.056, 0.12), m_skin, 1),
+        ("Head", 'SPH', (0, 0.02, 1.61), (0.132, 0.132, 0.148), m_skin, 2),
+        ("Hair", 'SPH', (0, -0.015, 1.67), (0.142, 0.145, 0.122), m_hair, 2),
     ]
-    for nm, kind, loc, sz in parts:
+    for nm, kind, loc, sz, mat, lvl in y_parts:
         if kind == 'CYL':
             bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=sz[0], depth=sz[2], location=loc)
-        elif kind == 'CONE':
-            bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=sz[0], radius2=sz[1], depth=sz[2], location=loc)
+        elif kind == 'CUBE':
+            bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc)
+            bpy.context.active_object.scale = sz
+            add_bevel(bpy.context.active_object, 0.03, 2)
         else:
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=22, ring_count=14, radius=1.0, location=loc)
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=14, radius=1.0, location=loc)
             bpy.context.active_object.scale = sz
         o = bpy.context.active_object
         o.name = f"Youth_{nm}"
@@ -229,9 +249,7 @@ def main():
             o.rotation_euler = (0.04, 0.13, 0)
         elif nm == "ArmR":
             o.rotation_euler = (0.04, -0.13, 0)
-        assign(o, m_silh)
-        smooth(o)
-        link_to_col(o, col)
+        assign(o, mat); subsurf(o, lvl); link_to_col(o, col)
 
     # Helper to build detailed hinged compass into any collection
     def build_compass_into(col_c, prefix="C"):
@@ -371,19 +389,20 @@ def main():
     bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.23, depth=0.06, location=(0, 0, 0.37))
     soil = bpy.context.active_object
     assign(soil, m_soil); link_to_col(soil, col)
-    for li in range(7):
-        ang = li * (2 * math.pi / 7.0)
-        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.016, depth=0.38,
-                                            location=(math.cos(ang) * 0.06, math.sin(ang) * 0.06, 0.56),
-                                            rotation=(math.sin(ang) * 0.34, -math.cos(ang) * 0.34, 0))
+    for li in range(9):
+        ang = li * (2 * math.pi / 9.0) + (li % 2) * 0.18
+        h_off = 0.66 + (li % 3) * 0.09
+        bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.014, depth=0.34 + (li % 3) * 0.06,
+                                            location=(math.cos(ang) * 0.06, math.sin(ang) * 0.06, 0.54),
+                                            rotation=(math.sin(ang) * 0.36, -math.cos(ang) * 0.36, 0))
         st = bpy.context.active_object
         assign(st, m_leaf); smooth(st); link_to_col(st, col)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.14,
-                                             location=(math.cos(ang) * 0.19, math.sin(ang) * 0.19, 0.72 + (li % 2) * 0.10),
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=10, radius=0.145,
+                                             location=(math.cos(ang) * (0.18 + (li % 2) * 0.04), math.sin(ang) * (0.18 + (li % 2) * 0.04), h_off),
                                              rotation=(0.45, 0.2, ang))
         lf = bpy.context.active_object
-        lf.scale = (1.35, 0.58, 0.14)
-        assign(lf, m_leaf); smooth(lf); link_to_col(lf, col)
+        lf.scale = (1.38, 0.60, 0.12)
+        assign(lf, m_leaf); subsurf(lf, 1); link_to_col(lf, col)
 
     # 6. Prop_Notebook (grounded at z=0)
     col = new_col("Prop_Notebook")
@@ -572,6 +591,152 @@ def main():
     assign(scr, make_mat("PhoneDarkGlass", (0.04, 0.05, 0.08, 1.0), roughness=0.14, coat=0.8))
     link_to_col(scr, col)
     add_uv_plane("Phone_ThumbScreen", 0.94, 0.54, (0, -0.055, 0.24), (math.pi / 2, 0, 0), m_thumb, col)
+
+    # ── NEW HIGH-POLY MASCOTS ("MONITOS ANIMADOS") & MINIATURE SCHOOL PROPS ──
+    m_eye = make_mat("CuteEyeDark", (0.04, 0.05, 0.09, 1.0), roughness=0.06, coat=1.0)
+    m_cyan_glow = make_mat("BotCyanGlow", (0.04, 0.88, 1.0, 1.0), emission=(0.04, 0.88, 1.0, 1.0), em_str=2.6)
+    m_pink = make_mat("EraserPink", (0.96, 0.45, 0.62, 1.0), roughness=0.58)
+    m_visor = make_mat("BotVisor", (0.05, 0.08, 0.16, 1.0), metallic=0.3, roughness=0.08, coat=1.0)
+
+    # 15. Prop_StemKid (chibi high-poly STEM mascot, ~1.0m tall, animatable Kid_Head / Kid_ArmL / Kid_ArmR)
+    col = new_col("Prop_StemKid")
+    for sx in (-0.11, 0.11):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=0.068, depth=0.26, location=(sx, 0, 0.17))
+        lg = bpy.context.active_object; assign(lg, m_iron); subsurf(lg, 1); link_to_col(lg, col)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=18, ring_count=12, radius=1.0, location=(sx, -0.04, 0.05))
+        sh = bpy.context.active_object; sh.scale = (0.08, 0.12, 0.055); assign(sh, m_coral); subsurf(sh, 2); link_to_col(sh, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=22, ring_count=14, radius=1.0, location=(0, 0, 0.42))
+    tor = bpy.context.active_object; tor.scale = (0.21, 0.16, 0.21); assign(tor, m_cobalt); subsurf(tor, 2); link_to_col(tor, col)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.145, minor_radius=0.032, major_segments=28, minor_segments=12, location=(0, 0, 0.58))
+    cll = bpy.context.active_object; assign(cll, m_yellow); subsurf(cll, 1); link_to_col(cll, col)
+    # Arms w/ separate pivots
+    for side, aname in ((-1, "Kid_ArmL"), (1, "Kid_ArmR")):
+        ap = bpy.data.objects.new(aname, None); ap.location = (side * 0.21, 0, 0.51); link_to_col(ap, col)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.048, depth=0.24, location=(side * 0.04, 0, -0.10), rotation=(0, side * 0.28, 0))
+        am = bpy.context.active_object; am.parent = ap; assign(am, m_cobalt); subsurf(am, 1); link_to_col(am, col)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.055, location=(side * 0.08, 0, -0.22))
+        hd = bpy.context.active_object; hd.parent = ap; assign(hd, m_skin); subsurf(hd, 2); link_to_col(hd, col)
+    # Head pivot facing -Y
+    hp = bpy.data.objects.new("Kid_Head", None); hp.location = (0, 0, 0.62); link_to_col(hp, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=26, ring_count=16, radius=0.215, location=(0, 0, 0.19))
+    kh = bpy.context.active_object; kh.parent = hp; assign(kh, m_skin); subsurf(kh, 2); link_to_col(kh, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=14, radius=1.0, location=(0, 0.03, 0.24))
+    hrc = bpy.context.active_object; hrc.scale = (0.225, 0.215, 0.195); hrc.parent = hp; assign(hrc, m_hair); subsurf(hrc, 2); link_to_col(hrc, col)
+    # Cute lab goggles on forehead
+    for gx in (-0.085, 0.085):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.068, minor_radius=0.018, major_segments=24, minor_segments=10, location=(gx, -0.17, 0.30), rotation=(math.pi / 2, 0, 0))
+        gr = bpy.context.active_object; gr.parent = hp; assign(gr, m_brass); subsurf(gr, 1); link_to_col(gr, col)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=1.0, location=(gx, -0.175, 0.30))
+        gl = bpy.context.active_object; gl.scale = (0.056, 0.022, 0.056); gl.parent = hp; assign(gl, m_cyan_glow); link_to_col(gl, col)
+        # Big glossy eyes + catchlight
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.038, location=(gx * 0.92, -0.198, 0.175))
+        ey = bpy.context.active_object; ey.parent = hp; assign(ey, m_eye); subsurf(ey, 1); link_to_col(ey, col)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=0.013, location=(gx * 0.92 - 0.012, -0.228, 0.190))
+        ec = bpy.context.active_object; ec.parent = hp; assign(ec, m_white); link_to_col(ec, col)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.055, minor_radius=0.012, major_segments=18, minor_segments=8, location=(0, -0.195, 0.105), rotation=(math.pi / 2 + 0.25, 0, 0))
+    sm = bpy.context.active_object; sm.scale = (1.0, 0.55, 0.55); sm.parent = hp; assign(sm, m_coral); link_to_col(sm, col)
+
+    # 16. Prop_MiniBot (cute high-poly hovering AI STEMBot mascot, animatable Bot_Head / Bot_ArmL / Bot_ArmR)
+    col = new_col("Prop_MiniBot")
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=1.0, location=(0, 0, 0.24))
+    bb = bpy.context.active_object; bb.scale = (0.19, 0.17, 0.20); assign(bb, m_white); subsurf(bb, 2); link_to_col(bb, col)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.17, minor_radius=0.024, major_segments=28, minor_segments=10, location=(0, 0, 0.20))
+    bt = bpy.context.active_object; assign(bt, m_cobalt); subsurf(bt, 1); link_to_col(bt, col)
+    for side, aname in ((-1, "Bot_ArmL"), (1, "Bot_ArmR")):
+        ap = bpy.data.objects.new(aname, None); ap.location = (side * 0.25, 0, 0.24); link_to_col(ap, col)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=12, radius=0.058, location=(0, 0, 0))
+        hd = bpy.context.active_object; hd.parent = ap; assign(hd, m_yellow); subsurf(hd, 2); link_to_col(hd, col)
+    bhp = bpy.data.objects.new("Bot_Head", None); bhp.location = (0, 0, 0.44); link_to_col(bhp, col)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.16))
+    bh = bpy.context.active_object; bh.scale = (0.42, 0.30, 0.30); add_bevel(bh, 0.10, 4); bh.parent = bhp
+    assign(bh, m_white); subsurf(bh, 2); link_to_col(bh, col)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, -0.138, 0.16))
+    vs = bpy.context.active_object; vs.scale = (0.33, 0.05, 0.19); add_bevel(vs, 0.05, 3); vs.parent = bhp
+    assign(vs, m_visor); subsurf(vs, 1); link_to_col(vs, col)
+    for ex in (-0.08, 0.08):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.042, location=(ex, -0.168, 0.165))
+        be = bpy.context.active_object; be.scale = (1.0, 0.4, 1.15); be.parent = bhp; assign(be, m_cyan_glow); link_to_col(be, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.015, depth=0.14, location=(0, 0, 0.36))
+    an = bpy.context.active_object; an.parent = bhp; assign(an, m_steel); link_to_col(an, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.045, location=(0, 0, 0.45))
+    ab = bpy.context.active_object; ab.parent = bhp; assign(ab, make_mat("BotAntGlow", (1.0, 0.84, 0.12, 1.0), emission=(1.0, 0.84, 0.12, 1.0), em_str=2.6)); link_to_col(ab, col)
+
+    # 17. Prop_BookStack (3 colorful stacked schoolbooks)
+    col = new_col("Prop_BookStack")
+    for bi, (bm_mat, rot_z) in enumerate([(m_cobalt, 0.08), (m_coral, -0.12), (m_mint, 0.05)]):
+        z0 = 0.06 + bi * 0.115
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, z0), rotation=(0, 0, rot_z))
+        bk = bpy.context.active_object; bk.scale = (0.64 - bi * 0.04, 0.48 - bi * 0.02, 0.11); add_bevel(bk, 0.014, 2)
+        assign(bk, bm_mat); subsurf(bk, 1); link_to_col(bk, col)
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.015, 0, z0), rotation=(0, 0, rot_z))
+        pg = bpy.context.active_object; pg.scale = (0.60 - bi * 0.04, 0.44 - bi * 0.02, 0.086)
+        assign(pg, m_cream); link_to_col(pg, col)
+
+    # 18. Prop_Pencil (hexagonal #2 yellow school pencil)
+    col = new_col("Prop_Pencil")
+    bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.042, depth=0.72, location=(0, 0, 0.042), rotation=(0, math.pi / 2, 0))
+    pb = bpy.context.active_object; assign(pb, m_yellow); link_to_col(pb, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=0.044, depth=0.10, location=(-0.40, 0, 0.042), rotation=(0, math.pi / 2, 0))
+    pf = bpy.context.active_object; assign(pf, m_brass); smooth(pf); link_to_col(pf, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=0.042, depth=0.09, location=(-0.48, 0, 0.042), rotation=(0, math.pi / 2, 0))
+    pe = bpy.context.active_object; assign(pe, m_pink); smooth(pe); link_to_col(pe, col)
+    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.042, radius2=0.008, depth=0.16, location=(0.44, 0, 0.042), rotation=(0, math.pi / 2, 0))
+    pt = bpy.context.active_object; assign(pt, m_wood); smooth(pt); link_to_col(pt, col)
+    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.014, radius2=0.002, depth=0.045, location=(0.51, 0, 0.042), rotation=(0, math.pi / 2, 0))
+    pgt = bpy.context.active_object; assign(pgt, m_iron); link_to_col(pgt, col)
+
+    # 19. Prop_TestTubeRack (oak rack + 4 glowing colorful test tubes)
+    col = new_col("Prop_TestTubeRack")
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.03))
+    r1 = bpy.context.active_object; r1.scale = (0.78, 0.24, 0.05); add_bevel(r1, 0.01, 2); assign(r1, m_wood); link_to_col(r1, col)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.30))
+    r2 = bpy.context.active_object; r2.scale = (0.78, 0.24, 0.04); add_bevel(r2, 0.01, 2); assign(r2, m_wood); link_to_col(r2, col)
+    for sx in (-0.34, 0.34):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.024, depth=0.28, location=(sx, 0, 0.165))
+        po = bpy.context.active_object; assign(po, m_brass); smooth(po); link_to_col(po, col)
+    t_cols = [(0.04, 0.86, 0.96, 1.0), (0.98, 0.82, 0.10, 1.0), (0.96, 0.28, 0.42, 1.0), (0.10, 0.82, 0.54, 1.0)]
+    for ti, col_rgba in enumerate(t_cols):
+        tx = -0.22 + ti * 0.145
+        bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=0.046, depth=0.52, location=(tx, 0, 0.30))
+        tt = bpy.context.active_object; assign(tt, m_glass); smooth(tt); link_to_col(tt, col)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.038, depth=0.22 + (ti % 2) * 0.10, location=(tx, 0, 0.18 + (ti % 2) * 0.05))
+        tl = bpy.context.active_object
+        assign(tl, make_mat(f"TubeLiq_{ti}", col_rgba, alpha=0.82, emission=col_rgba, em_str=0.95)); smooth(tl); link_to_col(tl, col)
+
+    # 20. Prop_AtomModel (high-poly nucleus + 3 glowing cyan orbits + electrons)
+    col = new_col("Prop_AtomModel")
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=22, ring_count=14, radius=0.14, location=(0, 0, 0.42))
+    nuc = bpy.context.active_object; assign(nuc, m_yellow); subsurf(nuc, 1); link_to_col(nuc, col)
+    for oi, rot in enumerate([(0.4, 0.2, 0), (-0.4, 0.8, 0.6), (1.1, -0.4, 0.2)]):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.38, minor_radius=0.016, major_segments=42, minor_segments=10, location=(0, 0, 0.42), rotation=rot)
+        orb = bpy.context.active_object; assign(orb, m_cyan_glow); smooth(orb); link_to_col(orb, col)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=10, radius=0.052, location=(math.cos(oi * 2.1) * 0.38, math.sin(oi * 2.1) * 0.22, 0.42 + (oi - 1) * 0.14))
+        el = bpy.context.active_object; assign(el, m_coral if oi == 0 else m_mint); smooth(el); link_to_col(el, col)
+
+    # 21. Prop_Globe (high-poly school globe on brass meridian arc)
+    col = new_col("Prop_Globe")
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.20, depth=0.06, location=(0, 0, 0.03))
+    gb = bpy.context.active_object; assign(gb, m_wood); smooth(gb); link_to_col(gb, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.032, depth=0.18, location=(0, 0, 0.13))
+    gs = bpy.context.active_object; assign(gs, m_brass); smooth(gs); link_to_col(gs, col)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.34, minor_radius=0.022, major_segments=38, minor_segments=12, location=(0, 0, 0.50), rotation=(math.pi / 2, 0.35, 0))
+    gm = bpy.context.active_object; assign(gm, m_brass); smooth(gm); link_to_col(gm, col)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=18, radius=0.29, location=(0, 0, 0.50))
+    gl = bpy.context.active_object; assign(gl, m_cobalt); subsurf(gl, 1); link_to_col(gl, col)
+    for ci, cloc in enumerate([(0.08, -0.22, 0.56), (-0.14, -0.18, 0.44), (0.16, -0.15, 0.42)]):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=10, radius=0.10, location=cloc)
+        ct = bpy.context.active_object; ct.scale = (1.1, 0.5, 0.8); assign(ct, m_mint); subsurf(ct, 1); link_to_col(ct, col)
+
+    # 22. Prop_MusicalNote (cute glossy 3D eighth-note ♪)
+    col = new_col("Prop_MusicalNote")
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=18, ring_count=12, radius=0.14, location=(-0.06, 0, 0.14))
+    nh = bpy.context.active_object; nh.scale = (1.15, 0.65, 0.85); nh.rotation_euler = (0, 0.35, 0)
+    assign(nh, m_yellow); subsurf(nh, 1); link_to_col(nh, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.032, depth=0.52, location=(0.06, 0, 0.40))
+    ns = bpy.context.active_object; assign(ns, m_yellow); smooth(ns); link_to_col(ns, col)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.16, 0, 0.59), rotation=(0, 0.45, 0))
+    nf = bpy.context.active_object; nf.scale = (0.24, 0.05, 0.08); add_bevel(nf, 0.015, 2)
+    assign(nf, m_coral); subsurf(nf, 1); link_to_col(nf, col)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_path))
