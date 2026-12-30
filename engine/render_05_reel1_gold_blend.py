@@ -253,10 +253,10 @@ def main():
     position: absolute; inset: 0; z-index: 60; opacity: 0;
     background: radial-gradient(960px 840px at 50% 40%, #1d4ed8 0%, #0f172a 58%, #04070f 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 285px 52px 410px; text-align: center; perspective: 1300px;
+    padding: 255px 46px 405px; text-align: center; perspective: 1300px;
   }}
   .site-stage {{
-    position: relative; width: 840px; margin-bottom: 30px; transform-style: preserve-3d;
+    position: relative; width: 840px; margin-bottom: 22px; transform-style: preserve-3d;
   }}
   .site-glow {{
     position: absolute; inset: -16px; border-radius: 34px; z-index: 0; pointer-events: none;
@@ -346,21 +346,24 @@ def main():
   }}
 
   .cta-scene h2 {{ font-size: 52px; font-weight: 900; margin-top: 10px; margin-bottom: 8px; letter-spacing: -0.02em; }}
-  .cta-scene p {{ font-size: 26px; color: #dbeafe; margin-bottom: 20px; max-width: 760px; }}
+  .cta-scene p {{ font-size: 26px; color: #dbeafe; margin-bottom: 14px; max-width: 760px; }}
   .cta-pill {{
     display: inline-block; background: #facc15; color: #070b14;
     font-size: 39px; font-weight: 900; padding: 16px 46px; border-radius: 22px;
     box-shadow: 0 20px 52px rgba(250,204,21,0.38);
   }}
-  .ig-tag {{ margin-top: 16px; font-size: 24px; font-weight: 700; color: #ffffff; }}
-  .align-badges {{ margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }}
-  .align-chip {{ display: inline-flex; padding: 8px 18px; border-radius: 14px; font-size: 21px; font-weight: 800; border: 2px solid; }}
+  .ig-tag {{ margin-top: 12px; font-size: 22px; font-weight: 700; color: #ffffff; }}
+  .align-stack {{ margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 960px; }}
+  .align-row {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }}
+  .align-label {{ font-size: 18px; font-weight: 800; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 2px; }}
+  .align-chip {{ display: inline-flex; padding: 6px 14px; border-radius: 12px; font-size: 19px; font-weight: 800; border: 2px solid; }}
   .align-chip.b {{ background: rgba(250,204,21,0.16); border-color: rgba(250,204,21,0.82); color: #fde047; }}
   .align-chip.n {{ background: rgba(56,189,248,0.18); border-color: rgba(56,189,248,0.82); color: #7dd3fc; }}
   .align-chip.c {{ background: rgba(167,139,250,0.18); border-color: rgba(167,139,250,0.82); color: #d8b4fe; }}
   .align-chip.s {{ background: rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.82); color: #6ee7b7; }}
+  .align-chip.w {{ background: rgba(244,114,182,0.18); border-color: rgba(244,114,182,0.82); color: #f9a8d4; }}
   .cta-credit {{
-    margin-top: 14px; display: inline-block; padding: 7px 22px; border-radius: 999px;
+    margin-top: 10px; display: inline-block; padding: 7px 22px; border-radius: 999px;
     background: rgba(56,189,248,0.16); border: 1.5px solid rgba(96,239,255,0.72);
     font-size: 23px; font-weight: 800; color: #60efff;
   }}
@@ -458,11 +461,18 @@ def main():
     <p>Valida lo que aprendiste hoy con el tutor de IA gratis</p>
     <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
     <div class="ig-tag">Síguenos en Instagram · @jovenesstem</div>
-    <div class="align-badges">
-      <span class="align-chip b">Bluebook · Alberto Yépiz</span>
-      <span class="align-chip n">NGSS</span>
-      <span class="align-chip c">CSTA</span>
-      <span class="align-chip s">SEP CONOCER</span>
+    <div class="align-stack">
+      <div class="align-row">
+        <span class="align-label">Basado en</span>
+        <span class="align-chip b">Bluebook · Alberto Yépiz</span>
+      </div>
+      <div class="align-row">
+        <span class="align-label">Alineado a</span>
+        <span class="align-chip n">NGSS</span>
+        <span class="align-chip c">CSTA K-12</span>
+        <span class="align-chip s">SEP CONOCER · EC0049</span>
+        <span class="align-chip w">Open Badges 3.0 · W3C</span>
+      </div>
     </div>
     <div class="cta-credit">Creado por yepzhi.com</div>
   </section>
