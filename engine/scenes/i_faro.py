@@ -120,7 +120,7 @@ def main():
     om = sea.modifiers.new("Ocean", type='OCEAN')
     om.geometry_mode = 'GENERATE'
     om.resolution = 8
-    om.spatial_size = 34.0
+    om.spatial_size = 34
     om.choppiness = 0.9
     om.wave_scale = 0.65
     om.time = 2.0

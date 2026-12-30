@@ -105,7 +105,7 @@ def main():
     om.geometry_mode = 'GENERATE'
     om.resolution = 10
     om.viewport_resolution = 6
-    om.spatial_size = 38.0
+    om.spatial_size = 38
     om.choppiness = 1.25
     om.wave_scale = 0.85
     om.wind_velocity = 11.0

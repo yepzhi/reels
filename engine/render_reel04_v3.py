@@ -51,7 +51,7 @@ def run_scene_cmd(sid: str, spec_path: Path, out_path: Path, fps: int, samples: 
                "--fps", str(fps), "--test-frame", str(test_frame)]
     else:
         cmd = [
-            "blender", "-b", "--factory-startup", "--python", str(sp), "--",
+            "blender", "-b", "--factory-startup", "--python-exit-code", "1", "--python", str(sp), "--",
             "--spec", str(spec_path), "--out", str(out_path),
             "--fps", str(fps), "--samples", str(samples), "--res-scale", str(res_scale),
             "--test-frame", str(test_frame), *default_extra, *(extra or []),
