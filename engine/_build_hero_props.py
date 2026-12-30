@@ -446,7 +446,7 @@ def main():
         o.name = f"Micro_{nm}"
         assign(o, mat); smooth(o); link_to_col(o, col)
 
-    # 10. Prop_Telescope (grounded at z=0)
+    # 10. Prop_Telescope (grounded at z=0, tube/dew/eyepiece 100% coaxial on pivot)
     col = new_col("Prop_Telescope")
     for ti in range(3):
         ang = ti * (2 * math.pi / 3.0) + 0.3
@@ -460,14 +460,21 @@ def main():
     bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.11, depth=0.18, location=(0, 0, 1.06))
     mnt = bpy.context.active_object
     assign(mnt, m_iron); smooth(mnt); link_to_col(mnt, col)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.105, depth=1.15, location=(0, -0.05, 1.24), rotation=(math.radians(66), 0, 0))
+    tpiv = bpy.data.objects.new("TelescopeTubePivot", None)
+    tpiv.location = (0, 0, 1.24)
+    tpiv.rotation_euler = (math.radians(-64), 0, 0)
+    link_to_col(tpiv, col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.095, depth=1.10, location=(0, 0, 0))
     tb = bpy.context.active_object
+    tb.parent = tpiv
     assign(tb, m_brass); smooth(tb); link_to_col(tb, col)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.125, depth=0.22, location=(0, 0.45, 1.46), rotation=(math.radians(66), 0, 0))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.12, depth=0.26, location=(0, 0, 0.56))
     dew = bpy.context.active_object
+    dew.parent = tpiv
     assign(dew, m_brass_dark); smooth(dew); link_to_col(dew, col)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.048, depth=0.26, location=(0, -0.58, 1.01), rotation=(math.radians(66), 0, 0))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.052, depth=0.28, location=(0, 0, -0.62))
     ep = bpy.context.active_object
+    ep.parent = tpiv
     assign(ep, m_iron); smooth(ep); link_to_col(ep, col)
 
     # 11. Prop_Erlenmeyer (grounded at z=0)

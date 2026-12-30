@@ -158,7 +158,7 @@ def main():
     # Iluminación fría de incertidumbre + reflejo lunar suave (sin manchas blancas duras)
     cm.setup_lighting_cool(center=(0, 2, 1.4), scale=1.15)
     cm.add_light("MoonWaterSpec", 'SPOT', (0.0, 26.0, 8.2), 5200, (0.94, 0.90, 0.80), size=5.5, target=(0, 2.5, 0.0), spot_deg=56, glossy=False)
-    cm.add_light("MoonRimSoft", 'AREA', (0.0, 24.0, 6.5), 1400, (0.86, 0.90, 1.0), size=8.0, target=(0, 0.0, 1.0))
+    cm.add_light("MoonRimSoft", 'AREA', (0.0, 24.0, 6.5), 1400, (0.86, 0.90, 1.0), size=8.0, target=(0, 0.0, 1.0), glossy=False)
 
     # Cámara 35 mm: Escena A Dolly In -> Escena B Tilt Up lento hacia el cielo borrando horizonte
     cam, tgt = cm.make_camera(lens=35.0, fstop=4.0, focus_obj=youth, loc=(0.35, -7.9, 1.85), target=(0.0, 2.5, 1.85))
