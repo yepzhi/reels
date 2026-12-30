@@ -281,6 +281,7 @@ def main():
     parser.add_argument("--samples", type=int, default=32, help="Muestras EEVEE Next TAA (blender3d)")
     parser.add_argument("--hybrid", action="store_true", help="Modo híbrido rápido: GPU 67%% @ 24fps/16TAA + 24 hilos CPU Lanczos upscale 1080p")
     parser.add_argument("--out-name", default="", help="Nombre base de salida en exportar/ (ej. 0.4_reel1_hibrido)")
+    parser.add_argument("--blender-script", default="engine/blender_cinema.py", help="Script Blender Python a usar")
     args = parser.parse_args()
 
     script_path = Path(args.script)
@@ -387,9 +388,12 @@ def main():
                 print(f"==> AVISO: no se pudieron descargar assets CC0 ({exc}); usando fallback procedural.", flush=True)
         mode_lbl = "HÍBRIDO GPU 67% + CPU 24h Lanczos" if args.hybrid else "FULL 1080p"
         print(f"==> Renderizando 3D Cinema [{mode_lbl}] ({b3d_samples} TAA @ {b3d_fps}fps) -> {out_mp4.name}...", flush=True)
+        b_script = (ROOT / args.blender_script).resolve()
+        if not b_script.exists():
+            b_script = ROOT / "engine" / "blender_cinema.py"
         b_cmd = [
             "blender", "-b", "--factory-startup",
-            "--python", str(ROOT / "engine" / "blender_cinema.py"),
+            "--python", str(b_script),
             "--",
             "--spec", str(spec_path),
             "--out", str(raw_3d),
