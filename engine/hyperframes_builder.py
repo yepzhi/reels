@@ -26,6 +26,7 @@ import unicodedata
 from pathlib import Path
 
 from cinema_scenes_v4 import build_hero_illustration_svg, build_v4_mascots_html_and_tweens
+from light_editorial_builder import build_light_editorial_project
 from stem_visuals_v3 import build_topic_ambient_svg
 from topic_themes import build_reel_visual_spec, get_chapter_theme
 from tts_utils import normalize_subtitle_text
@@ -993,6 +994,24 @@ def build_hyperframes_project(
     fps: int = 30,
 ) -> Path:
     """HyperFrames v4 Cinema: escenas full-canvas, transiciones iris/diagonal/zoom y mascotas edge-peek."""
+    mod_id_raw = str(data.get("module_id") or "0.1")
+    slot_num = int(data.get("slot") or 1)
+
+    # Perfil editorial claro opcional (estrictamente acotado por módulo+slot o flag explícito en JSON)
+    visual_profile = str(data.get("visual_profile") or "").strip()
+    if not visual_profile:
+        sb_path = Path(__file__).resolve().parent / "youtube_storyboards" / f"{mod_id_raw}.json"
+        if sb_path.exists():
+            try:
+                sb_raw = json.loads(sb_path.read_text(encoding="utf-8"))
+                sb_slot = sb_raw.get("slot")
+                if sb_slot is None or int(sb_slot) == slot_num:
+                    visual_profile = str(sb_raw.get("visual_profile") or "").strip()
+            except Exception:
+                pass
+    if visual_profile == "light_editorial_youth_v1":
+        return build_light_editorial_project(project_dir, data, audio_mp3, vtt_file, total_dur, fps=fps)
+
     if project_dir.exists():
         shutil.rmtree(project_dir)
     project_dir.mkdir(parents=True, exist_ok=True)
@@ -1000,8 +1019,6 @@ def build_hyperframes_project(
     chunks = parse_vtt_chunks_punchy(vtt_file, max_words=2, max_chars=15)
     dur = round(max(6.0, float(total_dur)), 2)
 
-    mod_id_raw = str(data.get("module_id") or "0.1")
-    slot_num = int(data.get("slot") or 1)
     pal = _pick_palette(mod_id_raw, slot_num)
     mod_id = html.escape(mod_id_raw)
     title_raw = str(data.get("title") or "JóvenesSTEM").strip()
