@@ -41,30 +41,30 @@ def build_part1(scene, f_count: int, fps: int):
     cm.setup_world_night(bg_strength=0.30, refl_strength=0.45)
     cm.add_starfield_sky(55, y_min=16.0, y_max=28.0, z_min=-2.0, z_max=10.0)
 
-    # 1 objeto protagonista: Matraz Erlenmeyer flotando
-    flask, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Erlenmeyer", loc=(0.0, 0.0, 0.15), scale=2.15)
+    # 1 objeto protagonista: Matraz Erlenmeyer flotando (encuadre amplio con aire para HUD y subtítulos)
+    flask, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Erlenmeyer", loc=(0.0, 0.0, -0.15), scale=1.25)
     f_mid = max(2, int(f_count * 0.55))
     for f in range(1, f_count + 1, 6):
         u = (f - 1) / max(1, f_count - 1)
-        bob = math.sin(u * math.pi * 2.2) * 0.09
+        bob = math.sin(u * math.pi * 2.2) * 0.08
         if f <= f_mid:
             y_pos = 0.0
-            sc = 2.15
+            sc = 1.25
         else:
             v = (f - f_mid) / max(1, f_count - f_mid)
             v_e = v * v * (3.0 - 2.0 * v)
-            y_pos = 2.45 * v_e
-            sc = 2.15 - 0.92 * v_e
-        cm.kf_loc(flask, f, (0.0, y_pos, 0.15 + bob))
+            y_pos = 2.60 * v_e
+            sc = 1.25 - 0.52 * v_e
+        cm.kf_loc(flask, f, (0.0, y_pos, -0.15 + bob))
         cm.kf_scale(flask, f, (sc, sc, sc))
         cm.kf_rot(flask, f, (0.05 * math.sin(u * 3.0), 0.0, math.radians(55.0 * u)))
     cm.set_bezier_ease(flask, 'BEZIER', 'EASE_IN_OUT')
 
-    # Aro minimalista cian detrás del matraz
+    # Aro minimalista cian detrás del matraz (visible completo dentro del 9:16)
     bpy.ops.mesh.primitive_torus_add(
         major_segments=72, minor_segments=16,
-        major_radius=1.22, minor_radius=0.016,
-        location=(0.0, 0.55, 0.72),
+        major_radius=1.08, minor_radius=0.015,
+        location=(0.0, 0.55, 0.42),
         rotation=(math.pi / 2, 0.0, 0.0),
     )
     ring = bpy.context.active_object
@@ -82,7 +82,7 @@ def build_part1(scene, f_count: int, fps: int):
     cm.set_bezier_ease(ring, 'BEZIER', 'EASE_IN_OUT')
 
     # Niebla azulada sutil que envuelve al matraz al retroceder
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 3.8, 1.2))
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 3.8, 0.8))
     fog_box = bpy.context.active_object
     fog_box.scale = (14.0, 7.0, 8.0)
     fog_mat = bpy.data.materials.new("SubtleDissolveFog")
@@ -93,26 +93,26 @@ def build_part1(scene, f_count: int, fps: int):
     pv = nt.nodes.new("ShaderNodeVolumePrincipled")
     pv.inputs["Color"].default_value = (0.14, 0.28, 0.52, 1.0)
     pv.inputs["Anisotropy"].default_value = 0.25
-    pv.inputs["Density"].default_value = 0.008
+    pv.inputs["Density"].default_value = 0.006
     pv.inputs["Density"].keyframe_insert(data_path="default_value", frame=1)
-    pv.inputs["Density"].default_value = 0.015
+    pv.inputs["Density"].default_value = 0.012
     pv.inputs["Density"].keyframe_insert(data_path="default_value", frame=f_mid)
-    pv.inputs["Density"].default_value = 0.095
+    pv.inputs["Density"].default_value = 0.088
     pv.inputs["Density"].keyframe_insert(data_path="default_value", frame=f_count)
     nt.links.new(pv.outputs["Volume"], out.inputs["Volume"])
     cm.assign_mat(fog_box, fog_mat)
 
     # Iluminación fría futurista + rim cian
-    cm.setup_lighting_cool(center=(0.0, 0.0, 0.65), scale=0.85)
-    cm.add_light("CyanRim", 'AREA', (2.6, 2.2, 2.0), 460, (0.22, 0.78, 1.0), size=2.4, target=(0, 0, 0.65), glossy=True)
+    cm.setup_lighting_cool(center=(0.0, 0.0, 0.45), scale=0.85)
+    cm.add_light("CyanRim", 'AREA', (2.6, 2.2, 2.0), 520, (0.22, 0.78, 1.0), size=2.4, target=(0, 0, 0.45), glossy=True)
 
-    # Cámara 50 mm con suave Dolly Out / Tilt
-    cam, tgt = cm.make_camera(lens=50.0, fstop=2.8, loc=(0.0, -4.15, 0.85), target=(0.0, 0.0, 0.62))
-    cm.kf_loc(cam, 1, (0.12, -3.95, 0.82))
-    cm.kf_loc(cam, f_mid, (0.0, -4.35, 0.90))
-    cm.kf_loc(cam, f_count, (-0.12, -5.05, 1.08))
-    cm.kf_loc(tgt, 1, (0.0, 0.0, 0.62))
-    cm.kf_loc(tgt, f_count, (0.0, 0.45, 0.68))
+    # Cámara 42 mm con suave Dolly Out / Tilt (margen superior e inferior limpio)
+    cam, tgt = cm.make_camera(lens=42.0, fstop=3.2, loc=(0.0, -5.60, 0.72), target=(0.0, 0.0, 0.42))
+    cm.kf_loc(cam, 1, (0.12, -5.35, 0.68))
+    cm.kf_loc(cam, f_mid, (0.0, -5.85, 0.78))
+    cm.kf_loc(cam, f_count, (-0.12, -6.55, 0.96))
+    cm.kf_loc(tgt, 1, (0.0, 0.0, 0.42))
+    cm.kf_loc(tgt, f_count, (0.0, 0.45, 0.48))
     cm.set_bezier_ease(cam, 'BEZIER', 'EASE_IN_OUT')
     cm.set_bezier_ease(tgt, 'BEZIER', 'EASE_IN_OUT')
 
@@ -143,29 +143,29 @@ def build_part2(scene, f_count: int, fps: int):
     ))
 
     # Objeto 1: Planta en maceta (ya sin parpadeo de tierra en hero_props.blend)
-    plant, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", loc=(-0.22, 0.0, 0.05), scale=1.45)
+    plant, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_PottedPlant", loc=(-0.40, 0.25, 0.05), scale=1.18)
 
-    # Objeto 2: Lupa entrando suavemente desde la derecha para enfocar las hojas
-    mag, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Magnifier", loc=(1.95, -0.52, 1.10), scale=1.62)
+    # Objeto 2: Lupa entrando suavemente por delante a la derecha (CERO interpenetración con la maceta/hojas)
+    mag, _ = cm.load_blend_collection(cm.HERO_BLEND, "Prop_Magnifier", loc=(2.10, -1.05, 1.05), scale=1.08)
     f_arrive = max(12, int(f_count * 0.44))
-    cm.kf_loc(mag, 1, (1.95, -0.52, 1.12))
-    cm.kf_loc(mag, f_arrive, (0.36, -0.44, 0.86))
-    cm.kf_loc(mag, f_count, (0.28, -0.40, 0.90))
-    cm.kf_rot(mag, 1, (math.radians(82), math.radians(-18), math.radians(-38)))
-    cm.kf_rot(mag, f_arrive, (math.radians(78), math.radians(-10), math.radians(-22)))
-    cm.kf_rot(mag, f_count, (math.radians(76), math.radians(-8), math.radians(-12)))
+    cm.kf_loc(mag, 1, (2.10, -1.05, 1.08))
+    cm.kf_loc(mag, f_arrive, (0.48, -1.02, 0.84))
+    cm.kf_loc(mag, f_count, (0.40, -0.96, 0.88))
+    cm.kf_rot(mag, 1, (math.radians(84), math.radians(-16), math.radians(-30)))
+    cm.kf_rot(mag, f_arrive, (math.radians(80), math.radians(-10), math.radians(-18)))
+    cm.kf_rot(mag, f_count, (math.radians(78), math.radians(-8), math.radians(-10)))
     cm.set_bezier_ease(mag, 'BEZIER', 'EASE_OUT')
 
     # 6 partículas doradas diminutas flotando suavemente alrededor de la planta
     p_mat = cm.make_pbr_mat("GoldSpark", (0.98, 0.80, 0.16, 1.0), roughness=0.2,
                             emission=(0.98, 0.80, 0.16, 1.0), emission_strength=3.2)
     sparks = [
-        (-0.78, -0.15, 0.42, 0.022, 0.45),
-        (0.32, 0.25, 0.52, 0.019, 0.55),
-        (-0.55, 0.40, 0.78, 0.024, 0.48),
-        (0.18, -0.35, 0.65, 0.018, 0.60),
-        (-0.10, 0.22, 1.05, 0.020, 0.42),
-        (0.56, 0.05, 0.85, 0.017, 0.52),
+        (-0.88, 0.15, 0.42, 0.022, 0.45),
+        (0.16, 0.35, 0.52, 0.019, 0.55),
+        (-0.62, 0.45, 0.78, 0.024, 0.48),
+        (0.10, -0.25, 0.65, 0.018, 0.60),
+        (-0.22, 0.30, 1.05, 0.020, 0.42),
+        (0.45, 0.05, 0.85, 0.017, 0.52),
     ]
     for idx, (sx, sy, sz, sr, rise) in enumerate(sparks):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=sr, location=(sx, sy, sz))
@@ -177,20 +177,20 @@ def build_part2(scene, f_count: int, fps: int):
         cm.set_bezier_ease(sp, 'BEZIER', 'EASE_IN_OUT')
 
     # Iluminación cálida de conocimiento + rim sutil cian
-    cm.setup_lighting_warm(center=(0.0, 0.0, 0.72), scale=0.82)
-    cm.add_light("ObsTealRim", 'AREA', (-2.4, 2.5, 1.8), 320, (0.28, 0.78, 0.96), size=2.4, target=(0, 0, 0.65), glossy=False)
+    cm.setup_lighting_warm(center=(0.0, 0.0, 0.68), scale=0.82)
+    cm.add_light("ObsTealRim", 'AREA', (-2.4, 2.5, 1.8), 340, (0.28, 0.78, 0.96), size=2.4, target=(0, 0, 0.62), glossy=False)
 
-    # Cámara 50 mm con Rack Focus (4.6 m -> 2.85 m) + Dolly In y ligero arco horizontal
-    cam, tgt = cm.make_camera(lens=50.0, fstop=2.8, loc=(0.55, -3.55, 1.38), target=(-0.05, 0.0, 0.72))
+    # Cámara 44 mm con Rack Focus (5.8 m -> 4.3 m) + Dolly In y ligero arco horizontal (encuadre amplio sin cortes)
+    cam, tgt = cm.make_camera(lens=44.0, fstop=3.2, loc=(0.45, -5.20, 1.55), target=(-0.02, 0.0, 0.62))
     cam.data.dof.focus_object = None
-    cam.data.dof.focus_distance = 4.6
+    cam.data.dof.focus_distance = 5.8
     cam.data.dof.keyframe_insert(data_path="focus_distance", frame=1)
-    cam.data.dof.focus_distance = 2.85
+    cam.data.dof.focus_distance = 4.3
     cam.data.dof.keyframe_insert(data_path="focus_distance", frame=f_arrive)
-    cm.kf_loc(cam, 1, (0.58, -3.65, 1.42))
-    cm.kf_loc(cam, f_count, (-0.18, -2.92, 1.24))
-    cm.kf_loc(tgt, 1, (-0.08, 0.0, 0.72))
-    cm.kf_loc(tgt, f_count, (0.04, 0.0, 0.76))
+    cm.kf_loc(cam, 1, (0.50, -5.35, 1.62))
+    cm.kf_loc(cam, f_count, (-0.12, -4.55, 1.38))
+    cm.kf_loc(tgt, 1, (-0.02, 0.0, 0.62))
+    cm.kf_loc(tgt, f_count, (0.02, -0.05, 0.66))
     cm.set_bezier_ease(cam, 'BEZIER', 'EASE_IN_OUT')
     cm.set_bezier_ease(tgt, 'BEZIER', 'EASE_IN_OUT')
 
