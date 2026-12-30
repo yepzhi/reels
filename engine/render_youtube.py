@@ -27,6 +27,7 @@ from hyperframes_builder import _pick_palette
 from topic_themes import get_chapter_theme
 from tts_utils import normalize_subtitle_text, prepare_tts_text
 from visual_scene_matcher import build_synced_visual_stream
+from youtube_cta_3d_builder import render_youtube_cta_3d
 from youtube_hyperframes_builder import build_youtube_studio_project
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -227,64 +228,73 @@ def _short_module_title(title: str) -> str:
 
 
 def _pick_yt_intro_split(entries: list[tuple[float, float, str]], total_dur: float) -> float:
-    """Elige una pausa natural de frase en [12.0, 16.0] s para cortar de la intro 3D a las cartas."""
+    """Elige una pausa natural de frase en [10.0, 15.0] s para cortar de la intro Manim a las cartas."""
     if total_dur < 28.0:
         return round(min(10.0, total_dur * 0.30), 2)
-    candidates = [e for _s, e, _t in entries if 12.0 <= e <= 16.0]
+    candidates = [e for _s, e, _t in entries if 10.0 <= e <= 15.0]
     if candidates:
-        return round(min(candidates, key=lambda x: abs(x - 14.0)), 2)
-    return 14.0
+        return round(min(candidates, key=lambda x: abs(x - 12.5)), 2)
+    return 12.5
 
 
-def build_youtube_3d_intro(mod_id: str, title: str, intro_out: Path, fps: int = 30, dur_sec: float = 14.5) -> Path | None:
+def _pick_yt_outro_split(entries: list[tuple[float, float, str]], total_dur: float, t_intro: float) -> float:
+    """Detecta el inicio del cierre Bluebook/CTA para insertar el final 16:9 con click 3D."""
+    if total_dur < t_intro + 18.0:
+        return 0.0
+    for s, _e, txt in reversed(entries):
+        low = txt.lower()
+        if s > total_dur - 26.0 and ("bluebook" in low or "valida lo que aprendiste" in low or "certifícate" in low):
+            if s > t_intro + 8.0:
+                return round(max(t_intro + 8.0, s), 2)
+    return round(max(t_intro + 8.0, total_dur - 10.5), 2)
+
+
+def build_youtube_manim_intro(
+    mod_id: str,
+    title: str,
+    chapter_title: str,
+    key_points: list[str],
+    intro_out: Path,
+    fps: int = 30,
+    dur_sec: float = 12.5,
+) -> Path | None:
     """
-    Gold Standard v2 YouTube: retorna un intro 3D REAL, minimalista y LIMPIO (1920×1080, sin texto).
-    1) Usa `engine/assets/intros/{mod_id}_youtube_intro3d_clean.mp4` si ya existe.
-    2) Si existe Blender, invoca `engine/render_intro_youtube.py` para renderizarlo nativo 16:9 limpio.
-    3) Fallback solo sin Blender: reencuadra `{mod_id}_reel1_intro3d_clean.mp4` en 16:9 oscuro desenfocado.
+    Gold Standard v3 YouTube: intro 100% Manim 3Blue1Brown nativa 16:9 (1920×1080, sin Blender).
     """
-    assets_dir = ROOT / "engine" / "assets"
-    intros_dir = assets_dir / "intros"
-    clean_clip = intros_dir / f"{mod_id}_youtube_intro3d_clean.mp4"
-    if clean_clip.exists() and clean_clip.stat().st_size > 50_000:
-        print(f"==> Reutilizando intro 3D YouTube limpio: {clean_clip.name}", flush=True)
-        return clean_clip
+    motion_py = ROOT / ".venv_motion" / "bin" / "python3"
+    scene_file = ROOT / "engine" / "scenes" / "manim_youtube_generic.py"
+    if not (motion_py.exists() and scene_file.exists()):
+        print("==> AVISO: .venv_motion o manim_youtube_generic.py no disponibles; omitiendo intro Manim.", flush=True)
+        return None
 
-    if shutil.which("blender"):
-        render_script = ROOT / "engine" / "render_intro_youtube.py"
-        if render_script.exists():
-            print(f"==> Renderizando intro 3D YouTube 16:9 limpio ({dur_sec:.1f}s @ {fps}fps)...", flush=True)
-            proc = subprocess.run([
-                sys.executable, str(render_script),
-                "--module", mod_id,
-                "--fps", str(fps),
-                "--duration", f"{dur_sec:.2f}",
-            ])
-            if proc.returncode == 0 and clean_clip.exists() and clean_clip.stat().st_size > 50_000:
-                return clean_clip
-            print(f"==> AVISO: render_intro_youtube.py salió con código {proc.returncode}.", flush=True)
+    intro_out.parent.mkdir(parents=True, exist_ok=True)
+    spec_dir = CACHE_DIR / f"_yt_manim_{mod_id}"
+    if spec_dir.exists():
+        shutil.rmtree(spec_dir)
+    spec_dir.mkdir(parents=True, exist_ok=True)
+    spec_json = spec_dir / "spec.json"
+    spec_json.write_text(json.dumps({
+        "module_id": mod_id,
+        "title": title,
+        "chapter": re.sub(r"\s+", " ", chapter_title).strip(),
+        "key_points": [normalize_subtitle_text(clean_for_tts(k)) for k in (key_points or [])[:3]],
+        "duration": round(float(dur_sec), 2),
+    }, ensure_ascii=False), encoding="utf-8")
 
-    reel_clean = intros_dir / f"{mod_id}_reel1_intro3d_clean.mp4"
-    if reel_clean.exists() and reel_clean.stat().st_size > 50_000:
-        fc = (
-            "[0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
-            "gblur=sigma=32,eq=brightness=-0.26:saturation=1.10[bg];"
-            "[0:v]scale=-2:1080[fg];"
-            "[bg][fg]overlay=(W-w)/2:0,format=yuv420p[vout]"
-        )
-        intro_out.parent.mkdir(parents=True, exist_ok=True)
-        proc = subprocess.run(
-            [
-                "ffmpeg", "-y", "-t", f"{dur_sec:.2f}", "-i", str(reel_clean),
-                "-filter_complex", fc, "-map", "[vout]",
-                "-r", str(fps), "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p",
-                str(intro_out),
-            ],
-            capture_output=True, text=True,
-        )
-        if proc.returncode == 0 and intro_out.exists() and intro_out.stat().st_size > 50_000:
-            print(f"==> Intro 3D YouTube adaptado desde clip limpio de Reel: {intro_out.name}", flush=True)
+    env = os.environ.copy()
+    env["MANIM_YT_SPEC_JSON"] = str(spec_json)
+    print(f"==> Renderizando intro Manim 3Blue1Brown 16:9 ({dur_sec:.1f}s @ {fps}fps)...", flush=True)
+    proc = subprocess.run([
+        str(motion_py), "-m", "manim", "--media_dir", str(spec_dir / "media"),
+        "-r", "1920,1080", "--fps", str(fps),
+        str(scene_file), "YouTubeManimIntro",
+    ], env=env)
+    if proc.returncode == 0:
+        found = next((spec_dir / "media").rglob("YouTubeManimIntro.mp4"), None)
+        if found and found.stat().st_size > 20_000:
+            shutil.copy2(found, intro_out)
             return intro_out
+    print(f"==> AVISO: Manim intro YouTube salió con código {proc.returncode}.", flush=True)
     return None
 
 
@@ -328,6 +338,7 @@ def build_srt_and_ass(
     total_dur: float,
     use_studio_bg: bool = True,
     t_intro: float = 0.0,
+    t_outro: float = 0.0,
 ):
     # SRT
     srt_lines = []
@@ -357,7 +368,9 @@ def build_srt_and_ass(
     key_points = [normalize_subtitle_text(clean_for_tts(k)) for k in (mod.get("keyPoints") or []) if str(k).strip()][:5]
     end_ass = fmt_ass_time(total_dur)
     t_body = max(0.0, min(total_dur - 1.0, float(t_intro)))
+    t_body_end = float(t_outro) if (t_outro and t_outro > t_body + 2.0 and t_outro < total_dur - 1.0) else total_dur
     body_start_ass = fmt_ass_time(t_body)
+    body_end_ass = fmt_ass_time(t_body_end)
 
     ass = [
         "[Script Info]",
@@ -373,32 +386,28 @@ def build_srt_and_ass(
         "Style: Title,Noto Sans,44,&H00FFFFFF,&H00FFFFFF,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,120,120,74,1",
         "Style: CardLabel,Noto Sans,22,&H0015CCFA,&H0015CCFA,&H00090D16,&H00000000,-1,0,0,0,100,100,2.2,0,1,2,0,5,100,100,0,1",
         "Style: Card,Noto Sans,29,&H00F8FAFC,&H00F8FAFC,&H00090D16,&H80000000,0,0,0,0,100,100,0,0,1,3,2,5,100,100,0,1",
-        "Style: Caption,Noto Sans,54,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HC0000000,-1,0,0,0,100,100,0,0,1,4,2,2,240,240,148,1",
+        "Style: Caption,Noto Sans,50,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HC0000000,-1,0,0,0,100,100,0,0,1,4,2,2,220,220,46,1",
         "Style: Brand,Noto Sans,24,&H00CBD5E1,&H00CBD5E1,&H00090D16,&H00000000,0,0,0,0,100,100,1.2,0,1,2,0,1,96,96,34,1",
         "Style: CTA,Noto Sans,24,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,3,96,96,34,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-        f"Dialogue: 2,0:00:00.00,{end_ass},Pill,,0,0,0,,  MÓDULO {mod_id} · {short_title}  ",
-        f"Dialogue: 2,0:00:00.00,{end_ass},Chapter,,0,0,0,,{clean_ch}",
-        f"Dialogue: 2,{body_start_ass},{end_ass},Title,,0,0,0,,{wrap_ass_text(title, 54)}",
+        f"Dialogue: 2,{body_start_ass},{body_end_ass},Pill,,0,0,0,,  MÓDULO {mod_id} · {short_title}  ",
+        f"Dialogue: 2,{body_start_ass},{body_end_ass},Chapter,,0,0,0,,{clean_ch}",
+        f"Dialogue: 2,{body_start_ass},{body_end_ass},Title,,0,0,0,,{wrap_ass_text(title, 54)}",
     ]
 
-    if t_body > 0.2:
-        # Footer legible durante la intro 3D (desde t_body el studio HyperFrames ya dibuja la barra inferior)
-        ass.append(f"Dialogue: 1,0:00:00.00,{body_start_ass},Brand,,0,0,0,,jovenesstem.com  ·  creado por yepzhi.com")
-        ass.append(f"Dialogue: 1,0:00:00.00,{body_start_ass},CTA,,0,0,0,,Certifícate gratis · @jovenesstem")
     if not use_studio_bg:
-        ass.append(f"Dialogue: 1,{body_start_ass},{end_ass},Brand,,0,0,0,,jovenesstem.com  ·  creado por yepzhi.com")
-        ass.append(f"Dialogue: 1,{body_start_ass},{end_ass},CTA,,0,0,0,,Certifícate gratis · @jovenesstem")
+        ass.append(f"Dialogue: 1,{body_start_ass},{body_end_ass},Brand,,0,0,0,,jovenesstem.com  ·  creado por yepzhi.com")
+        ass.append(f"Dialogue: 1,{body_start_ass},{body_end_ass},CTA,,0,0,0,,Certifícate gratis · @jovenesstem")
 
-    # Rotating 5 Key-Point cards exclusively from t_body -> total_dur (NEVER float over the 3D intro)
+    # Rotating 5 Key-Point cards exclusively from t_body -> t_body_end (never over Manim intro or 3D CTA finale)
     if key_points:
-        body_span = max(1.0, total_dur - t_body)
+        body_span = max(1.0, t_body_end - t_body)
         seg = body_span / len(key_points)
         for idx, kp in enumerate(key_points):
             st = t_body + idx * seg
-            en = min(total_dur, t_body + (idx + 1) * seg)
+            en = min(t_body_end, t_body + (idx + 1) * seg)
             ass.append(
                 f"Dialogue: 2,{fmt_ass_time(st)},{fmt_ass_time(en)},CardLabel,,0,0,0,,"
                 f"{{\\pos(474,244)\\fad(320,300)}}CONCEPTO CLAVE"
@@ -499,13 +508,33 @@ def main():
     t_split = _pick_yt_intro_split(all_entries, total_dur) if (not args.no_intro3d and total_dur > 24.0) else 0.0
     intro3d_path = None
     if t_split > 0.0:
-        intro3d_path = build_youtube_3d_intro(
-            mod_id, title, CACHE_DIR / f"_yt_intro3d_{mod_id}.mp4", fps=args.fps, dur_sec=round(t_split + 0.45, 2)
+        intro3d_path = build_youtube_manim_intro(
+            mod_id, title, ch_title, mod.get("keyPoints") or [],
+            CACHE_DIR / f"_yt_manim_intro_{mod_id}.mp4",
+            fps=args.fps, dur_sec=round(t_split + 0.45, 2),
         )
         if intro3d_path is None:
             t_split = 0.0
 
-    build_srt_and_ass(all_entries, srt_file, ass_file, mod, ch_title, total_dur, use_studio_bg=use_studio, t_intro=t_split)
+    t_outro = _pick_yt_outro_split(all_entries, total_dur, t_split) if (not args.no_intro3d and total_dur > 28.0) else 0.0
+    cta3d_path = None
+    if t_outro > 0.0:
+        cta_dur = max(4.0, round(total_dur - t_outro + 0.45, 2))
+        print(f"==> Renderizando cierre YouTube 16:9 con click 3D ({cta_dur:.1f}s @ {args.fps}fps)...", flush=True)
+        try:
+            cta3d_path = render_youtube_cta_3d(
+                mod_id, title, CACHE_DIR / f"_yt_cta3d_{mod_id}.mp4", CACHE_DIR, duration=cta_dur, fps=args.fps
+            )
+        except Exception as exc:
+            print(f"==> AVISO: CTA 3D YouTube falló ({exc}); continuando sin cierre 3D.", flush=True)
+            cta3d_path = None
+        if cta3d_path is None:
+            t_outro = 0.0
+
+    build_srt_and_ass(
+        all_entries, srt_file, ass_file, mod, ch_title, total_dur,
+        use_studio_bg=use_studio, t_intro=t_split, t_outro=t_outro,
+    )
 
     dur_safe = max(1.0, total_dur)
     if use_studio:
@@ -514,29 +543,55 @@ def main():
         xf = 0.45
         if intro3d_path is not None:
             t_act1 = t_split + xf
+            body_trim_end = (t_outro + xf) if cta3d_path is not None else dur_safe
             if vis_concat is not None:
-                fc = (
-                    f"[0:v]fps={args.fps},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
-                    f"tpad=stop_mode=clone:stop_duration=2,trim=0:{t_act1:.3f},setpts=PTS-STARTPTS,"
-                    f"drawbox=x=0:y=0:w=1920:h=160:color=0x04070f@0.42:t=fill,"
-                    f"drawbox=x=0:y=830:w=1920:h=250:color=0x04070f@0.56:t=fill,format=yuv420p,settb=AVTB[act1];"
-                    f"[1:v][2:v]overlay=x=971:y='217+4*sin(t*1.6)':shortest=0,fps={args.fps},"
-                    f"trim=start={t_split:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act2];"
-                    f"[act1][act2]xfade=transition=fade:duration={xf:.2f}:offset={t_split:.3f},"
-                    f"drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
-                    f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
-                    f"ass={ass_file},format=yuv420p[vout]"
-                )
-                print(f"==> Componiendo YouTube gold_standard_v2 (3D 0->{t_split:.1f}s + cartas + subtítulos uniformes 54px)...", flush=True)
-                subprocess.run(
-                    [
-                        "ffmpeg", "-y",
+                if cta3d_path is not None:
+                    fc = (
+                        f"[0:v]fps={args.fps},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+                        f"tpad=stop_mode=clone:stop_duration=2,trim=0:{t_act1:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act1];"
+                        f"[1:v][2:v]overlay=x=971:y='217+4*sin(t*1.6)':shortest=0,fps={args.fps},"
+                        f"trim=start={t_split:.3f}:end={body_trim_end:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act2];"
+                        f"[3:v]fps={args.fps},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+                        f"tpad=stop_mode=clone:stop_duration=4,setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act3];"
+                        f"[act1][act2]xfade=transition=fade:duration={xf:.2f}:offset={t_split:.3f}[m12];"
+                        f"[m12][act3]xfade=transition=fade:duration={xf:.2f}:offset={t_outro:.3f},"
+                        f"drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
+                        f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
+                        f"ass={ass_file},format=yuv420p[vout]"
+                    )
+                    ff_inputs = [
+                        "-i", str(intro3d_path),
+                        "-stream_loop", "-1", "-i", str(studio_loop),
+                        "-f", "concat", "-safe", "0", "-i", str(vis_concat),
+                        "-i", str(cta3d_path),
+                        "-i", str(audio_mp3),
+                    ]
+                    audio_map = "4:a:0"
+                else:
+                    fc = (
+                        f"[0:v]fps={args.fps},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+                        f"tpad=stop_mode=clone:stop_duration=2,trim=0:{t_act1:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act1];"
+                        f"[1:v][2:v]overlay=x=971:y='217+4*sin(t*1.6)':shortest=0,fps={args.fps},"
+                        f"trim=start={t_split:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act2];"
+                        f"[act1][act2]xfade=transition=fade:duration={xf:.2f}:offset={t_split:.3f},"
+                        f"drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
+                        f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
+                        f"ass={ass_file},format=yuv420p[vout]"
+                    )
+                    ff_inputs = [
                         "-i", str(intro3d_path),
                         "-stream_loop", "-1", "-i", str(studio_loop),
                         "-f", "concat", "-safe", "0", "-i", str(vis_concat),
                         "-i", str(audio_mp3),
+                    ]
+                    audio_map = "3:a:0"
+                print(f"==> Componiendo YouTube gold_standard_v3 (Manim 0->{t_split:.1f}s + cartas + CTA 3D)...", flush=True)
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y",
+                        *ff_inputs,
                         "-filter_complex", fc,
-                        "-map", "[vout]", "-map", "3:a:0",
+                        "-map", "[vout]", "-map", audio_map,
                         "-r", str(args.fps),
                         "-t", f"{dur_safe:.2f}",
                         "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p",
@@ -548,26 +603,49 @@ def main():
                     check=True,
                 )
             else:
-                fc = (
-                    f"[0:v]fps={args.fps},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
-                    f"tpad=stop_mode=clone:stop_duration=2,trim=0:{t_act1:.3f},setpts=PTS-STARTPTS,"
-                    f"drawbox=x=0:y=0:w=1920:h=160:color=0x04070f@0.42:t=fill,"
-                    f"drawbox=x=0:y=830:w=1920:h=250:color=0x04070f@0.56:t=fill,format=yuv420p,settb=AVTB[act1];"
-                    f"[1:v]fps={args.fps},trim=start={t_split:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act2];"
-                    f"[act1][act2]xfade=transition=fade:duration={xf:.2f}:offset={t_split:.3f},"
-                    f"drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
-                    f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
-                    f"ass={ass_file},format=yuv420p[vout]"
-                )
-                print(f"==> Componiendo YouTube gold_standard_v2 (3D 0->{t_split:.1f}s + studio + subtítulos uniformes 54px)...", flush=True)
-                subprocess.run(
-                    [
-                        "ffmpeg", "-y",
+                if cta3d_path is not None:
+                    fc = (
+                        f"[0:v]fps={args.fps},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+                        f"tpad=stop_mode=clone:stop_duration=2,trim=0:{t_act1:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act1];"
+                        f"[1:v]fps={args.fps},trim=start={t_split:.3f}:end={body_trim_end:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act2];"
+                        f"[2:v]fps={args.fps},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+                        f"tpad=stop_mode=clone:stop_duration=4,setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act3];"
+                        f"[act1][act2]xfade=transition=fade:duration={xf:.2f}:offset={t_split:.3f}[m12];"
+                        f"[m12][act3]xfade=transition=fade:duration={xf:.2f}:offset={t_outro:.3f},"
+                        f"drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
+                        f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
+                        f"ass={ass_file},format=yuv420p[vout]"
+                    )
+                    ff_inputs = [
+                        "-i", str(intro3d_path),
+                        "-stream_loop", "-1", "-i", str(studio_loop),
+                        "-i", str(cta3d_path),
+                        "-i", str(audio_mp3),
+                    ]
+                    audio_map = "3:a:0"
+                else:
+                    fc = (
+                        f"[0:v]fps={args.fps},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+                        f"tpad=stop_mode=clone:stop_duration=2,trim=0:{t_act1:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act1];"
+                        f"[1:v]fps={args.fps},trim=start={t_split:.3f},setpts=PTS-STARTPTS,format=yuv420p,settb=AVTB[act2];"
+                        f"[act1][act2]xfade=transition=fade:duration={xf:.2f}:offset={t_split:.3f},"
+                        f"drawbox=x=0:y=0:w=1920:h=10:color=0x0f172a@0.75:t=fill,"
+                        f"drawbox=x=0:y=0:w='iw*t/{dur_safe:.2f}':h=10:color=0xfacc15@1.0:t=fill,"
+                        f"ass={ass_file},format=yuv420p[vout]"
+                    )
+                    ff_inputs = [
                         "-i", str(intro3d_path),
                         "-stream_loop", "-1", "-i", str(studio_loop),
                         "-i", str(audio_mp3),
+                    ]
+                    audio_map = "2:a:0"
+                print(f"==> Componiendo YouTube gold_standard_v3 (Manim 0->{t_split:.1f}s + studio + CTA 3D)...", flush=True)
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y",
+                        *ff_inputs,
                         "-filter_complex", fc,
-                        "-map", "[vout]", "-map", "2:a:0",
+                        "-map", "[vout]", "-map", audio_map,
                         "-r", str(args.fps),
                         "-t", f"{dur_safe:.2f}",
                         "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p",
@@ -670,8 +748,9 @@ def main():
         "words": len(narration.split()),
         "resolution": "1920x1080",
         "fps": args.fps,
-        "visual_profile": "gold_standard_v2",
-        "intro3dSec": round(t_split, 2),
+        "visual_profile": "gold_standard_v3_manim_cta3d",
+        "introManimSec": round(t_split, 2),
+        "outroCta3dSec": round(total_dur - t_outro, 2) if t_outro > 0 else 0.0,
         "studioLoop": pal["name"] if use_studio else "ffmpeg-fallback",
     }
     meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
