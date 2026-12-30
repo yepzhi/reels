@@ -104,6 +104,63 @@ def parse_vtt_chunks(vtt_path: Path, group_size: int = 4) -> list[dict]:
     return entries
 
 
+def parse_vtt_chunks_punchy(vtt_path: Path, max_words: int = 2, max_chars: int = 15) -> list[dict]:
+    """Divide VTT en chunks ultra-punchy de 1–2 palabras (<= max_chars) para subtítulos gigantes 3×."""
+    raw = vtt_path.read_text(encoding="utf-8")
+    blocks = re.split(r"\n\s*\n", raw.strip())
+    entries = []
+
+    def to_sec(ts: str) -> float:
+        hh, mm, rest = ts.split(":")
+        ss, ms = rest.replace(",", ".").split(".")
+        return int(hh) * 3600 + int(mm) * 60 + int(ss) + int(ms) / 1000.0
+
+    for blk in blocks:
+        lines = [l.strip() for l in blk.splitlines() if l.strip()]
+        tline = next((l for l in lines if "-->" in l), None)
+        if not tline:
+            continue
+        idx = lines.index(tline)
+        txt = normalize_subtitle_text(" ".join(lines[idx + 1:]).strip())
+        if not txt:
+            continue
+        m = re.match(r"(\d{2}:\d{2}:\d{2}[.,]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[.,]\d{3})", tline)
+        if not m:
+            continue
+        s_sec, e_sec = to_sec(m.group(1)), to_sec(m.group(2))
+        words = txt.split()
+        if not words:
+            continue
+        groups: list[list[str]] = []
+        cur_g: list[str] = []
+        for w in words:
+            if not cur_g:
+                cur_g = [w]
+                if len(w) >= 10:
+                    groups.append(cur_g)
+                    cur_g = []
+            elif len(cur_g) < max_words and len(" ".join(cur_g + [w])) <= max_chars:
+                cur_g.append(w)
+            else:
+                groups.append(cur_g)
+                cur_g = [w]
+                if len(w) >= 10:
+                    groups.append(cur_g)
+                    cur_g = []
+        if cur_g:
+            groups.append(cur_g)
+
+        dur = max(0.24, e_sec - s_sec)
+        total_wt = max(1, sum(max(2, len(w)) for g in groups for w in g))
+        cur = s_sec
+        for g in groups:
+            g_wt = sum(max(2, len(w)) for w in g)
+            g_dur = dur * (g_wt / total_wt)
+            entries.append({"start": round(cur, 3), "end": round(min(e_sec, cur + g_dur), 3), "words": g})
+            cur += g_dur
+    return entries
+
+
 def parse_vtt_sentences(vtt_path: Path) -> list[tuple[float, float, str]]:
     """Agrupa bloques VTT en oraciones completas (start, end, sentence) sin partir frases a la mitad."""
     raw = vtt_path.read_text(encoding="utf-8")
@@ -584,6 +641,7 @@ def _render_v4_cinema_scene(
     t_in: float,
     t_out: float,
     used_heroes: set[str] | None = None,
+    hero_img_rel: str | None = None,
 ) -> tuple[str, list[str], list[dict]]:
     """Genera una escena editorial full-canvas v4 Cinema (cero cajas PowerPoint repetitivas)."""
     sid = f"v4s{s_idx}"
@@ -592,6 +650,132 @@ def _render_v4_cinema_scene(
     sfx: list[dict] = []
     acc = str((sc or {}).get("accent") or pal["accent"])
     sub = pal["sub"]
+
+    # Modo híbrido con tarjetas 3D futuristas Blender 5.0.1 (48 TAA) dentro del estilo producción v4 Cinema
+    if hero_img_rel:
+        tw.append(f'tl.fromTo("#{sid}-img", {{ scale: 1.00 }}, {{ scale: 1.08, duration: {scene_dur:.2f}, ease: "sine.inOut" }}, {t_in:.2f});')
+        tw.append(f'tl.fromTo("#{sid}-sheen", {{ x: -960, opacity: 0.0 }}, {{ x: 960, opacity: 0.42, duration: 1.9, ease: "power2.inOut" }}, {t_in + 0.35:.2f});')
+        if s_idx == 0:
+            hook_headline = html.escape(_clean_cut(title_raw, 62))
+            sub_line = html.escape(_clean_cut(seg_snippet, 88))
+            sfx.append({"t": round(t_in + 0.08, 3), "type": "impact", "vol": 0.42})
+            tw.extend([
+                f'tl.fromTo("#{sid}-kicker", {{ y: -18, opacity: 0, scale: 0.92 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "power2.out" }}, {t_in + 0.10:.2f});',
+                f'tl.fromTo("#{sid}-frame", {{ y: 34, opacity: 0, scale: 0.94 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.85, ease: "power2.out" }}, {t_in + 0.14:.2f});',
+                f'tl.fromTo("#{sid}-h1", {{ clipPath: "inset(0 0 100% 0)", y: 24 }}, {{ clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.78, ease: "power2.out" }}, {t_in + 0.36:.2f});',
+                f'tl.fromTo("#{sid}-ul", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.78, ease: "power2.out" }}, {t_in + 0.72:.2f});',
+                f'tl.fromTo("#{sid}-sub", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.68, ease: "power2.out" }}, {t_in + 0.92:.2f});',
+            ])
+            body = f"""
+      <div class="v4-hook-layout">
+        <div id="{sid}-kicker" class="v4-kicker" style="color:{acc};border-color:{acc};">MÓDULO {html.escape(mod_id_raw)} · IDEA CLAVE</div>
+        <div id="{sid}-frame" class="v4-3d-frame" style="border-color:{sub};">
+          <img id="{sid}-img" class="v4-3d-img" src="{html.escape(hero_img_rel)}" alt="" />
+          <div id="{sid}-sheen" class="v4-3d-sheen"></div>
+        </div>
+        <h1 id="{sid}-h1" class="v4-hook-h1">{hook_headline}</h1>
+        <div id="{sid}-ul" class="v4-underline" style="background:linear-gradient(90deg,{acc},{sub});"></div>
+        <p id="{sid}-sub" class="v4-hook-sub">{sub_line}</p>
+      </div>"""
+            return body, tw, sfx
+
+        if s_idx == 1:
+            steps = [
+                ("01", "Observación", "Detecta patrones y preguntas", "#38bdf8"),
+                ("02", "Hipótesis", "Plantea una idea comprobable", "#facc15"),
+                ("03", "Experimentación", "Compara grupo control vs. prueba", "#c4b5fd"),
+                ("04", "Validación", "Mide datos antes de concluir", "#34d399"),
+            ]
+            step_cards = []
+            for idx, (num, nm, desc, col_s) in enumerate(steps):
+                rt = t_in + 0.42 + idx * 0.55
+                step_cards.append(f"""
+          <div id="{sid}-st-{idx}" class="v4-step-card" style="border-color:{col_s};">
+            <span class="v4-step-num" style="background:{col_s};color:#060a14;">{num}</span>
+            <div class="v4-step-txt">
+              <strong style="color:{col_s};">{html.escape(nm)}</strong>
+              <span>{html.escape(desc)}</span>
+            </div>
+          </div>""")
+                tw.append(
+                    f'tl.fromTo("#{sid}-st-{idx}", {{ y: 26, opacity: 0, scale: 0.94 }}, '
+                    f'{{ y: 0, opacity: 1, scale: 1, duration: 0.68, ease: "power2.out" }}, {rt:.2f});'
+                )
+                sfx.append({"t": round(rt, 3), "type": "tick", "vol": 0.24})
+            tw.extend([
+                f'tl.fromTo("#{sid}-kicker", {{ y: -16, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.64, ease: "power2.out" }}, {t_in + 0.14:.2f});',
+                f'tl.fromTo("#{sid}-frame", {{ y: 30, opacity: 0, scale: 0.95 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.80, ease: "power2.out" }}, {t_in + 0.20:.2f});',
+            ])
+            body = f"""
+      <div class="v4-hook-layout">
+        <div id="{sid}-kicker" class="v4-kicker" style="color:{acc};border-color:{acc};">MÉTODO CIENTÍFICO · 4 PASOS</div>
+        <div id="{sid}-frame" class="v4-3d-frame compact" style="border-color:{acc};">
+          <img id="{sid}-img" class="v4-3d-img" src="{html.escape(hero_img_rel)}" alt="" />
+          <div id="{sid}-sheen" class="v4-3d-sheen"></div>
+        </div>
+        <div class="v4-steps-grid">{"".join(step_cards)}</div>
+      </div>"""
+            return body, tw, sfx
+
+        if s_idx == 2:
+            sfx.append({"t": round(t_in + 0.52, 3), "type": "impact", "vol": 0.30})
+            tw.extend([
+                f'tl.fromTo("#{sid}-head", {{ opacity: 0, y: -18 }}, {{ opacity: 1, y: 0, duration: 0.62, ease: "power2.out" }}, {t_in + 0.12:.2f});',
+                f'tl.fromTo("#{sid}-frame", {{ y: 24, opacity: 0, scale: 0.95 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.78, ease: "power2.out" }}, {t_in + 0.20:.2f});',
+                f'tl.fromTo("#{sid}-top", {{ x: -90, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.72, ease: "power2.out" }}, {t_in + 0.36:.2f});',
+                f'tl.fromTo("#{sid}-slash", {{ scaleX: 0, rotation: -5 }}, {{ scaleX: 1, rotation: -5, duration: 0.68, ease: "power2.out" }}, {t_in + 0.62:.2f});',
+                f'tl.fromTo("#{sid}-vs", {{ scale: 0.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.62, ease: "power2.out" }}, {t_in + 0.72:.2f});',
+                f'tl.fromTo("#{sid}-bot", {{ x: 90, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.74, ease: "power2.out" }}, {t_in + 0.80:.2f});',
+            ])
+            body = f"""
+      <div class="v4-vs-layout compact">
+        <div id="{sid}-head" class="v4-vs-title">¿Qué realmente se comprueba?</div>
+        <div id="{sid}-frame" class="v4-3d-frame banner" style="border-color:{sub};">
+          <img id="{sid}-img" class="v4-3d-img" src="{html.escape(hero_img_rel)}" alt="" />
+          <div id="{sid}-sheen" class="v4-3d-sheen"></div>
+        </div>
+        <div id="{sid}-top" class="v4-vs-half old compact">
+          <div class="v4-vs-txt">
+            <span class="v4-vs-tag bad">✕ SOLO PARECE</span>
+            <strong>Rumores y suposiciones</strong>
+            <p>Opiniones sin evidencia repetible</p>
+          </div>
+        </div>
+        <div class="v4-vs-divider compact">
+          <div id="{sid}-slash" class="v4-vs-slash" style="background:linear-gradient(90deg,{acc},{sub});"></div>
+          <div id="{sid}-vs" class="v4-vs-badge compact" style="background:{acc};color:#070b14;">VS</div>
+        </div>
+        <div id="{sid}-bot" class="v4-vs-half good compact" style="border-color:{acc};">
+          <div class="v4-vs-txt">
+            <span class="v4-vs-tag ok" style="color:{acc};">✓ SE COMPRUEBA</span>
+            <strong>Datos y pruebas reales</strong>
+            <p>Resultados medibles y replicables</p>
+          </div>
+        </div>
+      </div>"""
+            return body, tw, sfx
+
+        # Scene 3+: Instruments / reliable tool showcase
+        sfx.append({"t": round(t_in + 0.22, 3), "type": "pop", "vol": 0.28})
+        ed_title = "La brújula real del conocimiento"
+        ed_sub = html.escape(_trim_sentence_clean(seg_snippet, 92))
+        tw.extend([
+            f'tl.fromTo("#{sid}-bdg", {{ y: -16, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.62, ease: "power2.out" }}, {t_in + 0.14:.2f});',
+            f'tl.fromTo("#{sid}-frame", {{ y: 32, opacity: 0, scale: 0.94 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.85, ease: "power2.out" }}, {t_in + 0.20:.2f});',
+            f'tl.fromTo("#{sid}-t", {{ clipPath: "inset(0 0 100% 0)", y: 22 }}, {{ clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.76, ease: "power2.out" }}, {t_in + 0.44:.2f});',
+            f'tl.fromTo("#{sid}-p", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.68, ease: "power2.out" }}, {t_in + 0.72:.2f});',
+        ])
+        body = f"""
+      <div class="v4-edit-layout">
+        <div id="{sid}-bdg" class="v4-kicker" style="color:{acc};border-color:{acc};">HERRAMIENTA CONFIABLE</div>
+        <div id="{sid}-frame" class="v4-3d-frame" style="border-color:{acc};">
+          <img id="{sid}-img" class="v4-3d-img" src="{html.escape(hero_img_rel)}" alt="" />
+          <div id="{sid}-sheen" class="v4-3d-sheen"></div>
+        </div>
+        <h2 id="{sid}-t" class="v4-edit-title">{ed_title}</h2>
+        <p id="{sid}-p" class="v4-edit-sub">{ed_sub}</p>
+      </div>"""
+        return body, tw, sfx
 
     # Escena 0: Full-bleed Cinema Opener Hook con ilustración animada protagonista + mask reveal
     if s_idx == 0:
@@ -813,7 +997,7 @@ def build_hyperframes_project(
         shutil.rmtree(project_dir)
     project_dir.mkdir(parents=True, exist_ok=True)
 
-    chunks = parse_vtt_chunks(vtt_file, group_size=4)
+    chunks = parse_vtt_chunks_punchy(vtt_file, max_words=2, max_chars=15)
     dur = round(max(6.0, float(total_dur)), 2)
 
     mod_id_raw = str(data.get("module_id") or "0.1")
@@ -823,6 +1007,15 @@ def build_hyperframes_project(
     title_raw = str(data.get("title") or "JóvenesSTEM").strip()
     hook_raw = str(data.get("hook") or "").strip()
     script_text = str(data.get("script") or "")
+
+    # Auto-detectar tarjetas 3D futuristas Blender 5.0.1 si existen para este módulo
+    studio_dir = Path(__file__).resolve().parent / "assets" / "studio_3d" / mod_id_raw
+    studio_files = sorted(studio_dir.glob("hero_*.png")) if studio_dir.exists() else []
+    studio_rels: list[str] = []
+    for si, sf in enumerate(studio_files):
+        dst_name = f"hero3d_{si}.png"
+        shutil.copy2(sf, project_dir / dst_name)
+        studio_rels.append(f"./{dst_name}")
 
     raw_sentences = [s.strip().rstrip(".!?") for s in re.split(r"(?<=[.!?])\s+", script_text.strip()) if len(s.strip()) > 14]
     content_sentences = [
@@ -852,7 +1045,10 @@ def build_hyperframes_project(
         seg_est = t_cta / len(content_sentences)
         pre_cta_sents = [(round(i * seg_est, 2), round((i + 1) * seg_est, 2), s) for i, s in enumerate(content_sentences)]
 
-    n_scenes = min(5, max(1, len(pre_cta_sents)))
+    if studio_rels:
+        n_scenes = min(len(studio_rels), max(1, len(pre_cta_sents)))
+    else:
+        n_scenes = min(5, max(1, len(pre_cta_sents)))
     sent_groups: list[list[tuple[float, float, str]]] = []
     if n_scenes == 1:
         sent_groups = [pre_cta_sents]
@@ -901,6 +1097,7 @@ def build_hyperframes_project(
         else:
             picked_sc = None
 
+        hero_img_rel = studio_rels[s_idx] if s_idx < len(studio_rels) else None
         inner_html, inner_tw, sc_sfx = _render_v4_cinema_scene(
             s_idx=s_idx,
             sc=picked_sc,
@@ -913,6 +1110,7 @@ def build_hyperframes_project(
             t_in=t_in,
             t_out=t_out,
             used_heroes=used_heroes,
+            hero_img_rel=hero_img_rel,
         )
         sfx_events.extend(sc_sfx)
 
@@ -924,37 +1122,37 @@ def build_hyperframes_project(
       <div class="cinema-inner" id="cin-{s_idx + 1}">{inner_html}</div>
     </section>""")
 
-        # 4 transiciones cinematográficas rotativas entre escenas full-canvas
+        # 4 transiciones cinematográficas sedosas (0.90–0.95s) rotativas entre escenas full-canvas
         if s_idx == 0:
             scene_tweens.append(f'tl.set("#scene-1", {{ opacity: 1 }}, 0);')
         else:
             trans = s_idx % 4
-            sfx_events.append({"t": round(max(0.0, t_in - 0.08), 3), "type": "whoosh", "vol": 0.34})
+            sfx_events.append({"t": round(max(0.0, t_in - 0.14), 3), "type": "whoosh", "vol": 0.30})
             if trans == 1:
-                # Circular Iris Reveal
+                # Circular Iris Reveal (sedosa 0.95s)
                 scene_tweens.append(
-                    f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 1, clipPath: "circle(0% at 50% 44%)" }}, '
-                    f'{{ clipPath: "circle(135% at 50% 44%)", duration: 0.62, ease: "power3.inOut" }}, {t_in - 0.12:.2f});'
+                    f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 1, clipPath: "circle(0% at 50% 42%)" }}, '
+                    f'{{ clipPath: "circle(138% at 50% 42%)", duration: 0.95, ease: "power2.inOut" }}, {max(0.0, t_in - 0.18):.2f});'
                 )
             elif trans == 2:
-                # Diagonal Blade Wipe
+                # Diagonal Blade Wipe (sedosa 0.92s)
                 scene_tweens.append(
                     f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 1, clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" }}, '
-                    f'{{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", duration: 0.56, ease: "expo.inOut" }}, {t_in - 0.10:.2f});'
+                    f'{{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", duration: 0.92, ease: "power2.inOut" }}, {max(0.0, t_in - 0.16):.2f});'
                 )
             elif trans == 3:
-                # Zoom-Through Camera Punch
+                # Zoom-Through Cross (suave 0.60s / 0.90s)
                 scene_tweens.append(
-                    f'tl.to("#cin-{s_idx}", {{ scale: 1.24, opacity: 0, duration: 0.34, ease: "power2.in" }}, {t_in - 0.24:.2f});'
+                    f'tl.to("#cin-{s_idx}", {{ scale: 1.18, opacity: 0, duration: 0.60, ease: "power2.in" }}, {max(0.0, t_in - 0.35):.2f});'
                 )
                 scene_tweens.append(
-                    f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 0, scale: 0.80 }}, {{ opacity: 1, scale: 1, duration: 0.48, ease: "power3.out" }}, {t_in - 0.08:.2f});'
+                    f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 0, scale: 0.86 }}, {{ opacity: 1, scale: 1, duration: 0.90, ease: "power2.out" }}, {max(0.0, t_in - 0.14):.2f});'
                 )
             else:
-                # Vertical Curtain Lift
+                # Vertical Curtain Lift (sedosa 0.92s)
                 scene_tweens.append(
                     f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 1, clipPath: "inset(100% 0 0 0)" }}, '
-                    f'{{ clipPath: "inset(0% 0 0 0)", duration: 0.54, ease: "expo.out" }}, {t_in - 0.10:.2f});'
+                    f'{{ clipPath: "inset(0% 0 0 0)", duration: 0.92, ease: "power2.inOut" }}, {max(0.0, t_in - 0.16):.2f});'
                 )
 
         # Deriva Ken Burns y haz de luz cinemático
@@ -978,37 +1176,47 @@ def build_hyperframes_project(
     audio_rel = audio_mp3.name
     shutil.copy2(audio_mp3, project_dir / audio_rel)
 
-    # Subtítulos cinéticos palabra por palabra con pill luminoso activo
+    # Subtítulos cinéticos gigantes (~3×) de 1–2 palabras con pill luminoso activo de alto contraste
+    cap_shadow = "0 7px 0 rgba(4,7,15,0.94), 0 14px 32px rgba(0,0,0,0.95)"
     caption_nodes = []
     caption_tweens = []
     for i, ch in enumerate(chunks):
         st = max(0.0, min(dur - 0.1, float(ch["start"])))
         en = max(st + 0.14, min(dur, float(ch["end"])))
         words = list(ch["words"])
+        chunk_str = " ".join(words)
+        if len(chunk_str) <= 7:
+            fs_px = 150
+        elif len(chunk_str) <= 11:
+            fs_px = 130
+        elif len(chunk_str) <= 15:
+            fs_px = 114
+        else:
+            fs_px = 96
         word_spans = [f'<span class="cw" id="cap-{i}-w-{wi}">{html.escape(w)}</span>' for wi, w in enumerate(words)]
-        caption_nodes.append(f'<div class="caption-text" id="cap-{i}">{" ".join(word_spans)}</div>')
+        caption_nodes.append(f'<div class="caption-text" id="cap-{i}" style="font-size:{fs_px}px;">{" ".join(word_spans)}</div>')
         fi = min(0.08, (en - st) * 0.22)
         fo = min(0.07, (en - st) * 0.18)
         caption_tweens.append(
-            f'tl.fromTo("#cap-{i}", {{ opacity: 0, y: 20, scale: 0.90 }}, {{ opacity: 1, y: 0, scale: 1.0, duration: {fi:.3f}, ease: "back.out(1.8)" }}, {st:.3f});'
+            f'tl.fromTo("#cap-{i}", {{ opacity: 0, y: 20, scale: 0.90 }}, {{ opacity: 1, y: 0, scale: 1.0, duration: {fi:.3f}, ease: "back.out(1.7)" }}, {st:.3f});'
         )
         total_chars = max(1, sum(max(2, len(w)) for w in words))
         w_cur = st
         c_span = max(0.14, en - st)
         for wi, w in enumerate(words):
             w_dur = c_span * (max(2, len(w)) / total_chars)
-            pop_in = min(0.06, w_dur * 0.32)
-            pop_out = min(0.06, w_dur * 0.26)
+            pop_in = min(0.06, w_dur * 0.30)
+            pop_out = min(0.06, w_dur * 0.24)
             caption_tweens.append(
-                f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "{pal["accent"]}", color: "#070b14", scale: 1.15, y: -5, duration: {pop_in:.3f}, ease: "back.out(2.0)" }}, {w_cur:.3f});'
+                f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "{pal["accent"]}", color: "#070b14", textShadow: "none", scale: 1.08, y: -6, duration: {pop_in:.3f}, ease: "back.out(1.8)" }}, {w_cur:.3f});'
             )
             if wi < len(words) - 1:
                 caption_tweens.append(
-                    f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "rgba(0,0,0,0)", color: "#ffffff", scale: 1.0, y: 0, duration: {pop_out:.3f} }}, {max(w_cur + pop_in, w_cur + w_dur - pop_out * 0.3):.3f});'
+                    f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "rgba(0,0,0,0)", color: "#ffffff", textShadow: "{cap_shadow}", scale: 1.0, y: 0, duration: {pop_out:.3f} }}, {max(w_cur + pop_in, w_cur + w_dur - pop_out * 0.3):.3f});'
                 )
             w_cur += w_dur
         caption_tweens.append(
-            f'tl.to("#cap-{i}", {{ opacity: 0, y: -12, scale: 0.96, duration: {fo:.3f} }}, {max(st + fi, en - fo):.3f});'
+            f'tl.to("#cap-{i}", {{ opacity: 0, y: -10, scale: 0.96, duration: {fo:.3f} }}, {max(st + fi, en - fo):.3f});'
         )
 
     # Contador discreto
@@ -1088,8 +1296,8 @@ def build_hyperframes_project(
   .cinema-inner {{
     position: absolute; inset: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 250px 58px 470px;
-    transform-origin: 540px 840px;
+    padding: 255px 52px 545px;
+    transform-origin: 540px 800px;
   }}
   .bokeh {{
     position: absolute; border-radius: 999px; filter: blur(48px);
@@ -1135,6 +1343,42 @@ def build_hyperframes_project(
   }}
   .v4-hero-svg {{ width: 620px; height: 480px; display: block; }}
 
+  /* Futuristic 3D Blender Hero Frame */
+  .v4-3d-frame {{
+    position: relative; width: 880px; height: 540px; border-radius: 34px;
+    overflow: hidden; border: 3px solid; background: #040814;
+    box-shadow: 0 32px 72px rgba(0,0,0,0.68), 0 0 44px rgba(56,189,248,0.28);
+    margin: 4px 0 12px;
+  }}
+  .v4-3d-frame.compact {{ height: 430px; margin: 2px 0 14px; }}
+  .v4-3d-frame.banner {{ height: 320px; width: 860px; margin: 2px 0 10px; }}
+  .v4-3d-img {{
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transform-origin: center center;
+  }}
+  .v4-3d-sheen {{
+    position: absolute; top: -40%; left: 0; width: 320px; height: 180%;
+    background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.22) 50%, transparent 75%);
+    transform: rotate(18deg); pointer-events: none; opacity: 0;
+  }}
+  .v4-steps-grid {{
+    width: 880px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }}
+  .v4-step-card {{
+    display: flex; align-items: center; gap: 14px; text-align: left;
+    padding: 16px 20px; border-radius: 22px; border: 2.5px solid;
+    background: rgba(7, 13, 28, 0.78);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+  }}
+  .v4-step-num {{
+    width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 23px; font-weight: 900;
+  }}
+  .v4-step-txt {{ display: flex; flex-direction: column; gap: 2px; }}
+  .v4-step-txt strong {{ font-size: 26px; font-weight: 900; line-height: 1.1; }}
+  .v4-step-txt span {{ font-size: 19px; font-weight: 600; color: #dbeafe; line-height: 1.2; }}
+
   /* Hook Layout */
   .v4-hook-layout, .v4-edit-layout {{
     width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
@@ -1176,11 +1420,14 @@ def build_hyperframes_project(
 
   /* Layout B: Diagonal Split VS */
   .v4-vs-layout {{ width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }}
+  .v4-vs-layout.compact {{ gap: 10px; }}
   .v4-vs-title {{ font-size: 44px; font-weight: 900; text-align: center; margin-bottom: 10px; letter-spacing: -0.02em; }}
+  .v4-vs-layout.compact .v4-vs-title {{ font-size: 40px; margin-bottom: 4px; }}
   .v4-vs-half {{
     width: 940px; border-radius: 30px; padding: 36px 38px;
     display: flex; align-items: center; gap: 30px;
   }}
+  .v4-vs-half.compact {{ width: 860px; padding: 20px 30px; border-radius: 24px; gap: 20px; }}
   .v4-vs-half.old {{
     background: linear-gradient(135deg, rgba(127,29,29,0.52), rgba(15,23,42,0.78));
     border: 2.5px solid rgba(248,113,113,0.55);
@@ -1195,14 +1442,18 @@ def build_hyperframes_project(
   .v4-vs-tag {{ font-size: 20px; font-weight: 900; letter-spacing: 0.1em; }}
   .v4-vs-tag.bad {{ color: #fca5a5; }}
   .v4-vs-txt strong {{ font-size: 40px; font-weight: 900; color: #fff; }}
+  .v4-vs-half.compact .v4-vs-txt strong {{ font-size: 32px; }}
   .v4-vs-txt p {{ font-size: 26px; color: #e2e8f0; font-weight: 600; }}
+  .v4-vs-half.compact .v4-vs-txt p {{ font-size: 22px; }}
   .v4-vs-divider {{ position: relative; width: 1020px; height: 68px; display: flex; align-items: center; justify-content: center; }}
+  .v4-vs-divider.compact {{ width: 900px; height: 46px; }}
   .v4-vs-slash {{ position: absolute; left: -20px; right: -20px; height: 8px; border-radius: 999px; transform-origin: center center; }}
   .v4-vs-badge {{
     position: relative; z-index: 2; width: 88px; height: 88px; border-radius: 999px;
     display: flex; align-items: center; justify-content: center;
     font-size: 32px; font-weight: 900; box-shadow: 0 12px 34px rgba(0,0,0,0.55);
   }}
+  .v4-vs-badge.compact {{ width: 64px; height: 64px; font-size: 24px; }}
 
   /* Layout C: Giant Kinetic Poster */
   .v4-poster-layout {{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }}
@@ -1229,59 +1480,61 @@ def build_hyperframes_project(
   }}
   .v4-bento-tile span {{ font-size: 28px; font-weight: 800; color: #f8fafc; text-align: center; line-height: 1.2; }}
 
-  /* CTA Finale Scene */
+  /* CTA Finale Scene (EXACT production ending, lifted cleanly above 3× captions) */
   .cta-scene {{
     position: absolute; inset: 0; z-index: 60; opacity: 0;
     background: radial-gradient(960px 840px at 50% 40%, #1d4ed8 0%, #0f172a 58%, #04070f 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 230px 58px 460px; text-align: center;
+    padding: 210px 52px 545px; text-align: center;
   }}
   .cta-halo {{
-    width: 162px; height: 162px; border-radius: 999px; margin-bottom: 20px;
+    width: 144px; height: 144px; border-radius: 999px; margin-bottom: 16px;
     display: flex; align-items: center; justify-content: center;
     background: radial-gradient(circle, rgba(250,204,21,0.34), rgba(56,189,248,0.08));
     border: 3px solid {pal["accent"]};
     box-shadow: 0 0 60px rgba(250,204,21,0.40);
   }}
-  .cta-scene h2 {{ font-size: 56px; font-weight: 900; margin-bottom: 14px; letter-spacing: -0.02em; }}
-  .cta-scene p {{ font-size: 29px; color: #dbeafe; margin-bottom: 28px; max-width: 780px; }}
+  .cta-scene h2 {{ font-size: 52px; font-weight: 900; margin-bottom: 10px; letter-spacing: -0.02em; }}
+  .cta-scene p {{ font-size: 27px; color: #dbeafe; margin-bottom: 20px; max-width: 780px; }}
   .cta-pill {{
     display: inline-block; background: {pal["accent"]}; color: #070b14;
-    font-size: 38px; font-weight: 900; padding: 20px 48px; border-radius: 22px;
+    font-size: 38px; font-weight: 900; padding: 16px 42px; border-radius: 22px;
     box-shadow: 0 20px 54px rgba(250,204,21,0.42);
   }}
-  .ig-tag {{ margin-top: 20px; font-size: 27px; font-weight: 700; color: #ffffff; }}
-  .cta-align-kicker {{ margin-top: 22px; font-size: 18px; font-weight: 800; letter-spacing: 0.14em; color: #94a3b8; text-transform: uppercase; }}
-  .align-badges {{ margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }}
+  .ig-tag {{ margin-top: 16px; font-size: 26px; font-weight: 700; color: #ffffff; }}
+  .cta-align-kicker {{ margin-top: 16px; font-size: 18px; font-weight: 800; letter-spacing: 0.14em; color: #94a3b8; text-transform: uppercase; }}
+  .align-badges {{ margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }}
   .align-chip {{
-    display: inline-flex; align-items: center; padding: 10px 22px; border-radius: 14px;
-    font-size: 24px; font-weight: 800; border: 2px solid;
+    display: inline-flex; align-items: center; padding: 9px 20px; border-radius: 14px;
+    font-size: 23px; font-weight: 800; border: 2px solid;
   }}
   .align-chip.bluebook {{ background: rgba(250,204,21,0.16); border-color: rgba(250,204,21,0.82); color: #fde047; }}
   .align-chip.ngss {{ background: rgba(56,189,248,0.18); border-color: rgba(56,189,248,0.82); color: #7dd3fc; }}
   .align-chip.csta {{ background: rgba(167,139,250,0.18); border-color: rgba(167,139,250,0.82); color: #d8b4fe; }}
   .align-chip.sep {{ background: rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.82); color: #6ee7b7; }}
   .cta-credit {{
-    margin-top: 20px; display: inline-block; padding: 9px 26px; border-radius: 999px;
+    margin-top: 16px; display: inline-block; padding: 8px 24px; border-radius: 999px;
     background: rgba(56, 189, 248, 0.16); border: 1.5px solid rgba(96, 239, 255, 0.72);
-    font-size: 27px; font-weight: 800; color: #60efff;
+    font-size: 25px; font-weight: 800; color: #60efff;
     text-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
   }}
 
-  /* Dynamic edge-peek Mascots v4 */
-  .v4-bot {{ position: absolute; left: 26px; bottom: 260px; width: 186px; height: 186px; z-index: 75; pointer-events: none; opacity: 0; }}
-  .v4-profe {{ position: absolute; right: 18px; bottom: 242px; width: 232px; height: 270px; z-index: 75; pointer-events: none; opacity: 0; }}
+  /* Dynamic edge-peek Mascots v4 (above giant captions) */
+  .v4-bot {{ position: absolute; left: 16px; bottom: 515px; width: 186px; height: 186px; z-index: 75; pointer-events: none; opacity: 0; }}
+  .v4-profe {{ position: absolute; right: 12px; bottom: 500px; width: 232px; height: 270px; z-index: 75; pointer-events: none; opacity: 0; }}
 
-  /* Word-by-word Kinetic Pill Captions */
-  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 325px; height: 150px; z-index: 85; pointer-events: none; }}
+  /* Giant 3× Word-by-word Kinetic Pill Captions */
+  .captions-box {{ position: absolute; left: 32px; right: 32px; bottom: 248px; height: 270px; z-index: 88; pointer-events: none; }}
   .caption-text {{
     position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-    text-align: center; font-size: 52px; font-weight: 900; line-height: 1.24;
-    color: #ffffff; text-shadow: 0 8px 26px rgba(0,0,0,0.92); opacity: 0;
+    text-align: center; font-size: 130px; font-weight: 900; line-height: 1.08;
+    letter-spacing: -0.02em; color: #ffffff; opacity: 0;
+    white-space: normal; word-break: keep-all;
   }}
   .caption-text .cw {{
-    display: inline-block; padding: 2px 10px; border-radius: 12px;
+    display: inline-block; padding: 4px 18px; border-radius: 22px; margin: 0 3px;
     transform-origin: center center; color: #ffffff;
+    text-shadow: {cap_shadow};
   }}
 
   .footer-brand {{
@@ -1347,13 +1600,13 @@ def build_hyperframes_project(
   {chr(10).join("  " + ln for ln in scene_tweens)}
   {chr(10).join("  " + ln for ln in mascot_tweens)}
 
-  // CTA Finale circular iris reveal + staggered chips
-  tl.fromTo("#scene-cta", {{ opacity: 1, clipPath: "circle(0% at 50% 45%)" }}, {{ clipPath: "circle(135% at 50% 45%)", duration: 0.65, ease: "power3.inOut" }}, {t5:.2f});
-  tl.fromTo("#cta-diploma", {{ scale: 0.2, rotation: -18 }}, {{ scale: 1, rotation: 0, duration: 0.62, ease: "back.out(2.0)" }}, {t5 + 0.18:.2f});
-  tl.fromTo("#cta-pill", {{ scale: 0.78, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }}, {t5 + 0.40:.2f});
-  tl.to("#cta-pill", {{ scale: 1.07, duration: 0.55, ease: "sine.inOut" }}, {t5 + 0.90:.2f});
-  tl.to("#cta-pill", {{ scale: 1.0, duration: 0.55, ease: "sine.inOut" }}, {t5 + 1.45:.2f});
-  tl.fromTo(".align-chip", {{ y: 18, opacity: 0, scale: 0.88 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.36, stagger: 0.09, ease: "back.out(1.7)" }}, {t5 + 0.58:.2f});
+  // CTA Finale circular iris reveal (sedosa 0.95s) + staggered chips
+  tl.fromTo("#scene-cta", {{ opacity: 1, clipPath: "circle(0% at 50% 45%)" }}, {{ clipPath: "circle(138% at 50% 45%)", duration: 0.95, ease: "power2.inOut" }}, {max(0.0, t5 - 0.10):.2f});
+  tl.fromTo("#cta-diploma", {{ scale: 0.25, rotation: -16 }}, {{ scale: 1, rotation: 0, duration: 0.85, ease: "back.out(1.7)" }}, {t5 + 0.18:.2f});
+  tl.fromTo("#cta-pill", {{ scale: 0.80, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.68, ease: "power2.out" }}, {t5 + 0.42:.2f});
+  tl.to("#cta-pill", {{ scale: 1.07, duration: 0.62, ease: "sine.inOut" }}, {t5 + 1.15:.2f});
+  tl.to("#cta-pill", {{ scale: 1.0, duration: 0.62, ease: "sine.inOut" }}, {t5 + 1.77:.2f});
+  tl.fromTo(".align-chip", {{ y: 18, opacity: 0, scale: 0.90 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.14, ease: "power2.out" }}, {t5 + 0.66:.2f});
 
   // Word-by-word kinetic pill captions
   {chr(10).join("  " + ln for ln in caption_tweens)}

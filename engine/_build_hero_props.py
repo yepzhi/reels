@@ -214,7 +214,7 @@ def main():
     m_cream = make_mat("PaperCream", (0.99, 0.98, 0.90, 1.0), roughness=0.72, bump_scale=90.0, bump_str=0.05)
     m_navy = m_cobalt
     m_glass = make_mat("ClearGlass", (0.84, 0.96, 1.0, 1.0), roughness=0.04, alpha=0.22, coat=1.0)
-    m_liquid = make_mat("LabLiquid", (0.04, 0.78, 0.84, 1.0), roughness=0.08, alpha=0.78, emission=(0.06, 0.82, 0.88, 1.0), em_str=0.65)
+    m_liquid = make_mat("LabLiquid", (0.04, 0.78, 0.84, 1.0), roughness=0.08, coat=1.0, alpha=1.0, emission=(0.06, 0.82, 0.88, 1.0), em_str=0.85)
     m_ruby = make_mat("CompassRuby", (0.96, 0.20, 0.30, 1.0), metallic=0.35, roughness=0.22)
     m_steel = make_mat("BrushedSteel", (0.84, 0.88, 0.94, 1.0), metallic=0.95, roughness=0.20, rough_tex=metal_rough)
     m_terra = make_mat("Terracotta", (0.82, 0.36, 0.20, 1.0), roughness=0.74, bump_scale=65.0, bump_str=0.18)
@@ -296,12 +296,12 @@ def main():
         rim.parent = root
         link_to_col(rim, col_c)
 
-        dial = add_uv_disc(f"{prefix}_Dial", 0.40, (0, 0, 0.072), m_rose, col_c, segs=48)
+        dial = add_uv_disc(f"{prefix}_Dial", 0.40, (0, 0, 0.080), m_rose, col_c, segs=48)
         dial.parent = root
 
         # Needle pivot
         npiv = bpy.data.objects.new(f"{prefix}_Compass_Needle", None)
-        npiv.location = (0, 0, 0.095)
+        npiv.location = (0, 0, 0.105)
         npiv.parent = root
         link_to_col(npiv, col_c)
         bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.055, depth=0.33, location=(0, 0.165, 0), rotation=(-math.pi / 2, 0, 0))
@@ -323,7 +323,7 @@ def main():
         smooth(cap)
         link_to_col(cap, col_c)
 
-        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.41, depth=0.015, location=(0, 0, 0.118))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.41, depth=0.015, location=(0, 0, 0.128))
         gl = bpy.context.active_object
         gl.name = f"{prefix}_Glass"
         assign(gl, m_glass)
@@ -342,7 +342,7 @@ def main():
 
         # Hinged lid pivoted cleanly at -Y edge (opens toward viewer/back)
         lpiv = bpy.data.objects.new(f"{prefix}_Compass_Lid", None)
-        lpiv.location = (0, 0.45, 0.085)
+        lpiv.location = (0, 0.45, 0.092)
         lpiv.parent = root
         link_to_col(lpiv, col_c)
         bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.45, depth=0.045, location=(0, -0.45, 0.02))
@@ -402,15 +402,15 @@ def main():
     hdl = bpy.context.active_object
     assign(hdl, m_wood); smooth(hdl); link_to_col(hdl, col)
 
-    # 5. Prop_PottedPlant (grounded at z=0)
+    # 5. Prop_PottedPlant (grounded at z=0, zero coplanar soil overlap)
     col = new_col("Prop_PottedPlant")
-    bpy.ops.mesh.primitive_cone_add(vertices=28, radius1=0.20, radius2=0.27, depth=0.40, location=(0, 0, 0.20))
+    bpy.ops.mesh.primitive_cone_add(vertices=28, radius1=0.20, radius2=0.27, depth=0.38, location=(0, 0, 0.19))
     pot = bpy.context.active_object
     assign(pot, m_terra); smooth(pot); link_to_col(pot, col)
     bpy.ops.mesh.primitive_torus_add(major_radius=0.265, minor_radius=0.032, major_segments=28, minor_segments=12, location=(0, 0, 0.39))
     pr = bpy.context.active_object
     assign(pr, m_terra); smooth(pr); link_to_col(pr, col)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.23, depth=0.06, location=(0, 0, 0.37))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.235, depth=0.032, location=(0, 0, 0.398))
     soil = bpy.context.active_object
     assign(soil, m_soil); link_to_col(soil, col)
     for li in range(9):
@@ -439,7 +439,7 @@ def main():
     pg = bpy.context.active_object
     pg.scale = (0.78, 1.04, 0.07)
     assign(pg, m_cream); link_to_col(pg, col)
-    add_uv_plane("Notebook_TopPage", 0.76, 1.02, (0.02, 0, 0.102), (0, 0, 0), m_nb_pg, col)
+    add_uv_plane("Notebook_TopPage", 0.76, 1.02, (0.02, 0, 0.108), (0, 0, 0), m_nb_pg, col)
     # 3 colorful school index tabs sticking out the right side
     for ti, (ty, tmat) in enumerate([(0.26, m_yellow), (0.02, m_mint), (-0.22, m_coral)]):
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.45, ty, 0.068))
@@ -472,7 +472,7 @@ def main():
     rb.scale = (1.18, 0.20, 0.04)
     add_bevel(rb, 0.008, 2)
     assign(rb, m_wood_lt); link_to_col(rb, col)
-    add_uv_plane("Ruler_Face", 1.16, 0.19, (0, 0, 0.042), (0, 0, 0), m_ruler, col)
+    add_uv_plane("Ruler_Face", 1.16, 0.19, (0, 0, 0.047), (0, 0, 0), m_ruler, col)
 
     # 9. Prop_Microscope (grounded at z=0)
     col = new_col("Prop_Microscope")
@@ -557,9 +557,9 @@ def main():
     hull.scale = (0.72, 2.25, 0.38)
     add_bevel(hull, 0.16, 3)
     assign(hull, m_cobalt); smooth(hull); link_to_col(hull, col)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.34))
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.315))
     stripe = bpy.context.active_object
-    stripe.scale = (0.74, 2.15, 0.06)
+    stripe.scale = (0.75, 2.08, 0.055)
     assign(stripe, m_yellow); link_to_col(stripe, col)
     bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.045, depth=2.6, location=(0, 0.05, 1.55))
     mast = bpy.context.active_object
@@ -609,12 +609,12 @@ def main():
     body.scale = (1.10, 0.09, 2.22)
     add_bevel(body, 0.06, 4)
     assign(body, m_ti); smooth(body); link_to_col(body, col)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, -0.047, 0))
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, -0.052, 0))
     scr = bpy.context.active_object
     scr.scale = (0.98, 0.01, 2.08)
     assign(scr, make_mat("PhoneDarkGlass", (0.04, 0.05, 0.08, 1.0), roughness=0.14, coat=0.8))
     link_to_col(scr, col)
-    add_uv_plane("Phone_ThumbScreen", 0.94, 0.54, (0, -0.055, 0.24), (math.pi / 2, 0, 0), m_thumb, col)
+    add_uv_plane("Phone_ThumbScreen", 0.94, 0.54, (0, -0.064, 0.24), (math.pi / 2, 0, 0), m_thumb, col)
 
     # ── NEW HIGH-POLY MASCOTS ("MONITOS ANIMADOS") & MINIATURE SCHOOL PROPS ──
     m_eye = make_mat("CuteEyeDark", (0.04, 0.05, 0.09, 1.0), roughness=0.06, coat=1.0)
@@ -709,12 +709,12 @@ def main():
     bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.014, radius2=0.002, depth=0.045, location=(0.51, 0, 0.042), rotation=(0, math.pi / 2, 0))
     pgt = bpy.context.active_object; assign(pgt, m_iron); link_to_col(pgt, col)
 
-    # 19. Prop_TestTubeRack (oak rack + 4 glowing colorful test tubes)
+    # 19. Prop_TestTubeRack (dark titanium futuristic rack + 4 opaque luminous test tubes)
     col = new_col("Prop_TestTubeRack")
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.03))
-    r1 = bpy.context.active_object; r1.scale = (0.78, 0.24, 0.05); add_bevel(r1, 0.01, 2); assign(r1, m_wood); link_to_col(r1, col)
+    r1 = bpy.context.active_object; r1.scale = (0.78, 0.24, 0.05); add_bevel(r1, 0.01, 2); assign(r1, m_ti); link_to_col(r1, col)
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.30))
-    r2 = bpy.context.active_object; r2.scale = (0.78, 0.24, 0.04); add_bevel(r2, 0.01, 2); assign(r2, m_wood); link_to_col(r2, col)
+    r2 = bpy.context.active_object; r2.scale = (0.78, 0.24, 0.04); add_bevel(r2, 0.01, 2); assign(r2, m_ti); link_to_col(r2, col)
     for sx in (-0.34, 0.34):
         bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.024, depth=0.28, location=(sx, 0, 0.165))
         po = bpy.context.active_object; assign(po, m_brass); smooth(po); link_to_col(po, col)
@@ -725,7 +725,7 @@ def main():
         tt = bpy.context.active_object; assign(tt, m_glass); smooth(tt); link_to_col(tt, col)
         bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.038, depth=0.22 + (ti % 2) * 0.10, location=(tx, 0, 0.18 + (ti % 2) * 0.05))
         tl = bpy.context.active_object
-        assign(tl, make_mat(f"TubeLiq_{ti}", col_rgba, alpha=0.82, emission=col_rgba, em_str=0.95)); smooth(tl); link_to_col(tl, col)
+        assign(tl, make_mat(f"TubeLiq_{ti}", col_rgba, roughness=0.08, coat=1.0, alpha=1.0, emission=col_rgba, em_str=1.05)); smooth(tl); link_to_col(tl, col)
 
     # 20. Prop_AtomModel (high-poly nucleus + 3 glowing cyan orbits + electrons)
     col = new_col("Prop_AtomModel")
@@ -764,7 +764,7 @@ def main():
 
     # ── EXTRA ULTRA-DETAIL SCHOOL/LAB PROPS (23–29) ──
     m_lamp_bulb = make_mat("LampBulbGlow", (1.0, 0.92, 0.68, 1.0), emission=(1.0, 0.90, 0.62, 1.0), em_str=3.2)
-    m_amber = make_mat("AmberLiquid", (0.98, 0.64, 0.14, 1.0), alpha=0.80, emission=(0.98, 0.62, 0.12, 1.0), em_str=0.65)
+    m_amber = make_mat("AmberLiquid", (0.98, 0.64, 0.14, 1.0), roughness=0.08, coat=1.0, alpha=1.0, emission=(0.98, 0.62, 0.12, 1.0), em_str=0.85)
     m_p1 = make_img_mat("Poster1Mat", GEN_DIR / "poster_stem_1.png", roughness=0.58)
     m_p2 = make_img_mat("Poster2Mat", GEN_DIR / "poster_stem_2.png", roughness=0.58)
 
@@ -826,10 +826,10 @@ def main():
     scols = [m_yellow, m_coral, m_mint, m_cobalt, m_white]
     for si in range(5):
         ang = (si - 2) * 0.22
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=((si - 2) * 0.12, (si % 2) * 0.08, 0.008 + si * 0.003), rotation=(0, 0, ang))
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=((si - 2) * 0.12, (si % 2) * 0.08, 0.008 + si * 0.011), rotation=(0, 0, ang))
         sn = bpy.context.active_object; sn.scale = (0.24, 0.24, 0.008); add_bevel(sn, 0.006, 2)
         assign(sn, scols[si]); link_to_col(sn, col)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=0.018, location=((si - 2) * 0.12, (si % 2) * 0.08 + 0.08, 0.022 + si * 0.003))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=0.018, location=((si - 2) * 0.12, (si % 2) * 0.08 + 0.08, 0.024 + si * 0.011))
         pp = bpy.context.active_object; assign(pp, m_brass); smooth(pp); link_to_col(pp, col)
 
     # 28 & 29. Prop_FramedPoster1 / Prop_FramedPoster2 (classroom wall posters)
@@ -838,7 +838,7 @@ def main():
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0.03, 0))
         fr = bpy.context.active_object; fr.scale = (1.58, 0.06, 2.08); add_bevel(fr, 0.02, 2)
         assign(fr, m_wood); link_to_col(fr, col)
-        add_uv_plane(f"Poster_{pidx}_Art", 1.42, 1.92, (0, -0.006, 0), (math.pi / 2, 0, 0), pmat, col)
+        add_uv_plane(f"Poster_{pidx}_Art", 1.42, 1.92, (0, -0.014, 0), (math.pi / 2, 0, 0), pmat, col)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_path))

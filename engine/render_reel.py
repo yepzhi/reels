@@ -282,6 +282,7 @@ def main():
     parser.add_argument("--hybrid", action="store_true", help="Modo híbrido rápido: GPU 67%% @ 24fps/16TAA + 24 hilos CPU Lanczos upscale 1080p")
     parser.add_argument("--out-name", default="", help="Nombre base de salida en exportar/ (ej. 0.4_reel1_hibrido)")
     parser.add_argument("--blender-script", default="engine/blender_cinema.py", help="Script Blender Python a usar")
+    parser.add_argument("--reuse-audio", action="store_true", help="Reutiliza audio/VTT existentes si ya fueron generados")
     args = parser.parse_args()
 
     script_path = Path(args.script)
@@ -316,17 +317,20 @@ def main():
     tts_text = prepare_tts_text(text)
 
     # 1. Edge TTS con subtítulos EXACTOS del guion (cero errores fonéticos de Whisper base)
-    run(
-        [
-            edge_tts_bin,
-            "--voice", voice,
-            f"--rate={args.rate}",
-            "--text", tts_text,
-            "--write-media", str(audio_mp3),
-            "--write-subtitles", str(vtt_file),
-        ],
-        f"Generando voz + subtítulos exactos con Edge TTS ({voice})"
-    )
+    if args.reuse_audio and audio_mp3.exists() and vtt_file.exists():
+        print(f"==> Reutilizando audio/VTT existentes: {audio_mp3.name} + {vtt_file.name}", flush=True)
+    else:
+        run(
+            [
+                edge_tts_bin,
+                "--voice", voice,
+                f"--rate={args.rate}",
+                "--text", tts_text,
+                "--write-media", str(audio_mp3),
+                "--write-subtitles", str(vtt_file),
+            ],
+            f"Generando voz + subtítulos exactos con Edge TTS ({voice})"
+        )
 
     total_dur = get_audio_duration(audio_mp3)
     print(f"==> Duración de audio: {total_dur:.2f}s", flush=True)
@@ -438,7 +442,7 @@ def main():
             print(f"==> AVISO: Blender salió con código {b_proc.returncode}; cayendo a HyperFrames.", flush=True)
 
     if not rendered_ok and args.engine in ("hyperframes", "blender3d"):
-        hf_dir = EXPORT_DIR / f"_hf_{stem}"
+        hf_dir = EXPORT_DIR / f"_hf_{out_stem}"
         print(f"==> Construyendo composición HyperFrames en {hf_dir}...", flush=True)
         build_hyperframes_project(hf_dir, data, audio_mp3, vtt_file, total_dur, fps=args.fps)
         hf_env = os.environ.copy()
@@ -461,7 +465,7 @@ def main():
                     sfx_events = json.loads(events_path.read_text(encoding="utf-8")).get("events") or []
                 except Exception:
                     sfx_events = []
-            mixed_m4a = EXPORT_DIR / f"{stem}_mix.m4a"
+            mixed_m4a = EXPORT_DIR / f"{out_stem}_mix.m4a"
             final_audio = mix_audio_with_sfx(audio_mp3, sfx_events, mixed_m4a, total_dur)
             probe = subprocess.run(
                 ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name", "-of", "csv=p=0", str(out_mp4)],
@@ -469,7 +473,7 @@ def main():
             )
             if final_audio != audio_mp3 and final_audio.exists():
                 print("==> Muxing video HyperFrames + audio broadcast SFX...", flush=True)
-                tmp_mux = EXPORT_DIR / f"{stem}_mux.mp4"
+                tmp_mux = EXPORT_DIR / f"{out_stem}_mux.mp4"
                 run(
                     [
                         "ffmpeg", "-y",
@@ -486,7 +490,7 @@ def main():
                 final_audio.unlink(missing_ok=True)
             elif not probe.stdout.strip():
                 print("==> HyperFrames MP4 sin audio; mezclando voz Edge TTS con FFmpeg...", flush=True)
-                tmp_mux = EXPORT_DIR / f"{stem}_mux.mp4"
+                tmp_mux = EXPORT_DIR / f"{out_stem}_mux.mp4"
                 run(
                     [
                         "ffmpeg", "-y",
