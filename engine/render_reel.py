@@ -279,6 +279,8 @@ def main():
     parser.add_argument("--fps", type=int, default=30, help="FPS de salida (30 fps Blender 3D / 60 fps HyperFrames)")
     parser.add_argument("--engine", choices=["blender3d", "hyperframes", "ffmpeg"], default="blender3d", help="Motor de render")
     parser.add_argument("--samples", type=int, default=32, help="Muestras EEVEE Next TAA (blender3d)")
+    parser.add_argument("--hybrid", action="store_true", help="Modo híbrido rápido: GPU 67%% @ 24fps/16TAA + 24 hilos CPU Lanczos upscale 1080p")
+    parser.add_argument("--out-name", default="", help="Nombre base de salida en exportar/ (ej. 0.4_reel1_hibrido)")
     args = parser.parse_args()
 
     script_path = Path(args.script)
@@ -290,6 +292,10 @@ def main():
 
     data = json.loads(script_path.read_text(encoding="utf-8"))
     stem = script_path.stem
+    out_stem = str(args.out_name or "").strip() or stem
+    if not re.match(r"^[a-zA-Z0-9._-]+$", out_stem):
+        print(f"--out-name inválido: {out_stem}", file=sys.stderr)
+        sys.exit(1)
     text = str(data.get("script") or "").strip()
     if not text:
         print("El JSON no contiene texto en 'script'.", file=sys.stderr)
@@ -300,7 +306,7 @@ def main():
     vtt_file = EXPORT_DIR / f"{stem}.vtt"
     srt_file = EXPORT_DIR / f"{stem}.srt"
     ass_file = EXPORT_DIR / f"{stem}.ass"
-    out_mp4 = EXPORT_DIR / f"{stem}.mp4"
+    out_mp4 = EXPORT_DIR / f"{out_stem}.mp4"
 
     # Resolver edge-tts dentro de .venv/bin (funciona incluso desde systemd sin PATH de venv)
     venv_edge = ROOT / ".venv" / "bin" / "edge-tts"
@@ -330,7 +336,7 @@ def main():
     # 3. Render 3D Raytraced Cinema (Blender 5.0.1 Cycles CPU + OIDN) o HyperFrames
     rendered_ok = False
     if args.engine == "blender3d" and shutil.which("blender"):
-        b3d_dir = EXPORT_DIR / f"_b3d_{stem}"
+        b3d_dir = EXPORT_DIR / f"_b3d_{out_stem}"
         if b3d_dir.exists():
             shutil.rmtree(b3d_dir)
         b3d_dir.mkdir(parents=True, exist_ok=True)
@@ -345,7 +351,9 @@ def main():
         t1 = round(t_cta * 0.34, 2)
         t2 = round(t_cta * 0.68, 2)
         acts = [0.0, t1, t2, t_cta]
-        b3d_fps = 30 if args.fps > 30 else args.fps
+        b3d_fps = 24 if args.hybrid else (30 if args.fps > 30 else args.fps)
+        b3d_samples = 16 if args.hybrid else args.samples
+        b3d_res_scale = 67 if args.hybrid else 100
 
         sfx_events = [
             {"t": 0.04, "type": "boom", "vol": 0.62},
@@ -365,6 +373,7 @@ def main():
             "title": str(data.get("title") or ""),
             "duration": round(total_dur, 3),
             "fps": b3d_fps,
+            "hybrid": bool(args.hybrid),
             "acts": acts,
             "events": sfx_events,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -376,7 +385,8 @@ def main():
                 ensure_assets(verbose=True)
             except Exception as exc:
                 print(f"==> AVISO: no se pudieron descargar assets CC0 ({exc}); usando fallback procedural.", flush=True)
-        print(f"==> Renderizando 3D Cinema con Blender EEVEE Next ({args.samples} TAA samples @ {b3d_fps}fps)...", flush=True)
+        mode_lbl = "HÍBRIDO GPU 67% + CPU 24h Lanczos" if args.hybrid else "FULL 1080p"
+        print(f"==> Renderizando 3D Cinema [{mode_lbl}] ({b3d_samples} TAA @ {b3d_fps}fps) -> {out_mp4.name}...", flush=True)
         b_cmd = [
             "blender", "-b", "--factory-startup",
             "--python", str(ROOT / "engine" / "blender_cinema.py"),
@@ -384,7 +394,8 @@ def main():
             "--spec", str(spec_path),
             "--out", str(raw_3d),
             "--fps", str(b3d_fps),
-            "--samples", str(args.samples),
+            "--samples", str(b3d_samples),
+            "--res-scale", str(b3d_res_scale),
         ]
         b_proc = subprocess.run(b_cmd)
         frames_dir = raw_3d.with_suffix("")
@@ -397,14 +408,15 @@ def main():
         if source_video_args:
             overlay_ass = b3d_dir / "overlay.ass"
             build_blender3d_overlay_ass(vtt_file, overlay_ass, data, total_dur, acts)
-            mixed_m4a = EXPORT_DIR / f"{stem}_mix.m4a"
+            mixed_m4a = EXPORT_DIR / f"{out_stem}_mix.m4a"
             final_audio = mix_audio_with_sfx(audio_mp3, sfx_events, mixed_m4a, total_dur)
+            pre_scale = "scale=1080:1920:flags=lanczos,unsharp=5:5:0.45:5:5:0.0," if args.hybrid else ""
             run(
                 [
                     "ffmpeg", "-y",
                     *source_video_args,
                     "-i", str(final_audio),
-                    "-filter_complex", f"[0:v]format=gbrp,split[v1][v2];[v2]curves=all='0/0 0.58/0 1/1',gblur=sigma=20[gl];[v1][gl]blend=all_mode=screen:all_opacity=0.45,format=yuv420p,vignette=angle=PI/5,ass={overlay_ass}[vout]",
+                    "-filter_complex", f"[0:v]{pre_scale}format=gbrp,split[v1][v2];[v2]curves=all='0/0 0.58/0 1/1',gblur=sigma=20[gl];[v1][gl]blend=all_mode=screen:all_opacity=0.45,format=yuv420p,vignette=angle=PI/5,ass={overlay_ass}[vout]",
                     "-map", "[vout]", "-map", "1:a:0",
                     "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
                     "-c:a", "copy" if final_audio == mixed_m4a else "aac",
@@ -412,7 +424,7 @@ def main():
                     "-shortest",
                     str(out_mp4),
                 ],
-                "Componiendo 3D Cinema + tipografía cinética + Heavy SFX"
+                f"Componiendo 3D Cinema [{mode_lbl}] + tipografía cinética + Heavy SFX"
             )
             mixed_m4a.unlink(missing_ok=True)
             shutil.rmtree(b3d_dir, ignore_errors=True)
