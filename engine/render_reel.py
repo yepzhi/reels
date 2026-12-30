@@ -283,6 +283,7 @@ def main():
     parser.add_argument("--out-name", default="", help="Nombre base de salida en exportar/ (ej. 0.4_reel1_hibrido)")
     parser.add_argument("--blender-script", default="engine/blender_cinema.py", help="Script Blender Python a usar")
     parser.add_argument("--reuse-audio", action="store_true", help="Reutiliza audio/VTT existentes si ya fueron generados")
+    parser.add_argument("--profile", default="", help="Override opcional de visual_profile en memoria (ej. dark_editorial_hybrid_v1)")
     args = parser.parse_args()
 
     script_path = Path(args.script)
@@ -293,6 +294,8 @@ def main():
         sys.exit(1)
 
     data = json.loads(script_path.read_text(encoding="utf-8"))
+    if args.profile:
+        data["visual_profile"] = args.profile.strip()
     stem = script_path.stem
     out_stem = str(args.out_name or "").strip() or stem
     if not re.match(r"^[a-zA-Z0-9._-]+$", out_stem):

@@ -26,6 +26,7 @@ import unicodedata
 from pathlib import Path
 
 from cinema_scenes_v4 import build_hero_illustration_svg, build_v4_mascots_html_and_tweens
+from dark_editorial_hybrid_builder import build_dark_editorial_hybrid_project
 from light_editorial_builder import build_light_editorial_project
 from stem_visuals_v3 import build_topic_ambient_svg
 from topic_themes import build_reel_visual_spec, get_chapter_theme
@@ -1011,6 +1012,8 @@ def build_hyperframes_project(
                 pass
     if visual_profile == "light_editorial_youth_v1":
         return build_light_editorial_project(project_dir, data, audio_mp3, vtt_file, total_dur, fps=fps)
+    if visual_profile == "dark_editorial_hybrid_v1":
+        return build_dark_editorial_hybrid_project(project_dir, data, audio_mp3, vtt_file, total_dur, fps=fps)
 
     if project_dir.exists():
         shutil.rmtree(project_dir)
