@@ -5,13 +5,16 @@ engine/render_05_reel1_gold_blend.py — Versión definitiva oficial `exportar/0
   - ~70–80% Cuerpo Manim v0.22.1 3Blue1Brown (6.60 -> 37.50 s): método neutral + balanza + ética + ¿PUEDE? vs ¿DEBE?
   - Transición / YouTube / CTA estilo Video Shotcraft 2.5D:
       * Tarjeta YouTube inclinada en perspectiva (37.04 -> 40.09 s)
-      * Cierre CTA oficial con MINIATURA REAL de jovenesstem.com en 2.5D + FOTO CIRCULAR de Alberto
+      * Cierre CTA oficial con MINIATURA REAL de jovenesstem.com en 2.5D,
+        ANIMACIÓN 3D COLORIDA DE CLICK sobre "¡Comienza gratis hoy! →" + FOTO CIRCULAR de Alberto
   - Capa única HyperFrames de 0.00 s al final: HUD `MÓDULO 0.5 · Ética en la Ciencia`, anillo segundero,
     subtítulos uniformes `42–52 px` con pill `#facc15`, footer `jovenesstem.com · creado por yepzhi.com`
     + audio broadcast 48 kHz con beats de Librosa.
 """
+import argparse
 import html
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -39,6 +42,7 @@ FPS = 30
 T_HOOK_SPLIT = 6.60
 T_YT = 37.04
 T_CTA = 40.09
+T_CLICK = round(T_CTA + 1.55, 2)  # 41.64 s — click 3D colorido en "¡Comienza gratis hoy! →"
 
 
 def run(cmd: list[str], label: str, env=None):
@@ -55,82 +59,103 @@ def get_dur(path: Path) -> float:
 
 
 def main():
-    if WORK_DIR.exists():
-        shutil.rmtree(WORK_DIR)
-    WORK_DIR.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description="Render 0.5_reel1 gold blend")
+    parser.add_argument(
+        "--reuse-base",
+        action="store_true",
+        help="Reutiliza exportar/_gold_blend_05_r1/base_3d_manim.mp4 y solo rehace HyperFrames + mux",
+    )
+    args = parser.parse_args()
+
+    base_mp4 = WORK_DIR / "base_3d_manim.mp4"
+    reuse_base = args.reuse_base and base_mp4.exists()
+
+    if reuse_base:
+        print(f"==> Reutilizando base existente: {base_mp4} ({base_mp4.stat().st_size / (1024*1024):.1f} MB)", flush=True)
+        for stale in (WORK_DIR / "hf_overlay", WORK_DIR / "hud_cta.mov"):
+            if stale.is_dir():
+                shutil.rmtree(stale)
+            elif stale.exists():
+                stale.unlink()
+    else:
+        if args.reuse_base:
+            print("==> --reuse-base solicitado pero no existe base_3d_manim.mp4; haciendo render completo.", flush=True)
+        if WORK_DIR.exists():
+            shutil.rmtree(WORK_DIR)
+        WORK_DIR.mkdir(parents=True, exist_ok=True)
 
     cues = _parse_vtt_cues(VTT_FILE)
     dur = round(get_dur(AUDIO_MP3), 2)
     beats = list(json.loads(BEATS_FILE.read_text(encoding="utf-8")).get("beats") or []) if BEATS_FILE.exists() else []
     print(f"==> Audio 0.5_reel1: {dur:.2f}s | {len(beats)} beats Librosa", flush=True)
 
-    # 1. Blender 5.0.1 Hook 3D minimalista (0 -> 6.87 s, 206 frames @ 30 fps)
-    b_spec = WORK_DIR / "b_hook.json"
-    b_png = WORK_DIR / "b_hook.png"
-    b_frames = WORK_DIR / "b_hook"
-    b_frames.mkdir(parents=True, exist_ok=True)
-    b_spec.write_text(json.dumps({"frame_count": 206}), encoding="utf-8")
-    run(
-        [
-            "blender", "-b", "--factory-startup",
-            "--python", str(ROOT / "engine" / "scenes" / "r05_1_intro3d.py"),
-            "--", "--spec", str(b_spec), "--out", str(b_png),
-            "--fps", str(FPS), "--samples", "16", "--res-scale", "67", "--part", "1",
-        ],
-        "Blender 5.0.1 Hook 3D limpio (206 frames)",
-    )
-    hook_mp4 = WORK_DIR / "hook3d.mp4"
-    run(
-        [
-            "ffmpeg", "-y", "-framerate", str(FPS), "-i", str(b_frames / "frame_%04d.png"),
-            "-vf", "scale=1080:1920:flags=lanczos,unsharp=5:5:0.35:5:5:0.0,vignette=angle=PI/6",
-            "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p",
-            str(hook_mp4),
-        ],
-        "Empaquetando Hook 3D Blender",
-    )
+    if not reuse_base:
+        # 1. Blender 5.0.1 Hook 3D minimalista (0 -> 6.87 s, 206 frames @ 30 fps)
+        b_spec = WORK_DIR / "b_hook.json"
+        b_png = WORK_DIR / "b_hook.png"
+        b_frames = WORK_DIR / "b_hook"
+        b_frames.mkdir(parents=True, exist_ok=True)
+        b_spec.write_text(json.dumps({"frame_count": 206}), encoding="utf-8")
+        run(
+            [
+                "blender", "-b", "--factory-startup",
+                "--python", str(ROOT / "engine" / "scenes" / "r05_1_intro3d.py"),
+                "--", "--spec", str(b_spec), "--out", str(b_png),
+                "--fps", str(FPS), "--samples", "16", "--res-scale", "67", "--part", "1",
+            ],
+            "Blender 5.0.1 Hook 3D limpio (206 frames)",
+        )
+        hook_mp4 = WORK_DIR / "hook3d.mp4"
+        run(
+            [
+                "ffmpeg", "-y", "-framerate", str(FPS), "-i", str(b_frames / "frame_%04d.png"),
+                "-vf", "scale=1080:1920:flags=lanczos,unsharp=5:5:0.35:5:5:0.0,vignette=angle=PI/6",
+                "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p",
+                str(hook_mp4),
+            ],
+            "Empaquetando Hook 3D Blender",
+        )
 
-    # 2. Manim v0.22.1 3Blue1Brown cuerpo principal (6.60 -> 37.50 s)
-    timing_json = WORK_DIR / "manim_timing.json"
-    timing_json.write_text(json.dumps({
-        "start_offset": T_HOOK_SPLIT,
-        "t_dual": T_HOOK_SPLIT,
-        "t_etica": 13.75,
-        "t_limite": 23.22,
-        "t_pregunta": 29.01,
-        "t_yt": T_YT + 0.6,
-    }), encoding="utf-8")
-    manim_env = os.environ.copy()
-    manim_env["MANIM_TIMING_JSON"] = str(timing_json)
-    m_dir = WORK_DIR / "manim_media"
-    run(
-        [
-            str(MOTION_PY), "-m", "manim", "--media_dir", str(m_dir),
-            "-r", "1080,1920", "--fps", str(FPS),
-            str(ROOT / "engine" / "scenes" / "manim_05_reel1.py"), "EthicsManimReel",
-        ],
-        "Manim v0.22.1 cuerpo principal (6.60 -> 37.50 s)",
-        env=manim_env,
-    )
-    manim_mp4 = next(m_dir.rglob("EthicsManimReel.mp4"))
+        # 2. Manim v0.22.1 3Blue1Brown cuerpo principal (6.60 -> 37.50 s)
+        timing_json = WORK_DIR / "manim_timing.json"
+        timing_json.write_text(json.dumps({
+            "start_offset": T_HOOK_SPLIT,
+            "t_dual": T_HOOK_SPLIT,
+            "t_etica": 13.75,
+            "t_limite": 23.22,
+            "t_pregunta": 29.01,
+            "t_yt": T_YT + 0.6,
+        }), encoding="utf-8")
+        manim_env = os.environ.copy()
+        manim_env["MANIM_TIMING_JSON"] = str(timing_json)
+        m_dir = WORK_DIR / "manim_media"
+        run(
+            [
+                str(MOTION_PY), "-m", "manim", "--media_dir", str(m_dir),
+                "-r", "1080,1920", "--fps", str(FPS),
+                str(ROOT / "engine" / "scenes" / "manim_05_reel1.py"), "EthicsManimReel",
+            ],
+            "Manim v0.22.1 cuerpo principal (6.60 -> 37.50 s)",
+            env=manim_env,
+        )
+        manim_mp4 = next(m_dir.rglob("EthicsManimReel.mp4"))
 
-    # 3. Empalme limpio Blender 3D -> Manim (xfade 0.25 s)
-    base_mp4 = WORK_DIR / "base_3d_manim.mp4"
-    xf = 0.25
-    fc_base = (
-        f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=2,trim=0:{T_HOOK_SPLIT + xf:.3f},setpts=PTS-STARTPTS,format=yuv420p[h];"
-        f"[1:v]fps={FPS},tpad=stop_mode=clone:stop_duration=12,trim=0:{dur - T_HOOK_SPLIT:.3f},setpts=PTS-STARTPTS,format=yuv420p[m];"
-        f"[h][m]xfade=transition=fade:duration={xf:.2f}:offset={T_HOOK_SPLIT:.2f},format=yuv420p[v]"
-    )
-    run(
-        ["ffmpeg", "-y", "-i", str(hook_mp4), "-i", str(manim_mp4),
-         "-filter_complex", fc_base, "-map", "[v]",
-         "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
-         str(base_mp4)],
-        "Uniendo Blender 3D + Manim 3Blue1Brown",
-    )
+        # 3. Empalme limpio Blender 3D -> Manim (xfade 0.25 s)
+        xf = 0.25
+        fc_base = (
+            f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=2,trim=0:{T_HOOK_SPLIT + xf:.3f},setpts=PTS-STARTPTS,format=yuv420p[h];"
+            f"[1:v]fps={FPS},tpad=stop_mode=clone:stop_duration=12,trim=0:{dur - T_HOOK_SPLIT:.3f},setpts=PTS-STARTPTS,format=yuv420p[m];"
+            f"[h][m]xfade=transition=fade:duration={xf:.2f}:offset={T_HOOK_SPLIT:.2f},format=yuv420p[v]"
+        )
+        run(
+            ["ffmpeg", "-y", "-i", str(hook_mp4), "-i", str(manim_mp4),
+             "-filter_complex", fc_base, "-map", "[v]",
+             "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+             str(base_mp4)],
+            "Uniendo Blender 3D + Manim 3Blue1Brown",
+        )
 
-    # 4. Capa unificada HyperFrames (ProRes 4444 alpha): HUD + subtítulos uniformes 42-52px + YouTube 2.5D + CTA con sitio real y foto circular
+    # 4. Capa unificada HyperFrames (ProRes 4444 alpha): HUD + subtítulos uniformes 42-52px + YouTube 2.5D + CTA 3D colorido con click real y avatar
     hf_dir = WORK_DIR / "hf_overlay"
     hf_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(GSAP_VENDOR, hf_dir / "gsap.min.js")
@@ -171,6 +196,29 @@ def main():
                 cap_tweens.append(f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "rgba(0,0,0,0)", color: "#ffffff", textShadow: "{cap_shadow}", scale: 1.0, y: 0, duration: 0.07 }}, {max(w_cur+0.06, w_cur+wd-0.02):.3f});')
             w_cur += wd
         cap_tweens.append(f'tl.to("#cap-{i}", {{ opacity: 0, y: -6, duration: {fo:.3f}, ease: "power2.in" }}, {max(st+fi, en-fo):.3f});')
+
+    # 12 partículas luminosas de colores que estallan desde el botón "¡Comienza gratis hoy! →"
+    spark_colors = ["#facc15", "#38bdf8", "#34d399", "#f472b6", "#a78bfa", "#fb923c"]
+    spark_nodes, spark_tweens = [], []
+    for si in range(12):
+        angle = (si * (2.0 * math.pi / 12.0)) - 0.35
+        dist = 92 + (si % 3) * 38
+        dx = round(math.cos(angle) * dist, 1)
+        dy = round(math.sin(angle) * dist, 1)
+        sz = 12 + (si % 3) * 4
+        col = spark_colors[si % len(spark_colors)]
+        spark_nodes.append(
+            f'<span class="spark" id="spark-{si}" '
+            f'style="width:{sz}px;height:{sz}px;margin-left:{-sz/2:.1f}px;margin-top:{-sz/2:.1f}px;'
+            f'background:{col};box-shadow:0 0 18px {col}, 0 0 6px #ffffff;"></span>'
+        )
+        spark_tweens.append(
+            f'tl.fromTo("#spark-{si}", {{ x: 0, y: 0, scale: 0.25, opacity: 0 }}, '
+            f'{{ x: {dx}, y: {dy}, scale: 1.25, opacity: 1, duration: 0.28, ease: "power3.out" }}, {T_CLICK:.2f});'
+        )
+        spark_tweens.append(
+            f'tl.to("#spark-{si}", {{ x: {dx * 1.28:.1f}, y: {dy * 1.28 + 14:.1f}, scale: 0.08, opacity: 0, duration: 0.52, ease: "power2.in" }}, {T_CLICK + 0.26:.2f});'
+        )
 
     html_doc = f"""<!doctype html>
 <html lang="es">
@@ -245,14 +293,21 @@ def main():
   .site-stage {{
     position: relative; width: 840px; margin-bottom: 30px; transform-style: preserve-3d;
   }}
+  .site-glow {{
+    position: absolute; inset: -16px; border-radius: 34px; z-index: 0; pointer-events: none;
+    background: linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6, #facc15, #34d399);
+    filter: blur(26px); opacity: 0.34;
+    transform: translateZ(-24px);
+  }}
   .site-browser {{
-    width: 100%; border-radius: 24px; overflow: hidden;
+    position: relative; z-index: 2; width: 100%; border-radius: 24px;
     background: #0b1222;
-    border: 2.5px solid rgba(56, 189, 248, 0.72);
-    box-shadow: 0 34px 78px rgba(0, 0, 0, 0.76), 0 0 42px rgba(56, 189, 248, 0.24);
+    border: 2.5px solid rgba(56, 189, 248, 0.82);
+    box-shadow: 0 34px 78px rgba(0, 0, 0, 0.78), 0 0 46px rgba(56, 189, 248, 0.28);
   }}
   .site-chrome {{
-    height: 38px; padding: 0 16px; background: rgba(15, 23, 42, 0.94);
+    height: 38px; padding: 0 16px; background: rgba(15, 23, 42, 0.96);
+    border-radius: 22px 22px 0 0;
     border-bottom: 1px solid rgba(148, 163, 184, 0.22);
     display: flex; align-items: center; gap: 8px;
   }}
@@ -262,15 +317,64 @@ def main():
     background: rgba(7, 11, 20, 0.85); color: #7dd3fc;
     font-family: monospace; font-size: 16px; font-weight: 700;
   }}
+  .site-viewport {{
+    position: relative; width: 100%; height: 420px; overflow: visible;
+  }}
+  .site-img-clip {{
+    width: 100%; height: 100%; overflow: hidden; border-radius: 0 0 21px 21px;
+  }}
   .site-img {{ width: 100%; height: 420px; object-fit: cover; object-position: center top; display: block; }}
+
+  /* Capa de click 3D colorido sin recorte, anclada al botón "¡Comienza gratis hoy! →" */
+  .click-overlay {{
+    position: absolute; inset: 0; pointer-events: none; z-index: 8; overflow: visible;
+  }}
+  .click-anchor {{
+    position: absolute; left: 252px; top: 397px; width: 0; height: 0; overflow: visible;
+  }}
+  .btn-flash {{
+    position: absolute; left: 0; top: 0; width: 196px; height: 50px; border-radius: 16px;
+    transform: translate(-50%, -50%) scale(0.92); opacity: 0;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.92) 0%, rgba(56,189,248,0.68) 46%, rgba(250,204,21,0.34) 76%, transparent 100%);
+    box-shadow: 0 0 36px rgba(56,189,248,0.95), 0 0 64px rgba(250,204,21,0.65);
+    border: 2.5px solid rgba(255,255,255,0.92);
+  }}
+  .ripple-ring {{
+    position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 999px;
+    margin-left: -23px; margin-top: -23px; opacity: 0; border: 4.5px solid #38bdf8;
+    box-shadow: 0 0 22px currentColor;
+  }}
+  #ripple-1 {{ border-color: #38bdf8; color: #38bdf8; }}
+  #ripple-2 {{ border-color: #facc15; color: #facc15; }}
+  #ripple-3 {{ border-color: #f472b6; color: #f472b6; }}
+  .spark {{
+    position: absolute; left: 0; top: 0; border-radius: 999px; opacity: 0;
+  }}
+  .click-toast {{
+    position: absolute; left: 0; top: -24px;
+    transform: translate(-50%, -50%) scale(0.5); opacity: 0;
+    white-space: nowrap; padding: 7px 18px; border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8 0%, #a78bfa 50%, #f472b6 100%);
+    color: #ffffff; font-size: 21px; font-weight: 900; letter-spacing: 0.03em;
+    border: 2px solid rgba(255,255,255,0.88);
+    box-shadow: 0 10px 28px rgba(167,139,250,0.68), 0 0 18px rgba(56,189,248,0.55);
+  }}
+  .click-cursor {{
+    position: absolute; left: -8px; top: -6px; width: 64px; height: 64px; opacity: 0;
+    transform-origin: 8px 6px;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.72)) drop-shadow(0 0 12px rgba(56,189,248,0.75));
+  }}
 
   /* Circular founder portrait tucked cleanly at bottom-right of browser preview */
   .founder-avatar-wrap {{
     position: absolute; right: -22px; bottom: -32px;
-    width: 152px; height: 152px; border-radius: 999px;
-    border: 4.5px solid #facc15;
-    box-shadow: 0 18px 42px rgba(0,0,0,0.78), 0 0 30px rgba(250,204,21,0.42);
-    overflow: hidden; background: #0f172a; z-index: 5;
+    width: 156px; height: 156px; border-radius: 999px; padding: 5px;
+    background: linear-gradient(135deg, #facc15 0%, #38bdf8 52%, #f472b6 100%);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.82), 0 0 36px rgba(56,189,248,0.48), 0 0 22px rgba(250,204,21,0.45);
+    z-index: 12;
+  }}
+  .founder-avatar-inner {{
+    width: 100%; height: 100%; border-radius: 999px; overflow: hidden; background: #0f172a;
   }}
   .founder-avatar {{
     width: 100%; height: 100%; object-fit: cover; object-position: 54% 22%; display: block;
@@ -341,17 +445,47 @@ def main():
 
   <section class="cta-scene" id="scene-cta">
     <div class="site-stage" id="site-stage">
-      <div class="site-browser">
+      <div class="site-glow" id="site-glow"></div>
+      <div class="site-browser" id="site-browser">
         <div class="site-chrome">
           <span class="sdot" style="background:#ff6b5e"></span>
           <span class="sdot" style="background:#facc15"></span>
           <span class="sdot" style="background:#34d399"></span>
           <span class="surl">jovenesstem.com</span>
         </div>
-        <img class="site-img" src="./jovenesstem_hero.jpg" alt="" />
+        <div class="site-viewport">
+          <div class="site-img-clip">
+            <img class="site-img" src="./jovenesstem_hero.jpg" alt="" />
+          </div>
+        </div>
+      </div>
+      <div class="click-overlay">
+        <div class="click-anchor">
+          <div class="btn-flash" id="btn-flash"></div>
+          <div class="ripple-ring" id="ripple-1"></div>
+          <div class="ripple-ring" id="ripple-2"></div>
+          <div class="ripple-ring" id="ripple-3"></div>
+          {"".join(spark_nodes)}
+          <div class="click-toast" id="click-toast">¡GRATIS! ✨</div>
+          <div class="click-cursor" id="click-cursor">
+            <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="curGrad" x1="8" y1="6" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="65%" stop-color="#e0f2fe"/>
+                  <stop offset="100%" stop-color="#bae6fd"/>
+                </linearGradient>
+              </defs>
+              <path d="M8 6L52 29L32 34L24 54L8 6Z" fill="url(#curGrad)" stroke="#0f172a" stroke-width="3.6" stroke-linejoin="round"/>
+              <path d="M13 13L38 26.5L27 29.3L22.5 40.5L13 13Z" fill="#ffffff" fill-opacity="0.55"/>
+            </svg>
+          </div>
+        </div>
       </div>
       <div class="founder-avatar-wrap" id="founder-avatar">
-        <img class="founder-avatar" src="./alberto_portrait.jpg" alt="" />
+        <div class="founder-avatar-inner">
+          <img class="founder-avatar" src="./alberto_portrait.jpg" alt="" />
+        </div>
       </div>
     </div>
     <h2>Certifícate como JovenSTEM</h2>
@@ -381,12 +515,40 @@ def main():
   // Shotcraft 2.5D YouTube entrance
   tl.fromTo("#scene-yt", {{ opacity: 1, clipPath: "inset(100% 0 0 0)" }}, {{ clipPath: "inset(0% 0 0 0)", duration: 0.62, ease: "power2.inOut" }}, {T_YT - 0.14:.2f});
   tl.fromTo("#yt-card", {{ rotateY: -22, rotateX: 10, scale: 0.90 }}, {{ rotateY: 5, rotateX: -2, scale: 1, duration: 1.8, ease: "power2.out" }}, {T_YT - 0.05:.2f});
-  // Gold CTA finale with real website 2.5D shot + founder circular avatar
+  // Gold CTA finale with real website 2.5D shot + vivid colorful 3D click animation + founder circular avatar
   tl.fromTo("#scene-cta", {{ opacity: 1, clipPath: "circle(0% at 50% 45%)" }}, {{ clipPath: "circle(138% at 50% 45%)", duration: 0.78, ease: "power2.inOut" }}, {T_CTA - 0.12:.2f});
-  tl.fromTo("#site-stage", {{ rotateY: -12, rotateX: 8, y: 28, scale: 0.88, opacity: 0 }}, {{ rotateY: 4, rotateX: -2, y: 0, scale: 1, opacity: 1, duration: 0.85, ease: "power2.out" }}, {T_CTA + 0.12:.2f});
-  tl.to("#site-stage", {{ rotateY: -4, rotateX: 2, duration: 5.0, ease: "sine.inOut" }}, {T_CTA + 1.0:.2f});
-  tl.fromTo("#founder-avatar", {{ scale: 0.25, opacity: 0, rotation: -10 }}, {{ scale: 1, opacity: 1, rotation: 0, duration: 0.68, ease: "back.out(1.7)" }}, {T_CTA + 0.42:.2f});
-  tl.fromTo("#cta-pill", {{ scale: 0.82, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.56, ease: "power2.out" }}, {T_CTA + 0.55:.2f});
+  tl.fromTo("#site-stage", {{ rotateY: -16, rotateX: 10, y: 30, scale: 0.86, opacity: 0 }}, {{ rotateY: 7, rotateX: -3, y: 0, scale: 1, opacity: 1, duration: 0.82, ease: "power2.out" }}, {T_CTA + 0.10:.2f});
+  tl.fromTo("#site-glow", {{ opacity: 0.18, scale: 0.96 }}, {{ opacity: 0.48, scale: 1.02, duration: 0.80, ease: "power2.out" }}, {T_CTA + 0.16:.2f});
+  // Cursor 3D glossy entrando hacia "¡Comienza gratis hoy! →"
+  tl.fromTo("#click-cursor", {{ x: 340, y: 120, scale: 1.25, rotation: 18, opacity: 0 }}, {{ x: 0, y: 0, scale: 1.0, rotation: 0, opacity: 1, duration: 0.80, ease: "power3.out" }}, {T_CTA + 0.65:.2f});
+  tl.fromTo("#btn-flash", {{ opacity: 0, scale: 0.90 }}, {{ opacity: 0.55, scale: 1.02, duration: 0.24, ease: "power2.out" }}, {T_CLICK - 0.26:.2f});
+  // Momento del click 3D táctil + estallido colorido
+  tl.to("#click-cursor", {{ scale: 0.74, y: 7, rotation: -10, duration: 0.09, ease: "power2.in" }}, {T_CLICK:.2f});
+  tl.to("#click-cursor", {{ scale: 1.06, y: -2, rotation: 2, duration: 0.28, ease: "back.out(2.2)" }}, {T_CLICK + 0.09:.2f});
+  tl.to("#click-cursor", {{ x: 26, y: 18, opacity: 0, duration: 0.45, ease: "power2.in" }}, {T_CLICK + 1.15:.2f});
+  tl.to("#site-stage", {{ scale: 0.945, rotateX: 9, rotateY: -7, y: 8, duration: 0.11, ease: "power2.in" }}, {T_CLICK:.2f});
+  tl.to("#site-stage", {{ scale: 1.035, rotateX: -4, rotateY: 6, y: -4, duration: 0.58, ease: "elastic.out(1, 0.55)" }}, {T_CLICK + 0.11:.2f});
+  tl.to("#site-stage", {{ scale: 1.0, rotateY: -5, rotateX: 2.5, y: 0, duration: 4.3, ease: "sine.inOut" }}, {T_CLICK + 0.75:.2f});
+  tl.to("#site-glow", {{ opacity: 0.95, scale: 1.07, duration: 0.16, ease: "power2.out" }}, {T_CLICK:.2f});
+  tl.to("#site-glow", {{ opacity: 0.58, scale: 1.02, duration: 1.1, ease: "power2.out" }}, {T_CLICK + 0.22:.2f});
+  tl.to("#site-browser", {{ borderColor: "#facc15", duration: 0.14, ease: "power2.out" }}, {T_CLICK:.2f});
+  tl.to("#site-browser", {{ borderColor: "#38bdf8", duration: 0.85, ease: "sine.inOut" }}, {T_CLICK + 0.35:.2f});
+  tl.to("#btn-flash", {{ opacity: 1, scale: 1.16, duration: 0.12, ease: "power2.out" }}, {T_CLICK:.2f});
+  tl.to("#btn-flash", {{ opacity: 0, scale: 1.38, duration: 0.52, ease: "power2.out" }}, {T_CLICK + 0.14:.2f});
+  // Ondas expansivas concéntricas multicolor
+  tl.fromTo("#ripple-1", {{ scale: 0.35, opacity: 1 }}, {{ scale: 4.4, opacity: 0, duration: 0.68, ease: "power2.out" }}, {T_CLICK:.2f});
+  tl.fromTo("#ripple-2", {{ scale: 0.30, opacity: 0.98 }}, {{ scale: 4.0, opacity: 0, duration: 0.72, ease: "power2.out" }}, {T_CLICK + 0.07:.2f});
+  tl.fromTo("#ripple-3", {{ scale: 0.25, opacity: 0.95 }}, {{ scale: 3.6, opacity: 0, duration: 0.74, ease: "power2.out" }}, {T_CLICK + 0.14:.2f});
+  // 12 chispas radiales multicolor
+  {chr(10).join("  " + x for x in spark_tweens)}
+  // Etiqueta flotante "¡GRATIS! ✨"
+  tl.fromTo("#click-toast", {{ y: 4, scale: 0.45, opacity: 0 }}, {{ y: -58, scale: 1.05, opacity: 1, duration: 0.42, ease: "back.out(2.0)" }}, {T_CLICK + 0.06:.2f});
+  tl.to("#click-toast", {{ y: -76, scale: 1.0, opacity: 0.96, duration: 1.6, ease: "sine.inOut" }}, {T_CLICK + 0.50:.2f});
+  // Avatar circular de Alberto y botón CTA principal
+  tl.fromTo("#founder-avatar", {{ scale: 0.22, opacity: 0, rotation: -14 }}, {{ scale: 1, opacity: 1, rotation: 0, duration: 0.68, ease: "back.out(1.8)" }}, {T_CLICK + 0.22:.2f});
+  tl.fromTo("#cta-pill", {{ scale: 0.82, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.52, ease: "power2.out" }}, {T_CTA + 0.55:.2f});
+  tl.to("#cta-pill", {{ scale: 1.08, duration: 0.18, ease: "power2.out" }}, {T_CLICK + 0.08:.2f});
+  tl.to("#cta-pill", {{ scale: 1.0, duration: 0.42, ease: "elastic.out(1, 0.55)" }}, {T_CLICK + 0.26:.2f});
   window.__timelines["main"] = tl;
   tl.seek(0);
 </script>
@@ -414,6 +576,8 @@ def main():
         {"t": 29.01, "type": "pop", "vol": 0.22},
         {"t": T_YT, "type": "whoosh", "vol": 0.24},
         {"t": T_CTA, "type": "chime", "vol": 0.30},
+        {"t": T_CLICK, "type": "pop", "vol": 0.30},
+        {"t": round(T_CLICK + 0.07, 2), "type": "chime", "vol": 0.24},
     ]
     beat_ev = [{"t": round(b, 3), "type": "tick", "vol": 0.055} for i, b in enumerate(beats) if i % 4 == 0 and 0.5 < b < dur - 7.0]
     mixed = WORK_DIR / "mix.m4a"
