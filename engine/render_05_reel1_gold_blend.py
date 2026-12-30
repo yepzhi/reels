@@ -1,0 +1,446 @@
+#!/usr/bin/env python3
+"""
+engine/render_05_reel1_gold_blend.py — Versión definitiva oficial `exportar/0.5_reel1.mp4`:
+  - ~15% Hook 3D Blender 5.0.1 PBR (0.00 -> 6.85 s): matraz Erlenmeyer único en aro esmeralda -> carmesí.
+  - ~70–80% Cuerpo Manim v0.22.1 3Blue1Brown (6.60 -> 37.50 s): método neutral + balanza + ética + ¿PUEDE? vs ¿DEBE?
+  - Transición / YouTube / CTA estilo Video Shotcraft 2.5D:
+      * Tarjeta YouTube inclinada en perspectiva (37.04 -> 40.09 s)
+      * Cierre CTA oficial con MINIATURA REAL de jovenesstem.com en 2.5D + FOTO CIRCULAR de Alberto
+  - Capa única HyperFrames de 0.00 s al final: HUD `MÓDULO 0.5 · Ética en la Ciencia`, anillo segundero,
+    subtítulos uniformes `42–52 px` con pill `#facc15`, footer `jovenesstem.com · creado por yepzhi.com`
+    + audio broadcast 48 kHz con beats de Librosa.
+"""
+import html
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EXPORT_DIR = ROOT / "exportar"
+AUDIO_MP3 = EXPORT_DIR / "0.5_reel1.mp3"
+VTT_FILE = EXPORT_DIR / "0.5_reel1.vtt"
+BEATS_FILE = EXPORT_DIR / "0.5_reel1_beats.json"
+WORK_DIR = EXPORT_DIR / "_gold_blend_05_r1"
+OUT_FINAL = EXPORT_DIR / "0.5_reel1.mp4"
+MOTION_PY = ROOT / ".venv_motion" / "bin" / "python3"
+GSAP_VENDOR = ROOT / "engine" / "vendor" / "gsap.min.js"
+BRAND_HERO = ROOT / "engine" / "brand_assets" / "jovenesstem_hero.jpg"
+BRAND_PORTRAIT = ROOT / "engine" / "brand_assets" / "alberto_portrait.jpg"
+
+sys.path.insert(0, str(ROOT / "engine"))
+from dark_editorial_hybrid_builder import _chunk_vtt_bold, _svg_youtube_dark
+from light_editorial_builder import _parse_vtt_cues
+from sfx_engine import mix_audio_with_sfx
+
+FPS = 30
+T_HOOK_SPLIT = 6.60
+T_YT = 37.04
+T_CTA = 40.09
+
+
+def run(cmd: list[str], label: str, env=None):
+    print(f"\n==> {label}", flush=True)
+    subprocess.run(cmd, check=True, env=env)
+
+
+def get_dur(path: Path) -> float:
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)],
+        capture_output=True, text=True, check=True,
+    )
+    return float(r.stdout.strip())
+
+
+def main():
+    if WORK_DIR.exists():
+        shutil.rmtree(WORK_DIR)
+    WORK_DIR.mkdir(parents=True, exist_ok=True)
+
+    cues = _parse_vtt_cues(VTT_FILE)
+    dur = round(get_dur(AUDIO_MP3), 2)
+    beats = list(json.loads(BEATS_FILE.read_text(encoding="utf-8")).get("beats") or []) if BEATS_FILE.exists() else []
+    print(f"==> Audio 0.5_reel1: {dur:.2f}s | {len(beats)} beats Librosa", flush=True)
+
+    # 1. Blender 5.0.1 Hook 3D minimalista (0 -> 6.87 s, 206 frames @ 30 fps)
+    b_spec = WORK_DIR / "b_hook.json"
+    b_png = WORK_DIR / "b_hook.png"
+    b_frames = WORK_DIR / "b_hook"
+    b_frames.mkdir(parents=True, exist_ok=True)
+    b_spec.write_text(json.dumps({"frame_count": 206}), encoding="utf-8")
+    run(
+        [
+            "blender", "-b", "--factory-startup",
+            "--python", str(ROOT / "engine" / "scenes" / "r05_1_intro3d.py"),
+            "--", "--spec", str(b_spec), "--out", str(b_png),
+            "--fps", str(FPS), "--samples", "16", "--res-scale", "67", "--part", "1",
+        ],
+        "Blender 5.0.1 Hook 3D limpio (206 frames)",
+    )
+    hook_mp4 = WORK_DIR / "hook3d.mp4"
+    run(
+        [
+            "ffmpeg", "-y", "-framerate", str(FPS), "-i", str(b_frames / "frame_%04d.png"),
+            "-vf", "scale=1080:1920:flags=lanczos,unsharp=5:5:0.35:5:5:0.0,vignette=angle=PI/6",
+            "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p",
+            str(hook_mp4),
+        ],
+        "Empaquetando Hook 3D Blender",
+    )
+
+    # 2. Manim v0.22.1 3Blue1Brown cuerpo principal (6.60 -> 37.50 s)
+    timing_json = WORK_DIR / "manim_timing.json"
+    timing_json.write_text(json.dumps({
+        "start_offset": T_HOOK_SPLIT,
+        "t_dual": T_HOOK_SPLIT,
+        "t_etica": 13.75,
+        "t_limite": 23.22,
+        "t_pregunta": 29.01,
+        "t_yt": T_YT + 0.6,
+    }), encoding="utf-8")
+    manim_env = os.environ.copy()
+    manim_env["MANIM_TIMING_JSON"] = str(timing_json)
+    m_dir = WORK_DIR / "manim_media"
+    run(
+        [
+            str(MOTION_PY), "-m", "manim", "--media_dir", str(m_dir),
+            "-r", "1080,1920", "--fps", str(FPS),
+            str(ROOT / "engine" / "scenes" / "manim_05_reel1.py"), "EthicsManimReel",
+        ],
+        "Manim v0.22.1 cuerpo principal (6.60 -> 37.50 s)",
+        env=manim_env,
+    )
+    manim_mp4 = next(m_dir.rglob("EthicsManimReel.mp4"))
+
+    # 3. Empalme limpio Blender 3D -> Manim (xfade 0.25 s)
+    base_mp4 = WORK_DIR / "base_3d_manim.mp4"
+    xf = 0.25
+    fc_base = (
+        f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=2,trim=0:{T_HOOK_SPLIT + xf:.3f},setpts=PTS-STARTPTS,format=yuv420p[h];"
+        f"[1:v]fps={FPS},tpad=stop_mode=clone:stop_duration=12,trim=0:{dur - T_HOOK_SPLIT:.3f},setpts=PTS-STARTPTS,format=yuv420p[m];"
+        f"[h][m]xfade=transition=fade:duration={xf:.2f}:offset={T_HOOK_SPLIT:.2f},format=yuv420p[v]"
+    )
+    run(
+        ["ffmpeg", "-y", "-i", str(hook_mp4), "-i", str(manim_mp4),
+         "-filter_complex", fc_base, "-map", "[v]",
+         "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+         str(base_mp4)],
+        "Uniendo Blender 3D + Manim 3Blue1Brown",
+    )
+
+    # 4. Capa unificada HyperFrames (ProRes 4444 alpha): HUD + subtítulos uniformes 42-52px + YouTube 2.5D + CTA con sitio real y foto circular
+    hf_dir = WORK_DIR / "hf_overlay"
+    hf_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(GSAP_VENDOR, hf_dir / "gsap.min.js")
+    shutil.copy2(BRAND_HERO, hf_dir / "jovenesstem_hero.jpg")
+    shutil.copy2(BRAND_PORTRAIT, hf_dir / "alberto_portrait.jpg")
+
+    total_int = max(1, int(round(dur)))
+    timer_nodes, timer_tweens = [], []
+    for sec_left in range(total_int, -1, -1):
+        show_t = round(max(0.0, dur - sec_left), 2)
+        hide_t = round(min(dur + 0.2, show_t + 1.0), 2)
+        timer_nodes.append(f'<span class="timer-num" id="tsec-{sec_left}">{sec_left}</span>')
+        timer_tweens.append(f'tl.set("#tsec-{sec_left}", {{ opacity: 1 }}, {show_t:.2f});')
+        if sec_left > 0:
+            timer_tweens.append(f'tl.set("#tsec-{sec_left}", {{ opacity: 0 }}, {hide_t:.2f});')
+
+    chunks = _chunk_vtt_bold(cues, max_words=4, max_chars=26)
+    cap_shadow = "0 3px 0 rgba(4,7,15,0.95), 0 6px 16px rgba(0,0,0,0.92)"
+    cap_nodes, cap_tweens = [], []
+    for i, ch in enumerate(chunks):
+        st = max(0.0, min(dur - 0.1, float(ch["start"])))
+        en = max(st + 0.16, min(dur, float(ch["end"])))
+        words = list(ch["words"])
+        joined = " ".join(words)
+        fs_px = 52 if len(joined) <= 12 else (46 if len(joined) <= 22 else 42)
+        spans = [f'<span class="cw" id="cap-{i}-w-{wi}">{html.escape(w)}</span>' for wi, w in enumerate(words)]
+        cap_nodes.append(f'<div class="caption-text" id="cap-{i}" style="font-size:{fs_px}px;">{" ".join(spans)}</div>')
+        fi = min(0.10, (en - st) * 0.24)
+        fo = min(0.09, (en - st) * 0.20)
+        cap_tweens.append(f'tl.fromTo("#cap-{i}", {{ opacity: 0, y: 10, scale: 0.96 }}, {{ opacity: 1, y: 0, scale: 1, duration: {fi:.3f}, ease: "power2.out" }}, {st:.3f});')
+        total_chars = max(1, sum(max(2, len(w)) for w in words))
+        w_cur = st
+        span = max(0.16, en - st)
+        for wi, w in enumerate(words):
+            wd = span * (max(2, len(w)) / total_chars)
+            cap_tweens.append(f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "#facc15", color: "#070b14", textShadow: "none", scale: 1.05, y: -2, duration: {min(0.08, wd*0.3):.3f}, ease: "power2.out" }}, {w_cur:.3f});')
+            if wi < len(words) - 1:
+                cap_tweens.append(f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "rgba(0,0,0,0)", color: "#ffffff", textShadow: "{cap_shadow}", scale: 1.0, y: 0, duration: 0.07 }}, {max(w_cur+0.06, w_cur+wd-0.02):.3f});')
+            w_cur += wd
+        cap_tweens.append(f'tl.to("#cap-{i}", {{ opacity: 0, y: -6, duration: {fo:.3f}, ease: "power2.in" }}, {max(st+fi, en-fo):.3f});')
+
+    html_doc = f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="./gsap.min.js"></script>
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: transparent !important;
+    font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #f8fafc;
+  }}
+  #root {{
+    position: relative; width: 1080px; height: 1920px;
+    background: transparent !important; overflow: hidden;
+    perspective: 1300px;
+  }}
+  .scrim-t {{
+    position: absolute; top: 0; left: 0; right: 0; height: 300px; pointer-events: none; z-index: 5;
+    background: linear-gradient(180deg, rgba(4,7,15,0.74) 0%, rgba(4,7,15,0.22) 60%, transparent 100%);
+  }}
+  .scrim-b {{
+    position: absolute; bottom: 0; left: 0; right: 0; height: 430px; pointer-events: none; z-index: 5;
+    background: linear-gradient(0deg, rgba(4,7,15,0.88) 0%, rgba(4,7,15,0.38) 58%, transparent 100%);
+  }}
+
+  .top-bar {{ position: absolute; top: 0; left: 0; width: 1080px; height: 9px; background: rgba(255,255,255,0.12); z-index: 95; }}
+  .top-bar-fill {{ height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #facc15, #38bdf8); }}
+  .hud-top {{
+    position: absolute; top: 185px; left: 54px; right: 54px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 90;
+  }}
+  .hud-pill {{
+    padding: 10px 22px; border-radius: 999px;
+    background: rgba(7, 11, 20, 0.68);
+    border: 2px solid rgba(250, 204, 21, 0.68);
+    color: #facc15; font-size: 20px; font-weight: 900; letter-spacing: 0.05em; white-space: nowrap;
+  }}
+  .timer-wrap {{ position: relative; width: 84px; height: 84px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }}
+  .timer-wrap svg {{ position: absolute; inset: 0; transform: rotate(-90deg); }}
+  .timer-label {{ position: relative; width: 64px; height: 42px; text-align: center; }}
+  .timer-num {{ position: absolute; left: 0; right: 0; top: 0; font-size: 28px; font-weight: 900; color: #fff; opacity: 0; }}
+  .timer-unit {{ position: absolute; left: 0; right: 0; bottom: 0; font-size: 13px; color: #cbd5e1; font-weight: 700; }}
+
+  /* YouTube card — Shotcraft 2.5D entrance */
+  .yt-scene {{
+    position: absolute; inset: 0; z-index: 50; opacity: 0;
+    background: radial-gradient(920px 760px at 42% 34%, #4f1d2e 0%, #170d1f 58%, #05060e 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 255px 62px 440px; text-align: center; perspective: 1300px;
+  }}
+  .dyt-card {{
+    width: 880px; background: rgba(10,18,36,0.88); border-radius: 38px; padding: 54px 42px;
+    border: 2.5px solid rgba(255,107,94,0.48);
+    box-shadow: 0 36px 80px rgba(0,0,0,0.68);
+    display: flex; flex-direction: column; align-items: center; gap: 22px;
+    transform-style: preserve-3d;
+  }}
+  .dyt-kicker {{ padding: 8px 24px; border-radius: 999px; border: 2px solid #ff6b5e; color: #ff8a80; font-size: 21px; font-weight: 900; letter-spacing: 0.12em; margin-bottom: 18px; }}
+  .dyt-pill {{ padding: 13px 32px; border-radius: 999px; background: rgba(255,107,94,0.18); border: 2px solid rgba(255,107,94,0.55); color: #fecaca; font-size: 28px; font-weight: 800; }}
+
+  /* New Gold CTA Finale: real jovenesstem.com 2.5D preview + Alberto circular portrait */
+  .cta-scene {{
+    position: absolute; inset: 0; z-index: 60; opacity: 0;
+    background: radial-gradient(960px 840px at 50% 40%, #1d4ed8 0%, #0f172a 58%, #04070f 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 285px 52px 410px; text-align: center; perspective: 1300px;
+  }}
+  .site-stage {{
+    position: relative; width: 840px; margin-bottom: 30px; transform-style: preserve-3d;
+  }}
+  .site-browser {{
+    width: 100%; border-radius: 24px; overflow: hidden;
+    background: #0b1222;
+    border: 2.5px solid rgba(56, 189, 248, 0.72);
+    box-shadow: 0 34px 78px rgba(0, 0, 0, 0.76), 0 0 42px rgba(56, 189, 248, 0.24);
+  }}
+  .site-chrome {{
+    height: 38px; padding: 0 16px; background: rgba(15, 23, 42, 0.94);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    display: flex; align-items: center; gap: 8px;
+  }}
+  .sdot {{ width: 11px; height: 11px; border-radius: 50%; }}
+  .surl {{
+    margin-left: 10px; padding: 3px 14px; border-radius: 999px;
+    background: rgba(7, 11, 20, 0.85); color: #7dd3fc;
+    font-family: monospace; font-size: 16px; font-weight: 700;
+  }}
+  .site-img {{ width: 100%; height: 420px; object-fit: cover; object-position: center top; display: block; }}
+
+  /* Circular founder portrait tucked cleanly at bottom-right of browser preview */
+  .founder-avatar-wrap {{
+    position: absolute; right: -22px; bottom: -32px;
+    width: 152px; height: 152px; border-radius: 999px;
+    border: 4.5px solid #facc15;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.78), 0 0 30px rgba(250,204,21,0.42);
+    overflow: hidden; background: #0f172a; z-index: 5;
+  }}
+  .founder-avatar {{
+    width: 100%; height: 100%; object-fit: cover; object-position: 54% 22%; display: block;
+  }}
+
+  .cta-scene h2 {{ font-size: 52px; font-weight: 900; margin-top: 10px; margin-bottom: 8px; letter-spacing: -0.02em; }}
+  .cta-scene p {{ font-size: 26px; color: #dbeafe; margin-bottom: 20px; max-width: 760px; }}
+  .cta-pill {{
+    display: inline-block; background: #facc15; color: #070b14;
+    font-size: 39px; font-weight: 900; padding: 16px 46px; border-radius: 22px;
+    box-shadow: 0 20px 52px rgba(250,204,21,0.38);
+  }}
+  .ig-tag {{ margin-top: 16px; font-size: 24px; font-weight: 700; color: #ffffff; }}
+  .align-badges {{ margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }}
+  .align-chip {{ display: inline-flex; padding: 8px 18px; border-radius: 14px; font-size: 21px; font-weight: 800; border: 2px solid; }}
+  .align-chip.b {{ background: rgba(250,204,21,0.16); border-color: rgba(250,204,21,0.82); color: #fde047; }}
+  .align-chip.n {{ background: rgba(56,189,248,0.18); border-color: rgba(56,189,248,0.82); color: #7dd3fc; }}
+  .align-chip.c {{ background: rgba(167,139,250,0.18); border-color: rgba(167,139,250,0.82); color: #d8b4fe; }}
+  .align-chip.s {{ background: rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.82); color: #6ee7b7; }}
+  .cta-credit {{
+    margin-top: 14px; display: inline-block; padding: 7px 22px; border-radius: 999px;
+    background: rgba(56,189,248,0.16); border: 1.5px solid rgba(96,239,255,0.72);
+    font-size: 23px; font-weight: 800; color: #60efff;
+  }}
+
+  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 245px; height: 150px; z-index: 88; pointer-events: none; }}
+  .caption-text {{
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+    text-align: center; font-size: 46px; font-weight: 900; line-height: 1.18;
+    letter-spacing: -0.015em; color: #ffffff; opacity: 0;
+  }}
+  .caption-text .cw {{
+    display: inline-block; padding: 2px 10px; border-radius: 12px; margin: 0 2px;
+    color: #ffffff; text-shadow: {cap_shadow};
+  }}
+  .footer-brand {{
+    position: absolute; left: 0; right: 0; bottom: 182px; text-align: center;
+    font-size: 25px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.03em;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.85); z-index: 82;
+  }}
+  .footer-yepzhi {{ color: #60efff; font-weight: 800; text-shadow: 0 0 16px rgba(56,189,248,0.85); }}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{dur:.2f}" data-width="1080" data-height="1920">
+  <div class="scrim-t"></div>
+  <div class="scrim-b"></div>
+  <div class="top-bar"><div class="top-bar-fill" id="progress-fill"></div></div>
+  <div class="hud-top">
+    <div class="hud-pill">MÓDULO 0.5 · Ética en la Ciencia</div>
+    <div class="timer-wrap">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" fill="rgba(7,11,20,0.66)" stroke="rgba(255,255,255,0.18)" stroke-width="8"/>
+        <circle id="timer-arc" cx="60" cy="60" r="50" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-label">{"".join(timer_nodes)}<span class="timer-unit">s</span></div>
+    </div>
+  </div>
+
+  <section class="yt-scene" id="scene-yt">
+    <div class="dyt-kicker">CLASE COMPLETA</div>
+    <div class="dyt-card" id="yt-card">
+      <div>{_svg_youtube_dark()}</div>
+      <h2 style="font-size:58px;font-weight:900;">Sigue explorando</h2>
+      <div class="dyt-pill">Módulo completo en YouTube</div>
+    </div>
+  </section>
+
+  <section class="cta-scene" id="scene-cta">
+    <div class="site-stage" id="site-stage">
+      <div class="site-browser">
+        <div class="site-chrome">
+          <span class="sdot" style="background:#ff6b5e"></span>
+          <span class="sdot" style="background:#facc15"></span>
+          <span class="sdot" style="background:#34d399"></span>
+          <span class="surl">jovenesstem.com</span>
+        </div>
+        <img class="site-img" src="./jovenesstem_hero.jpg" alt="" />
+      </div>
+      <div class="founder-avatar-wrap" id="founder-avatar">
+        <img class="founder-avatar" src="./alberto_portrait.jpg" alt="" />
+      </div>
+    </div>
+    <h2>Certifícate como JovenSTEM</h2>
+    <p>Valida lo que aprendiste hoy con el tutor de IA gratis</p>
+    <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
+    <div class="ig-tag">Síguenos en Instagram · @jovenesstem</div>
+    <div class="align-badges">
+      <span class="align-chip b">Bluebook · Alberto Yépiz</span>
+      <span class="align-chip n">NGSS</span>
+      <span class="align-chip c">CSTA</span>
+      <span class="align-chip s">SEP CONOCER</span>
+    </div>
+    <div class="cta-credit">Creado por yepzhi.com</div>
+  </section>
+
+  <div class="captions-box">{"".join(cap_nodes)}</div>
+  <div class="footer-brand">jovenesstem.com · <span class="footer-yepzhi">creado por yepzhi.com</span></div>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {{}};
+  const tl = gsap.timeline({{ paused: true }});
+  tl.fromTo("#progress-fill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {dur:.2f}, ease: "none" }}, 0);
+  tl.fromTo("#timer-arc", {{ strokeDashoffset: 0 }}, {{ strokeDashoffset: 314.16, duration: {dur:.2f}, ease: "none" }}, 0);
+  {chr(10).join("  " + x for x in timer_tweens)}
+  {chr(10).join("  " + x for x in cap_tweens)}
+  // Shotcraft 2.5D YouTube entrance
+  tl.fromTo("#scene-yt", {{ opacity: 1, clipPath: "inset(100% 0 0 0)" }}, {{ clipPath: "inset(0% 0 0 0)", duration: 0.62, ease: "power2.inOut" }}, {T_YT - 0.14:.2f});
+  tl.fromTo("#yt-card", {{ rotateY: -22, rotateX: 10, scale: 0.90 }}, {{ rotateY: 5, rotateX: -2, scale: 1, duration: 1.8, ease: "power2.out" }}, {T_YT - 0.05:.2f});
+  // Gold CTA finale with real website 2.5D shot + founder circular avatar
+  tl.fromTo("#scene-cta", {{ opacity: 1, clipPath: "circle(0% at 50% 45%)" }}, {{ clipPath: "circle(138% at 50% 45%)", duration: 0.78, ease: "power2.inOut" }}, {T_CTA - 0.12:.2f});
+  tl.fromTo("#site-stage", {{ rotateY: -12, rotateX: 8, y: 28, scale: 0.88, opacity: 0 }}, {{ rotateY: 4, rotateX: -2, y: 0, scale: 1, opacity: 1, duration: 0.85, ease: "power2.out" }}, {T_CTA + 0.12:.2f});
+  tl.to("#site-stage", {{ rotateY: -4, rotateX: 2, duration: 5.0, ease: "sine.inOut" }}, {T_CTA + 1.0:.2f});
+  tl.fromTo("#founder-avatar", {{ scale: 0.25, opacity: 0, rotation: -10 }}, {{ scale: 1, opacity: 1, rotation: 0, duration: 0.68, ease: "back.out(1.7)" }}, {T_CTA + 0.42:.2f});
+  tl.fromTo("#cta-pill", {{ scale: 0.82, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.56, ease: "power2.out" }}, {T_CTA + 0.55:.2f});
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>
+"""
+    (hf_dir / "index.html").write_text(html_doc, encoding="utf-8")
+
+    hud_mov = WORK_DIR / "hud_cta.mov"
+    hf_env = os.environ.copy()
+    hf_env.setdefault("CHROME_PATH", "/usr/bin/google-chrome")
+    hf_env.setdefault("HYPERFRAMES_BROWSER_PATH", "/usr/bin/google-chrome")
+    run(
+        ["npx", "--yes", "hyperframes", "render", str(hf_dir), "-o", str(hud_mov), "-f", str(FPS), "--format", "mov", "-q", "standard"],
+        "HyperFrames HUD + subtítulos uniformes + CTA 2.5D con sitio real y avatar",
+        env=hf_env,
+    )
+
+    # 5. Mezcla broadcast + Librosa beats + composición final
+    sfx = [
+        {"t": 0.08, "type": "pop", "vol": 0.22},
+        {"t": T_HOOK_SPLIT, "type": "whoosh", "vol": 0.24},
+        {"t": 13.75, "type": "whoosh", "vol": 0.22},
+        {"t": 23.22, "type": "laser", "vol": 0.20},
+        {"t": 29.01, "type": "pop", "vol": 0.22},
+        {"t": T_YT, "type": "whoosh", "vol": 0.24},
+        {"t": T_CTA, "type": "chime", "vol": 0.30},
+    ]
+    beat_ev = [{"t": round(b, 3), "type": "tick", "vol": 0.055} for i, b in enumerate(beats) if i % 4 == 0 and 0.5 < b < dur - 7.0]
+    mixed = WORK_DIR / "mix.m4a"
+    final_audio = mix_audio_with_sfx(AUDIO_MP3, sorted(sfx + beat_ev, key=lambda e: e["t"]), mixed, dur)
+
+    run(
+        [
+            "ffmpeg", "-y",
+            "-i", str(base_mp4),
+            "-i", str(hud_mov),
+            "-i", str(final_audio),
+            "-filter_complex",
+            f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=12,trim=0:{dur:.2f},setpts=PTS-STARTPTS,format=rgba[bg];"
+            f"[1:v]fps={FPS},trim=0:{dur:.2f},setpts=PTS-STARTPTS,format=rgba[hd];"
+            f"[bg][hd]overlay=0:0:shortest=1,format=yuv420p[v]",
+            "-map", "[v]", "-map", "2:a:0",
+            "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p",
+            "-c:a", "copy" if final_audio == mixed else "aac",
+            *([] if final_audio == mixed else ["-ar", "48000", "-b:a", "192k"]),
+            "-movflags", "+faststart",
+            "-shortest",
+            str(OUT_FINAL),
+        ],
+        f"Componiendo versión final -> {OUT_FINAL.name}",
+    )
+    print(f"GOLD_BLEND_OK: {OUT_FINAL} ({OUT_FINAL.stat().st_size / (1024*1024):.1f} MB)", flush=True)
+
+
+if __name__ == "__main__":
+    main()
