@@ -25,6 +25,7 @@ import shutil
 import unicodedata
 from pathlib import Path
 
+from cinema_scenes_v4 import build_hero_illustration_svg, build_v4_mascots_html_and_tweens
 from stem_visuals_v3 import build_topic_ambient_svg
 from topic_themes import build_reel_visual_spec, get_chapter_theme
 from tts_utils import normalize_subtitle_text
@@ -562,6 +563,242 @@ def _render_reel_spoken_fallback_html(
       </div>"""
     return card_html, inner_tweens, []
 
+CINEMA_MOODS = [
+    {"name": "midnight-abyss", "bg": "radial-gradient(920px 760px at 50% 34%, #17306b 0%, #091229 56%, #04070f 100%)", "streak": "#38bdf8", "glow": "#2563eb"},
+    {"name": "blueprint-teal", "bg": "radial-gradient(920px 760px at 26% 30%, #0e5a6e 0%, #062235 55%, #030b14 100%)", "streak": "#22d3ee", "glow": "#0891b2"},
+    {"name": "amethyst-nebula", "bg": "radial-gradient(920px 760px at 74% 32%, #4c1d95 0%, #1e103d 56%, #070512 100%)", "streak": "#c4b5fd", "glow": "#7c3aed"},
+    {"name": "obsidian-amber", "bg": "radial-gradient(920px 760px at 50% 36%, #5a3808 0%, #1f1407 58%, #070503 100%)", "streak": "#facc15", "glow": "#d97706"},
+    {"name": "quantum-emerald", "bg": "radial-gradient(920px 760px at 32% 38%, #065f46 0%, #05251f 58%, #020c0b 100%)", "streak": "#34d399", "glow": "#059669"},
+]
+
+
+def _render_v4_cinema_scene(
+    s_idx: int,
+    sc: dict | None,
+    seg_text: str,
+    seg_snippet: str,
+    title_raw: str,
+    mod_id_raw: str,
+    pal: dict,
+    used_icons: set[tuple[str, str]],
+    t_in: float,
+    t_out: float,
+    used_heroes: set[str] | None = None,
+) -> tuple[str, list[str], list[dict]]:
+    """Genera una escena editorial full-canvas v4 Cinema (cero cajas PowerPoint repetitivas)."""
+    sid = f"v4s{s_idx}"
+    scene_dur = max(1.4, t_out - t_in)
+    tw: list[str] = []
+    sfx: list[dict] = []
+    acc = str((sc or {}).get("accent") or pal["accent"])
+    sub = pal["sub"]
+
+    # Escena 0: Full-bleed Cinema Opener Hook con ilustración animada protagonista + mask reveal
+    if s_idx == 0:
+        hero_svg, hero_tw = build_hero_illustration_svg(
+            f"{title_raw} {seg_text}", mod_id_raw, pal, s_idx=s_idx, t_in=t_in, t_out=t_out, avoid=used_heroes
+        )
+        tw.extend(hero_tw)
+        hook_headline = html.escape(_clean_cut(title_raw, 66))
+        sub_line = html.escape(_clean_cut(seg_snippet, 92))
+        sfx.append({"t": round(t_in + 0.06, 3), "type": "impact", "vol": 0.42})
+        tw.extend([
+            f'tl.fromTo("#{sid}-kicker", {{ y: -18, opacity: 0, scale: 0.9 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.8)" }}, {t_in + 0.08:.2f});',
+            f'tl.fromTo("#{sid}-h1", {{ clipPath: "inset(0 0 100% 0)", y: 26 }}, {{ clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.56, ease: "power3.out" }}, {t_in + 0.20:.2f});',
+            f'tl.fromTo("#{sid}-ul", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.55, ease: "power3.out" }}, {t_in + 0.52:.2f});',
+            f'tl.fromTo("#{sid}-sub", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45 }}, {t_in + 0.72:.2f});',
+        ])
+        body = f"""
+      <div class="v4-hook-layout">
+        <div id="{sid}-kicker" class="v4-kicker" style="color:{acc};border-color:{acc};">MÓDULO {html.escape(mod_id_raw)} · IDEA CLAVE</div>
+        <div class="v4-hero-wrap">{hero_svg}</div>
+        <h1 id="{sid}-h1" class="v4-hook-h1">{hook_headline}</h1>
+        <div id="{sid}-ul" class="v4-underline" style="background:linear-gradient(90deg,{acc},{sub});"></div>
+        <p id="{sid}-sub" class="v4-hook-sub">{sub_line}</p>
+      </div>"""
+        return body, tw, sfx
+
+    stype = str((sc or {}).get("type") or "spotlight").strip().lower()
+    stitle = html.escape(_clean_cut(str((sc or {}).get("title") or ""), 44))
+    ssub = html.escape(_clean_cut(str((sc or {}).get("subtitle") or ""), 78))
+
+    # Layout A: Vertical Neon Spine Timeline (equation_triad)
+    if stype == "equation_triad" and sc:
+        nodes = list(sc.get("nodes") or [])[:3]
+        rows_html = []
+        for idx, nd in enumerate(nodes):
+            pk_nm = (str(nd.get("pack") or "flat-color-icons"), str(nd.get("icon") or "idea"))
+            svg, _ = inline_icon_svg("", size=66, force=pk_nm)
+            used_icons.add(pk_nm)
+            nt = html.escape(_clean_cut(str(nd.get("title") or ""), 28))
+            ns = html.escape(_clean_cut(str(nd.get("subtitle") or ""), 46))
+            dot_col = acc if idx == 1 else sub
+            rows_html.append(f"""
+          <div id="{sid}-row-{idx}" class="v4-tl-row">
+            <div class="v4-tl-dot" style="border-color:{dot_col};box-shadow:0 0 24px {dot_col};">{svg}</div>
+            <div class="v4-tl-txt">
+              <span class="v4-tl-step" style="color:{dot_col};">PASO 0{idx + 1}</span>
+              <strong>{nt}</strong>
+              <span>{ns}</span>
+            </div>
+          </div>""")
+            rt = t_in + 0.22 + idx * 0.34
+            tw.append(
+                f'tl.fromTo("#{sid}-row-{idx}", {{ x: {52 if idx % 2 == 0 else -52}, opacity: 0, scale: 0.92 }}, '
+                f'{{ x: 0, opacity: 1, scale: 1, duration: 0.48, ease: "back.out(1.6)" }}, {rt:.2f});'
+            )
+            sfx.append({"t": round(rt, 3), "type": "tick", "vol": 0.28})
+        tw.append(f'tl.fromTo("#{sid}-head", {{ y: -24, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.40, ease: "power3.out" }}, {t_in + 0.08:.2f});')
+        tw.append(f'tl.fromTo("#{sid}-spine", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 1.05, ease: "power2.out" }}, {t_in + 0.16:.2f});')
+        body = f"""
+      <div class="v4-tl-layout">
+        <div id="{sid}-head" class="v4-sec-title" style="color:{acc};">{stitle}</div>
+        <div class="v4-tl-wrap">
+          <div id="{sid}-spine" class="v4-tl-spine" style="background:linear-gradient(180deg,{sub},{acc},{g2_col := pal["g2"]});"></div>
+          {"".join(rows_html)}
+        </div>
+        <p class="v4-caption-line">{html.escape(_trim_sentence_clean(seg_snippet, 92))}</p>
+      </div>"""
+        return body, tw, sfx
+
+    # Layout B: Full-Screen Diagonal Split VS (before_after)
+    if stype == "before_after" and sc:
+        left = sc.get("left") or {"pack": "flat-color-icons", "icon": "questions", "title": "Mito", "subtitle": ""}
+        right = sc.get("right") or {"pack": "noto", "icon": "rocket", "title": "Ciencia", "subtitle": ""}
+        l_svg, l_k = inline_icon_svg("", size=104, force=(str(left.get("pack", "flat-color-icons")), str(left.get("icon", "questions"))))
+        r_svg, r_k = inline_icon_svg("", size=104, force=(str(right.get("pack", "noto")), str(right.get("icon", "rocket"))))
+        used_icons.update([l_k, r_k])
+        tw.extend([
+            f'tl.fromTo("#{sid}-head", {{ opacity: 0, y: -22 }}, {{ opacity: 1, y: 0, duration: 0.36 }}, {t_in + 0.08:.2f});',
+            f'tl.fromTo("#{sid}-top", {{ x: -160, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.50, ease: "power3.out" }}, {t_in + 0.12:.2f});',
+            f'tl.fromTo("#{sid}-slash", {{ scaleX: 0, rotation: -8 }}, {{ scaleX: 1, rotation: -8, duration: 0.44, ease: "expo.out" }}, {t_in + 0.44:.2f});',
+            f'tl.fromTo("#{sid}-vs", {{ scale: 0.1, rotation: -90, opacity: 0 }}, {{ scale: 1, rotation: 0, opacity: 1, duration: 0.40, ease: "back.out(2.2)" }}, {t_in + 0.52:.2f});',
+            f'tl.fromTo("#{sid}-bot", {{ x: 160, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.52, ease: "back.out(1.5)" }}, {t_in + 0.58:.2f});',
+        ])
+        sfx.append({"t": round(t_in + 0.50, 3), "type": "impact", "vol": 0.32})
+        body = f"""
+      <div class="v4-vs-layout">
+        <div id="{sid}-head" class="v4-vs-title">{stitle}</div>
+        <div id="{sid}-top" class="v4-vs-half old">
+          <div class="v4-vs-ico">{l_svg}</div>
+          <div class="v4-vs-txt">
+            <span class="v4-vs-tag bad">✕ ENFOQUE VIEJO</span>
+            <strong>{html.escape(_clean_cut(str(left.get("title", "")), 26))}</strong>
+            <p>{html.escape(_clean_cut(str(left.get("subtitle", "")), 44))}</p>
+          </div>
+        </div>
+        <div class="v4-vs-divider">
+          <div id="{sid}-slash" class="v4-vs-slash" style="background:linear-gradient(90deg,{acc},{sub});"></div>
+          <div id="{sid}-vs" class="v4-vs-badge" style="background:{acc};color:#070b14;">VS</div>
+        </div>
+        <div id="{sid}-bot" class="v4-vs-half good" style="border-color:{acc};">
+          <div class="v4-vs-ico">{r_svg}</div>
+          <div class="v4-vs-txt">
+            <span class="v4-vs-tag ok" style="color:{acc};">✓ REALIDAD STEM</span>
+            <strong>{html.escape(_clean_cut(str(right.get("title", "")), 26))}</strong>
+            <p>{html.escape(_clean_cut(str(right.get("subtitle", "")), 44))}</p>
+          </div>
+        </div>
+      </div>"""
+        return body, tw, sfx
+
+    # Layout C: Giant Kinetic Poster (stat_card)
+    if stype == "stat_card" and sc:
+        stat_raw = _clean_cut(str(sc.get("stat") or ""), 16)
+        stat_fs = 178 if len(stat_raw) <= 6 else (132 if len(stat_raw) <= 10 else 96)
+        counter = _parse_stat_counter(stat_raw)
+        sfx.append({"t": round(t_in + 0.16, 3), "type": "impact", "vol": 0.36})
+        tw.extend([
+            f'tl.fromTo("#{sid}-ring", {{ strokeDashoffset: 660 }}, {{ strokeDashoffset: 0, duration: 1.0, ease: "power2.out" }}, {t_in + 0.1:.2f});',
+            f'tl.fromTo("#{sid}-num", {{ scale: 0.55, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.54, ease: "back.out(1.7)" }}, {t_in + 0.12:.2f});',
+            f'tl.fromTo("#{sid}-lbl", {{ y: 26, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.44 }}, {t_in + 0.40:.2f});',
+            f'tl.fromTo("#{sid}-rib", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.55, ease: "expo.out" }}, {t_in + 0.52:.2f});',
+        ])
+        if counter:
+            start_val = max(0, int(counter["target"] - 40)) if counter["is_year"] else 0
+            c_pref = json.dumps(counter["prefix"], ensure_ascii=False)
+            c_suff = json.dumps(counter["suffix"], ensure_ascii=False)
+            dec = int(counter["decimals"])
+            use_c = "true" if counter["use_commas"] else "false"
+            tw.append(
+                f'{{ const _el = document.getElementById("{sid}-num"); const _p = {{ v: {start_val} }}; '
+                f'tl.to(_p, {{ v: {counter["target"]}, duration: 1.15, ease: "power2.out", '
+                f'onUpdate: () => {{ if (!_el) return; let n = _p.v; '
+                f'let s = {dec} > 0 ? n.toFixed({dec}) : String(Math.round(n)); '
+                f'if ({use_c}) {{ const ps = s.split("."); ps[0] = ps[0].replace(/\\B(?=(\\d{{3}})+(?!\\d))/g, ","); s = ps.join("."); }} '
+                f'_el.textContent = {c_pref} + s + {c_suff}; }} }}, {t_in + 0.14:.2f}); }}'
+            )
+        body = f"""
+      <div class="v4-poster-layout">
+        <div class="v4-poster-ring-wrap">
+          <svg viewBox="0 0 260 260" width="520" height="520">
+            <circle cx="130" cy="130" r="105" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="5"/>
+            <circle id="{sid}-ring" cx="130" cy="130" r="105" fill="none" stroke="{acc}" stroke-width="6" stroke-linecap="round" stroke-dasharray="660" stroke-dashoffset="660" transform="rotate(-90 130 130)"/>
+          </svg>
+          <div id="{sid}-num" class="v4-poster-num" style="font-size:{stat_fs}px;color:{acc};">{html.escape(stat_raw)}</div>
+        </div>
+        <h2 id="{sid}-lbl" class="v4-poster-title">{stitle}</h2>
+        <div id="{sid}-rib" class="v4-poster-ribbon" style="border-color:{sub};color:{sub};">{ssub or html.escape(_trim_sentence_clean(seg_snippet, 72))}</div>
+      </div>"""
+        return body, tw, sfx
+
+    # Layout D: 3D Floating Bento Mosaic (device_grid)
+    if stype == "device_grid" and sc:
+        items = list(sc.get("items") or [])[:4]
+        tiles = []
+        for idx, it in enumerate(items):
+            if isinstance(it, dict):
+                pk_nm, lbl = (str(it.get("pack", "flat-color-icons")), str(it.get("icon", "idea"))), str(it.get("label", ""))
+            else:
+                pk_nm, lbl = (str(it[0]), str(it[1])), str(it[2])
+            svg, _ = inline_icon_svg("", size=92, force=pk_nm)
+            used_icons.add(pk_nm)
+            tiles.append(f'<div id="{sid}-tile-{idx}" class="v4-bento-tile" style="border-color:{sub};">{svg}<span>{html.escape(_clean_cut(lbl, 24))}</span></div>')
+            rt = t_in + 0.14 + idx * 0.16
+            tw.append(
+                f'tl.fromTo("#{sid}-tile-{idx}", {{ scale: 0.65, y: 40, rotationX: 28, opacity: 0 }}, '
+                f'{{ scale: 1, y: 0, rotationX: 0, opacity: 1, duration: 0.46, ease: "back.out(1.7)" }}, {rt:.2f});'
+            )
+        if items:
+            sfx.append({"t": round(t_in + 0.18, 3), "type": "tick", "vol": 0.24})
+            avail = max(1.0, scene_dur - 1.0)
+            step = avail / len(items)
+            for idx in range(len(items)):
+                st_p = t_in + 0.8 + idx * step
+                if st_p + 0.4 < t_out - 0.2:
+                    tw.append(f'tl.to("#{sid}-tile-{idx}", {{ scale: 1.07, borderColor: "{acc}", boxShadow: "0 0 38px rgba(250,204,21,0.42)", duration: 0.24 }}, {st_p:.2f});')
+                    tw.append(f'tl.to("#{sid}-tile-{idx}", {{ scale: 1.0, borderColor: "{sub}", boxShadow: "0 20px 44px rgba(0,0,0,0.42)", duration: 0.28 }}, {min(t_out - 0.25, st_p + step * 0.68):.2f});')
+        body = f"""
+      <div class="v4-bento-layout">
+        <div class="v4-sec-title" style="color:{acc};">{stitle}</div>
+        <div class="v4-bento-grid">{"".join(tiles)}</div>
+        <p class="v4-caption-line">{html.escape(_trim_sentence_clean(seg_snippet, 92))}</p>
+      </div>"""
+        return body, tw, sfx
+
+    # Layout E: Full-Bleed Illustrated Editorial (spotlight / spoken fallback) — NO enclosing box!
+    hero_svg, hero_tw = build_hero_illustration_svg(
+        f"{stitle} {ssub} {seg_text}", mod_id_raw, pal, s_idx=s_idx, t_in=t_in, t_out=t_out, avoid=used_heroes
+    )
+    tw.extend(hero_tw)
+    ed_title = stitle if stitle else html.escape(_clean_cut(seg_snippet, 42))
+    ed_sub = ssub if ssub else html.escape(_trim_sentence_clean(seg_snippet, 94))
+    badge_lbl = f"CONCEPTO 0{s_idx + 1}"
+    tw.extend([
+        f'tl.fromTo("#{sid}-bdg", {{ scale: 0.7, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.9)" }}, {t_in + 0.08:.2f});',
+        f'tl.fromTo("#{sid}-t", {{ clipPath: "inset(0 0 100% 0)", y: 24 }}, {{ clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.50, ease: "power3.out" }}, {t_in + 0.22:.2f});',
+        f'tl.fromTo("#{sid}-p", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.42 }}, {t_in + 0.42:.2f});',
+    ])
+    sfx.append({"t": round(t_in + 0.14, 3), "type": "pop", "vol": 0.28})
+    body = f"""
+      <div class="v4-edit-layout">
+        <div id="{sid}-bdg" class="v4-kicker" style="color:{acc};border-color:{acc};">{badge_lbl}</div>
+        <div class="v4-hero-wrap">{hero_svg}</div>
+        <h2 id="{sid}-t" class="v4-edit-title">{ed_title}</h2>
+        <p id="{sid}-p" class="v4-edit-sub">{ed_sub}</p>
+      </div>"""
+    return body, tw, sfx
+
 
 def build_hyperframes_project(
     project_dir: Path,
@@ -571,6 +808,7 @@ def build_hyperframes_project(
     total_dur: float,
     fps: int = 30,
 ) -> Path:
+    """HyperFrames v4 Cinema: escenas full-canvas, transiciones iris/diagonal/zoom y mascotas edge-peek."""
     if project_dir.exists():
         shutil.rmtree(project_dir)
     project_dir.mkdir(parents=True, exist_ok=True)
@@ -581,33 +819,20 @@ def build_hyperframes_project(
     mod_id_raw = str(data.get("module_id") or "0.1")
     slot_num = int(data.get("slot") or 1)
     pal = _pick_palette(mod_id_raw, slot_num)
-
     mod_id = html.escape(mod_id_raw)
     title_raw = str(data.get("title") or "JóvenesSTEM").strip()
-    official_title_raw = _get_module_title(mod_id_raw, title_raw)
-    title = html.escape(official_title_raw)
-    t_len = len(official_title_raw)
-    h1_size = 52 if t_len <= 36 else (40 if t_len <= 64 else 35)
-    stage_top = 516 if t_len <= 36 else 548
-    stage_h = 740 if t_len <= 36 else 710
     hook_raw = str(data.get("hook") or "").strip()
-    subtitle_raw = title_raw if title_raw and title_raw.lower() != official_title_raw.lower() else hook_raw
-    hook = html.escape(subtitle_raw)
     script_text = str(data.get("script") or "")
 
-    # Exclude final CTA sentence from concept cards & theme matching (split only on punctuation followed by whitespace so domains like jovenesstem.com never split!)
     raw_sentences = [s.strip().rstrip(".!?") for s in re.split(r"(?<=[.!?])\s+", script_text.strip()) if len(s.strip()) > 14]
     content_sentences = [
         s for s in raw_sentences
         if not re.search(r"(escucha este m[oó]dulo|reg[ií]strate gratis|jovenesstem\.com|sigue tu camino de aprendizaje)", s, re.IGNORECASE)
     ] or raw_sentences
 
-    matched_rules = _match_all_rules(f"{title_raw} {hook_raw} {' '.join(content_sentences)}")
-    theme = build_reel_visual_spec(mod_id_raw, slot_num, title_raw, hook_raw, " ".join(content_sentences), matched_rules)
-    p1_svg, p2_svg, p3_svg = theme["floating_props_svg"](pal)
-    cta_diploma_svg, _ = inline_icon_svg("diploma", size=96, force=("flat-color-icons", "diploma-2"))
+    cta_diploma_svg, _ = inline_icon_svg("diploma", size=108, force=("flat-color-icons", "diploma-2"))
 
-    # Whole-sentence audio-synced scene boundaries (NEVER splits a sentence mid-phrase!)
+    # Limites de escena sincronizados a oraciones COMPLETAS
     vtt_sents = parse_vtt_sentences(vtt_file)
     t_cta = None
     for st_s, _en_s, s_txt in vtt_sents:
@@ -628,7 +853,6 @@ def build_hyperframes_project(
         pre_cta_sents = [(round(i * seg_est, 2), round((i + 1) * seg_est, 2), s) for i, s in enumerate(content_sentences)]
 
     n_scenes = min(5, max(1, len(pre_cta_sents)))
-    # Balanced contiguous grouping of WHOLE sentences by duration
     sent_groups: list[list[tuple[float, float, str]]] = []
     if n_scenes == 1:
         sent_groups = [pre_cta_sents]
@@ -648,118 +872,146 @@ def build_hyperframes_project(
         for k in range(n_scenes):
             sent_groups.append(pre_cta_sents[cuts[k]:cuts[k + 1]])
 
-    # Build exact chronological scene intervals [st, en] staying visible until Dalia finishes!
     scene_intervals: list[tuple[float, float]] = []
     for k in range(n_scenes):
         st_k = 0.0 if k == 0 else round(float(sent_groups[k][0][0]), 2)
         en_k = t_cta if k == n_scenes - 1 else round(float(sent_groups[k + 1][0][0]), 2)
-        scene_intervals.append((st_k, max(st_k + 0.8, en_k)))
+        scene_intervals.append((st_k, max(st_k + 0.9, en_k)))
     t5 = t_cta
 
-    # Build audio-synced v3 Pro scenes directly from Storyboard JSON + micro-animations + SFX events
     sb_scenes = _load_module_storyboard(mod_id_raw)
     used_sb: set[int] = set()
-    used_reel_icos: set[tuple[str, str]] = set()
+    used_icos: set[tuple[str, str]] = set()
+    used_heroes: set[str] = set()
     scene_nodes_html: list[str] = []
     scene_tweens: list[str] = []
     sfx_events: list[dict] = []
-    entrances = [
-        ("scale: 0.88, y: 42", "scale: 1, y: 0", "scale: 1.07, y: -18"),
-        ("x: 78, scale: 0.92", "x: 0, scale: 1", "x: -66, scale: 1.04"),
-        ("scale: 0.85, y: 26", "scale: 1, y: 0", "scale: 1.08, y: -20"),
-        ("x: -78, scale: 0.92", "x: 0, scale: 1", "scale: 1.05, y: -14"),
-        ("y: 44, scale: 0.88", "y: 0, scale: 1", "scale: 1.06, y: -20"),
-    ]
+
     for s_idx, grp in enumerate(sent_groups):
         st_s, en_s = scene_intervals[s_idx]
         seg_text = " ".join(s[2] for s in grp).strip()
-        # NEVER clip the start of a sentence — always start cleanly at word 1 of the first complete sentence!
-        seg_snippet = _trim_sentence_clean(grp[0][2], max_chars=108)
-        t_in = 0.12 if s_idx == 0 else st_s
-        t_out = max(t_in + 0.55, round(en_s - 0.22, 2))
-        if s_idx > 0:
-            sfx_events.append({"t": round(max(0.0, t_in - 0.08), 3), "type": "whoosh", "vol": 0.30})
+        seg_snippet = _trim_sentence_clean(grp[0][2], max_chars=104)
+        t_in = 0.0 if s_idx == 0 else st_s
+        t_out = round(en_s, 2)
+        mood = CINEMA_MOODS[(s_idx + slot_num - 1) % len(CINEMA_MOODS)]
+
         picked_i, picked_sc = _pick_best_sb_scene(seg_text, sb_scenes, used_sb, s_idx)
         if picked_sc is not None and picked_i is not None:
             used_sb.add(picked_i)
-            sc_html, inner_tw, sc_sfx = _render_reel_sb_scene_html(
-                picked_sc, seg_snippet, pal, used_reel_icos, s_idx=s_idx, t_in=t_in, t_out=t_out
-            )
         else:
-            sc_html, inner_tw, sc_sfx = _render_reel_spoken_fallback_html(
-                s_idx, seg_snippet, pal, used_reel_icos, t_in=t_in, t_out=t_out
-            )
+            picked_sc = None
+
+        inner_html, inner_tw, sc_sfx = _render_v4_cinema_scene(
+            s_idx=s_idx,
+            sc=picked_sc,
+            seg_text=seg_text,
+            seg_snippet=seg_snippet,
+            title_raw=title_raw,
+            mod_id_raw=mod_id_raw,
+            pal=pal,
+            used_icons=used_icos,
+            t_in=t_in,
+            t_out=t_out,
+            used_heroes=used_heroes,
+        )
         sfx_events.extend(sc_sfx)
-        scene_nodes_html.append(
-            f'    <!-- SCENE {s_idx + 1} ({st_s} -> {en_s}s): v3 Pro whole-sentence synced -->\n'
-            f'    <div class="scene" id="scene-{s_idx + 1}">{sc_html}</div>'
-        )
-        in_from, in_to, out_to = entrances[s_idx % len(entrances)]
+
+        scene_nodes_html.append(f"""
+    <section class="cinema-scene" id="scene-{s_idx + 1}" style="z-index:{10 + s_idx};background:{mood['bg']};">
+      <div class="mood-glow" style="background:{mood['glow']};"></div>
+      <div class="light-streak" id="streak-{s_idx + 1}" style="background:linear-gradient(90deg,transparent,{mood['streak']},transparent);"></div>
+      <div class="cinema-grid"></div>
+      <div class="cinema-inner" id="cin-{s_idx + 1}">{inner_html}</div>
+    </section>""")
+
+        # 4 transiciones cinematográficas rotativas entre escenas full-canvas
+        if s_idx == 0:
+            scene_tweens.append(f'tl.set("#scene-1", {{ opacity: 1 }}, 0);')
+        else:
+            trans = s_idx % 4
+            sfx_events.append({"t": round(max(0.0, t_in - 0.08), 3), "type": "whoosh", "vol": 0.34})
+            if trans == 1:
+                # Circular Iris Reveal
+                scene_tweens.append(
+                    f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 1, clipPath: "circle(0% at 50% 44%)" }}, '
+                    f'{{ clipPath: "circle(135% at 50% 44%)", duration: 0.62, ease: "power3.inOut" }}, {t_in - 0.12:.2f});'
+                )
+            elif trans == 2:
+                # Diagonal Blade Wipe
+                scene_tweens.append(
+                    f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 1, clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" }}, '
+                    f'{{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", duration: 0.56, ease: "expo.inOut" }}, {t_in - 0.10:.2f});'
+                )
+            elif trans == 3:
+                # Zoom-Through Camera Punch
+                scene_tweens.append(
+                    f'tl.to("#cin-{s_idx}", {{ scale: 1.24, opacity: 0, duration: 0.34, ease: "power2.in" }}, {t_in - 0.24:.2f});'
+                )
+                scene_tweens.append(
+                    f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 0, scale: 0.80 }}, {{ opacity: 1, scale: 1, duration: 0.48, ease: "power3.out" }}, {t_in - 0.08:.2f});'
+                )
+            else:
+                # Vertical Curtain Lift
+                scene_tweens.append(
+                    f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 1, clipPath: "inset(100% 0 0 0)" }}, '
+                    f'{{ clipPath: "inset(0% 0 0 0)", duration: 0.54, ease: "expo.out" }}, {t_in - 0.10:.2f});'
+                )
+
+        # Deriva Ken Burns y haz de luz cinemático
         scene_tweens.append(
-            f'tl.fromTo("#scene-{s_idx + 1}", {{ opacity: 0, {in_from} }}, {{ opacity: 1, {in_to}, duration: 0.42, ease: "back.out(1.6)" }}, {t_in:.2f});'
+            f'tl.fromTo("#cin-{s_idx + 1}", {{ scale: 0.99 }}, {{ scale: 1.045, duration: {max(1.0, t_out - t_in):.2f}, ease: "sine.inOut" }}, {t_in:.2f});'
         )
-        # Subtle Ken Burns camera push across the active scene duration
-        if t_out - t_in > 1.2:
-            scene_tweens.append(
-                f'tl.to("#scene-{s_idx + 1}", {{ scale: 1.032, duration: {max(0.6, t_out - t_in - 0.45):.2f}, ease: "sine.inOut" }}, {t_in + 0.44:.2f});'
-            )
+        scene_tweens.append(
+            f'tl.fromTo("#streak-{s_idx + 1}", {{ x: -1200, opacity: 0.0 }}, {{ x: 1200, opacity: 0.32, duration: 1.15, ease: "power2.inOut" }}, {t_in + 0.1:.2f});'
+        )
         scene_tweens.extend(inner_tw)
-        scene_tweens.append(
-            f'tl.to("#scene-{s_idx + 1}", {{ opacity: 0, {out_to}, duration: 0.22 }}, {t_out:.2f});'
-        )
 
-    # CTA SFX cues: subtle riser right before transition + warm maj9 chime on diploma pop
+    # SFX del cierre CTA
     if t5 > 0.7:
-        sfx_events.append({"t": round(t5 - 0.50, 3), "type": "riser", "vol": 0.24})
-    sfx_events.append({"t": round(t5 + 0.18, 3), "type": "chime", "vol": 0.34})
+        sfx_events.append({"t": round(t5 - 0.50, 3), "type": "riser", "vol": 0.28})
+    sfx_events.append({"t": round(t5 + 0.18, 3), "type": "chime", "vol": 0.38})
 
-    # Living topic-matched animated STEM background SVG layer
-    ambient_blob = f"{mod_id_raw} {title_raw} {hook_raw} {' '.join(content_sentences)}"
-    ambient_svg_html, ambient_tweens = build_topic_ambient_svg(mod_id_raw, ambient_blob, pal, dur)
+    # Mascotas v4 dinámicas (edge-peek en Hook, cameo medio y celebración CTA)
+    mascots_html, mascot_tweens = build_v4_mascots_html_and_tweens(pal, dur, scene_intervals, t5)
 
-    # Copy audio into project dir
+    # Copiar audio
     audio_rel = audio_mp3.name
     shutil.copy2(audio_mp3, project_dir / audio_rel)
 
-    # Pre-render word-by-word kinetic Highlight-Pop caption chunks
+    # Subtítulos cinéticos palabra por palabra con pill luminoso activo
     caption_nodes = []
     caption_tweens = []
     for i, ch in enumerate(chunks):
         st = max(0.0, min(dur - 0.1, float(ch["start"])))
         en = max(st + 0.14, min(dur, float(ch["end"])))
         words = list(ch["words"])
-        word_spans = [
-            f'<span class="cw" id="cap-{i}-w-{wi}">{html.escape(w)}</span>'
-            for wi, w in enumerate(words)
-        ]
+        word_spans = [f'<span class="cw" id="cap-{i}-w-{wi}">{html.escape(w)}</span>' for wi, w in enumerate(words)]
         caption_nodes.append(f'<div class="caption-text" id="cap-{i}">{" ".join(word_spans)}</div>')
-        fi = min(0.08, (en - st) * 0.24)
-        fo = min(0.07, (en - st) * 0.20)
+        fi = min(0.08, (en - st) * 0.22)
+        fo = min(0.07, (en - st) * 0.18)
         caption_tweens.append(
-            f'tl.fromTo("#cap-{i}", {{ opacity: 0, y: 20, scale: 0.90 }}, '
-            f'{{ opacity: 1, y: 0, scale: 1.0, duration: {fi:.3f}, ease: "back.out(1.8)" }}, {st:.3f});'
+            f'tl.fromTo("#cap-{i}", {{ opacity: 0, y: 20, scale: 0.90 }}, {{ opacity: 1, y: 0, scale: 1.0, duration: {fi:.3f}, ease: "back.out(1.8)" }}, {st:.3f});'
         )
-        # Sequential per-word highlight-pop proportional to word length
         total_chars = max(1, sum(max(2, len(w)) for w in words))
         w_cur = st
         c_span = max(0.14, en - st)
         for wi, w in enumerate(words):
             w_dur = c_span * (max(2, len(w)) / total_chars)
-            pop_in = min(0.07, w_dur * 0.35)
-            pop_out = min(0.08, w_dur * 0.30)
+            pop_in = min(0.06, w_dur * 0.32)
+            pop_out = min(0.06, w_dur * 0.26)
             caption_tweens.append(
-                f'tl.to("#cap-{i}-w-{wi}", {{ color: "{pal["accent"]}", scale: 1.16, y: -4, duration: {pop_in:.3f}, ease: "back.out(2.2)" }}, {w_cur:.3f});'
+                f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "{pal["accent"]}", color: "#070b14", scale: 1.15, y: -5, duration: {pop_in:.3f}, ease: "back.out(2.0)" }}, {w_cur:.3f});'
             )
             if wi < len(words) - 1:
                 caption_tweens.append(
-                    f'tl.to("#cap-{i}-w-{wi}", {{ color: "#ffffff", scale: 1.0, y: 0, duration: {pop_out:.3f} }}, {max(w_cur + pop_in, w_cur + w_dur - pop_out * 0.4):.3f});'
+                    f'tl.to("#cap-{i}-w-{wi}", {{ backgroundColor: "rgba(0,0,0,0)", color: "#ffffff", scale: 1.0, y: 0, duration: {pop_out:.3f} }}, {max(w_cur + pop_in, w_cur + w_dur - pop_out * 0.3):.3f});'
                 )
             w_cur += w_dur
         caption_tweens.append(
-            f'tl.to("#cap-{i}", {{ opacity: 0, y: -10, scale: 0.96, duration: {fo:.3f} }}, {max(st + fi, en - fo):.3f});'
+            f'tl.to("#cap-{i}", {{ opacity: 0, y: -12, scale: 0.96, duration: {fo:.3f} }}, {max(st + fi, en - fo):.3f});'
         )
 
-    # Pre-render discrete countdown seconds
+    # Contador discreto
     total_int = max(1, int(round(dur)))
     timer_nodes = []
     timer_tweens = []
@@ -771,126 +1023,26 @@ def build_hyperframes_project(
         if sec_left > 0:
             timer_tweens.append(f'tl.set("#tsec-{sec_left}", {{ opacity: 0 }}, {hide_t:.2f});')
 
-    # Expressive mascot motion: visible in Hook (0..hook_end) & CTA finale (t5..dur) so middle diagrams breathe!
-    hook_end = min(3.4, scene_intervals[0][1] if scene_intervals else 3.4)
-    mascot_tweens = [
-        'tl.fromTo("#mascot", { y: 120, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)" }, 0.1);',
+    # Bokeh orbs flotantes
+    bokeh_defs = [
+        (120, 320, 88, pal["sub"], 0.14),
+        (920, 560, 120, pal["g2"], 0.14),
+        (160, 1340, 108, pal["accent"], 0.10),
+        (890, 1240, 92, pal["sub"], 0.12),
     ]
-    if t5 > hook_end + 1.5:
-        mascot_tweens.append(f'tl.to("#mascot", {{ y: 95, opacity: 0, scale: 0.86, duration: 0.45, ease: "power2.in" }}, {hook_end:.2f});')
-        mascot_tweens.append(f'tl.fromTo("#mascot", {{ y: 95, opacity: 0, scale: 0.82 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.52, ease: "back.out(1.7)" }}, {t5:.2f});')
-    s = 0.8
-    idx_wave = 0
-    while s + 1.8 <= dur:
-        if s < hook_end or s >= t5 - 0.1:
-            tilt = -4 if idx_wave % 2 == 0 else 4
-            mascot_tweens.append(f'tl.to("#mascot", {{ y: -16, rotation: {tilt}, duration: 0.9, ease: "sine.inOut" }}, {s:.2f});')
-            mascot_tweens.append(f'tl.to("#mascot", {{ y: 0, rotation: 0, duration: 0.9, ease: "sine.inOut" }}, {s + 0.9:.2f});')
-            mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: -22, duration: 0.45, ease: "sine.inOut" }}, {s:.2f});')
-            mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: 8, duration: 0.45, ease: "sine.inOut" }}, {s + 0.45:.2f});')
-            mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: -12, duration: 0.45, ease: "sine.inOut" }}, {s + 0.9:.2f});')
-            mascot_tweens.append(f'tl.to("#mascot-arm", {{ rotation: 0, duration: 0.45, ease: "sine.inOut" }}, {s + 1.35:.2f});')
-        s += 1.8
-        idx_wave += 1
-
-    b = 2.6
-    while b + 0.2 < dur:
-        mascot_tweens.append(f'tl.to("#mascot-eyes", {{ scaleY: 0.08, duration: 0.07 }}, {b:.2f});')
-        mascot_tweens.append(f'tl.to("#mascot-eyes", {{ scaleY: 1, duration: 0.09 }}, {b + 0.07:.2f});')
-        b += 3.5
-
-    # 2nd monito: Bot Tutor IA (Hook & CTA only)
-    bot_tweens = [
-        'tl.fromTo("#bot-mascot", { y: 90, opacity: 0, scale: 0.72 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)" }, 0.35);',
+    bokeh_html = "".join(
+        f'<div class="bokeh" id="bk-{i}" style="left:{x}px;top:{y}px;width:{r}px;height:{r}px;background:{col};opacity:{op};"></div>'
+        for i, (x, y, r, col, op) in enumerate(bokeh_defs)
+    )
+    bokeh_tweens = [
+        f'tl.fromTo("#bk-{i}", {{ y: 0, x: 0 }}, {{ y: {-80 if i%2==0 else 70}, x: {40 if i<2 else -40}, duration: {dur:.2f}, ease: "sine.inOut" }}, 0);'
+        for i in range(len(bokeh_defs))
     ]
-    if t5 > hook_end + 1.5:
-        bot_tweens.append(f'tl.to("#bot-mascot", {{ y: 90, opacity: 0, scale: 0.80, duration: 0.45, ease: "power2.in" }}, {hook_end:.2f});')
-        bot_tweens.append(f'tl.fromTo("#bot-mascot", {{ y: 90, opacity: 0, scale: 0.76 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.52, ease: "back.out(1.7)" }}, {t5 + 0.12:.2f});')
-    bs = 1.0
-    b_idx = 0
-    while bs + 2.0 <= dur:
-        if bs < hook_end or bs >= t5 - 0.1:
-            btilt = 5 if b_idx % 2 == 0 else -5
-            bot_tweens.append(f'tl.to("#bot-mascot", {{ y: -14, rotation: {btilt}, duration: 1.0, ease: "sine.inOut" }}, {bs:.2f});')
-            bot_tweens.append(f'tl.to("#bot-mascot", {{ y: 0, rotation: 0, duration: 1.0, ease: "sine.inOut" }}, {bs + 1.0:.2f});')
-            bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 24, duration: 0.5, ease: "sine.inOut" }}, {bs:.2f});')
-            bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: -8, duration: 0.5, ease: "sine.inOut" }}, {bs + 0.5:.2f});')
-            bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 16, duration: 0.5, ease: "sine.inOut" }}, {bs + 1.0:.2f});')
-            bot_tweens.append(f'tl.to("#bot-arm", {{ rotation: 0, duration: 0.5, ease: "sine.inOut" }}, {bs + 1.5:.2f});')
-            bot_tweens.append(f'tl.to("#bot-beacon", {{ scale: 1.38, opacity: 1, duration: 0.5, ease: "sine.inOut" }}, {bs:.2f});')
-            bot_tweens.append(f'tl.to("#bot-beacon", {{ scale: 0.9, opacity: 0.55, duration: 0.5, ease: "sine.inOut" }}, {bs + 0.5:.2f});')
-        bs += 2.0
-        b_idx += 1
-    bb = 3.2
-    while bb + 0.2 < dur:
-        bot_tweens.append(f'tl.to("#bot-eyes", {{ scaleY: 0.1, duration: 0.07 }}, {bb:.2f});')
-        bot_tweens.append(f'tl.to("#bot-eyes", {{ scaleY: 1, duration: 0.09 }}, {bb + 0.07:.2f});')
-        bb += 4.2
 
-    # 3 floating STEM SVG props (atom, code badge, rocket)
-    prop_tweens = [
-        f'tl.fromTo("#rprop-atom", {{ rotation: 0 }}, {{ rotation: 360, duration: {dur}, ease: "none" }}, 0);',
-    ]
-    pt = 0.0
-    pstep = 0
-    while pt + 3.0 <= dur + 0.5:
-        if pstep % 2 == 0:
-            prop_tweens.append(f'tl.to("#rprop-atom", {{ y: -18, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
-            prop_tweens.append(f'tl.to("#rprop-code", {{ y: -16, rotation: -8, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
-            prop_tweens.append(f'tl.to("#rprop-rocket", {{ y: -24, x: 10, rotation: 8, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
-        else:
-            prop_tweens.append(f'tl.to("#rprop-atom", {{ y: 0, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
-            prop_tweens.append(f'tl.to("#rprop-code", {{ y: 0, rotation: 6, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
-            prop_tweens.append(f'tl.to("#rprop-rocket", {{ y: 0, x: 0, rotation: -6, duration: 3.0, ease: "sine.inOut" }}, {pt:.2f});')
-        pt += 3.0
-        pstep += 1
-
-    # Floating ambient particles (6 geometric orbs)
-    particle_defs = [
-        (110, 420, 18, pal["accent"], 0.45),
-        (940, 380, 14, pal["sub"], 0.55),
-        (180, 1180, 22, pal["g2"], 0.42),
-        (880, 1120, 16, pal["accent"], 0.48),
-        (520, 290, 10, "#ffffff", 0.38),
-        (260, 740, 12, pal["sub"], 0.42),
-    ]
-    particle_nodes = []
-    particle_tweens = []
-    for pi, (px, py, pr, pcol, pop) in enumerate(particle_defs):
-        particle_nodes.append(
-            f'<div class="orb" id="orb-{pi}" style="left:{px}px;top:{py}px;width:{pr*2}px;height:{pr*2}px;background:{pcol};opacity:{pop};"></div>'
-        )
-        dx = 55 if pi % 2 == 0 else -55
-        dy = -90 if pi % 3 == 0 else -65
-        t_cur = 0.0
-        step = 0
-        seg = 3.2
-        while t_cur + seg <= dur + 0.5:
-            if step % 2 == 0:
-                particle_tweens.append(f'tl.to("#orb-{pi}", {{ x: {dx}, y: {dy}, scale: 1.28, duration: {seg}, ease: "sine.inOut" }}, {t_cur:.2f});')
-            else:
-                particle_tweens.append(f'tl.to("#orb-{pi}", {{ x: 0, y: 0, scale: 0.85, duration: {seg}, ease: "sine.inOut" }}, {t_cur:.2f});')
-            t_cur += seg
-            step += 1
-
-    # Animated 12-bar audio waveform visualizer near bottom-left
-    wave_nodes = []
-    wave_tweens = []
-    for wi in range(12):
-        wave_nodes.append(f'<span class="wbar" id="wbar-{wi}"></span>')
-        t_cur = 0.0
-        step = 0
-        period = 0.32 + (wi % 4) * 0.05
-        while t_cur + period <= dur:
-            h_scale = 0.3 + ((wi * 7 + step * 11) % 10) * 0.09
-            wave_tweens.append(f'tl.to("#wbar-{wi}", {{ scaleY: {h_scale:.2f}, duration: {period:.2f}, ease: "sine.inOut" }}, {t_cur:.2f});')
-            t_cur += period
-            step += 1
-
+    # Local GSAP vendor (0 dependencia CDN)
     gsap_vendor = Path(__file__).resolve().parent / "vendor" / "gsap.min.js"
     if gsap_vendor.exists() and gsap_vendor.stat().st_size > 10000:
-        import shutil as _shutil
-        _shutil.copy2(gsap_vendor, project_dir / "gsap.min.js")
+        shutil.copy2(gsap_vendor, project_dir / "gsap.min.js")
         gsap_script_tag = '<script src="./gsap.min.js"></script>'
     else:
         gsap_script_tag = '<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>'
@@ -905,579 +1057,283 @@ def build_hyperframes_project(
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
     width: 1080px; height: 1920px; overflow: hidden;
-    background: #070b14;
+    background: #04070f;
     font-family: "Inter", "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     color: #f8fafc;
   }}
   #root {{
     position: relative; width: 1080px; height: 1920px;
-    background: #070b14; overflow: hidden;
-  }}
-  /* Continuously drifting tech grid */
-  #grid-layer {{
-    position: absolute; left: -64px; right: -64px; top: -64px; height: 2240px;
-    background-image:
-      linear-gradient(rgba(148,163,184,0.10) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148,163,184,0.10) 1px, transparent 1px);
-    background-size: 64px 64px;
-    pointer-events: none;
-  }}
-  .glow {{
-    position: absolute; border-radius: 9999px; filter: blur(115px);
-    opacity: 0.48; pointer-events: none;
-  }}
-  .glow-1 {{ width: 740px; height: 740px; left: -160px; top: 80px; background: {pal["g1"]}; }}
-  .glow-2 {{ width: 680px; height: 680px; right: -160px; top: 720px; background: {pal["g2"]}; }}
-  .glow-3 {{ width: 580px; height: 580px; left: 160px; bottom: 140px; background: {pal["g3"]}; opacity: 0.34; }}
-  .orb {{
-    position: absolute; border-radius: 9999px; pointer-events: none; z-index: 4;
-    box-shadow: 0 0 28px rgba(255,255,255,0.28);
+    background: #04070f; overflow: hidden;
   }}
 
-  /* Top progress bar */
-  .top-bar {{
-    position: absolute; top: 0; left: 0; width: 1080px; height: 13px;
-    background: rgba(255,255,255,0.1); z-index: 30;
+  /* Full-bleed Cinema Scenes */
+  .cinema-scene {{
+    position: absolute; inset: 0;
+    opacity: 0; overflow: hidden;
   }}
-  .top-bar-fill {{
-    height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0);
-    background: linear-gradient(90deg, {pal["accent"]}, {pal["sub"]});
+  .mood-glow {{
+    position: absolute; width: 820px; height: 820px; border-radius: 999px;
+    left: 130px; top: 340px; filter: blur(150px); opacity: 0.34; pointer-events: none;
   }}
-
-  /* Header (moved down into vertical safe zone) */
-  .header {{
-    position: absolute; top: 230px; left: 60px; right: 60px;
-    display: flex; align-items: center; justify-content: space-between; z-index: 20;
+  .light-streak {{
+    position: absolute; width: 920px; height: 220px; top: 440px; left: 80px;
+    transform: rotate(-18deg); filter: blur(44px); opacity: 0; pointer-events: none;
   }}
-  .pill {{
-    background: {pal["accent"]}; color: {pal["accent_ink"]};
-    font-weight: 900; font-size: 27px; letter-spacing: 0.06em;
-    padding: 13px 26px; border-radius: 16px;
-    box-shadow: 0 14px 36px rgba(250,204,21,0.34);
+  .cinema-grid {{
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(226,232,240,0.14) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+    opacity: 0.28; pointer-events: none;
   }}
-  .timer-wrap {{
-    position: relative; width: 104px; height: 104px;
-    display: flex; align-items: center; justify-content: center;
-  }}
-  .timer-wrap svg {{ position: absolute; inset: 0; transform: rotate(-90deg); }}
-  .timer-label {{ position: relative; width: 80px; height: 60px; text-align: center; }}
-  .timer-num {{ position: absolute; left: 0; right: 0; top: 2px; font-size: 34px; font-weight: 800; color: #fff; opacity: 0; }}
-  .timer-unit {{ position: absolute; left: 0; right: 0; bottom: 0; font-size: 16px; color: #94a3b8; font-weight: 600; }}
-
-  /* Headline */
-  .headline {{
-    position: absolute; top: 356px; left: 60px; right: 60px;
-    text-align: center; z-index: 15;
-  }}
-  .headline h1 {{
-    font-size: {h1_size}px; font-weight: 900; line-height: 1.08; letter-spacing: -0.025em;
-    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  }}
-  .headline .sub {{
-    margin-top: 10px; padding: 0 36px; font-size: 25px; color: {pal["sub"]}; font-style: italic; font-weight: 600; line-height: 1.28;
-  }}
-
-  /* Stage for kinetic v3 Pro scenes (expanded safe zone) */
-  .amb-stem {{
-    position: absolute; left: 0; top: 430px; width: 1080px; height: 960px;
-    z-index: 3; pointer-events: none; opacity: 0.34;
-  }}
-  #camera-rig {{
-    position: absolute; inset: 0; transform-origin: 540px 880px; z-index: 12;
-  }}
-  .stage {{
-    position: absolute; top: {stage_top}px; left: 48px; right: 48px; height: {stage_h}px; z-index: 12;
-  }}
-  /* Audio-synced Storyboard Vertical Cards (v3 Pro 2.5D glass) */
-  .sbv-card, .sbv-panel {{
-    width: 940px; border-radius: 34px; padding: 38px 34px;
-    background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(9, 14, 28, 0.92));
-    border: 2.5px solid {pal["border"]};
-    box-shadow: 0 36px 96px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.16);
-    text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 16px;
-  }}
-  .sbv-ico-ring-wrap {{
-    position: relative; display: flex; align-items: center; justify-content: center;
-    border-radius: 999px;
-    background: radial-gradient(circle, rgba(250,204,21,0.18), rgba(56,189,248,0.06));
-    box-shadow: 0 20px 50px rgba(0,0,0,0.48);
-  }}
-  .sbv-ring-svg {{ position: absolute; inset: 0; pointer-events: none; }}
-  .sbv-ico-inner {{ position: relative; display: flex; align-items: center; justify-content: center; z-index: 2; }}
-  .sbv-accent-bar {{
-    width: 220px; height: 7px; border-radius: 999px;
-    transform-origin: center center; transform: scaleX(0);
-    box-shadow: 0 0 18px rgba(56,189,248,0.45);
-  }}
-  .sbv-ico-ring {{
-    width: 170px; height: 170px; border-radius: 999px;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle, rgba(250,204,21,0.18), rgba(56,189,248,0.08));
-    border: 3px solid {pal["accent"]};
-    box-shadow: 0 18px 44px rgba(0,0,0,0.45);
-  }}
-  .sbv-head {{
-    display: inline-block; padding: 8px 26px; border-radius: 999px;
-    background: rgba(15,23,42,0.95); border: 2px solid {pal["accent"]};
-    font-size: 24px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
-  }}
-  .sbv-title {{ font-size: 42px; font-weight: 900; line-height: 1.14; color: #f8fafc; }}
-  .sbv-stat {{ font-size: 112px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; }}
-  .sbv-pill {{
-    display: inline-block; padding: 10px 24px; border-radius: 999px;
-    background: rgba(15,23,42,0.95); border: 2px solid {pal["accent"]};
-    font-size: 23px; font-weight: 800; line-height: 1.25;
-  }}
-  .sbv-caption {{ font-size: 24px; font-weight: 600; color: #cbd5e1; line-height: 1.3; max-width: 820px; }}
-  .sbv-spoken {{ font-size: 33px; font-weight: 800; color: #f8fafc; line-height: 1.28; max-width: 800px; }}
-  .sbv-stack {{ width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }}
-  .sbv-row {{
-    width: 100%; display: flex; align-items: center; gap: 20px; text-align: left;
-    padding: 16px 24px; border-radius: 22px;
-    background: rgba(30, 41, 59, 0.85); border: 2px solid {pal["sub"]};
-  }}
-  .sbv-row-ico {{ width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }}
-  .sbv-row-txt {{ display: flex; flex-direction: column; gap: 3px; }}
-  .sbv-row-txt strong {{ font-size: 29px; font-weight: 800; color: #f8fafc; }}
-  .sbv-row-txt span {{ font-size: 22px; font-weight: 600; color: #cbd5e1; }}
-  .sbv-plus {{ font-size: 30px; font-weight: 900; line-height: 1; }}
-  .sbv-ba-row {{ width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }}
-  .sbv-ba-box {{
-    flex: 1; min-height: 300px; border-radius: 24px; padding: 24px 16px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-    background: rgba(30, 41, 59, 0.86); border: 2.5px solid #94a3b8;
-  }}
-  .sbv-ba-box strong {{ font-size: 26px; font-weight: 800; color: #f8fafc; }}
-  .sbv-ba-box span {{ font-size: 20px; font-weight: 600; color: #cbd5e1; }}
-  .sbv-arrow {{
-    width: 58px; height: 58px; border-radius: 999px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    background: #0f172a; border: 3px solid {pal["accent"]}; font-size: 34px; font-weight: 900;
-  }}
-  .sbv-grid4 {{ width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }}
-  .sbv-tile {{
-    min-height: 196px; border-radius: 22px; padding: 18px 14px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-    background: rgba(30, 41, 59, 0.86); border: 2.5px solid {pal["sub"]};
-  }}
-  .sbv-tile span {{ font-size: 22px; font-weight: 800; color: #f8fafc; line-height: 1.18; }}
-  .scene {{
+  .cinema-inner {{
     position: absolute; inset: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    opacity: 0;
+    padding: 250px 58px 470px;
+    transform-origin: 540px 840px;
+  }}
+  .bokeh {{
+    position: absolute; border-radius: 999px; filter: blur(48px);
+    pointer-events: none; z-index: 42;
   }}
 
-  /* Scene 1: Hook Impact Slam */
-  .impact-card {{
-    width: 900px; text-align: center; padding: 62px 44px; border-radius: 34px;
-    background: rgba(15, 23, 42, 0.88);
-    border: 2px solid {pal["border"]};
-    box-shadow: 0 34px 86px rgba(0,0,0,0.55);
+  /* Razor-thin top progress bar */
+  .top-bar {{ position: absolute; top: 0; left: 0; width: 1080px; height: 9px; background: rgba(255,255,255,0.10); z-index: 90; }}
+  .top-bar-fill {{ height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, {pal["accent"]}, {pal["sub"]}); }}
+
+  /* Minimal floating HUD */
+  .hud-top {{
+    position: absolute; top: 185px; left: 54px; right: 54px;
+    display: flex; align-items: center; justify-content: space-between; z-index: 80;
   }}
-  .impact-tag {{
-    display: inline-block; font-size: 26px; font-weight: 900; letter-spacing: 0.08em;
-    color: {pal["accent"]}; margin-bottom: 20px; text-transform: uppercase;
+  .hud-pill {{
+    padding: 10px 22px; border-radius: 999px;
+    background: rgba(7, 11, 20, 0.56);
+    border: 1.8px solid rgba(250, 204, 21, 0.62);
+    color: {pal["accent"]}; font-size: 22px; font-weight: 900; letter-spacing: 0.08em;
+    backdrop-filter: blur(8px);
   }}
-  .impact-ico {{
-    width: 158px; height: 158px; margin: 0 auto 22px;
-    border-radius: 999px;
+  .timer-wrap {{ position: relative; width: 82px; height: 82px; display: flex; align-items: center; justify-content: center; }}
+  .timer-wrap svg {{ position: absolute; inset: 0; transform: rotate(-90deg); }}
+  .timer-label {{ position: relative; width: 64px; height: 42px; text-align: center; }}
+  .timer-num {{ position: absolute; left: 0; right: 0; top: 0; font-size: 28px; font-weight: 900; color: #fff; opacity: 0; }}
+  .timer-unit {{ position: absolute; left: 0; right: 0; bottom: 0; font-size: 13px; color: #cbd5e1; font-weight: 700; }}
+
+  /* Shared Cinema Typography */
+  .v4-kicker {{
+    display: inline-block; padding: 9px 24px; border-radius: 999px;
+    border: 2px solid; background: rgba(7,11,20,0.48);
+    font-size: 22px; font-weight: 900; letter-spacing: 0.12em;
+    margin-bottom: 18px;
+  }}
+  .v4-sec-title {{
+    font-size: 46px; font-weight: 900; letter-spacing: -0.02em; text-align: center;
+    text-shadow: 0 12px 32px rgba(0,0,0,0.55); margin-bottom: 24px;
+  }}
+  .v4-hero-wrap {{
+    width: 620px; height: 480px; display: flex; align-items: center; justify-content: center;
+    filter: drop-shadow(0 28px 54px rgba(0,0,0,0.58));
+  }}
+  .v4-hero-svg {{ width: 620px; height: 480px; display: block; }}
+
+  /* Hook Layout */
+  .v4-hook-layout, .v4-edit-layout {{
+    width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+  }}
+  .v4-hook-h1 {{
+    font-size: 56px; font-weight: 900; line-height: 1.09; letter-spacing: -0.025em;
+    max-width: 920px; text-shadow: 0 14px 36px rgba(0,0,0,0.65);
+  }}
+  .v4-underline {{ width: 420px; height: 9px; border-radius: 999px; transform-origin: left center; transform: scaleX(0); margin: 4px 0 8px; }}
+  .v4-hook-sub, .v4-edit-sub {{
+    font-size: 29px; font-weight: 600; color: #dbeafe; line-height: 1.32; max-width: 860px;
+    text-shadow: 0 6px 20px rgba(0,0,0,0.6);
+  }}
+  .v4-edit-title {{
+    font-size: 54px; font-weight: 900; line-height: 1.1; letter-spacing: -0.025em; max-width: 900px;
+    text-shadow: 0 14px 34px rgba(0,0,0,0.62);
+  }}
+  .v4-caption-line {{
+    margin-top: 24px; font-size: 26px; font-weight: 600; color: #cbd5e1; text-align: center; max-width: 860px; line-height: 1.32;
+  }}
+
+  /* Layout A: Vertical Neon Spine Timeline */
+  .v4-tl-layout {{ width: 100%; display: flex; flex-direction: column; align-items: center; }}
+  .v4-tl-wrap {{ position: relative; width: 880px; display: flex; flex-direction: column; gap: 38px; padding: 14px 0; }}
+  .v4-tl-spine {{
+    position: absolute; left: 56px; top: 34px; bottom: 34px; width: 7px; border-radius: 999px;
+    transform-origin: center top; box-shadow: 0 0 22px rgba(56,189,248,0.65);
+  }}
+  .v4-tl-row {{ position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; }}
+  .v4-tl-dot {{
+    width: 118px; height: 118px; border-radius: 999px; flex-shrink: 0;
+    background: rgba(9, 14, 28, 0.94); border: 4px solid;
     display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle, rgba(250,204,21,0.22), rgba(56,189,248,0.10));
-    border: 2px solid {pal["border"]};
-    box-shadow: 0 18px 46px rgba(0,0,0,0.45);
   }}
-  .cta-diploma {{
-    width: 96px; height: 96px; margin: 0 auto 10px;
-    border-radius: 999px;
+  .v4-tl-txt {{ display: flex; flex-direction: column; gap: 5px; text-align: left; }}
+  .v4-tl-step {{ font-size: 19px; font-weight: 900; letter-spacing: 0.12em; }}
+  .v4-tl-txt strong {{ font-size: 40px; font-weight: 900; color: #fff; line-height: 1.1; }}
+  .v4-tl-txt span:last-child {{ font-size: 27px; font-weight: 600; color: #cbd5e1; }}
+
+  /* Layout B: Diagonal Split VS */
+  .v4-vs-layout {{ width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }}
+  .v4-vs-title {{ font-size: 44px; font-weight: 900; text-align: center; margin-bottom: 10px; letter-spacing: -0.02em; }}
+  .v4-vs-half {{
+    width: 940px; border-radius: 30px; padding: 36px 38px;
+    display: flex; align-items: center; gap: 30px;
+  }}
+  .v4-vs-half.old {{
+    background: linear-gradient(135deg, rgba(127,29,29,0.52), rgba(15,23,42,0.78));
+    border: 2.5px solid rgba(248,113,113,0.55);
+  }}
+  .v4-vs-half.good {{
+    background: linear-gradient(135deg, rgba(6,78,59,0.52), rgba(14,116,144,0.62));
+    border: 3px solid;
+    box-shadow: 0 24px 64px rgba(14,165,233,0.28);
+  }}
+  .v4-vs-ico {{ width: 124px; height: 124px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }}
+  .v4-vs-txt {{ display: flex; flex-direction: column; gap: 6px; text-align: left; }}
+  .v4-vs-tag {{ font-size: 20px; font-weight: 900; letter-spacing: 0.1em; }}
+  .v4-vs-tag.bad {{ color: #fca5a5; }}
+  .v4-vs-txt strong {{ font-size: 40px; font-weight: 900; color: #fff; }}
+  .v4-vs-txt p {{ font-size: 26px; color: #e2e8f0; font-weight: 600; }}
+  .v4-vs-divider {{ position: relative; width: 1020px; height: 68px; display: flex; align-items: center; justify-content: center; }}
+  .v4-vs-slash {{ position: absolute; left: -20px; right: -20px; height: 8px; border-radius: 999px; transform-origin: center center; }}
+  .v4-vs-badge {{
+    position: relative; z-index: 2; width: 88px; height: 88px; border-radius: 999px;
     display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle, rgba(250,204,21,0.28), rgba(56,189,248,0.08));
-    border: 2px solid {pal["accent"]};
-    box-shadow: 0 16px 38px rgba(250,204,21,0.25);
-  }}
-  .impact-card h2 {{ font-size: 52px; font-weight: 900; line-height: 1.15; margin-bottom: 24px; }}
-  .impact-line {{
-    height: 10px; width: 420px; margin: 0 auto; border-radius: 999px;
-    background: linear-gradient(90deg, {pal["accent"]}, {pal["sub"]});
-    transform-origin: left center; transform: scaleX(0);
+    font-size: 32px; font-weight: 900; box-shadow: 0 12px 34px rgba(0,0,0,0.55);
   }}
 
-  /* Chapter-themed Hero Visual Card (Scene 2) */
-  .hero-card {{
-    width: 920px; border-radius: 30px; padding: 28px 30px 30px;
-    background: rgba(15, 23, 42, 0.90);
-    border: 2px solid {pal["border"]};
-    box-shadow: 0 36px 90px rgba(0,0,0,0.58);
-    text-align: center;
-  }}
-  .hero-tag {{
-    font-size: 26px; font-weight: 900; letter-spacing: 0.06em;
-    color: {pal["accent"]}; margin-bottom: 12px;
-  }}
-  .hero-caption {{
-    margin-top: 14px; font-size: 26px; font-weight: 700; color: #e2e8f0; line-height: 1.28;
+  /* Layout C: Giant Kinetic Poster */
+  .v4-poster-layout {{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }}
+  .v4-poster-ring-wrap {{ position: relative; width: 520px; height: 520px; display: flex; align-items: center; justify-content: center; }}
+  .v4-poster-ring-wrap svg {{ position: absolute; inset: 0; }}
+  .v4-poster-num {{ position: relative; font-weight: 900; letter-spacing: -0.04em; text-shadow: 0 18px 46px rgba(0,0,0,0.65); }}
+  .v4-poster-title {{ font-size: 50px; font-weight: 900; color: #fff; max-width: 880px; }}
+  .v4-poster-ribbon {{
+    padding: 12px 30px; border-radius: 999px; border: 2.5px solid;
+    background: rgba(7,11,20,0.55); font-size: 26px; font-weight: 800; transform-origin: center center;
   }}
 
-  /* Scene 2: macOS Browser Window + Loading Bar */
-  .browser {{
-    width: 920px; border-radius: 28px; overflow: hidden;
-    background: #ffffff; color: #0f172a;
-    box-shadow: 0 36px 90px rgba(0,0,0,0.58), 0 0 0 2px rgba(255,255,255,0.18);
+  /* Layout D: 3D Floating Bento Mosaic */
+  .v4-bento-layout {{ width: 100%; display: flex; flex-direction: column; align-items: center; }}
+  .v4-bento-grid {{
+    width: 900px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; perspective: 1000px;
   }}
-  .browser-top {{
-    height: 76px; background: #e2e8f0; padding: 0 26px;
-    display: flex; align-items: center; gap: 14px;
+  .v4-bento-tile {{
+    min-height: 248px; border-radius: 28px; padding: 26px 18px;
+    background: linear-gradient(155deg, rgba(15,23,42,0.82), rgba(7,11,20,0.72));
+    border: 2.5px solid;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.42);
   }}
-  .dot {{ width: 18px; height: 18px; border-radius: 50%; }}
-  .dot.r {{ background: #ef4444; }} .dot.y {{ background: #facc15; }} .dot.g {{ background: #22c55e; }}
-  .url-bar {{
-    margin-left: 14px; flex: 1; background: #fff; border-radius: 12px;
-    padding: 11px 20px; font-family: monospace; font-size: 24px; color: #334155;
-  }}
-  .load-strip {{ height: 7px; background: #cbd5e1; width: 100%; }}
-  .load-fill {{
-    height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0);
-    background: linear-gradient(90deg, {pal["g1"]}, {pal["sub"]});
-  }}
-  .browser-body {{ padding: 44px; background: linear-gradient(135deg, #f8fafc, #e0f2fe); }}
-  .step-bubble {{
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 66px; height: 66px; border-radius: 50%;
-    background: {pal["accent"]}; color: #0f172a; font-weight: 900; font-size: 34px;
-    margin-bottom: 22px; box-shadow: 0 10px 24px rgba(250,204,21,0.42);
-  }}
-  .browser-body h2 {{ font-size: 39px; line-height: 1.24; color: #0f172a; margin-bottom: 22px; }}
-  .code-chip {{
-    display: inline-block; background: #0f172a; color: {pal["sub"]};
-    font-family: monospace; font-size: 25px; padding: 14px 22px; border-radius: 14px;
-  }}
+  .v4-bento-tile span {{ font-size: 28px; font-weight: 800; color: #f8fafc; text-align: center; line-height: 1.2; }}
 
-  /* Scene 3: Animated STEM Network Diagram */
-  .net-panel {{
-    width: 920px; height: 585px; position: relative;
-    background: rgba(15,23,42,0.88); border: 2px solid {pal["border"]};
-    border-radius: 30px; box-shadow: 0 30px 75px rgba(0,0,0,0.55);
+  /* CTA Finale Scene */
+  .cta-scene {{
+    position: absolute; inset: 0; z-index: 60; opacity: 0;
+    background: radial-gradient(960px 840px at 50% 40%, #1d4ed8 0%, #0f172a 58%, #04070f 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 230px 58px 460px; text-align: center;
   }}
-  .net-title {{
-    position: absolute; top: 26px; left: 0; right: 0; text-align: center;
-    font-size: 30px; font-weight: 800; color: {pal["accent"]}; letter-spacing: 0.04em;
+  .cta-halo {{
+    width: 162px; height: 162px; border-radius: 999px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(250,204,21,0.34), rgba(56,189,248,0.08));
+    border: 3px solid {pal["accent"]};
+    box-shadow: 0 0 60px rgba(250,204,21,0.40);
   }}
-  .net-node {{
-    position: absolute; width: 220px; height: 140px; border-radius: 24px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    font-weight: 800; font-size: 26px;
-    background: linear-gradient(145deg, rgba(30,41,59,0.96), rgba(15,23,42,0.96));
-    border: 2px solid {pal["sub"]};
-    box-shadow: 0 20px 44px rgba(0,0,0,0.45);
-    opacity: 0;
-  }}
-  .net-node span.ico {{ font-size: 40px; }}
-  .net-link {{
-    position: absolute; height: 8px; border-radius: 999px;
-    background: linear-gradient(90deg, {pal["accent"]}, {pal["sub"]});
-    transform-origin: left center; transform: scaleX(0);
-  }}
-  .net-link-v {{
-    position: absolute; width: 8px; border-radius: 999px;
-    background: linear-gradient(180deg, {pal["accent"]}, {pal["sub"]});
-    transform-origin: top center; transform: scaleY(0);
-  }}
-
-  /* Scene 4: 3 Staggered Kinetic Cards */
-  .cards-stack {{ width: 920px; display: flex; flex-direction: column; gap: 22px; }}
-  .concept-card {{
-    background: rgba(15, 23, 42, 0.92);
-    border: 2px solid {pal["border"]};
-    border-radius: 26px; padding: 28px 32px;
-    display: flex; align-items: center; gap: 24px;
-    box-shadow: 0 24px 54px rgba(0,0,0,0.48);
-  }}
-  .concept-icon {{
-    width: 82px; height: 82px; border-radius: 20px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center; font-size: 42px;
-    background: rgba(30, 41, 59, 0.92);
-    border: 2px solid {pal["border"]};
-    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
-  }}
-  .concept-card h3 {{ font-size: 30px; color: {pal["accent"]}; margin-bottom: 6px; }}
-  .concept-card p {{ font-size: 26px; color: #e2e8f0; line-height: 1.3; }}
-
-  /* Scene 5: Comparison & Rising Bars */
-  .chart-panel {{
-    width: 920px; background: rgba(15, 23, 42, 0.92);
-    border: 2px solid {pal["border"]};
-    border-radius: 28px; padding: 40px;
-    box-shadow: 0 30px 70px rgba(0,0,0,0.52);
-  }}
-  .compare-row {{ display: flex; justify-content: space-between; gap: 20px; margin-bottom: 34px; }}
-  .badge-no, .badge-yes {{
-    flex: 1; text-align: center; padding: 18px; border-radius: 16px;
-    font-size: 28px; font-weight: 800;
-  }}
-  .badge-no {{ background: rgba(239,68,68,0.22); border: 2px solid #ef4444; color: #fca5a5; }}
-  .badge-yes {{ background: rgba(34,197,94,0.22); border: 2px solid #22c55e; color: #86efac; }}
-  .bars {{
-    display: flex; align-items: flex-end; justify-content: space-around;
-    height: 280px; padding-top: 24px; border-bottom: 2px solid rgba(148,163,184,0.28);
-  }}
-  .bar-col {{ display: flex; flex-direction: column; align-items: center; gap: 14px; width: 170px; }}
-  .bar {{ width: 112px; height: 0px; border-radius: 18px 18px 4px 4px; background: linear-gradient(180deg, #38bdf8, #6366f1); }}
-  .bar.gold {{ background: linear-gradient(180deg, #facc15, #f59e0b); }}
-  .bar.green {{ background: linear-gradient(180deg, #34d399, #059669); }}
-  .bar-lbl {{ font-size: 24px; font-weight: 700; color: #cbd5e1; }}
-
-  /* Scene 6: CTA Finale */
-  .cta-box {{
-    width: 900px; text-align: center; padding: 32px 34px; border-radius: 34px;
-    background: linear-gradient(145deg, rgba(14,165,233,0.25), rgba(99,102,241,0.32));
-    border: 2px solid {pal["sub"]};
-    box-shadow: 0 36px 90px rgba(14,165,233,0.28);
-  }}
-  .cta-box h2 {{ font-size: 50px; font-weight: 900; margin-bottom: 12px; }}
-  .cta-box p {{ font-size: 27px; color: #cbd5e1; margin-bottom: 22px; line-height: 1.3; }}
+  .cta-scene h2 {{ font-size: 56px; font-weight: 900; margin-bottom: 14px; letter-spacing: -0.02em; }}
+  .cta-scene p {{ font-size: 29px; color: #dbeafe; margin-bottom: 28px; max-width: 780px; }}
   .cta-pill {{
-    display: inline-block; background: {pal["accent"]}; color: {pal["accent_ink"]};
-    font-size: 34px; font-weight: 900; padding: 17px 40px; border-radius: 20px;
-    box-shadow: 0 18px 40px rgba(250,204,21,0.35);
+    display: inline-block; background: {pal["accent"]}; color: #070b14;
+    font-size: 38px; font-weight: 900; padding: 20px 48px; border-radius: 22px;
+    box-shadow: 0 20px 54px rgba(250,204,21,0.42);
   }}
-  .ig-tag {{
-    margin-top: 16px; font-size: 25px; font-weight: 700; color: #ffffff;
-  }}
-  .cta-align-wrap {{
-    margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px;
-  }}
-  .cta-align-kicker {{
-    font-size: 18px; font-weight: 800; letter-spacing: 0.14em;
-    color: #94a3b8; text-transform: uppercase;
-  }}
-  .align-badges {{
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
-  }}
+  .ig-tag {{ margin-top: 20px; font-size: 27px; font-weight: 700; color: #ffffff; }}
+  .cta-align-kicker {{ margin-top: 22px; font-size: 18px; font-weight: 800; letter-spacing: 0.14em; color: #94a3b8; text-transform: uppercase; }}
+  .align-badges {{ margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }}
   .align-chip {{
-    display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 14px;
-    font-size: 24px; font-weight: 800; letter-spacing: 0.02em;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+    display: inline-flex; align-items: center; padding: 10px 22px; border-radius: 14px;
+    font-size: 24px; font-weight: 800; border: 2px solid;
   }}
-  .align-chip.bluebook {{
-    background: linear-gradient(135deg, rgba(250,204,21,0.20), rgba(245,158,11,0.08));
-    border: 2px solid rgba(250,204,21,0.78); color: #fde047;
-  }}
-  .align-chip.ngss {{
-    background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(14,165,233,0.08));
-    border: 2px solid rgba(56,189,248,0.78); color: #7dd3fc;
-  }}
-  .align-chip.csta {{
-    background: linear-gradient(135deg, rgba(167,139,250,0.22), rgba(124,58,237,0.08));
-    border: 2px solid rgba(167,139,250,0.78); color: #d8b4fe;
-  }}
-  .align-chip.sep {{
-    background: linear-gradient(135deg, rgba(52,211,153,0.22), rgba(16,185,129,0.08));
-    border: 2px solid rgba(52,211,153,0.78); color: #6ee7b7;
-  }}
+  .align-chip.bluebook {{ background: rgba(250,204,21,0.16); border-color: rgba(250,204,21,0.82); color: #fde047; }}
+  .align-chip.ngss {{ background: rgba(56,189,248,0.18); border-color: rgba(56,189,248,0.82); color: #7dd3fc; }}
+  .align-chip.csta {{ background: rgba(167,139,250,0.18); border-color: rgba(167,139,250,0.82); color: #d8b4fe; }}
+  .align-chip.sep {{ background: rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.82); color: #6ee7b7; }}
   .cta-credit {{
-    margin-top: 16px; display: inline-block; padding: 8px 24px; border-radius: 999px;
-    background: rgba(56, 189, 248, 0.14);
-    border: 1.5px solid rgba(96, 239, 255, 0.7);
-    font-size: 27px; font-weight: 800; letter-spacing: 0.04em;
-    color: #60efff;
-    text-shadow: 0 0 18px rgba(56, 189, 248, 0.85), 0 2px 10px rgba(0,0,0,0.75);
-    box-shadow: 0 0 24px rgba(56, 189, 248, 0.28);
+    margin-top: 20px; display: inline-block; padding: 9px 26px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16); border: 1.5px solid rgba(96, 239, 255, 0.72);
+    font-size: 27px; font-weight: 800; color: #60efff;
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
   }}
 
-  /* Mascot 1: Profe STEM (Right, raised into safe zone) */
-  .mascot {{
-    position: absolute; right: 26px; bottom: 235px; width: 265px; height: 298px;
-    z-index: 25; pointer-events: none; opacity: 0;
-  }}
-  #mascot-arm {{ transform-origin: 58px 232px; }}
-  #mascot-eyes {{ transform-origin: 130px 142px; }}
+  /* Dynamic edge-peek Mascots v4 */
+  .v4-bot {{ position: absolute; left: 26px; bottom: 260px; width: 186px; height: 186px; z-index: 75; pointer-events: none; opacity: 0; }}
+  .v4-profe {{ position: absolute; right: 18px; bottom: 242px; width: 232px; height: 270px; z-index: 75; pointer-events: none; opacity: 0; }}
 
-  /* Mascot 2: Bot Tutor IA (Left, raised above waveform in safe zone) */
-  .bot-mascot {{
-    position: absolute; left: 40px; bottom: 355px; width: 155px; height: 178px;
-    z-index: 25; pointer-events: none; opacity: 0; transform-origin: 78px 142px;
-  }}
-  #bot-arm {{ transform-origin: 184px 190px; }}
-  #bot-beacon {{ transform-origin: 120px 30px; }}
-  #bot-eyes {{ transform-origin: 120px 128px; }}
-
-  /* Floating background SVG STEM props */
-  .rprop {{
-    position: absolute; z-index: 5; pointer-events: none;
-    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45));
-  }}
-  #rprop-atom {{ left: 26px; top: 506px; width: 72px; height: 72px; }}
-  #rprop-atom svg {{ width: 72px; height: 72px; }}
-  #rprop-code {{ right: 26px; top: 510px; width: 86px; height: 54px; }}
-  #rprop-code svg {{ width: 86px; height: 54px; }}
-  #rprop-rocket {{ left: 54px; top: 1210px; width: 82px; height: 98px; }}
-
-  /* Waveform visualizer */
-  .wave-wrap {{
-    position: absolute; left: 60px; bottom: 292px; height: 54px;
-    display: flex; align-items: flex-end; gap: 10px; z-index: 24;
-  }}
-  .wbar {{
-    width: 11px; height: 50px; border-radius: 999px;
-    background: linear-gradient(180deg, {pal["accent"]}, {pal["sub"]});
-    transform-origin: center bottom; transform: scaleY(0.3);
-  }}
-
-  /* Punchy kinetic captions with clean stroke */
-  .captions-box {{
-    position: absolute; left: 52px; right: 52px; bottom: 515px; height: 145px; z-index: 28;
-  }}
+  /* Word-by-word Kinetic Pill Captions */
+  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 325px; height: 150px; z-index: 85; pointer-events: none; }}
   .caption-text {{
     position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-    text-align: center; font-size: 52px; font-weight: 900; line-height: 1.2;
-    color: #ffffff;
-    paint-order: stroke fill;
-    -webkit-text-stroke: 4px #070b14;
-    text-shadow: 0 8px 24px rgba(0,0,0,0.85);
-    opacity: 0;
+    text-align: center; font-size: 52px; font-weight: 900; line-height: 1.24;
+    color: #ffffff; text-shadow: 0 8px 26px rgba(0,0,0,0.92); opacity: 0;
   }}
-  .caption-text .hi {{ color: {pal["accent"]}; }}
-  .caption-text .cw {{ display: inline-block; transform-origin: center bottom; color: #ffffff; }}
+  .caption-text .cw {{
+    display: inline-block; padding: 2px 10px; border-radius: 12px;
+    transform-origin: center center; color: #ffffff;
+  }}
 
   .footer-brand {{
-    position: absolute; left: 60px; bottom: 235px;
-    font-size: 25px; font-weight: 700; color: #cbd5e1; letter-spacing: 0.03em;
-    z-index: 24;
+    position: absolute; left: 0; right: 0; bottom: 188px; text-align: center;
+    font-size: 25px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.03em;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.8); z-index: 82;
   }}
-  .footer-yepzhi {{
-    color: #60efff; font-weight: 800;
-    text-shadow: 0 0 14px rgba(56, 189, 248, 0.78);
-  }}
+  .footer-yepzhi {{ color: #60efff; font-weight: 800; text-shadow: 0 0 16px rgba(56,189,248,0.85); }}
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="1080" data-height="1920">
   <audio id="voice" src="./{audio_rel}" data-start="0" data-duration="{dur}" data-track-index="0" data-volume="1"></audio>
 
-  <div id="grid-layer"></div>
-  <div class="glow glow-1" id="glow-1"></div>
-  <div class="glow glow-2" id="glow-2"></div>
-  <div class="glow glow-3" id="glow-3"></div>
-  {"".join(particle_nodes)}
-
-  <!-- Living topic-matched STEM procedural background -->
-  {ambient_svg_html}
-
-  <!-- Floating Chapter-Themed STEM SVG Props -->
-  <div class="rprop" id="rprop-atom">{p1_svg}</div>
-  <div class="rprop" id="rprop-code">{p2_svg}</div>
-  <div class="rprop" id="rprop-rocket">{p3_svg}</div>
-
   <div class="top-bar"><div class="top-bar-fill" id="progress-fill"></div></div>
 
-  <div class="header">
-    <div class="pill">JÓVENESSTEM · MÓDULO {mod_id}</div>
+  <!-- Minimal floating HUD -->
+  <div class="hud-top">
+    <div class="hud-pill">JÓVENESSTEM · {mod_id}</div>
     <div class="timer-wrap">
       <svg viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="50" fill="rgba(15,23,42,0.86)" stroke="rgba(255,255,255,0.16)" stroke-width="8"/>
-        <circle id="ring-prog" cx="60" cy="60" r="50" fill="none" stroke="{pal["accent"]}" stroke-width="8" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="0"/>
+        <circle cx="60" cy="60" r="50" fill="rgba(7,11,20,0.65)" stroke="rgba(255,255,255,0.18)" stroke-width="8"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="{pal["accent"]}" stroke-width="8" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="0"/>
       </svg>
-      <div class="timer-label">
-        {"".join(timer_nodes)}
-        <span class="timer-unit">seg</span>
-      </div>
+      <div class="timer-label">{"".join(timer_nodes)}<span class="timer-unit">s</span></div>
     </div>
   </div>
 
-  <div class="headline" id="headline">
-    <h1>{title}</h1>
-    <div class="sub">{hook}</div>
-  </div>
+  <!-- Full-bleed Cinema Scenes -->
+  {"".join(scene_nodes_html)}
 
-  <div id="camera-rig">
-  <div class="stage">
-{chr(10).join(scene_nodes_html)}
-
-    <!-- SCENE 6: CTA Finale -->
-    <div class="scene" id="scene-6">
-      <div class="cta-box" id="cta-box">
-        <div class="cta-diploma" id="cta-diploma">{cta_diploma_svg}</div>
-        <h2>Certifícate como JovenSTEM</h2>
-        <p>Valida lo que aprendiste hoy con el tutor de IA gratis</p>
-        <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
-        <div class="ig-tag">Síguenos en Instagram · @jovenesstem</div>
-        <div class="cta-align-wrap">
-          <div class="cta-align-kicker">Basado y alineado a</div>
-          <div class="align-badges">
-            <span class="align-chip bluebook">Bluebook · Alberto Yépiz</span>
-            <span class="align-chip ngss">NGSS</span>
-            <span class="align-chip csta">CSTA</span>
-            <span class="align-chip sep">SEP CONOCER</span>
-          </div>
-        </div>
-        <div class="cta-credit">Creado por yepzhi.com</div>
-      </div>
+  <!-- CTA Finale -->
+  <section class="cta-scene" id="scene-cta">
+    <div class="cta-halo" id="cta-diploma">{cta_diploma_svg}</div>
+    <h2>Certifícate como JovenSTEM</h2>
+    <p>Valida lo que aprendiste hoy con el tutor de IA gratis</p>
+    <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
+    <div class="ig-tag">Síguenos en Instagram · @jovenesstem</div>
+    <div class="cta-align-kicker">Basado y alineado a</div>
+    <div class="align-badges">
+      <span class="align-chip bluebook">Bluebook · Alberto Yépiz</span>
+      <span class="align-chip ngss">NGSS</span>
+      <span class="align-chip csta">CSTA</span>
+      <span class="align-chip sep">SEP CONOCER</span>
     </div>
-  </div>
-  </div>
+    <div class="cta-credit">Creado por yepzhi.com</div>
+  </section>
 
-  <!-- Kinetic Captions -->
+  {bokeh_html}
+  {mascots_html}
+
   <div class="captions-box">{"".join(caption_nodes)}</div>
-
-  <!-- Animated Audio Waveform -->
-  <div class="wave-wrap">{"".join(wave_nodes)}</div>
-
-  <!-- Animated SVG Mascot 2: Bot Tutor IA (Left) -->
-  <div class="bot-mascot" id="bot-mascot">
-    <svg viewBox="0 0 240 280" width="155" height="178">
-      <ellipse cx="120" cy="256" rx="54" ry="11" fill="{pal["sub"]}" opacity="0.28"/>
-      <line x1="120" y1="36" x2="120" y2="70" stroke="{pal["sub"]}" stroke-width="7" stroke-linecap="round"/>
-      <circle id="bot-beacon" cx="120" cy="30" r="12" fill="{pal["accent"]}"/>
-      <rect x="66" y="176" width="108" height="72" rx="28" fill="#1e293b" stroke="{pal["sub"]}" stroke-width="4"/>
-      <rect x="96" y="198" width="48" height="24" rx="8" fill="#0f172a" stroke="{pal["accent"]}" stroke-width="2.5"/>
-      <circle cx="110" cy="210" r="4" fill="{pal["accent"]}"/>
-      <circle cx="124" cy="210" r="4" fill="{pal["sub"]}"/>
-      <circle cx="138" cy="210" r="4" fill="#34d399"/>
-      <path d="M66 196 C44 204, 38 220, 48 232" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
-      <g id="bot-arm">
-        <path d="M178 194 C202 182, 212 154, 204 128" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
-        <circle cx="203" cy="122" r="12" fill="{pal["accent"]}"/>
-      </g>
-      <rect x="52" y="68" width="136" height="106" rx="34" fill="#f8fafc" stroke="{pal["sub"]}" stroke-width="5"/>
-      <rect x="34" y="106" width="18" height="36" rx="9" fill="{pal["g1"]}"/>
-      <rect x="188" y="106" width="18" height="36" rx="9" fill="{pal["g1"]}"/>
-      <rect x="68" y="94" width="104" height="58" rx="18" fill="#0f172a"/>
-      <g id="bot-eyes">
-        <circle cx="96" cy="122" r="10" fill="{pal["sub"]}"/>
-        <circle cx="144" cy="122" r="10" fill="{pal["sub"]}"/>
-        <circle cx="99" cy="119" r="3" fill="#ffffff"/>
-        <circle cx="147" cy="119" r="3" fill="#ffffff"/>
-      </g>
-      <path d="M104 140 Q120 150 136 140" fill="none" stroke="{pal["accent"]}" stroke-width="4" stroke-linecap="round"/>
-    </svg>
-  </div>
-
-  <!-- Animated SVG Mascot 1: Profe STEM (Right) -->
-  <div class="mascot" id="mascot">
-    <svg viewBox="0 0 260 300" width="265" height="298">
-      <path d="M55 295 C55 215, 205 215, 205 295 Z" fill="#1e293b" stroke="{pal["sub"]}" stroke-width="4"/>
-      <path d="M105 225 L130 275 L155 225 Z" fill="#f8fafc"/>
-      <g id="mascot-arm">
-        <path d="M58 232 C36 208, 32 170, 42 140" fill="none" stroke="#1e293b" stroke-width="26" stroke-linecap="round"/>
-        <circle cx="42" cy="134" r="15" fill="#f5c6a5"/>
-        <path d="M42 124 L42 104" stroke="#f5c6a5" stroke-width="8" stroke-linecap="round"/>
-      </g>
-      <circle cx="130" cy="140" r="64" fill="#f5c6a5"/>
-      <path d="M68 128 C66 64, 194 64, 192 128 C178 96, 152 88, 130 92 C104 88, 82 100, 68 128 Z" fill="#0f172a"/>
-      <path d="M64 142 C60 66, 200 66, 196 142" fill="none" stroke="{pal["sub"]}" stroke-width="10"/>
-      <rect x="52" y="124" width="18" height="38" rx="9" fill="{pal["g3"]}"/>
-      <rect x="190" y="124" width="18" height="38" rx="9" fill="{pal["g3"]}"/>
-      <circle cx="106" cy="142" r="18" fill="rgba(56,189,248,0.14)" stroke="#0f172a" stroke-width="4"/>
-      <circle cx="154" cy="142" r="18" fill="rgba(56,189,248,0.14)" stroke="#0f172a" stroke-width="4"/>
-      <line x1="124" y1="142" x2="136" y2="142" stroke="#0f172a" stroke-width="4"/>
-      <g id="mascot-eyes">
-        <circle cx="106" cy="142" r="5" fill="#0f172a"/>
-        <circle cx="154" cy="142" r="5" fill="#0f172a"/>
-      </g>
-      <path d="M112 168 Q130 184 148 168" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-    </svg>
-  </div>
-
   <div class="footer-brand">jovenesstem.com · <span class="footer-yepzhi">creado por yepzhi.com</span></div>
 </div>
 
@@ -1485,41 +1341,21 @@ def build_hyperframes_project(
   window.__timelines = window.__timelines || {{}};
   const tl = gsap.timeline({{ paused: true }});
 
-  // Continuous drifting grid, spotlights & top progress bar
-  tl.fromTo("#grid-layer", {{ y: 0 }}, {{ y: -128, duration: {dur}, ease: "none" }}, 0);
-  tl.fromTo("#glow-1", {{ x: 0, y: 0 }}, {{ x: 240, y: 120, duration: {dur}, ease: "sine.inOut" }}, 0);
-  tl.fromTo("#glow-2", {{ x: 0, y: 0 }}, {{ x: -210, y: -160, duration: {dur}, ease: "sine.inOut" }}, 0);
-  tl.fromTo("#glow-3", {{ x: 0, y: 0 }}, {{ x: 140, y: -110, duration: {dur}, ease: "sine.inOut" }}, 0);
   tl.fromTo("#progress-fill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {dur}, ease: "none" }}, 0);
-  tl.fromTo("#headline", {{ y: -48, opacity: 0, scale: 0.94 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.6)" }}, 0);
-
-  // Living STEM background SVG
-  {chr(10).join("  " + ln for ln in ambient_tweens)}
-
-  // Floating orbs & waveform
-  {chr(10).join("  " + ln for ln in particle_tweens)}
-  {chr(10).join("  " + ln for ln in wave_tweens)}
-
-  // Countdown numbers
+  {chr(10).join("  " + ln for ln in bokeh_tweens)}
   {chr(10).join("  " + ln for ln in timer_tweens)}
-
-  // Expressive mascots & floating STEM props
-  {chr(10).join("  " + ln for ln in mascot_tweens)}
-  {chr(10).join("  " + ln for ln in bot_tweens)}
-  {chr(10).join("  " + ln for ln in prop_tweens)}
-
-  // WHOLE-SENTENCE AUDIO-SYNCED SCENES (1..{n_scenes})
   {chr(10).join("  " + ln for ln in scene_tweens)}
+  {chr(10).join("  " + ln for ln in mascot_tweens)}
 
-  // SCENE 6 ({t5} -> {dur}s): Pulsing CTA Finale
-  tl.fromTo("#scene-6", {{ opacity: 0, scale: 0.84, y: 40 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" }}, {t5:.2f});
-  tl.fromTo("#cta-diploma", {{ scale: 0.3, rotation: -12 }}, {{ scale: 1, rotation: 0, duration: 0.65, ease: "back.out(2.0)" }}, {t5 + 0.18:.2f});
-  tl.to("#cta-pill", {{ scale: 1.07, duration: 0.55, ease: "sine.inOut" }}, {t5 + 0.6:.2f});
-  tl.to("#cta-pill", {{ scale: 1.0, duration: 0.55, ease: "sine.inOut" }}, {t5 + 1.15:.2f});
-  tl.to("#cta-pill", {{ scale: 1.07, duration: 0.55, ease: "sine.inOut" }}, {t5 + 1.7:.2f});
-  tl.to("#cta-pill", {{ scale: 1.0, duration: 0.55, ease: "sine.inOut" }}, {t5 + 2.25:.2f});
+  // CTA Finale circular iris reveal + staggered chips
+  tl.fromTo("#scene-cta", {{ opacity: 1, clipPath: "circle(0% at 50% 45%)" }}, {{ clipPath: "circle(135% at 50% 45%)", duration: 0.65, ease: "power3.inOut" }}, {t5:.2f});
+  tl.fromTo("#cta-diploma", {{ scale: 0.2, rotation: -18 }}, {{ scale: 1, rotation: 0, duration: 0.62, ease: "back.out(2.0)" }}, {t5 + 0.18:.2f});
+  tl.fromTo("#cta-pill", {{ scale: 0.78, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }}, {t5 + 0.40:.2f});
+  tl.to("#cta-pill", {{ scale: 1.07, duration: 0.55, ease: "sine.inOut" }}, {t5 + 0.90:.2f});
+  tl.to("#cta-pill", {{ scale: 1.0, duration: 0.55, ease: "sine.inOut" }}, {t5 + 1.45:.2f});
+  tl.fromTo(".align-chip", {{ y: 18, opacity: 0, scale: 0.88 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.36, stagger: 0.09, ease: "back.out(1.7)" }}, {t5 + 0.58:.2f});
 
-  // Punchy kinetic captions
+  // Word-by-word kinetic pill captions
   {chr(10).join("  " + ln for ln in caption_tweens)}
 
   window.__timelines["main"] = tl;

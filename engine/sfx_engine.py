@@ -198,8 +198,32 @@ def _gen_bg_stem_pad(path: Path) -> None:
     _write_stereo_wav(path, left, right)
 
 
+def _gen_impact(path: Path) -> None:
+    """Sub-bass cinematográfico suave (~0.38 s) para Hook y transiciones clave."""
+    dur = 0.38
+    n = int(SR * dur)
+    rng = random.Random(77)
+    phase = 0.0
+    lp = 0.0
+    out = []
+    for i in range(n):
+        t = i / SR
+        tn = i / max(1, n - 1)
+        freq = 42.0 + 78.0 * math.exp(-tn * 10.5)
+        phase += 2.0 * math.pi * freq / SR
+        att = min(1.0, t / 0.005)
+        dec = math.exp(-tn * 6.2)
+        sub = math.sin(phase) * 0.72 + math.sin(phase * 0.5) * 0.16
+        # Transiente de aire muy breve en los primeros 40 ms
+        nz = rng.uniform(-1.0, 1.0)
+        lp += 0.12 * (nz - lp)
+        hit = lp * math.exp(-tn * 28.0) * 0.24
+        out.append((sub + hit) * att * dec * 0.62)
+    _write_stereo_wav(path, out)
+
+
 def ensure_sfx_assets() -> dict[str, Path]:
-    """Garantiza que existan los 6 WAV 48 kHz estéreo cacheados en engine/sfx/."""
+    """Garantiza que existan los 7 WAV 48 kHz estéreo cacheados en engine/sfx/."""
     SFX_DIR.mkdir(parents=True, exist_ok=True)
     generators = {
         "whoosh": _gen_whoosh,
@@ -207,6 +231,7 @@ def ensure_sfx_assets() -> dict[str, Path]:
         "tick": _gen_tick,
         "riser": _gen_riser,
         "chime": _gen_chime,
+        "impact": _gen_impact,
         "bg_stem_pad": _gen_bg_stem_pad,
     }
     paths: dict[str, Path] = {}
@@ -242,16 +267,16 @@ def mix_audio_with_sfx(
         valid_events = []
         for ev in events or []:
             etype = str(ev.get("type") or "").strip().lower()
-            if etype not in ("whoosh", "pop", "tick", "riser", "chime"):
+            if etype not in ("whoosh", "pop", "tick", "riser", "chime", "impact"):
                 continue
             t = float(ev.get("t", 0.0))
             if t < 0.0 or t > dur - 0.05:
                 continue
             vol = max(0.05, min(0.85, float(ev.get("vol", 0.35))))
             valid_events.append((t, etype, vol))
-        # Ordenar y limitar a 16 eventos para mantener FFmpeg rápido y ligero en RAM
+        # Ordenar y limitar a 20 eventos para mantener FFmpeg rápido y ligero en RAM
         valid_events.sort(key=lambda x: x[0])
-        valid_events = valid_events[:16]
+        valid_events = valid_events[:20]
 
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(voice_mp3)]
         cmd.extend(["-stream_loop", "-1", "-t", f"{dur:.3f}", "-i", str(assets["bg_stem_pad"])])
