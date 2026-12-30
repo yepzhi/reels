@@ -157,6 +157,13 @@ def _read_hw_metrics() -> dict:
                         break
     except Exception:
         pass
+    # Espacio libre SSD
+    try:
+        du = shutil.disk_usage(ROOT)
+        out["ssdFree"] = round(du.free / (1024 ** 3), 1)
+        out["ssdTot"] = round(du.total / (1024 ** 3))
+    except Exception:
+        pass
     return out
 
 
@@ -887,7 +894,7 @@ def _render_local_repo_html() -> bytes:
         </div>
       </div>
       <div class="top-right">
-        <span class="pill ssd">💾 {free_gb:.1f} GB libres / {total_gb:.0f} GB</span>
+        <span class="pill ssd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 14h.01M11 14h.01M15 14h2"/></svg><span id="ssd-pill-txt">{free_gb:.1f} GB libres / {total_gb:.0f} GB</span></span>
         <span class="pill">● LAN directo · 0 MB Cloudflare</span>
         <button class="btn ghost" type="button" onclick="location.reload()">↻ Actualizar</button>
       </div>
@@ -1081,6 +1088,7 @@ def _render_local_repo_html() -> bytes:
   const liveStage = document.getElementById('live-stage-txt');
   const liveEta = document.getElementById('live-eta-txt');
   const liveHw = document.getElementById('live-hw-row');
+  const ssdPillTxt = document.getElementById('ssd-pill-txt');
   let _wasLiveActive = false;
   let _liveTimer = null;
 
@@ -1092,6 +1100,9 @@ def _render_local_repo_html() -> bytes:
   }}
 
   function renderHwChips(hw) {{
+    if (ssdPillTxt && hw && hw.ssdFree != null && hw.ssdTot != null) {{
+      ssdPillTxt.textContent = hw.ssdFree.toFixed(1) + ' GB libres / ' + hw.ssdTot + ' GB';
+    }}
     if (!liveHw) return;
     if (!hw || typeof hw !== 'object') {{ liveHw.hidden = true; return; }}
     const chips = [];
