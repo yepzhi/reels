@@ -846,7 +846,7 @@
     updateInlineVerbose(ytKey, "yt-verbose-log", "yt-verbose-status", "Sin actividad reciente para este video.");
   }
 
-  // Ultra-low-bandwidth live progress poller (~180 bytes/req: ~0.36 MB/hora solo mientras renderiza)
+  // Ultra-low-bandwidth live progress + HW telemetry poller: 1 s ONLY while active, 0 polling when idle!
   let _liveProgTimer = null;
   let _wasLiveActive = false;
   function fmtEtaShort(sec) {
@@ -855,11 +855,18 @@
     const s = Math.round(sec % 60);
     return m > 0 ? ` · ETA ~${m}m ${String(s).padStart(2, "0")}s` : ` · ETA ~${s}s`;
   }
+  function fmtHwShort(hw) {
+    if (!hw || typeof hw !== "object") return "";
+    const p = [];
+    if (hw.gpu != null) p.push(`GPU ${hw.gpu}%`);
+    if (hw.cpu != null) p.push(`CPU ${hw.cpu}%`);
+    if (hw.ramGb != null && hw.ramTot != null) p.push(`RAM ${hw.ramGb}/${hw.ramTot}GB`);
+    if (hw.tempC != null) p.push(`${hw.tempC}°C`);
+    return p.length ? `  |  ${p.join(" · ")}` : "";
+  }
   async function pollLiveProgress() {
-    if (document.hidden) {
-      _liveProgTimer = setTimeout(pollLiveProgress, 8000);
-      return;
-    }
+    clearTimeout(_liveProgTimer);
+    if (document.hidden) return;
     let active = false;
     try {
       const r = await fetch(`${MINIPC_API}/api/live-progress`, { cache: "no-store" });
@@ -878,7 +885,7 @@
           if (tEl) tEl.textContent = `⏳ Renderizando: ${d.target || ""}${d.queued ? ` (+${d.queued} en cola)` : ""}`;
           if (mEl) mEl.textContent = `${pct.toFixed(1)}%`;
           if (fEl) fEl.style.width = `${pct}%`;
-          if (sEl) sEl.textContent = `Etapa: ${d.stage || "procesando"}${d.totalFrames ? ` · ${d.doneFrames || 0}/${d.totalFrames} frames` : ""}${fmtEtaShort(d.etaSec)}`;
+          if (sEl) sEl.textContent = `Etapa: ${d.stage || "procesando"}${d.totalFrames ? ` · ${d.doneFrames || 0}/${d.totalFrames}f` : ""}${fmtEtaShort(d.etaSec)}${fmtHwShort(d.hw)}`;
         } else if (_wasLiveActive) {
           _wasLiveActive = false;
           syncFromMiniPC(false);
@@ -886,18 +893,20 @@
         _wasLiveActive = active;
       }
     } catch {}
-    _liveProgTimer = setTimeout(pollLiveProgress, active ? 2000 : 15000);
+    // Solo consulta cada 1 s mientras hay render activo — 0 peticiones cuando está en reposo
+    if (active && !document.hidden) {
+      _liveProgTimer = setTimeout(pollLiveProgress, 1000);
+    }
   }
 
   let _pollTimer = null;
   let _prevActiveIds = new Set();
   function schedulePoll(hasRunning, retryDelayMs = 0) {
     clearTimeout(_pollTimer);
-    const auto = document.getElementById("toggle-auto-logs")?.checked;
-    if (hasRunning || auto) {
-      // Con /api/live-progress ya cubriendo el % en vivo, solo refrescamos la lista pesada cada 12s
-      const delay = retryDelayMs || (hasRunning ? 12000 : 30000);
+    if (hasRunning) {
+      const delay = retryDelayMs || 15000;
       _pollTimer = setTimeout(syncFromMiniPC, delay);
+      if (!_liveProgTimer) pollLiveProgress();
     }
   }
 
@@ -1246,6 +1255,9 @@
       clearTimeout(_liveProgTimer);
       pollLiveProgress();
       syncFromMiniPC(false);
+    } else {
+      clearTimeout(_liveProgTimer);
+      clearTimeout(_pollTimer);
     }
   });
   window.addEventListener("focus", () => syncFromMiniPC(false));

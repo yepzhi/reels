@@ -101,8 +101,67 @@ def _record_job(kind: str, target: str, cmd: list[str] = None) -> dict:
     return job
 
 
+_CPU_PREV: tuple[int, int] | None = None
+
+
+def _read_hw_metrics() -> dict:
+    """Lee GPU%, CPU%, RAM y Temp directo de /sys y /proc (0 subprocesos, <0.2 ms)."""
+    global _CPU_PREV
+    out: dict = {}
+    # GPU busy % (AMD Radeon 890M)
+    try:
+        g = Path("/sys/class/drm/card0/device/gpu_busy_percent").read_text().strip()
+        out["gpu"] = int(g)
+    except Exception:
+        pass
+    # CPU % delta instantáneo desde /proc/stat
+    try:
+        line = Path("/proc/stat").read_text().splitlines()[0].split()
+        vals = [int(x) for x in line[1:9]]
+        idle = vals[3] + (vals[4] if len(vals) > 4 else 0)
+        total = sum(vals)
+        if _CPU_PREV is not None:
+            dt = total - _CPU_PREV[0]
+            di = idle - _CPU_PREV[1]
+            if dt > 0:
+                out["cpu"] = round(max(0.0, min(100.0, 100.0 * (1.0 - di / dt))), 1)
+        _CPU_PREV = (total, idle)
+    except Exception:
+        pass
+    # RAM usada / total
+    try:
+        mem = {}
+        for ln in Path("/proc/meminfo").read_text().splitlines():
+            if ln.startswith("MemTotal:") or ln.startswith("MemAvailable:"):
+                k, v = ln.split(":", 1)
+                mem[k] = int(v.strip().split()[0])
+        if "MemTotal" in mem and "MemAvailable" in mem:
+            tot_gb = mem["MemTotal"] / (1024 * 1024)
+            used_gb = (mem["MemTotal"] - mem["MemAvailable"]) / (1024 * 1024)
+            out["ramGb"] = round(used_gb, 1)
+            out["ramTot"] = round(tot_gb, 1)
+            out["ramPct"] = round(100.0 * used_gb / max(0.1, tot_gb), 0)
+    except Exception:
+        pass
+    # Temperatura CPU/GPU (k10temp o amdgpu)
+    try:
+        hwmon = Path("/sys/class/hwmon")
+        if hwmon.exists():
+            for d in sorted(hwmon.iterdir()):
+                name_p = d / "name"
+                t_p = d / "temp1_input"
+                if name_p.exists() and t_p.exists():
+                    nm = name_p.read_text().strip().lower()
+                    if nm in ("k10temp", "amdgpu", "zenpower"):
+                        out["tempC"] = round(int(t_p.read_text().strip()) / 1000.0)
+                        break
+    except Exception:
+        pass
+    return out
+
+
 def _detect_live_progress() -> dict:
-    """Devuelve progreso compacto (~180 bytes) de jobs en cola/ejecución o renders Blender CLI (_b3d_*)."""
+    """Devuelve progreso compacto + telemetría HW solo mientras hay render activo."""
     queued_count = 0
     with JOBS_LOCK:
         running = next((j for j in JOBS if j.get("status") == "running"), None)
@@ -118,6 +177,7 @@ def _detect_live_progress() -> dict:
                 "totalFrames": running.get("totalFrames"),
                 "etaSec": running.get("etaSec"),
                 "queued": queued_count,
+                "hw": _read_hw_metrics(),
                 "source": "job",
             }
 
@@ -165,6 +225,7 @@ def _detect_live_progress() -> dict:
                 "totalFrames": total_frames,
                 "etaSec": eta_sec,
                 "queued": queued_count,
+                "hw": _read_hw_metrics(),
                 "source": "cli",
             }
     except Exception:
@@ -799,6 +860,9 @@ def _render_local_repo_html() -> bytes:
   .live-track {{ width: 100%; height: 11px; border-radius: 999px; background: rgba(148, 108, 48, 0.18); overflow: hidden; }}
   .live-fill {{ height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #d97706, #b45309); transition: width 0.5s ease; }}
   .live-sub {{ margin-top: 7px; font-size: 12px; font-weight: 600; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }}
+  .live-hw {{ margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(148, 108, 48, 0.24); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
+  .hw-chip {{ font-size: 11.5px; font-weight: 700; color: #5c3d12; background: rgba(255, 253, 247, 0.72); border: 1px solid rgba(148, 108, 48, 0.24); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }}
+  .hw-chip.gpu {{ color: #92400e; background: #fef3c7; border-color: rgba(180, 83, 9, 0.34); }}
   .empty-msg {{ text-align: center; padding: 28px; background: var(--card); border: 1px dashed var(--border); border-radius: 16px; }}
   .card.hidden {{ display: none !important; }}
   @media (max-width: 680px) {{
@@ -871,6 +935,7 @@ def _render_local_repo_html() -> bytes:
       <span id="live-stage-txt">Etapa: iniciando</span>
       <span id="live-eta-txt"></span>
     </div>
+    <div class="live-hw" id="live-hw-row" hidden></div>
   </section>
   <details class="cmd-details">
     <summary>Comandos SSH / SFTP (Terminal / Finder)</summary>
@@ -1049,6 +1114,7 @@ def _render_local_repo_html() -> bytes:
   const liveFill = document.getElementById('live-fill');
   const liveStage = document.getElementById('live-stage-txt');
   const liveEta = document.getElementById('live-eta-txt');
+  const liveHw = document.getElementById('live-hw-row');
   let _wasLiveActive = false;
   let _liveTimer = null;
 
@@ -1059,11 +1125,20 @@ def _render_local_repo_html() -> bytes:
     return m > 0 ? ('ETA ~' + m + 'm ' + (s < 10 ? '0' : '') + s + 's') : ('ETA ~' + s + 's');
   }}
 
+  function renderHwChips(hw) {{
+    if (!liveHw) return;
+    if (!hw || typeof hw !== 'object') {{ liveHw.hidden = true; return; }}
+    const chips = [];
+    if (hw.gpu != null) chips.push('<span class="hw-chip gpu">GPU ' + hw.gpu + '%</span>');
+    if (hw.cpu != null) chips.push('<span class="hw-chip">CPU ' + hw.cpu + '%</span>');
+    if (hw.ramGb != null && hw.ramTot != null) chips.push('<span class="hw-chip">RAM ' + hw.ramGb + '/' + hw.ramTot + ' GB</span>');
+    if (hw.tempC != null) chips.push('<span class="hw-chip">' + hw.tempC + '°C</span>');
+    liveHw.innerHTML = chips.join('');
+    liveHw.hidden = chips.length === 0;
+  }}
+
   async function pollLiveLocal() {{
-    if (document.hidden) {{
-      _liveTimer = setTimeout(pollLiveLocal, 6000);
-      return;
-    }}
+    if (document.hidden) return;
     let active = false;
     try {{
       const r = await fetch('/api/live-progress', {{ cache: 'no-store' }});
@@ -1078,8 +1153,10 @@ def _render_local_repo_html() -> bytes:
           if (liveFill) liveFill.style.width = pct + '%';
           if (liveStage) liveStage.textContent = 'Etapa: ' + (d.stage || 'procesando') + (d.totalFrames ? (' · frame ' + (d.doneFrames || 0) + '/' + d.totalFrames) : '');
           if (liveEta) liveEta.textContent = fmtEta(d.etaSec);
+          renderHwChips(d.hw);
         }} else if (liveCard) {{
           liveCard.hidden = true;
+          if (liveHw) liveHw.hidden = true;
           if (_wasLiveActive) {{
             location.reload();
             return;
@@ -1088,11 +1165,15 @@ def _render_local_repo_html() -> bytes:
         _wasLiveActive = active;
       }}
     }} catch (e) {{}}
-    _liveTimer = setTimeout(pollLiveLocal, active ? 1500 : 8000);
+    // 1 s ONLY while actively generating — 0 polling when idle!
+    if (active && !document.hidden) {{
+      _liveTimer = setTimeout(pollLiveLocal, 1000);
+    }}
   }}
   pollLiveLocal();
   document.addEventListener('visibilitychange', () => {{
     if (!document.hidden) {{ clearTimeout(_liveTimer); pollLiveLocal(); }}
+    else clearTimeout(_liveTimer);
   }});
 </script>
 </body>
