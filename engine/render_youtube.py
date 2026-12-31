@@ -179,26 +179,25 @@ def _chunk_yt_reels_words(entries: list[tuple[float, float, str]], max_words: in
     return chunks
 
 
-def _format_karaoke_lines(words: list[str], active_idx: int, is_cta: bool = False) -> str:
-    """Resalta palabra por palabra estilo Reels (#facc15 con leve escala pop) en 1–2 líneas balanceadas."""
+def _format_smooth_kf_lines(words: list[str], span_sec: float) -> str:
+    """Karaoke nativo ASS \\kf fluido a 60 fps: barrido suave blanco -> #facc15 sin saltos ni reflow."""
     if not words:
         return ""
-    base_bord = 5 if is_cta else 6
-    active_bord = 6 if is_cta else 7
-    styled = []
+    total_chars = max(1, sum(max(2, len(w)) for w in words))
+    total_cs = max(16, int(round(span_sec * 100)))
+    parts = []
+    used_cs = 0
     for i, w in enumerate(words):
-        ew = esc_ass(w)
-        if i == active_idx:
-            styled.append(
-                rf"{{\c&H0015CCFA&\fscx108\fscy108\bord{active_bord}\b1}}{ew}"
-                rf"{{\c&H00FFFFFF&\fscx100\fscy100\bord{base_bord}\b1}}"
-            )
+        if i == len(words) - 1:
+            cs = max(6, total_cs - used_cs)
         else:
-            styled.append(ew)
-    if len(styled) <= 2 or len(" ".join(words)) <= 16:
-        return " ".join(styled)
-    mid = (len(styled) + 1) // 2
-    return " ".join(styled[:mid]) + r"\N" + " ".join(styled[mid:])
+            cs = max(6, int(round(total_cs * (max(2, len(w)) / total_chars))))
+            used_cs += cs
+        parts.append(rf"{{\kf{cs}}}{esc_ass(w)}")
+    if len(parts) <= 2 or len(" ".join(words)) <= 22:
+        return " ".join(parts)
+    mid = (len(parts) + 1) // 2
+    return " ".join(parts[:mid]) + r"\N" + " ".join(parts[mid:])
 
 
 def highlight_two_lines(words: list[str]) -> str:
@@ -426,8 +425,8 @@ def build_srt_and_ass(
         "Style: Title,Noto Sans,44,&H00FFFFFF,&H00FFFFFF,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,120,120,74,1",
         "Style: CardLabel,Noto Sans,22,&H0015CCFA,&H0015CCFA,&H00090D16,&H00000000,-1,0,0,0,100,100,2.2,0,1,2,0,5,100,100,0,1",
         "Style: Card,Noto Sans,29,&H00F8FAFC,&H00F8FAFC,&H00090D16,&H80000000,0,0,0,0,100,100,0,0,1,3,2,5,100,100,0,1",
-        "Style: Caption,Noto Sans,108,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HD0000000,-1,0,0,0,100,100,0,0,1,6,3,2,220,220,175,1",
-        "Style: CaptionCTA,Noto Sans,72,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HD0000000,-1,0,0,0,100,100,0,0,1,5,2,2,180,180,30,1",
+        "Style: Caption,Noto Sans,76,&H0015CCFA,&H00FFFFFF,&H00090D16,&HD0000000,-1,0,0,0,100,100,0,0,1,5,2,2,220,220,175,1",
+        "Style: CaptionCTA,Noto Sans,52,&H0015CCFA,&H00FFFFFF,&H00090D16,&HD0000000,-1,0,0,0,100,100,0,0,1,4,2,2,180,180,30,1",
         "Style: Brand,Noto Sans,24,&H00CBD5E1,&H00CBD5E1,&H00090D16,&H00000000,0,0,0,0,100,100,1.2,0,1,2,0,1,96,96,34,1",
         "Style: CTA,Noto Sans,24,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,3,96,96,34,1",
         "",
@@ -458,25 +457,18 @@ def build_srt_and_ass(
                 f"{{\\pos(474,404)\\fad(320,300)}}{format_key_point_ass(kp)}"
             )
 
-    # Reels-style word-by-word karaoke captions: 108px above equalizer (body) / 72px below CTA (outro)
+    # Silky 60fps ASS \kf karaoke sweep (-30% size: 76px body / 52px CTA) — 1 smooth event per chunk, zero jitter
     for st, en, words in chunks:
         if en <= st:
             en = st + 0.35
+        span = max(0.16, en - st)
         is_cta = (t_body_end < total_dur - 1.0) and (st >= t_body_end - 0.15)
         style_name = "CaptionCTA" if is_cta else "Caption"
-        total_chars = max(1, sum(max(2, len(w)) for w in words))
-        span = max(0.16, en - st)
-        w_cur = st
-        for wi, w in enumerate(words):
-            wd = span * (max(2, len(w)) / total_chars)
-            w_end = en if wi == len(words) - 1 else min(en, w_cur + max(0.06, wd))
-            if w_end <= w_cur:
-                continue
-            ass.append(
-                f"Dialogue: 3,{fmt_ass_time(w_cur)},{fmt_ass_time(w_end)},{style_name},,0,0,0,,"
-                f"{_format_karaoke_lines(words, wi, is_cta=is_cta)}"
-            )
-            w_cur = w_end
+        move_tag = r"\move(960,1058,960,1050,0,110)" if is_cta else r"\move(960,916,960,905,0,110)"
+        ass.append(
+            f"Dialogue: 3,{fmt_ass_time(st)},{fmt_ass_time(en)},{style_name},,0,0,0,,"
+            f"{{{move_tag}\\fad(85,65)}}{_format_smooth_kf_lines(words, span)}"
+        )
 
     ass_path.write_text("\n".join(ass) + "\n", encoding="utf-8")
 
