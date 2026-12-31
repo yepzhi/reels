@@ -149,6 +149,58 @@ def esc_ass(s: str) -> str:
     return str(s or "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
+def _chunk_yt_reels_words(entries: list[tuple[float, float, str]], max_words: int = 4, max_chars: int = 28) -> list[tuple[float, float, list[str]]]:
+    """Divide cada entrada VTT en bloques cortos estilo Reels (máx 4 palabras / 28 chars) para 108 px limpios."""
+    chunks: list[tuple[float, float, list[str]]] = []
+    for s, e, txt in entries:
+        words = [w for w in str(txt or "").split() if w]
+        if not words:
+            continue
+        groups: list[list[str]] = []
+        cur: list[str] = []
+        for w in words:
+            cand = " ".join(cur + [w])
+            if cur and (len(cur) >= max_words or len(cand) > max_chars):
+                groups.append(cur)
+                cur = [w]
+            else:
+                cur.append(w)
+        if cur:
+            groups.append(cur)
+        total_chars = max(1, sum(max(2, len(w)) for g in groups for w in g))
+        span = max(0.35, float(e) - float(s))
+        t_cur = float(s)
+        for gi, g in enumerate(groups):
+            g_chars = sum(max(2, len(w)) for w in g)
+            gd = span * (g_chars / total_chars)
+            t_end = float(e) if gi == len(groups) - 1 else min(float(e), t_cur + max(0.18, gd))
+            chunks.append((t_cur, max(t_cur + 0.16, t_end), g))
+            t_cur = t_end
+    return chunks
+
+
+def _format_karaoke_lines(words: list[str], active_idx: int, is_cta: bool = False) -> str:
+    """Resalta palabra por palabra estilo Reels (#facc15 con leve escala pop) en 1–2 líneas balanceadas."""
+    if not words:
+        return ""
+    base_bord = 5 if is_cta else 6
+    active_bord = 6 if is_cta else 7
+    styled = []
+    for i, w in enumerate(words):
+        ew = esc_ass(w)
+        if i == active_idx:
+            styled.append(
+                rf"{{\c&H0015CCFA&\fscx108\fscy108\bord{active_bord}\b1}}{ew}"
+                rf"{{\c&H00FFFFFF&\fscx100\fscy100\bord{base_bord}\b1}}"
+            )
+        else:
+            styled.append(ew)
+    if len(styled) <= 2 or len(" ".join(words)) <= 16:
+        return " ".join(styled)
+    mid = (len(styled) + 1) // 2
+    return " ".join(styled[:mid]) + r"\N" + " ".join(styled[mid:])
+
+
 def highlight_two_lines(words: list[str]) -> str:
     if not words:
         return ""
@@ -346,20 +398,8 @@ def build_srt_and_ass(
         srt_lines.append(f"{i}\n{fmt_srt_time(s)} --> {fmt_srt_time(e)}\n{txt}\n")
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
 
-    # Uniform Gold Standard v2 subtitle chunks (max 6 words, 54px balanced across 1-2 lines)
-    chunks = []
-    for s, e, txt in entries:
-        words = txt.split()
-        if len(words) <= 6:
-            chunks.append((s, e, words))
-        else:
-            dur = max(0.4, e - s)
-            groups = [words[i:i + 5] for i in range(0, len(words), 5)]
-            cur = s
-            for g in groups:
-                gd = dur * (len(g) / len(words))
-                chunks.append((cur, min(e, cur + gd), g))
-                cur += gd
+    # Reels-style short chunks (max 4 words / 28 chars) for crisp 108px word-by-word karaoke captions
+    chunks = _chunk_yt_reels_words(entries, max_words=4, max_chars=28)
 
     mod_id = esc_ass(mod.get("id", ""))
     short_title = esc_ass(_short_module_title(mod.get("title", "JóvenesSTEM")))
@@ -386,7 +426,8 @@ def build_srt_and_ass(
         "Style: Title,Noto Sans,44,&H00FFFFFF,&H00FFFFFF,&H00090D16,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,120,120,74,1",
         "Style: CardLabel,Noto Sans,22,&H0015CCFA,&H0015CCFA,&H00090D16,&H00000000,-1,0,0,0,100,100,2.2,0,1,2,0,5,100,100,0,1",
         "Style: Card,Noto Sans,29,&H00F8FAFC,&H00F8FAFC,&H00090D16,&H80000000,0,0,0,0,100,100,0,0,1,3,2,5,100,100,0,1",
-        "Style: Caption,Noto Sans,50,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HC0000000,-1,0,0,0,100,100,0,0,1,4,2,2,220,220,46,1",
+        "Style: Caption,Noto Sans,108,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HD0000000,-1,0,0,0,100,100,0,0,1,6,3,2,220,220,175,1",
+        "Style: CaptionCTA,Noto Sans,72,&H00FFFFFF,&H00FFFFFF,&H00090D16,&HD0000000,-1,0,0,0,100,100,0,0,1,5,2,2,180,180,30,1",
         "Style: Brand,Noto Sans,24,&H00CBD5E1,&H00CBD5E1,&H00090D16,&H00000000,0,0,0,0,100,100,1.2,0,1,2,0,1,96,96,34,1",
         "Style: CTA,Noto Sans,24,&H00F8BD38,&H00F8BD38,&H00090D16,&H00000000,-1,0,0,0,100,100,0.8,0,1,2,0,3,96,96,34,1",
         "",
@@ -417,13 +458,25 @@ def build_srt_and_ass(
                 f"{{\\pos(474,404)\\fad(320,300)}}{format_key_point_ass(kp)}"
             )
 
-    # Uniform Gold Standard v2 captions (54px, 0.00s -> total_dur, identical on 3D intro and dark cards)
+    # Reels-style word-by-word karaoke captions: 108px above equalizer (body) / 72px below CTA (outro)
     for st, en, words in chunks:
         if en <= st:
             en = st + 0.35
-        ass.append(
-            f"Dialogue: 3,{fmt_ass_time(st)},{fmt_ass_time(en)},Caption,,0,0,0,,{{\\fad(50,50)}}{highlight_two_lines(words)}"
-        )
+        is_cta = (t_body_end < total_dur - 1.0) and (st >= t_body_end - 0.15)
+        style_name = "CaptionCTA" if is_cta else "Caption"
+        total_chars = max(1, sum(max(2, len(w)) for w in words))
+        span = max(0.16, en - st)
+        w_cur = st
+        for wi, w in enumerate(words):
+            wd = span * (max(2, len(w)) / total_chars)
+            w_end = en if wi == len(words) - 1 else min(en, w_cur + max(0.06, wd))
+            if w_end <= w_cur:
+                continue
+            ass.append(
+                f"Dialogue: 3,{fmt_ass_time(w_cur)},{fmt_ass_time(w_end)},{style_name},,0,0,0,,"
+                f"{_format_karaoke_lines(words, wi, is_cta=is_cta)}"
+            )
+            w_cur = w_end
 
     ass_path.write_text("\n".join(ass) + "\n", encoding="utf-8")
 
