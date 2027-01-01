@@ -87,9 +87,9 @@ CURATED = {
         "r1_p1": "Salón de clases fotorrealista (Blender 5.0.1 1080×1920 @ 24 spp): muro de yeso PBR, ventana alta con god-rays volumétricos, pizarrón 2K con fórmulas de tiza y escritorio de laboratorio con matraz/tubos de vidrio y motas de polvo.",
         "r1_p2": "Exterior real al atardecer: nubes volumétricas 3D (twilight_clouds.hdr), océano Ocean Modifier res 16 con espuma, terreno costero, 3 aerogeneradores girando con Motion Blur y 6 paneles solares.",
         "r1_beats": [("AGENTE DE CAMBIO", "Ciencia + Tecnología + Diseño"), ("HERRAMIENTAS", "De fórmulas a soluciones reales"), ("HUELLA REAL", "Impacto fuera del cuaderno"), ("CLASE COMPLETA", "YouTube")],
-        "r2_p1": "Lupa de latón (Prop_Magnifier) sobre pedestal obsidiana enfocando un plano luminoso.",
-        "r2_p2": "Cuaderno minimalista (Prop_Notebook) abriéndose suavemente bajo luz cálida focal.",
-        "r2_beats": [("LAS 4 HABILIDADES", "01 Pensamiento crítico · 02 Datos · 03 Diseño · 04 Colaboración"), ("EN LA PRÁCTICA", "Del aula al proyecto real"), ("CLASE COMPLETA", "YouTube")],
+        "r2_p1": "Océano abierto al atardecer (Blender 5.0.1 PBR 1080×1920 @ 24 spp): nubes volumétricas 3D + Ocean Modifier res 16 con espuma real y barrera flotante curva tipo The Ocean Cleanup (pontones amarillo-ámbar articulados con faldón oscuro y balizas).",
+        "r2_p2": "Residuos plásticos flotando hacia el arco colector mientras la cámara hace Crane Up + Dolly Forward con Motion Blur e interpolación óptica a 60 fps reales.",
+        "r2_beats": [("THE OCEAN CLEANUP", "18 años → millones de kilos retirados"), ("AGENTE DE CAMBIO", "Agua · Basura · Calor · Energía"), ("DE IDEA A ESCALA", "Prototipo → Fallar rápido → Datos → Escalar"), ("CLASE COMPLETA", "YouTube")],
         "yt_assets": ("Prop_Lighthouse", "Prop_Globe", "emerald"),
     },
     "0.7": {

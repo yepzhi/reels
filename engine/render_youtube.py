@@ -526,7 +526,9 @@ def _render_yt_blender_intro(scene_script: Path, out_mp4: Path, dur_sec: float, 
             subprocess.run(
                 [
                     "ffmpeg", "-y", "-framerate", str(blender_fps), "-i", pattern,
-                    "-vf", f"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps={fps}",
+                    "-vf",
+                    f"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+                    f"minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
                     "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
                     str(out_mp4),
                 ],

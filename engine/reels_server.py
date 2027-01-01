@@ -1576,7 +1576,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/render":
             mod_id = str(body.get("moduleId") or "").strip()
             slot = str(body.get("slot") or "1").strip()
-            # Locked Reel render settings (gold_standard_v3 · HyperFrames · 60fps permanente · Normal +0% · Dalia MX)
+            # Locked Reel render settings (gold_standard_v4_final · 60fps permanente · Dalia MX)
             engine = "hyperframes"
             fps = 60
             rate = "+0%"
@@ -1585,14 +1585,24 @@ class ReelsHandler(BaseHTTPRequestHandler):
             script_rel = f"exportar/{mod_id}_reel{slot}.json"
             if not (ROOT / script_rel).exists():
                 return self._json({"ok": False, "error": f"Primero genera o guarda el guion ({script_rel})"}, 400)
-            cmd = [
-                PYTHON_BIN, str(ROOT / "engine" / "render_reel.py"),
-                "--script", script_rel,
-                "--engine", engine,
-                "--fps", str(fps),
-                "--rate", rate,
-                "--profile", "gold_standard_v2",
+            gold_slug = mod_id.replace(".", "")
+            gold_under = mod_id.replace(".", "_")
+            gold_candidates = [
+                ROOT / "engine" / f"render_{gold_slug}_reel{slot}_gold.py",
+                ROOT / "engine" / f"render_{gold_under}_reel{slot}_gold.py",
             ]
+            gold_script = next((p for p in gold_candidates if p.is_file()), None)
+            if gold_script is not None:
+                cmd = [PYTHON_BIN, str(gold_script)]
+            else:
+                cmd = [
+                    PYTHON_BIN, str(ROOT / "engine" / "render_reel.py"),
+                    "--script", script_rel,
+                    "--engine", engine,
+                    "--fps", str(fps),
+                    "--rate", rate,
+                    "--profile", "gold_standard_v2",
+                ]
             job = _record_job("render", f"{mod_id}_reel{slot}", cmd)
             _enqueue_job(job, cmd)
             return self._json({"ok": True, "job": job, "queueLength": RENDER_QUEUE.qsize()}, 202)

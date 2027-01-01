@@ -515,22 +515,26 @@
         ]
       },
       "reel2": {
-        "title": "4 habilidades para pasar del aula a soluciones reales",
+        "title": "Con 18 años diseñó una barrera para limpiar el océano",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
-          "Lupa de latón (Prop_Magnifier) en entorno realista detallado enfocando un plano luminoso.",
-          "Cuaderno de alto detalle PBR (Prop_Notebook) abriéndose suavemente bajo luz cálida focal."
+          "Océano abierto al atardecer (Blender 5.0.1 PBR 1080×1920 @ 24 spp): nubes volumétricas 3D + Ocean Modifier res 16 con espuma real y barrera flotante curva tipo The Ocean Cleanup (pontones amarillo-ámbar articulados con faldón oscuro y balizas).",
+          "Residuos plásticos flotando hacia el arco colector mientras la cámara hace Crane Up + Dolly Forward con Motion Blur e interpolación óptica a 60 fps reales."
         ],
         "act2_cards": [
           {
-            "kicker": "LAS 4 HABILIDADES",
-            "label": "01 Pensamiento crítico · 02 Datos · 03 Diseño · 04 Colaboración"
+            "kicker": "THE OCEAN CLEANUP",
+            "label": "18 años → millones de kilos retirados"
           },
           {
-            "kicker": "EN LA PRÁCTICA",
-            "label": "Del aula al proyecto real"
+            "kicker": "AGENTE DE CAMBIO",
+            "label": "Agua · Basura · Calor · Energía"
+          },
+          {
+            "kicker": "DE IDEA A ESCALA",
+            "label": "Prototipo → Fallar rápido → Datos → Escalar"
           },
           {
             "kicker": "CLASE COMPLETA",

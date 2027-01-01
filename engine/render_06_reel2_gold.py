@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-engine/render_06_reel2_gold.py — Renderizador oficial `gold_standard_v4_final` (60 FPS permanente)
-para `exportar/0.6_reel2.mp4` ("4 habilidades para pasar del aula a soluciones reales").
+engine/render_06_reel2_gold.py — Renderizador oficial `gold_standard_v4_final` (60 FPS reales)
+para `exportar/0.6_reel2.mp4` ("Con 18 años diseñó una barrera para limpiar el océano").
 
-- Genera automáticamente `0.6_reel2.mp3` + `.vtt` con edge-tts (`es-MX-DaliaNeural`, `+6%`) si faltan.
-- Acto 1: Blender 5.0.1 PBR taller real de prototipado (`r06_2_intro3d.py`, 1080×1920 @ 24 spp, Motion Blur).
-- Acto 2: Manim v0.22.1 3Blue1Brown (`manim_06_reel2.py`, 1080×1920 @ 60 fps nativos).
+- Genera `0.6_reel2.mp3` + `.vtt` con edge-tts (`es-MX-DaliaNeural`, `+6%`) si faltan o si se pasa `--regen-tts`.
+- Acto 1: Blender 5.0.1 PBR The Ocean Cleanup (`r06_2_intro3d.py`, 1080×1920 @ 24 spp, Motion Blur)
+          + interpolación óptica `minterpolate=mci` 30→60 fps para fluidez real.
+- Acto 2: Manim v0.22.1 3Blue1Brown (`manim_06_reel2.py`, `OceanChangemakerManimReel`, 60 fps nativos).
 - Capa final HyperFrames `gold_standard_v4_final`:
     * Subtítulos +30%: `68 / 60 / 54 px` (`bottom: 340px; height: 190px;`)
     * Márgenes −10% extra: `hud-top: 252px`, `footer: 248px`, `scrim-t: 390px`, `scrim-b: 580px`
@@ -55,8 +56,8 @@ def get_dur(path: Path) -> float:
     return float(r.stdout.strip())
 
 
-def ensure_tts(audio_mp3: Path, vtt_file: Path):
-    if audio_mp3.exists() and vtt_file.exists():
+def ensure_tts(audio_mp3: Path, vtt_file: Path, force: bool = False):
+    if not force and audio_mp3.exists() and vtt_file.exists():
         return
     pf = json.loads(PREFILLED.read_text(encoding="utf-8"))
     row = next(r for r in pf if str(r.get("module_id")) == "0.6" and int(r.get("slot") or 0) == 2)
@@ -74,17 +75,27 @@ def ensure_tts(audio_mp3: Path, vtt_file: Path):
     )
 
 
-def find_cue_time(cues: list[dict], keyword: str, fallback: float) -> float:
+def find_cue_time(cues: list, keyword: str, fallback: float) -> float:
+    """Soporta tanto tuplas `(start, end, text)` de `_parse_vtt_cues()` como dicts."""
     kw = keyword.lower()
     for c in cues:
-        if kw in str(c.get("text") or "").lower():
-            return float(c["start"])
+        if isinstance(c, dict):
+            st = float(c.get("start", 0.0))
+            txt = str(c.get("text") or "")
+        elif isinstance(c, (tuple, list)) and len(c) >= 3:
+            st = float(c[0])
+            txt = str(c[2] or "")
+        else:
+            continue
+        if kw in txt.lower():
+            return st
     return fallback
 
 
 def main():
     parser = argparse.ArgumentParser(description="Render 0.6_reel2 gold_standard_v4_final @ 60fps")
     parser.add_argument("--reuse-base", action="store_true")
+    parser.add_argument("--regen-tts", action="store_true")
     args = parser.parse_args()
 
     audio_mp3 = EXPORT_DIR / "0.6_reel2.mp3"
@@ -94,20 +105,21 @@ def main():
     out_final = EXPORT_DIR / "0.6_reel2.mp4"
     base_mp4 = work_dir / "base_06_r2.mp4"
 
-    ensure_tts(audio_mp3, vtt_file)
+    ensure_tts(audio_mp3, vtt_file, force=args.regen_tts)
     cues = _parse_vtt_cues(vtt_file)
     dur = round(get_dur(audio_mp3), 2)
 
-    t_p1 = find_cue_time(cues, "primero", max(8.5, dur * 0.21))
-    t_p2 = find_cue_time(cues, "segundo", max(t_p1 + 4.5, dur * 0.35))
-    t_p3 = find_cue_time(cues, "tercero", max(t_p2 + 4.5, dur * 0.50))
-    t_p4 = find_cue_time(cues, "cuarto", max(t_p3 + 4.5, dur * 0.64))
-    t_imp = find_cue_time(cues, "combinación", max(t_p4 + 4.0, dur * 0.76))
-    t_yt = find_cue_time(cues, "youtube", max(t_imp + 3.0, dur - 9.8))
+    t_manim = find_cue_time(cues, "poder", max(14.5, dur * 0.36))
+    t_proto = find_cue_time(cues, "prototipo", max(t_manim + 5.0, dur * 0.58))
+    t_cierre = find_cue_time(cues, "cuaderno", max(t_proto + 4.0, dur * 0.72))
+    t_yt = find_cue_time(cues, "youtube", max(t_cierre + 3.0, dur - 9.8))
     t_cta = find_cue_time(cues, "valida", max(t_yt + 2.6, dur - 6.6))
     t_click = round(t_cta + 1.55, 2)
-    t_manim = max(6.5, t_p1)
-    print(f"==> Timings 0.6_reel2 ({dur:.2f}s): manim={t_manim:.2f} p2={t_p2:.2f} p3={t_p3:.2f} p4={t_p4:.2f} imp={t_imp:.2f} yt={t_yt:.2f} cta={t_cta:.2f}", flush=True)
+    print(
+        f"==> Timings 0.6_reel2 ({dur:.2f}s): manim={t_manim:.2f} proto={t_proto:.2f} "
+        f"cierre={t_cierre:.2f} yt={t_yt:.2f} cta={t_cta:.2f}",
+        flush=True,
+    )
 
     reuse_base = args.reuse_base and base_mp4.exists()
     if reuse_base:
@@ -121,7 +133,7 @@ def main():
             shutil.rmtree(work_dir)
         work_dir.mkdir(parents=True, exist_ok=True)
 
-    if not beats_file.exists() and MOTION_PY.exists():
+    if (args.regen_tts or not beats_file.exists()) and MOTION_PY.exists():
         run(
             [str(MOTION_PY), str(ROOT / "engine" / "librosa_beats.py"), "--audio", str(audio_mp3), "--dur", str(dur), "--out", str(beats_file)],
             "Extrayendo beats Librosa para 0.6_reel2",
@@ -142,27 +154,26 @@ def main():
                 "--", "--spec", str(p1_spec), "--out", str(p1_png),
                 "--fps", str(BLENDER_FPS), "--samples", "24", "--res-scale", "100",
             ],
-            f"Blender 5.0.1 Super-3D Taller de Prototipado ({p1_frames} frames @ 1080x1920)",
+            f"Blender 5.0.1 Super-3D The Ocean Cleanup ({p1_frames} frames @ 1080x1920)",
         )
         p1_mp4 = work_dir / "p1.mp4"
         run(
             [
                 "ffmpeg", "-y", "-framerate", str(BLENDER_FPS), "-i", str(p1_dir / "frame_%04d.png"),
-                "-vf", f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.30:5:5:0.0,vignette=angle=PI/6,fps={FPS}",
+                "-vf",
+                f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.30:5:5:0.0,vignette=angle=PI/6,"
+                f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
                 "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
                 str(p1_mp4),
             ],
-            "Empaquetando Intro 3D 0.6_reel2 @ 60fps",
+            "Empaquetando Intro 3D con interpolación óptica real 30→60 fps",
         )
 
         timing_json = work_dir / "manim_timing.json"
         timing_json.write_text(json.dumps({
             "start_offset": t_manim,
-            "t_p1": t_p1,
-            "t_p2": t_p2,
-            "t_p3": t_p3,
-            "t_p4": t_p4,
-            "t_impacto": t_imp,
+            "t_proto": t_proto,
+            "t_cierre": t_cierre,
             "t_yt": t_yt + 0.6,
         }), encoding="utf-8")
         manim_env = os.environ.copy()
@@ -172,12 +183,12 @@ def main():
             [
                 str(MOTION_PY), "-m", "manim", "--media_dir", str(m_dir),
                 "-r", "1080,1920", "--fps", str(FPS),
-                str(ROOT / "engine" / "scenes" / "manim_06_reel2.py"), "FourPillarsManimReel",
+                str(ROOT / "engine" / "scenes" / "manim_06_reel2.py"), "OceanChangemakerManimReel",
             ],
-            f"Manim v0.22.1 4 Pilares ({t_manim:.2f} -> {t_yt+0.6:.2f} s @ 60fps)",
+            f"Manim v0.22.1 Ocean Changemaker ({t_manim:.2f} -> {t_yt+0.6:.2f} s @ 60fps)",
             env=manim_env,
         )
-        manim_mp4 = next(m_dir.rglob("FourPillarsManimReel.mp4"))
+        manim_mp4 = next(m_dir.rglob("OceanChangemakerManimReel.mp4"))
 
         xf = 0.28
         fc_base = (
@@ -470,10 +481,8 @@ def main():
     sfx = [
         {"t": 0.08, "type": "pop", "vol": 0.22},
         {"t": t_manim, "type": "whoosh", "vol": 0.24},
-        {"t": t_p2, "type": "pop", "vol": 0.20},
-        {"t": t_p3, "type": "pop", "vol": 0.20},
-        {"t": t_p4, "type": "pop", "vol": 0.22},
-        {"t": t_imp, "type": "chime", "vol": 0.24},
+        {"t": t_proto, "type": "pop", "vol": 0.22},
+        {"t": t_cierre, "type": "chime", "vol": 0.24},
         {"t": t_yt, "type": "whoosh", "vol": 0.24},
         {"t": t_cta, "type": "chime", "vol": 0.30},
         {"t": t_click, "type": "pop", "vol": 0.30},

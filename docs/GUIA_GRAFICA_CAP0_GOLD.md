@@ -200,13 +200,13 @@
 - **Acto 2 (Manim 60 fps / cartas + subtítulos `68 / 60 / 54 px` en `bottom: 340px`, márgenes `hud: 252px` / `footer: 248px`):** `AGENTE DE CAMBIO` Ciencia + Tecnología + Diseño → `HERRAMIENTAS` De fórmulas a soluciones reales → `HUELLA REAL` Impacto fuera del cuaderno → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
-### Reel `0.6_reel2` — *4 habilidades para pasar del aula a soluciones reales*
+### Reel `0.6_reel2` — *Con 18 años diseñó una barrera para limpiar el océano*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D / Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
-  - *Plano 1:* Lupa de latón (Prop_Magnifier) en entorno realista detallado enfocando un plano luminoso.
-  - *Plano 2:* Cuaderno de alto detalle PBR (Prop_Notebook) abriéndose suavemente bajo luz cálida focal.
-- **Acto 2 (Manim 60 fps / cartas + subtítulos `68 / 60 / 54 px` en `bottom: 340px`, márgenes `hud: 252px` / `footer: 248px`):** `LAS 4 HABILIDADES` 01 Pensamiento crítico · 02 Datos · 03 Diseño · 04 Colaboración → `EN LA PRÁCTICA` Del aula al proyecto real → `CLASE COMPLETA` YouTube
+  - *Plano 1:* Océano abierto al atardecer (Blender 5.0.1 PBR 1080×1920 @ 24 spp): nubes volumétricas 3D + Ocean Modifier res 16 con espuma real y barrera flotante curva tipo The Ocean Cleanup (pontones amarillo-ámbar articulados con faldón oscuro y balizas).
+  - *Plano 2:* Residuos plásticos flotando hacia el arco colector mientras la cámara hace Crane Up + Dolly Forward con Motion Blur e interpolación óptica a 60 fps reales.
+- **Acto 2 (Manim 60 fps / cartas + subtítulos `68 / 60 / 54 px` en `bottom: 340px`, márgenes `hud: 252px` / `footer: 248px`):** `THE OCEAN CLEANUP` 18 años → millones de kilos retirados → `AGENTE DE CAMBIO` Agua · Basura · Calor · Energía → `DE IDEA A ESCALA` Prototipo → Fallar rápido → Datos → Escalar → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.6_youtube` (`1920×1080 @ 60 fps` · `gold_standard_v4_final`)
