@@ -106,9 +106,9 @@ def main():
                 "blender", "-b", "--factory-startup",
                 "--python", str(ROOT / "engine" / "scenes" / "r06_1_intro3d.py"),
                 "--", "--spec", str(p1_spec), "--out", str(p1_png),
-                "--fps", str(BLENDER_FPS), "--samples", "14", "--res-scale", "67", "--part", "1",
+                "--fps", str(BLENDER_FPS), "--samples", "24", "--res-scale", "100", "--part", "1",
             ],
-            f"Blender 5.0.1 Super-3D Part 1 Globo+Océano ({p1_frames_count} frames)",
+            f"Blender 5.0.1 Super-3D Part 1 Salón+Pizarrón+Lab ({p1_frames_count} frames @ 1080x1920)",
         )
         p1_mp4 = work_dir / "p1.mp4"
         run(
@@ -133,9 +133,9 @@ def main():
                 "blender", "-b", "--factory-startup",
                 "--python", str(ROOT / "engine" / "scenes" / "r06_1_intro3d.py"),
                 "--", "--spec", str(p2_spec), "--out", str(p2_png),
-                "--fps", str(BLENDER_FPS), "--samples", "14", "--res-scale", "67", "--part", "2",
+                "--fps", str(BLENDER_FPS), "--samples", "24", "--res-scale", "100", "--part", "2",
             ],
-            f"Blender 5.0.1 Super-3D Part 2 Barco+Faro ({p2_frames_count} frames)",
+            f"Blender 5.0.1 Super-3D Part 2 Nubes+Océano+Turbinas+Solares ({p2_frames_count} frames @ 1080x1920)",
         )
         p2_mp4 = work_dir / "p2.mp4"
         run(
