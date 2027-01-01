@@ -1,7 +1,7 @@
 {
   "module_id": "0.1",
   "title": "¿Por qué estudiar carreras STEM?",
-  "version": "gold_standard_v3_final",
+  "version": "gold_standard_v4_final",
   "scenes": [
     {
       "trigger": "",
@@ -254,5 +254,5 @@
       "accent": "#facc15"
     }
   ],
-  "visual_profile": "gold_standard_v3_final"
+  "visual_profile": "gold_standard_v4_final"
 }

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-engine/build_gold_guides_cap0_cap1.py — Genera las guías gráficas definitivas `gold_standard_v2`
+engine/build_gold_guides_cap0_cap1.py — Genera las guías gráficas definitivas `gold_standard_v4_final`
 para TODOS los módulos de CAP 0 (0.1–0.10) y CAP 1 (1.1–1.41):
   - docs/GUIA_GRAFICA_CAP0_GOLD.md
   - docs/GUIA_GRAFICA_CAP1_GOLD.md
   - engine/gold_guides_cap0_cap1.json
 
-Además, estampa `"visual_profile": "gold_standard_v2"` en todos los storyboards de YouTube
+Además, estampa `"visual_profile": "gold_standard_v4_final"` en todos los storyboards de YouTube
 de CAP 0 y CAP 1 (sin alterar sus escenas existentes).
 """
 import json
@@ -83,10 +83,10 @@ CURATED = {
         "yt_assets": ("Prop_Erlenmeyer", "Prop_MiniBot", "violet"),
     },
     "0.6": {
-        "status": "PENDIENTE_GOLD_V2",
-        "r1_p1": "Globo terráqueo oscuro minimalista con un único foco cálido iluminando un continente; Dolly In.",
-        "r1_p2": "Faro minimalista (Prop_Lighthouse) girando su haz limpio en niebla obsidiana; Tilt Up.",
-        "r1_beats": [("IDEA CLAVE", "Salir del pizarrón"), ("CONEXIÓN", "Ciencia con impacto social"), ("EN LA PRÁCTICA", "Agente de cambio"), ("CLASE COMPLETA", "YouTube")],
+        "status": "GOLD_V4_FINAL_COMPLETADO",
+        "r1_p1": "Salón de clases fotorrealista (Blender 5.0.1 1080×1920 @ 24 spp): muro de yeso PBR, ventana alta con god-rays volumétricos, pizarrón 2K con fórmulas de tiza y escritorio de laboratorio con matraz/tubos de vidrio y motas de polvo.",
+        "r1_p2": "Exterior real al atardecer: nubes volumétricas 3D (twilight_clouds.hdr), océano Ocean Modifier res 16 con espuma, terreno costero, 3 aerogeneradores girando con Motion Blur y 6 paneles solares.",
+        "r1_beats": [("AGENTE DE CAMBIO", "Ciencia + Tecnología + Diseño"), ("HERRAMIENTAS", "De fórmulas a soluciones reales"), ("HUELLA REAL", "Impacto fuera del cuaderno"), ("CLASE COMPLETA", "YouTube")],
         "r2_p1": "Lupa de latón (Prop_Magnifier) sobre pedestal obsidiana enfocando un plano luminoso.",
         "r2_p2": "Cuaderno minimalista (Prop_Notebook) abriéndose suavemente bajo luz cálida focal.",
         "r2_beats": [("LAS 4 HABILIDADES", "01 Pensamiento crítico · 02 Datos · 03 Diseño · 04 Colaboración"), ("EN LA PRÁCTICA", "Del aula al proyecto real"), ("CLASE COMPLETA", "YouTube")],
@@ -415,14 +415,14 @@ CURATED = {
         "yt_assets": ("Prop_AtomModel", "WAVE_FIELD", "gold"),
     },
     "1.29": {
-        "status": "PENDIENTE_GOLD_V2",
-        "r1_p1": "Núcleo estelar azul intenso (STAR_CORE) con un aro triangular limpio girando.",
-        "r1_p2": "Tres nodos mínimos (C, N, O) volviendo exactamente al inicio del ciclo.",
-        "r1_beats": [("CICLO C-N-O", "Catalizador estelar"), ("RESULTADO", "Hidrógeno → Helio en estrellas masivas"), ("CLASE COMPLETA", "YouTube")],
-        "r2_p1": "Dos estrellas de distinto tamaño y color (azul vs. amarilla) lado a lado.",
-        "r2_p2": "Telescopio (Prop_Telescope) enfocando el espectro químico limpio.",
-        "r2_beats": [("PISTA QUÍMICA", "Edad y masa estelar"), ("CLASE COMPLETA", "YouTube")],
-        "yt_assets": ("STAR_CORE", "Prop_Telescope", "cyan"),
+        "status": "REESCRITO_SIMPLE_GOLD_V4",
+        "r1_p1": "Comparativa cinematográfica 3D fiel al guion: estrella amarilla tranquila (Sol, 'modo normal') junto a estrella gigante azul brillante ('modo turbo').",
+        "r1_p2": "Animación simple en Manim: un núcleo de Carbono actúa como llave/herramienta reutilizable que convierte 4 hidrógenos en 1 Helio-4 y sale intacto para repetir.",
+        "r1_beats": [("DOS MODOS", "Sol tranquilo vs. Estrella gigante turbo"), ("EL TRUCO", "El carbono se usa y se reutiliza"), ("RESULTADO", "4 H → 1 Helio-4 + energía"), ("CLASE COMPLETA", "YouTube")],
+        "r2_p1": "Primera estrella joven sin carbono (solo H y He) vs. estrella enriquecida por una supernova previa.",
+        "r2_p2": "Detector subterráneo minimalista (Borexino, 2020) captando un pulso azul (neutrino solar).",
+        "r2_beats": [("PISTA DE EDAD", "Solo estrellas con carbono previo usan el turbo"), ("BORE XINO 2020", "Confirmado también dentro del Sol"), ("CLASE COMPLETA", "YouTube")],
+        "yt_assets": ("STAR_CORE", "Prop_AtomModel", "cyan"),
     },
     "1.30": {
         "status": "PENDIENTE_GOLD_V2",
@@ -597,15 +597,15 @@ def assign_tools(mid: str, title: str, r1_text: str, r2_text: str) -> dict:
 
 def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: dict, by_kp: dict) -> str:
     lines = [
-        f"# GUÍA GRÁFICA OFICIAL — CAPÍTULO {ch_num}: {ch_label} (`gold_standard_v3_final` · 60 FPS Permanente)",
+        f"# GUÍA GRÁFICA OFICIAL — CAPÍTULO {ch_num}: {ch_label} (`gold_standard_v4_final` · 60 FPS Permanente)",
         "",
         "> **Estándar maestro obligatorio:** [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md)",
         "> ",
-        "> **Intro según narrativa:** si el hook es físico/espacial (como `0.4` océano + brújula), usar **Super-3D Blender 5.0.1 PBR**; si es conceptual/algorítmico/matemático (como `0.5`), usar **100% Manim v0.22.1 (3Blue1Brown)**.",
+        "> **Acto 1 · Intro 3D fotorrealista fiel al guion (`0 → 15–18 s`):** cada sustantivo del audio aparece como objeto 3D real (`Blender 5.0.1` **`1080×1920` nativo @ `24 spp`**, Raytracing, Motion Blur, volumétricos/*god-rays*/nubes reales, `Ocean Modifier` res 16). Alternativa ultrarrápida: **6 skills Three.js/GLSL** (`MengTo/Skills` + `threejs-volumetric-clouds`). Conservar `base_*.mp4` para re-renderizar subtítulos/márgenes con `--reuse-base`.",
         "> ",
-        "> - **Reels (`1080×1920 @ 60 fps`):** márgenes **−15%** (`hud-top: 156px`, `captions: 208px`, `footer: 154px`), header prominente `MÓDULO {id} · {Título oficial corto}` (`27 px`) + anillo segundero + **subtítulos uniformes `42–52 px` con pill `#facc15` de `0.00 s` al final.**",
+        "> - **Reels (`1080×1920 @ 60 fps`):** márgenes seguros reforzados (**−10 % extra** arriba y abajo: `hud-top: 252px`, `captions: bottom 340px / height 190px`, `footer: 248px`, `scrim-t: 390px`, `scrim-b: 580px`, `yt-scene: 310px 62px 460px`, `cta-scene: 310px 46px 430px`), header prominente `MÓDULO {id} · {Título oficial corto}` (`27 px`) + anillo segundero + **subtítulos +30 % más grandes (`68 / 60 / 54 px`) con pill `#facc15` de `0.00 s` al final.**",
         "> - **Cierre obligatorio (Reels y YouTube):** tarjeta YouTube 2.5D con **`youtube.com/@jovenesstem`** + CTA con captura real de `jovenesstem.com`, **click 3D colorido** en `¡Comienza gratis hoy! →`, foto circular de Alberto, **`BASADO EN [Bluebook · Alberto Yépiz]`** y **`ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`**.",
-        "> - **YouTube (`1920×1080 @ 60 fps`):** Intro 16:9 Manim (`manim_youtube_generic.py`) → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).",
+        "> - **YouTube (`1920×1080 @ 60 fps`):** Intro 16:9 Manim (`manim_youtube_generic.py`) o 3D → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).",
         "> - **Regla de audio:** `yepzhi.com` **nunca** se pronuncia (solo crédito visual `creado por yepzhi.com`).",
         "",
         "---",
@@ -644,7 +644,7 @@ def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: d
             f"- **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**",
             f"  - *Plano 1:* {c['r1_p1']}",
             f"  - *Plano 2:* {c['r1_p2']}",
-            f"- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** {fmt_beats(c['r1_beats'])}",
+            f"- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** {fmt_beats(c['r1_beats'])}",
             f"- **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.",
             "",
             f"### Reel `{mid}_reel2` — *{r2.get('title', 'Slot 2')}*",
@@ -652,12 +652,12 @@ def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: d
             f"- **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**",
             f"  - *Plano 1:* {c['r2_p1']}",
             f"  - *Plano 2:* {c['r2_p2']}",
-            f"- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** {fmt_beats(c['r2_beats'])}",
+            f"- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** {fmt_beats(c['r2_beats'])}",
             f"- **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.",
             "",
             f"### YouTube `{mid}_youtube` (`1920×1080 @ 60 fps`)",
             f"- **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `{yt_p1}` → `{yt_p2}`, acento `{yt_acc}`).",
-            f"- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/{mid}.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\\kf` `76 px` (`MarginV=175`)**.",
+            f"- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/{mid}.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\\kf` `76 px` (`MarginV=175`)**.",
             f"- **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).",
         ])
         if kps:
@@ -703,8 +703,19 @@ def main():
     )
 
     json_payload = {
-        "visual_profile": "gold_standard_v3_final",
+        "visual_profile": "gold_standard_v4_final",
         "fps_default": 60,
+        "reels_layout": {
+            "hud_top_px": 252,
+            "captions_bottom_px": 340,
+            "captions_height_px": 190,
+            "captions_sizes_px": [68, 60, 54],
+            "footer_bottom_px": 248,
+            "scrim_top_px": 390,
+            "scrim_bottom_px": 580,
+            "yt_padding_px": [310, 62, 460],
+            "cta_padding_px": [310, 46, 430],
+        },
         "chapters": {"0": "Mindset STEM & Fundamentos", "1": "Génesis Cósmica y Astrofísica"},
         "modules": {},
     }
@@ -750,8 +761,8 @@ def main():
         if not sb_path.exists():
             continue
         raw = json.loads(sb_path.read_text(encoding="utf-8"))
-        raw["visual_profile"] = "gold_standard_v3_final"
-        raw["version"] = "gold_standard_v3_final"
+        raw["visual_profile"] = "gold_standard_v4_final"
+        raw["version"] = "gold_standard_v4_final"
         sb_path.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         stamped += 1
 

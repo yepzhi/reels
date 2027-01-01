@@ -1,6 +1,29 @@
 {
-  "visual_profile": "gold_standard_v3_final",
+  "visual_profile": "gold_standard_v4_final",
   "fps_default": 60,
+  "reels_layout": {
+    "hud_top_px": 252,
+    "captions_bottom_px": 340,
+    "captions_height_px": 190,
+    "captions_sizes_px": [
+      68,
+      60,
+      54
+    ],
+    "footer_bottom_px": 248,
+    "scrim_top_px": 390,
+    "scrim_bottom_px": 580,
+    "yt_padding_px": [
+      310,
+      62,
+      460
+    ],
+    "cta_padding_px": [
+      310,
+      46,
+      430
+    ]
+  },
   "chapters": {
     "0": "Mindset STEM & Fundamentos",
     "1": "Génesis Cósmica y Astrofísica"
@@ -370,7 +393,7 @@
       "id": "0.6",
       "title": "Agente de Cambio STEM",
       "hud_title": "MÓDULO 0.6 · Agente de Cambio STEM",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "GOLD_V4_FINAL_COMPLETADO",
       "tools": {
         "r1_primary": "Video Shotcraft 2.5D UI",
         "r1_secondary": "Lemo-Opuscar (dark-documentary / blueprint)",
@@ -383,21 +406,21 @@
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
         "act1_3d": [
-          "Globo terráqueo oscuro minimalista con un único foco cálido iluminando un continente; Dolly In.",
-          "Faro minimalista (Prop_Lighthouse) girando su haz limpio en niebla obsidiana; Tilt Up."
+          "Salón de clases fotorrealista (Blender 5.0.1 1080×1920 @ 24 spp): muro de yeso PBR, ventana alta con god-rays volumétricos, pizarrón 2K con fórmulas de tiza y escritorio de laboratorio con matraz/tubos de vidrio y motas de polvo.",
+          "Exterior real al atardecer: nubes volumétricas 3D (twilight_clouds.hdr), océano Ocean Modifier res 16 con espuma, terreno costero, 3 aerogeneradores girando con Motion Blur y 6 paneles solares."
         ],
         "act2_cards": [
           {
-            "kicker": "IDEA CLAVE",
-            "label": "Salir del pizarrón"
+            "kicker": "AGENTE DE CAMBIO",
+            "label": "Ciencia + Tecnología + Diseño"
           },
           {
-            "kicker": "CONEXIÓN",
-            "label": "Ciencia con impacto social"
+            "kicker": "HERRAMIENTAS",
+            "label": "De fórmulas a soluciones reales"
           },
           {
-            "kicker": "EN LA PRÁCTICA",
-            "label": "Agente de cambio"
+            "kicker": "HUELLA REAL",
+            "label": "Impacto fuera del cuaderno"
           },
           {
             "kicker": "CLASE COMPLETA",
@@ -2538,7 +2561,7 @@
       "id": "1.29",
       "title": "Ciclo C-N-O",
       "hud_title": "MÓDULO 1.29 · Ciclo C-N-O",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "REESCRITO_SIMPLE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -2547,21 +2570,25 @@
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
-        "title": "El truco estelar que usa carbono sin gastarlo",
+        "title": "El modo turbo secreto de las estrellas gigantes",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
-          "Núcleo estelar azul intenso (STAR_CORE) con un aro triangular limpio girando.",
-          "Tres nodos mínimos (C, N, O) volviendo exactamente al inicio del ciclo."
+          "Comparativa cinematográfica 3D fiel al guion: estrella amarilla tranquila (Sol, 'modo normal') junto a estrella gigante azul brillante ('modo turbo').",
+          "Animación simple en Manim: un núcleo de Carbono actúa como llave/herramienta reutilizable que convierte 4 hidrógenos en 1 Helio-4 y sale intacto para repetir."
         ],
         "act2_cards": [
           {
-            "kicker": "CICLO C-N-O",
-            "label": "Catalizador estelar"
+            "kicker": "DOS MODOS",
+            "label": "Sol tranquilo vs. Estrella gigante turbo"
+          },
+          {
+            "kicker": "EL TRUCO",
+            "label": "El carbono se usa y se reutiliza"
           },
           {
             "kicker": "RESULTADO",
-            "label": "Hidrógeno → Helio en estrellas masivas"
+            "label": "4 H → 1 Helio-4 + energía"
           },
           {
             "kicker": "CLASE COMPLETA",
@@ -2570,17 +2597,21 @@
         ]
       },
       "reel2": {
-        "title": "La pista química que delata la edad de una estrella",
+        "title": "La pista que delata si una estrella es joven o antigua",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
-          "Dos estrellas de distinto tamaño y color (azul vs. amarilla) lado a lado.",
-          "Telescopio (Prop_Telescope) enfocando el espectro químico limpio."
+          "Primera estrella joven sin carbono (solo H y He) vs. estrella enriquecida por una supernova previa.",
+          "Detector subterráneo minimalista (Borexino, 2020) captando un pulso azul (neutrino solar)."
         ],
         "act2_cards": [
           {
-            "kicker": "PISTA QUÍMICA",
-            "label": "Edad y masa estelar"
+            "kicker": "PISTA DE EDAD",
+            "label": "Solo estrellas con carbono previo usan el turbo"
+          },
+          {
+            "kicker": "BORE XINO 2020",
+            "label": "Confirmado también dentro del Sol"
           },
           {
             "kicker": "CLASE COMPLETA",
@@ -2590,7 +2621,7 @@
       },
       "youtube_intro_3d": {
         "part1_asset": "STAR_CORE",
-        "part2_asset": "Prop_Telescope",
+        "part2_asset": "Prop_AtomModel",
         "accent": "cyan"
       }
     },

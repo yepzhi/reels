@@ -1,7 +1,7 @@
 {
   "module_id": "0.9",
   "title": "The Patent World",
-  "version": "gold_standard_v3_final",
+  "version": "gold_standard_v4_final",
   "scenes": [
     {
       "trigger": "",
@@ -206,5 +206,5 @@
       "accent": "#facc15"
     }
   ],
-  "visual_profile": "gold_standard_v3_final"
+  "visual_profile": "gold_standard_v4_final"
 }

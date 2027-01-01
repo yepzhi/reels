@@ -1,7 +1,7 @@
 {
   "module_id": "1.2",
   "title": "Eras de la Materia (Quarks)",
-  "version": "gold_standard_v3_final",
+  "version": "gold_standard_v4_final",
   "scenes": [
     {
       "trigger": "",
@@ -183,5 +183,5 @@
       "accent": "#facc15"
     }
   ],
-  "visual_profile": "gold_standard_v3_final"
+  "visual_profile": "gold_standard_v4_final"
 }

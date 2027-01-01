@@ -1,12 +1,12 @@
-# GUÍA GRÁFICA OFICIAL — CAPÍTULO 0: Mindset STEM & Fundamentos (`gold_standard_v3_final` · 60 FPS Permanente)
+# GUÍA GRÁFICA OFICIAL — CAPÍTULO 0: Mindset STEM & Fundamentos (`gold_standard_v4_final` · 60 FPS Permanente)
 
 > **Estándar maestro obligatorio:** [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md)
 > 
-> **Intro según narrativa:** si el hook es físico/espacial (como `0.4` océano + brújula), usar **Super-3D Blender 5.0.1 PBR**; si es conceptual/algorítmico/matemático (como `0.5`), usar **100% Manim v0.22.1 (3Blue1Brown)**.
+> **Acto 1 · Intro 3D fotorrealista fiel al guion (`0 → 15–18 s`):** cada sustantivo del audio aparece como objeto 3D real (`Blender 5.0.1` **`1080×1920` nativo @ `24 spp`**, Raytracing, Motion Blur, volumétricos/*god-rays*/nubes reales, `Ocean Modifier` res 16). Alternativa ultrarrápida: **6 skills Three.js/GLSL** (`MengTo/Skills` + `threejs-volumetric-clouds`). Conservar `base_*.mp4` para re-renderizar subtítulos/márgenes con `--reuse-base`.
 > 
-> - **Reels (`1080×1920 @ 60 fps`):** márgenes **−15%** (`hud-top: 156px`, `captions: 208px`, `footer: 154px`), header prominente `MÓDULO {id} · {Título oficial corto}` (`27 px`) + anillo segundero + **subtítulos uniformes `42–52 px` con pill `#facc15` de `0.00 s` al final.**
+> - **Reels (`1080×1920 @ 60 fps`):** márgenes seguros reforzados (**−10 % extra** arriba y abajo: `hud-top: 252px`, `captions: bottom 340px / height 190px`, `footer: 248px`, `scrim-t: 390px`, `scrim-b: 580px`, `yt-scene: 310px 62px 460px`, `cta-scene: 310px 46px 430px`), header prominente `MÓDULO {id} · {Título oficial corto}` (`27 px`) + anillo segundero + **subtítulos +30 % más grandes (`68 / 60 / 54 px`) con pill `#facc15` de `0.00 s` al final.**
 > - **Cierre obligatorio (Reels y YouTube):** tarjeta YouTube 2.5D con **`youtube.com/@jovenesstem`** + CTA con captura real de `jovenesstem.com`, **click 3D colorido** en `¡Comienza gratis hoy! →`, foto circular de Alberto, **`BASADO EN [Bluebook · Alberto Yépiz]`** y **`ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`**.
-> - **YouTube (`1920×1080 @ 60 fps`):** Intro 16:9 Manim (`manim_youtube_generic.py`) → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).
+> - **YouTube (`1920×1080 @ 60 fps`):** Intro 16:9 Manim (`manim_youtube_generic.py`) o 3D → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).
 > - **Regla de audio:** `yepzhi.com` **nunca** se pronuncia (solo crédito visual `creado por yepzhi.com`).
 
 ---
@@ -20,7 +20,7 @@
 | `0.3` | `MÓDULO 0.3 · World of Standards` | Video Shotcraft 2.5D UI / Blender 5.0.1 3D / Manim | PUBLICADO_HISTORICO |
 | `0.4` | `MÓDULO 0.4 · El Método Científico` | Blender 5.0.1 Super-3D (mar + brújula) / Blender 5.0.1 Super-3D | GOLD_V2_COMPLETADO (Reels) · LISTO_YOUTUBE |
 | `0.5` | `MÓDULO 0.5 · Ética en la Ciencia` | Manim 3B1B (100% cuerpo) / Manim 3B1B (100% cuerpo) | PENDIENTE_GOLD_V2 |
-| `0.6` | `MÓDULO 0.6 · Agente de Cambio STEM` | Video Shotcraft 2.5D UI / Blender 5.0.1 3D / Manim | PENDIENTE_GOLD_V2 |
+| `0.6` | `MÓDULO 0.6 · Agente de Cambio STEM` | Video Shotcraft 2.5D UI / Blender 5.0.1 3D / Manim | GOLD_V4_FINAL_COMPLETADO |
 | `0.7` | `MÓDULO 0.7 · Neosys Aeon` | Manim 3B1B (100% cuerpo) / Manim 3B1B (100% cuerpo) | PENDIENTE_GOLD_V2 |
 | `0.8` | `MÓDULO 0.8 · English STEM Literacy` | Video Shotcraft 2.5D UI / Blender 5.0.1 3D / Manim | PENDIENTE_GOLD_V2 |
 | `0.9` | `MÓDULO 0.9 · The Patent World` | Video Shotcraft 2.5D UI / Blender 5.0.1 3D / Manim | PENDIENTE_GOLD_V2 |
@@ -36,7 +36,7 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Bombilla/chispa dorada minimalista flotando sobre pedestal obsidiana con aro cian; Dolly In suave.
   - *Plano 2:* Modelo atómico limpio rotando lentamente mientras la cámara hace Orbit de 25° hacia niebla azul.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `MITO` Nadie nace genio → `REALIDAD` La curiosidad entrenada → `EN LA PRÁCTICA` Pensar como ingeniero → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `MITO` Nadie nace genio → `REALIDAD` La curiosidad entrenada → `EN LA PRÁCTICA` Pensar como ingeniero → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### Reel `0.1_reel2` — *Los 3 sectores que definen si un país crea o compra*
@@ -44,12 +44,12 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Globo terráqueo oscuro minimalista con 3 pulsos luminosos dorados; Tilt suave 35 mm.
   - *Plano 2:* Un solo micro-chip / engranaje metálico cepillado con rim cian; Dolly In controlado.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `CONTRASTE` Crear vs. comprar → `TRES SECTORES` 01 Ciencia · 02 Ingeniería · 03 Tecnología → `EN LA PRÁCTICA` Tu rol en el futuro → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `CONTRASTE` Crear vs. comprar → `TRES SECTORES` 01 Ciencia · 02 Ingeniería · 03 Tecnología → `EN LA PRÁCTICA` Tu rol en el futuro → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.1_youtube` (`1920×1080 @ 60 fps`)
 - **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `Prop_AtomModel` → `Prop_Globe`, acento `cyan`).
-- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.1.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.1.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
 - **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).
 - **Conceptos clave:** Innovación · Modelo STEM · Trinomio Ciencia, Tecnología y Código · Clústers Tecnológicos de Vanguardia.
 
@@ -63,7 +63,7 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Esfera cósmica minimalista en expansión suave sobre fondo estelar oscuro; Dolly Out lento.
   - *Plano 2:* Smartphone oscuro flotando con pantalla de silicio luminosa; Match Cut suave desde la estrella.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `IDEA CLAVE` Del Big Bang a tu bolsillo → `EL RECORRIDO` Átomo → Hardware → IA → `EN LA PRÁCTICA` Estructura del curso → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `IDEA CLAVE` Del Big Bang a tu bolsillo → `EL RECORRIDO` Átomo → Hardware → IA → `EN LA PRÁCTICA` Estructura del curso → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### Reel `0.2_reel2` — *El ingrediente oculto en tu bocina viene de una estrella*
@@ -71,12 +71,12 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Estrella/núcleo incandescente minimalista en espacio negro con halo ámbar; Dolly In.
   - *Plano 2:* Altavoz minimalista (Prop_Speaker) sobre pedestal obsidiana mostrando un imán brillante.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `ORIGEN` Elementos forjados en estrellas → `APLICACIÓN` Neodimio en tu bocina → `CONEXIÓN STEM` Astrofísica cotidiana → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `ORIGEN` Elementos forjados en estrellas → `APLICACIÓN` Neodimio en tu bocina → `CONEXIÓN STEM` Astrofísica cotidiana → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.2_youtube` (`1920×1080 @ 60 fps`)
 - **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `PLANET_RING` → `Prop_Smartphone`, acento `gold`).
-- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.2.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.2.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
 - **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).
 - **Conceptos clave:** Ciencia · Tecnología · Código · Estructura Curricular.
 
@@ -90,7 +90,7 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Regla metálica de precisión (Prop_Ruler) suspendida sobre plano obsidiana con líneas guía cian.
   - *Plano 2:* Globo minimalista con dos arcos de luz alineándose exactamente al centro; Rack Focus.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `IDEA CLAVE` Estándares invisibles → `CONTRASTE` Sin norma vs. con norma → `EN LA PRÁCTICA` Interoperabilidad global → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `IDEA CLAVE` Estándares invisibles → `CONTRASTE` Sin norma vs. con norma → `EN LA PRÁCTICA` Interoperabilidad global → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### Reel `0.3_reel2` — *Por qué un foco de otro continente siempre entra en tu casa*
@@ -98,12 +98,12 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Bombilla/rosca estándar flotando sola en luz cálida sobre fondo oscuro; giro lento 40°.
   - *Plano 2:* Dos mitades de conector geométrico encajando con precisión sobre pedestal obsidiana.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `ESTÁNDAR GLOBAL` Rosca Edison E27/E26 → `POR QUÉ FUNCIONA` Tolerancias exactas → `EJEMPLO REAL` USB-C · Wi-Fi · ISO → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `ESTÁNDAR GLOBAL` Rosca Edison E27/E26 → `POR QUÉ FUNCIONA` Tolerancias exactas → `EJEMPLO REAL` USB-C · Wi-Fi · ISO → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.3_youtube` (`1920×1080 @ 60 fps`)
 - **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `Prop_Ruler` → `Prop_Globe`, acento `gold`).
-- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.3.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.3.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
 - **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).
 - **Conceptos clave:** Estándar técnico · Compatibilidad · Interoperabilidad · Control de calidad.
 
@@ -117,7 +117,7 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Océano 3D nocturno (Ocean Modifier) + luna NASA + silueta explorador y MiniBot; Dolly In + niebla volumétrica.
   - *Plano 2:* Mano con brújula náutica de latón (tapa con bisagra) → carta náutica con ruta roja dibujándose.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `EL PROCESO` 01 Observación · 02 Hipótesis · 03 Experimentación · 04 Validación → `CRITERIO` Parece vs. Se comprueba → `HERRAMIENTA REAL` Investigar con dirección → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `EL PROCESO` 01 Observación · 02 Hipótesis · 03 Experimentación · 04 Validación → `CRITERIO` Parece vs. Se comprueba → `HERRAMIENTA REAL` Investigar con dirección → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### Reel `0.4_reel2` — *El método científico no empieza con matraces de laboratorio*
@@ -125,12 +125,12 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Matraz Erlenmeyer único dentro de aro cian delgado retrocediendo suavemente hacia niebla azulada.
   - *Plano 2:* Planta sobre pedestal circular obsidiana + lupa de latón flotando limpia con partículas doradas.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `EL PROCESO` 01 Observación activa · 02 Hipótesis · 03 Experimentación · 04 Validación → `LEY CIENTÍFICA` Modelos precisos (F=m·a, v=d/t) → `EN LA PRÁCTICA` Decidir · Diseñar · Resolver → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `EL PROCESO` 01 Observación activa · 02 Hipótesis · 03 Experimentación · 04 Validación → `LEY CIENTÍFICA` Modelos precisos (F=m·a, v=d/t) → `EN LA PRÁCTICA` Decidir · Diseñar · Resolver → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.4_youtube` (`1920×1080 @ 60 fps`)
 - **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `Prop_Compass` → `Prop_Compass`, acento `gold`).
-- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.4.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.4.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
 - **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).
 - **Conceptos clave:** Observación · Hipótesis · Experimentación · Método científico.
 
@@ -144,7 +144,7 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Matraz translúcido único en luz fría azul dividiendo su reflejo hacia tono ámbar cálido; Dolly In.
   - *Plano 2:* Balanza minimalista metálica en equilibrio delicado sobre pedestal obsidiana; Orbit suave 25°.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `NATURALEZA DUAL` Salvar vidas vs. destruir → `CRITERIO` Comités e integridad → `PRINCIPIO` Precaución ante riesgo grave → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `NATURALEZA DUAL` Salvar vidas vs. destruir → `CRITERIO` Comités e integridad → `PRINCIPIO` Precaución ante riesgo grave → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### Reel `0.5_reel2` — *Cuando un algoritmo hereda prejuicios humanos*
@@ -152,26 +152,26 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Smartphone/pantalla minimalista en fondo violeta-obsidiana proyectando un prisma limpio.
   - *Plano 2:* MiniBot AI frente a un aro dorado calibrándose suavemente; Rack Focus limpio.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `SESGO EN IA` Datos sesgados vs. auditoría → `INTEGRIDAD` Código transparente → `EN LA PRÁCTICA` Bioética y compliance → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `SESGO EN IA` Datos sesgados vs. auditoría → `INTEGRIDAD` Código transparente → `EN LA PRÁCTICA` Bioética y compliance → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.5_youtube` (`1920×1080 @ 60 fps`)
 - **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `Prop_Erlenmeyer` → `Prop_MiniBot`, acento `violet`).
-- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.5.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.5.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
 - **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).
 - **Conceptos clave:** Ética en la ciencia · Integridad científica · Principio de precaución · Bioética.
 
 ---
 
 ## Módulo `0.6` — Agente de Cambio STEM
-- **HUD:** `MÓDULO 0.6 · Agente de Cambio STEM` · **Estado:** `PENDIENTE_GOLD_V2`
+- **HUD:** `MÓDULO 0.6 · Agente de Cambio STEM` · **Estado:** `GOLD_V4_FINAL_COMPLETADO`
 
 ### Reel `0.6_reel1` — *La ciencia no nació para quedarse en un pizarrón*
 - **Herramientas:** Principal: **`Video Shotcraft 2.5D UI`** · Apoyo: `Lemo-Opuscar (dark-documentary / blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
-  - *Plano 1:* Globo terráqueo oscuro minimalista con un único foco cálido iluminando un continente; Dolly In.
-  - *Plano 2:* Faro minimalista (Prop_Lighthouse) girando su haz limpio en niebla obsidiana; Tilt Up.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `IDEA CLAVE` Salir del pizarrón → `CONEXIÓN` Ciencia con impacto social → `EN LA PRÁCTICA` Agente de cambio → `CLASE COMPLETA` YouTube
+  - *Plano 1:* Salón de clases fotorrealista (Blender 5.0.1 1080×1920 @ 24 spp): muro de yeso PBR, ventana alta con god-rays volumétricos, pizarrón 2K con fórmulas de tiza y escritorio de laboratorio con matraz/tubos de vidrio y motas de polvo.
+  - *Plano 2:* Exterior real al atardecer: nubes volumétricas 3D (twilight_clouds.hdr), océano Ocean Modifier res 16 con espuma, terreno costero, 3 aerogeneradores girando con Motion Blur y 6 paneles solares.
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `AGENTE DE CAMBIO` Ciencia + Tecnología + Diseño → `HERRAMIENTAS` De fórmulas a soluciones reales → `HUELLA REAL` Impacto fuera del cuaderno → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### Reel `0.6_reel2` — *4 habilidades para pasar del aula a soluciones reales*
@@ -179,12 +179,12 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Lupa de latón (Prop_Magnifier) sobre pedestal obsidiana enfocando un plano luminoso.
   - *Plano 2:* Cuaderno minimalista (Prop_Notebook) abriéndose suavemente bajo luz cálida focal.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `LAS 4 HABILIDADES` 01 Pensamiento crítico · 02 Datos · 03 Diseño · 04 Colaboración → `EN LA PRÁCTICA` Del aula al proyecto real → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `LAS 4 HABILIDADES` 01 Pensamiento crítico · 02 Datos · 03 Diseño · 04 Colaboración → `EN LA PRÁCTICA` Del aula al proyecto real → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.6_youtube` (`1920×1080 @ 60 fps`)
 - **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `Prop_Lighthouse` → `Prop_Globe`, acento `emerald`).
-- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.6.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.6.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
 - **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).
 - **Conceptos clave:** Agente de cambio STEM · Resiliencia ante el fallo · Pensamiento sistémico · Emprendimiento social tecnológico.
 
@@ -198,7 +198,7 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Niebla azulada espesa envolviendo una sola esfera de cristal; Dolly In lento.
   - *Plano 2:* Un haz de luz dorado atraviesa la niebla y despeja la esfera; transición limpia 0.24 s.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `PARADOJA` Más datos ≠ más claridad → `CRITERIO` Ruido vs. evidencia verificable → `HERRAMIENTA` Filtrar sesgos → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `PARADOJA` Más datos ≠ más claridad → `CRITERIO` Ruido vs. evidencia verificable → `HERRAMIENTA` Filtrar sesgos → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### Reel `0.7_reel2` — *Neosys Aeon: el marco abierto para pensar con evidencia*
@@ -206,12 +206,12 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Brújula minimalista (Prop_Compass) calibrándose sobre pedestal obsidiana con aro violeta.
   - *Plano 2:* Lupa limpia (Prop_Magnifier) enfocando un cristal translúcido en fondo oscuro.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `NEOSYS AEON` Marco abierto de evidencia → `EL PROCESO` 01 Fuente · 02 Contexto · 03 Prueba · 04 Conclusión → `EN LA PRÁCTICA` Decidir con rigor → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `NEOSYS AEON` Marco abierto de evidencia → `EL PROCESO` 01 Fuente · 02 Contexto · 03 Prueba · 04 Conclusión → `EN LA PRÁCTICA` Decidir con rigor → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.7_youtube` (`1920×1080 @ 60 fps`)
 - **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `Prop_Compass` → `Prop_Magnifier`, acento `violet`).
-- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.7.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.7.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
 - **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).
 - **Conceptos clave:** Neosys Aeon · Los 10 Principios del Cosmos · Búsqueda de la verdad · Rigor metodológico.
 
@@ -225,7 +225,7 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Smartphone minimalista (Prop_Smartphone) flotando en aro cian con ondas limpias; Orbit 30°.
   - *Plano 2:* Pila limpia de libros (Prop_BookStack) sobre pedestal obsidiana bajo luz dorada focal.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `IDEA CLAVE` No es un examen → `CONEXIÓN` Tu sistema operativo técnico → `EN LA PRÁCTICA` Documentación y papers → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `IDEA CLAVE` No es un examen → `CONEXIÓN` Tu sistema operativo técnico → `EN LA PRÁCTICA` Documentación y papers → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### Reel `0.8_reel2` — *3 puertas que se abren al dominar el inglés STEM*
@@ -233,12 +233,12 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Globo terráqueo oscuro minimalista con 3 anillos cian girando suavemente.
   - *Plano 2:* MiniBot AI flotando en halo esmeralda con giro sutil; Rack Focus.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `TRES PUERTAS` 01 Investigación · 02 Software global · 03 Becas → `VENTAJA STEM` Leer la fuente original → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `TRES PUERTAS` 01 Investigación · 02 Software global · 03 Becas → `VENTAJA STEM` Leer la fuente original → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.8_youtube` (`1920×1080 @ 60 fps`)
 - **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `Prop_Smartphone` → `Prop_BookStack`, acento `cyan`).
-- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.8.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.8.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
 - **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).
 - **Conceptos clave:** English STEM Literacy · Comunicación Técnica · Lectura de Documentación · Colaboración en Código Abierto.
 
@@ -252,7 +252,7 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Cubo/prisma de cristal iluminado por dentro flotando sobre pedestal obsidiana; Dolly In.
   - *Plano 2:* Cuaderno de ingeniería (Prop_Notebook) con trazo dorado sobre fondo azul noche.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `IDEA CLAVE` Riqueza intangible → `CONTRASTE` Recurso finito vs. invención → `EN LA PRÁCTICA` Propiedad intelectual → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `IDEA CLAVE` Riqueza intangible → `CONTRASTE` Recurso finito vs. invención → `EN LA PRÁCTICA` Propiedad intelectual → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### Reel `0.9_reel2` — *Los 3 filtros para saber si tu invento se puede patentar*
@@ -260,12 +260,12 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Lupa de latón (Prop_Magnifier) inspeccionando un prototipo geométrico simple.
   - *Plano 2:* Telescopio/instrumento (Prop_Telescope) en luz cálida sobre fondo oscuro limpio.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `LOS 3 FILTROS` 01 Novedad · 02 Actividad inventiva · 03 Aplicación industrial → `CRITERIO` ¿Es patentable tu idea? → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `LOS 3 FILTROS` 01 Novedad · 02 Actividad inventiva · 03 Aplicación industrial → `CRITERIO` ¿Es patentable tu idea? → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.9_youtube` (`1920×1080 @ 60 fps`)
 - **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `Prop_Notebook` → `Prop_Magnifier`, acento `gold`).
-- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.9.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.9.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
 - **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).
 - **Conceptos clave:** Propiedad Intelectual · Novedad · Actividad Inventiva · Aplicación Industrial.
 
@@ -279,7 +279,7 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Brújula de latón única (Prop_Compass) con aguja oscilando hacia el norte verdadero.
   - *Plano 2:* Pila de libros minimalista (Prop_BookStack) abriendo luz cálida en pedestal obsidiana.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `IDEA CLAVE` Un decálogo vivo → `HUMILDAD` Cambiar con evidencia → `HERRAMIENTA` Rigurosidad sin dogma → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `IDEA CLAVE` Un decálogo vivo → `HUMILDAD` Cambiar con evidencia → `HERRAMIENTA` Rigurosidad sin dogma → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### Reel `0.10_reel2` — *De polvo de estrellas a constructor de soluciones*
@@ -287,12 +287,12 @@
 - **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**
   - *Plano 1:* Núcleo estelar incandescente minimalista en espacio oscuro profundo; Dolly Out.
   - *Plano 2:* Modelo atómico limpio (Prop_AtomModel) elevándose desde un halo dorado.
-- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** `ORIGEN` Polvo de estrellas → `PROPÓSITO` Constructor de soluciones → `EN LA PRÁCTICA` Actitud científica diaria → `CLASE COMPLETA` YouTube
+- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** `ORIGEN` Polvo de estrellas → `PROPÓSITO` Constructor de soluciones → `EN LA PRÁCTICA` Actitud científica diaria → `CLASE COMPLETA` YouTube
 - **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.
 
 ### YouTube `0.10_youtube` (`1920×1080 @ 60 fps`)
 - **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `STAR_CORE` → `Prop_AtomModel`, acento `gold`).
-- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.10.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
+- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/0.10.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\kf` `76 px` (`MarginV=175`)**.
 - **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).
 - **Conceptos clave:** Honrar la Verdad y Defender la Evidencia · Curiosidad como Virtud y Humildad Cósmica · Pertenencia Estelar y Misterio como Invitación · Responsabilidad Planetaria y Respeto a la Vida.
 

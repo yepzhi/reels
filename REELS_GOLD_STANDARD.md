@@ -1,11 +1,14 @@
-# REELS_GOLD_STANDARD.md — Estándar Maestro Definitivo `gold_standard_v3_final` (JóvenesSTEM®)
+# REELS_GOLD_STANDARD.md — Estándar Maestro Definitivo `gold_standard_v4_final` (JóvenesSTEM®)
 
 Especificación final **bloqueada a `60 FPS` permanentes** para **TODOS los Reels (`1080×1920 @ 60 fps`)** y **videos de YouTube (`1920×1080 @ 60 fps`)**.
 
-> **Principio rector:**
-> - **Si la narrativa/hook es física o espacial** (ej. `0.4` océano + brújula, `0.6` globo + faro, espacio, planetas, laboratorio), el Acto 1 usa **Super-3D Blender 5.0.1 PBR real** (`1–2` objetos focales, sin madera, sin texto quemado) antes de pasar al cuerpo editorial/Manim.
-> - **Si la narrativa/hook es conceptual, matemática o algorítmica** (ej. `0.5` naturaleza dual / sesgo algorítmico), el cuerpo es **100% Manim v0.22.1 (3Blue1Brown)**.
-> - **TODOS** los videos comparten exactamente el mismo **HUD prominente**, **márgenes −15%**, **subtítulos fluidos `60 fps`**, **tarjeta YouTube `youtube.com/@jovenesstem`** y **cierre 3D colorido con captura real de `jovenesstem.com`, foto circular de Alberto y los 4 estándares de alineación**.
+> **Principio rector (`gold_standard_v4_final`):**
+> - **Acto 1 · Intro 3D fotorrealista fiel al guion (`0 → 15–18 s`):** cada sustantivo importante de la voz debe aparecer como **objeto 3D real, reconocible y de alto poligonaje** — prohibido reciclar primitivas, aros o props decorativos que no expliquen lo que se dice.
+>   - **Motor principal (Blender 5.0.1 PBR):** resolución nativa **`1080×1920` (`--res-scale 100`)**, **`24 samples`**, EEVEE Next Raytracing + `AgX - Punchy` + **Motion Blur** + iluminación volumétrica (*god-rays* / nubes 3D reales) + `Ocean Modifier` res 16 con espuma + `Subdivision`/`Bevel` + texturas PBR 2K.
+>   - **Motor alternativo / complemento rápido (Three.js + GLSL a 60 fps):** 6 skills instaladas (`MengTo/Skills` + `threejs-volumetric-clouds`) para agua Gerstner ultrarrealista, cielos, rayos de sol y nubes *raymarched* a ~10–15 ms/frame.
+>   - **Caché de iteración rápida (`--reuse-base`):** conservar `base_*.mp4` al terminar para re-renderizar subtítulos, HUD o márgenes en **~2 min** sin repetir el 3D.
+> - **Acto 2 · Cuerpo explicativo (`t_intro → t_yt`):** **100% Manim v0.22.1 (3Blue1Brown)** a `60 fps` nativos (o cartas oscuras editoriales cuando el guion sea breve).
+> - **TODOS** los videos comparten exactamente el mismo **HUD prominente**, **márgenes seguros reforzados (−25% acumulado / −10% extra)**, **subtítulos +30% más grandes y elevados**, **tarjeta YouTube `youtube.com/@jovenesstem`** y **cierre 3D colorido con captura real de `jovenesstem.com`, foto circular de Alberto y los 4 estándares de alineación**.
 
 ### Guías gráficas por capítulo
 - **CAP 0 (`0.1`–`0.10` · 10 módulos · 20 Reels + 10 YouTube):** [GUIA_GRAFICA_CAP0_GOLD.md](file:///Users/yepz/yepzDev/reels/docs/GUIA_GRAFICA_CAP0_GOLD.md)
@@ -15,21 +18,23 @@ Especificación final **bloqueada a `60 FPS` permanentes** para **TODOS los Reel
 
 ---
 
-## 1. Reglas Visuales Inmutables (`gold_standard_v3_final`)
+## 1. Reglas Visuales Inmutables (`gold_standard_v4_final`)
 
 ### Reels (`1080×1920 @ 60 fps` permanente)
-- **Márgenes −15% (mayor aire vertical):**
-  - `.hud-top`: `top: 156px`
-  - `.yt-scene`: `padding: 216px 62px 374px`
-  - `.cta-scene`: `padding: 216px 46px 344px`
-  - `.captions-box`: `bottom: 208px`
-  - `.footer-brand`: `bottom: 154px`
+- **Márgenes seguros reforzados (−10 % extra arriba y abajo respecto a v3, lejos de bordes e interfaz de IG/TikTok):**
+  - `.scrim-t`: `height: 390px`
+  - `.scrim-b`: `height: 580px`
+  - `.hud-top`: `top: 252px`
+  - `.captions-box`: `bottom: 340px; height: 190px;`
+  - `.footer-brand`: `bottom: 248px`
+  - `.yt-scene`: `padding: 310px 62px 460px`
+  - `.cta-scene`: `padding: 310px 46px 430px`
 - **Header superior prominente:** pill **`MÓDULO {id} · {Título oficial corto}`** (`27 px`, negrita, borde dorado `#facc15`, número en amarillo + título en blanco) + anillo segundero animado (`dur → 0 s`).
-- **Subtítulos uniformes de `0.00 s` al final:** **`42–52 px`**, máx. 4 palabras, blanco bold + pill amarillo `#facc15` (`#070b14` ink).
+- **Subtítulos uniformes +30 % más grandes de `0.00 s` al final:** **`68 / 60 / 54 px`** (`line-height: 1.16`, máx. 4 palabras, blanco bold + pill amarillo `#facc15` con tinta `#070b14`), ubicados más arriba (`bottom: 340px`).
 - **Tarjeta YouTube 2.5D (`CLASE COMPLETA`):** incluye **`youtube.com/@jovenesstem`** debajo de `Módulo completo en YouTube`.
 - **Cierre CTA 3D oficial (obligatorio en TODOS los Reels):**
-  - Ventana 2.5D real de `jovenesstem.com` (`engine/brand_assets/jovenesstem_hero.jpg`) con aura iridiscente multicolor.
-  - **Animación de click 3D táctil** (cursor SVG brillante directo al botón `¡Comienza gratis hoy! →`, hundimiento 3D + rebote elástico, 3 ondas expansivas multicolor, 12 chispas radiales, etiqueta **`¡GRATIS! ✨`** y SFX `pop` + `chime`).
+  - Ventana 2.5D real de `jovenesstem.com` (`engine/brand_assets/jovenesstem_hero.jpg`, viewport `420 px`) con aura iridiscente multicolor.
+  - **Animación de click 3D táctil** (cursor SVG brillante directo al botón `¡Comienza gratis hoy! →` en `left: 252px; top: 397px`, hundimiento 3D + rebote elástico, 3 ondas expansivas multicolor, 12 chispas radiales, etiqueta **`¡GRATIS! ✨`** y SFX `pop` + `chime`).
   - **Foto circular de Alberto** (`engine/brand_assets/alberto_portrait.jpg`) con anillo degradado amarillo-cian-rosa.
   - **Estándares oficiales en 2 filas:**
     - **`BASADO EN`** → `Bluebook · Alberto Yépiz`
@@ -37,7 +42,7 @@ Especificación final **bloqueada a `60 FPS` permanentes** para **TODOS los Reel
   - Crédito visual: `jovenesstem.com · creado por yepzhi.com` (**nunca** pronunciar `yepzhi.com` en audio).
 
 ### YouTube (`1920×1080 @ 60 fps` permanente)
-- **Acto 1 (`0 → 10–15 s`):** Intro 16:9 **100% Manim 3Blue1Brown** ([manim_youtube_generic.py](file:///Users/yepz/yepzDev/reels/engine/scenes/manim_youtube_generic.py), sin Blender) o Super-3D si el guion lo amerita.
+- **Acto 1 (`0 → 10–15 s`):** Intro 16:9 **100% Manim 3Blue1Brown** ([manim_youtube_generic.py](file:///Users/yepz/yepzDev/reels/engine/scenes/manim_youtube_generic.py)) o Super-3D Blender fotorrealista / Three.js cuando el guion lo amerite.
 - **Acto 2 (`t_intro → t_outro`):** `yt_studio_v9_gold` con `CONCEPTO CLAVE`, storyboards SVG y mascotas exteriores.
 - **Subtítulos fluidos 60 fps (karaoke nativo ASS `\kf`):**
   - Cuerpo (`MarginV=175`, arriba del ecualizador): **`76 px`** con barrido suave blanco → `#facc15` + `\move` + `\fad(85,65)` (cero saltos horizontales).
@@ -46,21 +51,22 @@ Especificación final **bloqueada a `60 FPS` permanentes** para **TODOS los Reel
 
 ---
 
-## 2. Arsenal de 7 Herramientas Open-Source en `yzai-local`
-1. **Blender 5.0.1 + MCP for Blender** — Intro **Super-3D PBR** cuando la narrativa es física/espacial (como `0.4` mar y brújula).
-2. **Manim Community v0.22.1** (`~/reels/.venv_motion`) — Explicadores vectoriales estilo **3Blue1Brown** (100% cuerpo en guiones conceptuales como `0.5` e intros 16:9 de YouTube).
-3. **Video Shotcraft** (`engine/tools/video-shotcraft`) — Tarjeta YouTube 2.5D y showcase real de `jovenesstem.com`.
-4. **Lemo-Opuscar** (`engine/tools/lemo-opuscar`) — Estilos cinematográficos en Canvas/WebGL (`lidar-survey`, `blueprint`, `watercolor`, `dark-documentary`).
-5. **Rapier 3D** (`engine/tools/rapier_lab`) — Física rígida real determinística (colisiones, gravedad, balanzas, órbitas).
-6. **PixelFX v0.3.1** (`engine/tools/pixelfx`) — 244 FX 16-bit en spritesheets PNG (especiales retro/programación).
-7. **Librosa 1.0.1** ([librosa_beats.py](file:///Users/yepz/yepzDev/reels/engine/librosa_beats.py)) — Beats/cadencia en todos los Reels.
+## 2. Arsenal Creativo (Blender 5.0.1 + 7 Herramientas + 6 Skills Three.js/GLSL)
+1. **Blender 5.0.1 + EEVEE Next Raytracing** — Intro **Super-3D fotorrealista** nativa `1080×1920 @ 24 spp` + Motion Blur + volumétricos (*god-rays*, nubes 3D) + `Ocean Modifier` res 16 con espuma + PBR 2K (referencia aprobada: `0.6_reel1` salón + pizarrón + lab → costa con nubes, turbinas y paneles solares).
+2. **Manim Community v0.22.1** (`~/reels/.venv_motion`) — Explicadores vectoriales estilo **3Blue1Brown** a `60 fps` nativos (cuerpo principal e intros 16:9 de YouTube).
+3. **6 Skills Three.js / GLSL (`~/.gemini/config/skills/`)** — Alternativa ultrarrápida (~10–15 ms/frame en Chromium/HyperFrames) para entornos naturales: `3d-ultra-realistic-water`, `3d-harbour-water`, `3d-underwater-god-rays`, `3d-sky-background`, `3d-sky-rays` (`MengTo/Skills`) y `threejs-volumetric-clouds`.
+4. **Video Shotcraft** (`engine/tools/video-shotcraft`) — Tarjeta YouTube 2.5D y showcase real de `jovenesstem.com`.
+5. **Lemo-Opuscar** (`engine/tools/lemo-opuscar`) — Estilos cinematográficos en Canvas/WebGL (`lidar-survey`, `blueprint`, `watercolor`, `dark-documentary`).
+6. **Rapier 3D** (`engine/tools/rapier_lab`) — Física rígida real determinística.
+7. **PixelFX v0.3.1** (`engine/tools/pixelfx`) — 244 FX 16-bit en spritesheets PNG (especiales retro/programación).
+8. **Librosa 1.0.1** ([librosa_beats.py](file:///Users/yepz/yepzDev/reels/engine/librosa_beats.py)) — Beats/cadencia en todos los Reels.
 
 ---
 
 ## 3. Reglas de Prohibición
-- Cero madera o escritorios realistas.
+- Cero primitivas o props desconectados de lo que dice el audio.
 - Cero imágenes estáticas saturadas de objetos.
-- Cero subtítulos pequeños o desiguales entre actos.
+- Cero subtítulos pequeños o pegados a las orillas superior/inferior.
 - Cero cierres viejos con solo ícono de diploma (siempre el cierre **3D colorido con `jovenesstem.com` real + foto circular + 4 estándares**).
 - Nunca pronunciar `yepzhi.com` en el audio.
 - Nunca alterar ni borrar el histórico lanzado (`0.1_*`–`0.3_*`).

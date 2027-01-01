@@ -329,7 +329,7 @@ def _wrap_gold_html(
         en = max(st + 0.16, min(dur, float(ch["end"])))
         words = list(ch["words"])
         joined = " ".join(words)
-        fs_px = 52 if len(joined) <= 12 else (46 if len(joined) <= 22 else 42)
+        fs_px = 68 if len(joined) <= 12 else (60 if len(joined) <= 22 else 54)
         spans = [f'<span class="cw" id="cap-{i}-w-{wi}">{html.escape(w)}</span>' for wi, w in enumerate(words)]
         node_html = f'<div class="caption-text" id="cap-{i}" style="font-size:{fs_px}px;">{" ".join(spans)}</div>'
         caption_nodes.append(node_html)
@@ -422,9 +422,9 @@ def _wrap_gold_html(
   .top-bar {{ position: absolute; top: 0; left: 0; width: 1080px; height: 9px; background: rgba(255,255,255,0.10); z-index: 95; }}
   .top-bar-fill {{ height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #facc15, #38bdf8); }}
 
-  /* Gold Standard HUD: Official Module Title (-15% margins, prominent 27px pill) + Countdown Timer Ring */
+  /* Gold Standard v4 HUD: Official Module Title (tighter -10% extra margins, prominent 27px pill) + Countdown Timer Ring */
   .hud-top {{
-    position: absolute; top: 156px; left: 54px; right: 54px;
+    position: absolute; top: 252px; left: 54px; right: 54px;
     display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 90;
   }}
   .hud-pill {{
@@ -569,7 +569,7 @@ def _wrap_gold_html(
     position: absolute; inset: 0; z-index: 60; opacity: 0;
     background: {DARK_MOODS["cta"]};
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 216px 46px 344px; text-align: center; perspective: 1300px;
+    padding: 310px 46px 430px; text-align: center; perspective: 1300px;
   }}
   .site-stage {{ position: relative; width: 840px; margin-bottom: 22px; transform-style: preserve-3d; }}
   .site-glow {{
@@ -661,10 +661,10 @@ def _wrap_gold_html(
   .v4-bot {{ position: absolute; left: 16px; bottom: 515px; width: 186px; height: 186px; z-index: 75; pointer-events: none; opacity: 0; }}
   .v4-profe {{ position: absolute; right: 12px; bottom: 500px; width: 232px; height: 270px; z-index: 75; pointer-events: none; opacity: 0; }}
 
-  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 208px; height: 150px; z-index: 88; pointer-events: none; }}
+  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 340px; height: 190px; z-index: 88; pointer-events: none; }}
   .caption-text {{
     position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-    text-align: center; font-size: 46px; font-weight: 900; line-height: 1.18;
+    text-align: center; font-size: 60px; font-weight: 900; line-height: 1.16;
     letter-spacing: -0.015em; color: #ffffff; opacity: 0;
   }}
   .caption-text .cw {{
@@ -673,7 +673,7 @@ def _wrap_gold_html(
   }}
 
   .footer-brand {{
-    position: absolute; left: 0; right: 0; bottom: 154px; text-align: center;
+    position: absolute; left: 0; right: 0; bottom: 248px; text-align: center;
     font-size: 25px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.03em;
     text-shadow: 0 4px 16px rgba(0,0,0,0.8); z-index: 82;
   }}
@@ -813,17 +813,17 @@ def _wrap_gold_html(
     background: transparent !important; overflow: hidden;
   }}
   .hud-scrim-top {{
-    position: absolute; top: 0; left: 0; right: 0; height: 320px; pointer-events: none; z-index: 10;
+    position: absolute; top: 0; left: 0; right: 0; height: 390px; pointer-events: none; z-index: 10;
     background: linear-gradient(180deg, rgba(4,7,15,0.74) 0%, rgba(4,7,15,0.28) 58%, transparent 100%);
   }}
   .hud-scrim-bot {{
-    position: absolute; bottom: 0; left: 0; right: 0; height: 470px; pointer-events: none; z-index: 10;
-    background: linear-gradient(0deg, rgba(4,7,15,0.84) 0%, rgba(4,7,15,0.42) 55%, transparent 100%);
+    position: absolute; bottom: 0; left: 0; right: 0; height: 580px; pointer-events: none; z-index: 10;
+    background: linear-gradient(0deg, rgba(4,7,15,0.88) 0%, rgba(4,7,15,0.42) 55%, transparent 100%);
   }}
   .top-bar {{ position: absolute; top: 0; left: 0; width: 1080px; height: 9px; background: rgba(255,255,255,0.10); z-index: 95; }}
   .top-bar-fill {{ height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #facc15, #38bdf8); }}
   .hud-top {{
-    position: absolute; top: 156px; left: 54px; right: 54px;
+    position: absolute; top: 252px; left: 54px; right: 54px;
     display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 90;
   }}
   .hud-pill {{
