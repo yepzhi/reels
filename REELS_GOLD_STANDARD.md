@@ -41,9 +41,12 @@ Especificación final **bloqueada a `60 FPS` permanentes** para **TODOS los Reel
     - **`ALINEADO A`** → `NGSS` · `CSTA K-12` · `SEP CONOCER · EC0049` · `Open Badges 3.0 · W3C`
   - Crédito visual: `jovenesstem.com · creado por yepzhi.com` (**nunca** pronunciar `yepzhi.com` en audio).
 
-### YouTube (`1920×1080 @ 60 fps` permanente)
-- **Acto 1 (`0 → 10–15 s`):** Intro 16:9 **100% Manim 3Blue1Brown** ([manim_youtube_generic.py](file:///Users/yepz/yepzDev/reels/engine/scenes/manim_youtube_generic.py)) o Super-3D Blender fotorrealista / Three.js cuando el guion lo amerite.
+### YouTube (`1920×1080 @ 60 fps` permanente · `gold_standard_v4_final`)
+- **Acto 1 (`0 → 12–18 s` · 3D fotorrealista obligatorio):** animación **3D 16:9 fiel al guion** (`Blender 5.0.1 PBR 1920×1080 @ 24 spp` + Raytracing + Motion Blur + volumétricos, o `Three.js + GLSL 60 fps` con `MengTo/Skills` + `threejs-volumetric-clouds`). `render_youtube.py` la auto-detecta en este orden: `--intro3d-video <ruta.mp4>` → `engine/assets/intros/<id>_youtube_intro3d*.mp4` → `engine/scenes/yt_<id>_intro3d.py` → fallback [manim_youtube_generic.py](file:///Users/yepz/yepzDev/reels/engine/scenes/manim_youtube_generic.py).
 - **Acto 2 (`t_intro → t_outro`):** `yt_studio_v9_gold` con `CONCEPTO CLAVE`, storyboards SVG y mascotas exteriores.
+- **Encuadre hablado automático al cierre ([render_youtube.py](file:///Users/yepz/yepzDev/reels/engine/render_youtube.py)):**
+  - **Industrias / Campo laboral:** antes de `Conexiones profesionales`, explica **dónde podrías trabajar** e industrias reales donde aplica el módulo.
+  - **Preguntas de reflexión:** antes de `Preguntas de reflexión`, explica **para qué sirven** (criterio propio, conexión con problemas reales y preparación para el tutor de IA en `jovenesstem.com`).
 - **Subtítulos fluidos 60 fps (karaoke nativo ASS `\kf`):**
   - Cuerpo (`MarginV=175`, arriba del ecualizador): **`76 px`** con barrido suave blanco → `#facc15` + `\move` + `\fad(85,65)` (cero saltos horizontales).
   - Cierre 3D (`MarginV=30`): **`52 px`**.

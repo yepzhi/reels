@@ -45,8 +45,9 @@
         "title": "Nadie nace genio: el mito que frena tu innovación",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
-          "Bombilla/chispa dorada minimalista flotando sobre pedestal obsidiana con aro cian; Dolly In suave.",
+          "Bombilla/chispa dorada de alto detalle PBR flotando en escenario real 3D PBR con aro cian; Dolly In suave.",
           "Modelo atómico limpio rotando lentamente mientras la cámara hace Orbit de 25° hacia niebla azul."
         ],
         "act2_cards": [
@@ -72,8 +73,9 @@
         "title": "Los 3 sectores que definen si un país crea o compra",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Globo terráqueo oscuro minimalista con 3 pulsos luminosos dorados; Tilt suave 35 mm.",
+          "Globo terráqueo oscuro de alto detalle PBR con 3 pulsos luminosos dorados; Tilt suave 35 mm.",
           "Un solo micro-chip / engranaje metálico cepillado con rim cian; Dolly In controlado."
         ],
         "act2_cards": [
@@ -96,9 +98,24 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "scenes_16x9": [
+          "Bombilla/chispa dorada de alto detalle PBR flotando en escenario real 3D PBR con aro cian; Dolly In suave.",
+          "Modelo atómico limpio rotando lentamente mientras la cámara hace Orbit de 25° hacia niebla azul."
+        ],
         "part1_asset": "Prop_AtomModel",
         "part2_asset": "Prop_Globe",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/0.1_youtube_intro3d.mp4",
+          "engine/scenes/yt_0_1_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "0.2": {
@@ -117,8 +134,9 @@
         "title": "Por qué tu celular empieza en el Big Bang",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Esfera cósmica minimalista en expansión suave sobre fondo estelar oscuro; Dolly Out lento.",
+          "Esfera cósmica de alto detalle PBR en expansión suave sobre fondo estelar oscuro; Dolly Out lento.",
           "Smartphone oscuro flotando con pantalla de silicio luminosa; Match Cut suave desde la estrella."
         ],
         "act2_cards": [
@@ -144,9 +162,10 @@
         "title": "El ingrediente oculto en tu bocina viene de una estrella",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Estrella/núcleo incandescente minimalista en espacio negro con halo ámbar; Dolly In.",
-          "Altavoz minimalista (Prop_Speaker) sobre pedestal obsidiana mostrando un imán brillante."
+          "Estrella/núcleo incandescente de alto detalle PBR en espacio negro con halo ámbar; Dolly In.",
+          "Altavoz de alto detalle PBR (Prop_Speaker) en entorno realista detallado mostrando un imán brillante."
         ],
         "act2_cards": [
           {
@@ -168,9 +187,24 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Esfera cósmica de alto detalle PBR en expansión suave sobre fondo estelar oscuro; Dolly Out lento.",
+          "Smartphone oscuro flotando con pantalla de silicio luminosa; Match Cut suave desde la estrella."
+        ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "Prop_Smartphone",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/0.2_youtube_intro3d.mp4",
+          "engine/scenes/yt_0_2_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "0.3": {
@@ -189,9 +223,10 @@
         "title": "La regla invisible que evita que el mundo colapse",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Regla metálica de precisión (Prop_Ruler) suspendida sobre plano obsidiana con líneas guía cian.",
-          "Globo minimalista con dos arcos de luz alineándose exactamente al centro; Rack Focus."
+          "Globo de alto detalle PBR con dos arcos de luz alineándose exactamente al centro; Rack Focus."
         ],
         "act2_cards": [
           {
@@ -216,9 +251,10 @@
         "title": "Por qué un foco de otro continente siempre entra en tu casa",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Bombilla/rosca estándar flotando sola en luz cálida sobre fondo oscuro; giro lento 40°.",
-          "Dos mitades de conector geométrico encajando con precisión sobre pedestal obsidiana."
+          "Dos mitades de conector geométrico encajando con precisión en entorno realista detallado."
         ],
         "act2_cards": [
           {
@@ -240,9 +276,24 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Regla metálica de precisión (Prop_Ruler) suspendida sobre plano obsidiana con líneas guía cian.",
+          "Globo de alto detalle PBR con dos arcos de luz alineándose exactamente al centro; Rack Focus."
+        ],
         "part1_asset": "Prop_Ruler",
         "part2_asset": "Prop_Globe",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/0.3_youtube_intro3d.mp4",
+          "engine/scenes/yt_0_3_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "0.4": {
@@ -261,6 +312,7 @@
         "title": "La brújula para navegar cuando no ves el horizonte",
         "primary_tool": "Blender 5.0.1 Super-3D (mar + brújula)",
         "secondary_tool": "HyperFrames dark-glass + Librosa",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
           "Océano 3D nocturno (Ocean Modifier) + luna NASA + silueta explorador y MiniBot; Dolly In + niebla volumétrica.",
           "Mano con brújula náutica de latón (tapa con bisagra) → carta náutica con ruta roja dibujándose."
@@ -288,6 +340,7 @@
         "title": "El método científico no empieza con matraces de laboratorio",
         "primary_tool": "Blender 5.0.1 Super-3D",
         "secondary_tool": "HyperFrames dark-glass + Librosa",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
           "Matraz Erlenmeyer único dentro de aro cian delgado retrocediendo suavemente hacia niebla azulada.",
           "Planta sobre pedestal circular obsidiana + lupa de latón flotando limpia con partículas doradas."
@@ -312,16 +365,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "scenes_16x9": [
+          "Océano 3D nocturno (Ocean Modifier) + luna NASA + silueta explorador y MiniBot; Dolly In + niebla volumétrica.",
+          "Mano con brújula náutica de latón (tapa con bisagra) → carta náutica con ruta roja dibujándose."
+        ],
         "part1_asset": "Prop_Compass",
         "part2_asset": "Prop_Compass",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/0.4_youtube_intro3d.mp4",
+          "engine/scenes/yt_0_4_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "0.5": {
       "id": "0.5",
       "title": "Ética en la Ciencia",
       "hud_title": "MÓDULO 0.5 · Ética en la Ciencia",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -333,9 +401,10 @@
         "title": "La misma fórmula que salva vidas puede destruirlas",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Matraz translúcido único en luz fría azul dividiendo su reflejo hacia tono ámbar cálido; Dolly In.",
-          "Balanza minimalista metálica en equilibrio delicado sobre pedestal obsidiana; Orbit suave 25°."
+          "Balanza de alto detalle PBR metálica en equilibrio delicado en entorno realista detallado; Orbit suave 25°."
         ],
         "act2_cards": [
           {
@@ -360,8 +429,9 @@
         "title": "Cuando un algoritmo hereda prejuicios humanos",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
-          "Smartphone/pantalla minimalista en fondo violeta-obsidiana proyectando un prisma limpio.",
+          "Smartphone/pantalla de alto detalle PBR en fondo violeta-obsidiana proyectando un prisma limpio.",
           "MiniBot AI frente a un aro dorado calibrándose suavemente; Rack Focus limpio."
         ],
         "act2_cards": [
@@ -384,9 +454,24 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "scenes_16x9": [
+          "Matraz translúcido único en luz fría azul dividiendo su reflejo hacia tono ámbar cálido; Dolly In.",
+          "Balanza de alto detalle PBR metálica en equilibrio delicado en entorno realista detallado; Orbit suave 25°."
+        ],
         "part1_asset": "Prop_Erlenmeyer",
         "part2_asset": "Prop_MiniBot",
-        "accent": "violet"
+        "accent": "violet",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/0.5_youtube_intro3d.mp4",
+          "engine/scenes/yt_0_5_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "0.6": {
@@ -405,6 +490,7 @@
         "title": "La ciencia no nació para quedarse en un pizarrón",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
           "Salón de clases fotorrealista (Blender 5.0.1 1080×1920 @ 24 spp): muro de yeso PBR, ventana alta con god-rays volumétricos, pizarrón 2K con fórmulas de tiza y escritorio de laboratorio con matraz/tubos de vidrio y motas de polvo.",
           "Exterior real al atardecer: nubes volumétricas 3D (twilight_clouds.hdr), océano Ocean Modifier res 16 con espuma, terreno costero, 3 aerogeneradores girando con Motion Blur y 6 paneles solares."
@@ -432,9 +518,10 @@
         "title": "4 habilidades para pasar del aula a soluciones reales",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Lupa de latón (Prop_Magnifier) sobre pedestal obsidiana enfocando un plano luminoso.",
-          "Cuaderno minimalista (Prop_Notebook) abriéndose suavemente bajo luz cálida focal."
+          "Lupa de latón (Prop_Magnifier) en entorno realista detallado enfocando un plano luminoso.",
+          "Cuaderno de alto detalle PBR (Prop_Notebook) abriéndose suavemente bajo luz cálida focal."
         ],
         "act2_cards": [
           {
@@ -452,16 +539,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "scenes_16x9": [
+          "Salón de clases fotorrealista (Blender 5.0.1 1080×1920 @ 24 spp): muro de yeso PBR, ventana alta con god-rays volumétricos, pizarrón 2K con fórmulas de tiza y escritorio de laboratorio con matraz/tubos de vidrio y motas de polvo.",
+          "Exterior real al atardecer: nubes volumétricas 3D (twilight_clouds.hdr), océano Ocean Modifier res 16 con espuma, terreno costero, 3 aerogeneradores girando con Motion Blur y 6 paneles solares."
+        ],
         "part1_asset": "Prop_Lighthouse",
         "part2_asset": "Prop_Globe",
-        "accent": "emerald"
+        "accent": "emerald",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/0.6_youtube_intro3d.mp4",
+          "engine/scenes/yt_0_6_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "0.7": {
       "id": "0.7",
       "title": "Neosys Aeon: Pensar con Evidencia",
       "hud_title": "MÓDULO 0.7 · Neosys Aeon",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -473,6 +575,7 @@
         "title": "Por qué tener más información puede nublar tu mente",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
           "Niebla azulada espesa envolviendo una sola esfera de cristal; Dolly In lento.",
           "Un haz de luz dorado atraviesa la niebla y despeja la esfera; transición limpia 0.24 s."
@@ -500,8 +603,9 @@
         "title": "Neosys Aeon: el marco abierto para pensar con evidencia",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
-          "Brújula minimalista (Prop_Compass) calibrándose sobre pedestal obsidiana con aro violeta.",
+          "Brújula de alto detalle PBR (Prop_Compass) calibrándose en escenario real 3D PBR con aro violeta.",
           "Lupa limpia (Prop_Magnifier) enfocando un cristal translúcido en fondo oscuro."
         ],
         "act2_cards": [
@@ -524,16 +628,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "scenes_16x9": [
+          "Niebla azulada espesa envolviendo una sola esfera de cristal; Dolly In lento.",
+          "Un haz de luz dorado atraviesa la niebla y despeja la esfera; transición limpia 0.24 s."
+        ],
         "part1_asset": "Prop_Compass",
         "part2_asset": "Prop_Magnifier",
-        "accent": "violet"
+        "accent": "violet",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/0.7_youtube_intro3d.mp4",
+          "engine/scenes/yt_0_7_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "0.8": {
       "id": "0.8",
       "title": "English STEM Literacy",
       "hud_title": "MÓDULO 0.8 · English STEM Literacy",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Video Shotcraft 2.5D UI",
         "r1_secondary": "Lemo-Opuscar (dark-documentary / blueprint)",
@@ -545,9 +664,10 @@
         "title": "El inglés técnico no es un examen, es tu sistema operativo",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Smartphone minimalista (Prop_Smartphone) flotando en aro cian con ondas limpias; Orbit 30°.",
-          "Pila limpia de libros (Prop_BookStack) sobre pedestal obsidiana bajo luz dorada focal."
+          "Smartphone de alto detalle PBR (Prop_Smartphone) flotando en aro cian con ondas limpias; Orbit 30°.",
+          "Pila limpia de libros (Prop_BookStack) en escenario real 3D PBR bajo luz dorada focal."
         ],
         "act2_cards": [
           {
@@ -572,8 +692,9 @@
         "title": "3 puertas que se abren al dominar el inglés STEM",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Globo terráqueo oscuro minimalista con 3 anillos cian girando suavemente.",
+          "Globo terráqueo oscuro de alto detalle PBR con 3 anillos cian girando suavemente.",
           "MiniBot AI flotando en halo esmeralda con giro sutil; Rack Focus."
         ],
         "act2_cards": [
@@ -592,16 +713,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Smartphone de alto detalle PBR (Prop_Smartphone) flotando en aro cian con ondas limpias; Orbit 30°.",
+          "Pila limpia de libros (Prop_BookStack) en escenario real 3D PBR bajo luz dorada focal."
+        ],
         "part1_asset": "Prop_Smartphone",
         "part2_asset": "Prop_BookStack",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/0.8_youtube_intro3d.mp4",
+          "engine/scenes/yt_0_8_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "0.9": {
       "id": "0.9",
       "title": "The Patent World",
       "hud_title": "MÓDULO 0.9 · The Patent World",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Video Shotcraft 2.5D UI",
         "r1_secondary": "Lemo-Opuscar (dark-documentary / blueprint)",
@@ -613,8 +749,9 @@
         "title": "La riqueza más valiosa del siglo XXI no está bajo tierra",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Cubo/prisma de cristal iluminado por dentro flotando sobre pedestal obsidiana; Dolly In.",
+          "Cubo/prisma de cristal iluminado por dentro flotando en entorno realista detallado; Dolly In.",
           "Cuaderno de ingeniería (Prop_Notebook) con trazo dorado sobre fondo azul noche."
         ],
         "act2_cards": [
@@ -640,6 +777,7 @@
         "title": "Los 3 filtros para saber si tu invento se puede patentar",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Lupa de latón (Prop_Magnifier) inspeccionando un prototipo geométrico simple.",
           "Telescopio/instrumento (Prop_Telescope) en luz cálida sobre fondo oscuro limpio."
@@ -660,16 +798,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Cubo/prisma de cristal iluminado por dentro flotando en entorno realista detallado; Dolly In.",
+          "Cuaderno de ingeniería (Prop_Notebook) con trazo dorado sobre fondo azul noche."
+        ],
         "part1_asset": "Prop_Notebook",
         "part2_asset": "Prop_Magnifier",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/0.9_youtube_intro3d.mp4",
+          "engine/scenes/yt_0_9_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "0.10": {
       "id": "0.10",
       "title": "Los 10 Mandamientos de la Ciencia",
       "hud_title": "MÓDULO 0.10 · Los 10 Mandamientos de la…",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -681,9 +834,10 @@
         "title": "Un decálogo que sí te deja cambiar de opinión",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Brújula de latón única (Prop_Compass) con aguja oscilando hacia el norte verdadero.",
-          "Pila de libros minimalista (Prop_BookStack) abriendo luz cálida en pedestal obsidiana."
+          "Pila de libros de alto detalle PBR (Prop_BookStack) abriendo luz cálida en pedestal obsidiana."
         ],
         "act2_cards": [
           {
@@ -708,8 +862,9 @@
         "title": "De polvo de estrellas a constructor de soluciones",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
-          "Núcleo estelar incandescente minimalista en espacio oscuro profundo; Dolly Out.",
+          "Núcleo estelar incandescente de alto detalle PBR en espacio oscuro profundo; Dolly Out.",
           "Modelo atómico limpio (Prop_AtomModel) elevándose desde un halo dorado."
         ],
         "act2_cards": [
@@ -732,16 +887,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "scenes_16x9": [
+          "Brújula de latón única (Prop_Compass) con aguja oscilando hacia el norte verdadero.",
+          "Pila de libros de alto detalle PBR (Prop_BookStack) abriendo luz cálida en pedestal obsidiana."
+        ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_AtomModel",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/0.10_youtube_intro3d.mp4",
+          "engine/scenes/yt_0_10_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.1": {
       "id": "1.1",
       "title": "El Gran Amanecer (Big Bang)",
       "hud_title": "MÓDULO 1.1 · El Gran Amanecer (Big Bang)",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -753,8 +923,9 @@
         "title": "El Big Bang no fue una explosión",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
-          "Espacio oscuro minimalista con retícula luminosa elástica expandiéndose radialmente; Dolly Out.",
+          "Espacio oscuro de alto detalle PBR con retícula luminosa elástica expandiéndose radialmente; Dolly Out.",
           "Pequeña esfera de luz blanca-cian aumentando de radio sin fragmentos de explosión."
         ],
         "act2_cards": [
@@ -780,9 +951,10 @@
         "title": "Los primeros 20 minutos del universo",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Núcleo térmico azul-dorado (STAR_CORE) vibrando suavemente en vacío oscuro.",
-          "Dos esferas mínimas (hidrógeno y helio) en órbita limpia sobre halo cian."
+          "Dos esferas detalladas (hidrógeno y helio) en órbita limpia sobre halo cian."
         ],
         "act2_cards": [
           {
@@ -804,16 +976,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "scenes_16x9": [
+          "Espacio oscuro de alto detalle PBR con retícula luminosa elástica expandiéndose radialmente; Dolly Out.",
+          "Pequeña esfera de luz blanca-cian aumentando de radio sin fragmentos de explosión."
+        ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_AtomModel",
-        "accent": "cosmic"
+        "accent": "cosmic",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.1_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_1_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.2": {
       "id": "1.2",
       "title": "Eras de la Materia (Quarks)",
       "hud_title": "MÓDULO 1.2 · Eras de la Materia (Quarks)",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -825,6 +1012,7 @@
         "title": "Cuando el universo fluía como líquido",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Esfera translúcida única de plasma líquido brillante (WAVE_FIELD) fluyendo en espacio oscuro.",
           "Tres puntos luminosos internos agrupándose en equilibrio; Dolly In lento."
@@ -852,8 +1040,9 @@
         "title": "Las piezas invisibles del primer segundo",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
-          "Modelo atómico minimalista (Prop_AtomModel) rotando con rim violeta.",
+          "Modelo atómico de alto detalle PBR (Prop_AtomModel) rotando con rim violeta.",
           "Aro dorado separando suavemente una escala macro de un núcleo subatómico."
         ],
         "act2_cards": [
@@ -872,16 +1061,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "scenes_16x9": [
+          "Esfera translúcida única de plasma líquido brillante (WAVE_FIELD) fluyendo en espacio oscuro.",
+          "Tres puntos luminosos internos agrupándose en equilibrio; Dolly In lento."
+        ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "Prop_AtomModel",
-        "accent": "cosmic"
+        "accent": "cosmic",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.2_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_2_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.3": {
       "id": "1.3",
       "title": "El Dilema de la Antimateria",
       "hud_title": "MÓDULO 1.3 · El Dilema de la Antimateria",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -893,6 +1097,7 @@
         "title": "Por qué no nos borramos al nacer",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Dos esferas simétricas (cian y carmesí) acercándose suavemente en vacío obsidiana.",
           "Un destello dorado limpio al centro dejando solo una esfera remanente."
@@ -920,8 +1125,9 @@
         "title": "La ecuación que predijo un gemelo espejo",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
-          "Aro espejo minimalista (WAVE_FIELD) reflejando un único punto brillante.",
+          "Aro espejo de alto detalle PBR (WAVE_FIELD) reflejando un único punto brillante.",
           "Libro/cuaderno (Prop_Notebook) bajo luz fría con halo cian."
         ],
         "act2_cards": [
@@ -944,16 +1150,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "scenes_16x9": [
+          "Dos esferas simétricas (cian y carmesí) acercándose suavemente en vacío obsidiana.",
+          "Un destello dorado limpio al centro dejando solo una esfera remanente."
+        ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "Prop_Notebook",
-        "accent": "violet"
+        "accent": "violet",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.3_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_3_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.4": {
       "id": "1.4",
       "title": "El Eco del Universo (CBR)",
       "hud_title": "MÓDULO 1.4 · El Eco del Universo (CBR)",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -965,6 +1186,7 @@
         "title": "El universo fue una niebla opaca",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
           "Niebla densa cálida (Principled Volume) iluminada suavemente por dentro; Tilt lento.",
           "La niebla se abre revelando un cielo estelar nítido; transición suave 0.24 s."
@@ -992,8 +1214,9 @@
         "title": "El ruido que reveló el eco del Big Bang",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Telescopio/antena minimalista (Prop_Telescope) apuntando al cielo estelar.",
+          "Telescopio/antena de alto detalle PBR (Prop_Telescope) apuntando al cielo estelar.",
           "Esfera cósmica con patrón térmico suave azul-ámbar girando lentamente."
         ],
         "act2_cards": [
@@ -1016,16 +1239,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "scenes_16x9": [
+          "Niebla densa cálida (Principled Volume) iluminada suavemente por dentro; Tilt lento.",
+          "La niebla se abre revelando un cielo estelar nítido; transición suave 0.24 s."
+        ],
         "part1_asset": "Prop_Telescope",
         "part2_asset": "PLANET_RING",
-        "accent": "amber"
+        "accent": "amber",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.4_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_4_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.5": {
       "id": "1.5",
       "title": "Nacimiento de Galaxias",
       "hud_title": "MÓDULO 1.5 · Nacimiento de Galaxias",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Blender 5.0.1 3D",
         "r1_secondary": "Lemo-Opuscar (blueprint)",
@@ -1037,8 +1275,9 @@
         "title": "Vivimos dentro de una telaraña gigante",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Filamentos luminosos minimalistas convergentes hacia un solo nodo cósmico; Dolly In.",
+          "Filamentos luminosos de alto detalle PBRs convergentes hacia un solo nodo cósmico; Dolly In.",
           "Disco espiral limpio rotando suavemente en vacío negro."
         ],
         "act2_cards": [
@@ -1064,9 +1303,10 @@
         "title": "El truco para pesar millones de galaxias",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Aro luminoso gravitacional (WAVE_FIELD) curvando un punto de luz lejano.",
-          "Telescopio minimalista (Prop_Telescope) sobre pedestal obsidiana."
+          "Telescopio de alto detalle PBR (Prop_Telescope) en entorno realista detallado."
         ],
         "act2_cards": [
           {
@@ -1084,16 +1324,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Filamentos luminosos de alto detalle PBRs convergentes hacia un solo nodo cósmico; Dolly In.",
+          "Disco espiral limpio rotando suavemente en vacío negro."
+        ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "Prop_Telescope",
-        "accent": "cosmic"
+        "accent": "cosmic",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.5_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_5_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.6": {
       "id": "1.6",
       "title": "Discos de Acreción",
       "hud_title": "MÓDULO 1.6 · Discos de Acreción",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -1105,8 +1360,9 @@
         "title": "Más eficiente que una bomba nuclear",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Agujero negro minimalista con disco de acreción dorado (BLACKHOLE); Orbit 25°.",
+          "Agujero negro de alto detalle PBR con disco de acreción dorado (BLACKHOLE); Orbit 25°.",
           "Acercamiento suave al borde luminoso del disco con rim ámbar limpio."
         ],
         "act2_cards": [
@@ -1128,6 +1384,7 @@
         "title": "El motor que enciende los cuásares",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Disco brillante emitiendo dos chorros polares verticales finos en vacío negro.",
           "Esfera estelar lejana iluminándose como un faro limpio."
@@ -1148,16 +1405,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Agujero negro de alto detalle PBR con disco de acreción dorado (BLACKHOLE); Orbit 25°.",
+          "Acercamiento suave al borde luminoso del disco con rim ámbar limpio."
+        ],
         "part1_asset": "BLACKHOLE",
         "part2_asset": "STAR_CORE",
-        "accent": "amber"
+        "accent": "amber",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.6_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_6_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.7": {
       "id": "1.7",
       "title": "Enfriamiento y Corteza",
       "hud_title": "MÓDULO 1.7 · Enfriamiento y Corteza",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -1169,6 +1441,7 @@
         "title": "Cuando la Tierra era un mar de magma",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Esfera planetaria incandescente (roca/magma ámbar) enfriándose suavemente a azul noche.",
           "Toma cenital limpia de una corteza oscura con vetas cálidas atenuándose."
@@ -1192,8 +1465,9 @@
         "title": "El escudo que nació del hierro hundido",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Globo minimalista (Prop_Globe) con aro magnético azul fino apareciendo alrededor.",
+          "Globo de alto detalle PBR (Prop_Globe) con aro magnético azul fino apareciendo alrededor.",
           "Corte limpio conceptual con esfera metálica brillante en el núcleo."
         ],
         "act2_cards": [
@@ -1212,16 +1486,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Esfera planetaria incandescente (roca/magma ámbar) enfriándose suavemente a azul noche.",
+          "Toma cenital limpia de una corteza oscura con vetas cálidas atenuándose."
+        ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_Globe",
-        "accent": "amber"
+        "accent": "amber",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.7_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_7_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.8": {
       "id": "1.8",
       "title": "Impacto de Theia (Luna)",
       "hud_title": "MÓDULO 1.8 · Impacto de Theia (Luna)",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -1233,6 +1522,7 @@
         "title": "La Luna nació de un choque brutal",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Dos esferas planetarias (Tierra joven + Theia) aproximándose en espacio negro.",
           "Aro brillante de escombros condensándose en una luna NASA limpia."
@@ -1256,8 +1546,9 @@
         "title": "La rosquilla de roca que creó la Luna",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Toroide cálido minimalista (tipo synestia) girando alrededor de un núcleo brillante.",
+          "Toroide cálido de alto detalle PBR (tipo synestia) girando alrededor de un núcleo brillante.",
           "Luna con textura NASA real flotando serena frente a la Tierra oscura."
         ],
         "act2_cards": [
@@ -1276,16 +1567,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Dos esferas planetarias (Tierra joven + Theia) aproximándose en espacio negro.",
+          "Aro brillante de escombros condensándose en una luna NASA limpia."
+        ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "Prop_Globe",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.8_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_8_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.9": {
       "id": "1.9",
       "title": "La Red Espacio-Tiempo",
       "hud_title": "MÓDULO 1.9 · La Red Espacio-Tiempo",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -1297,6 +1603,7 @@
         "title": "La gravedad no es una fuerza invisible",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Plano reticular cian fino curvándose suavemente bajo una sola esfera masiva.",
           "Segunda esfera pequeña rodando limpiamente sobre la curvatura; Dolly In."
@@ -1320,6 +1627,7 @@
         "title": "Cuando la masa dobla hasta la luz",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Haz de luz dorado rectilíneo desviándose al rozar una esfera oscura masiva.",
           "Anillo de luz fino (WAVE_FIELD) enmarcado en vacío negro."
@@ -1340,16 +1648,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Plano reticular cian fino curvándose suavemente bajo una sola esfera masiva.",
+          "Segunda esfera pequeña rodando limpiamente sobre la curvatura; Dolly In."
+        ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "PLANET_RING",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.9_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_9_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.10": {
       "id": "1.10",
       "title": "Dilatación Temporal",
       "hud_title": "MÓDULO 1.10 · Dilatación Temporal",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -1361,8 +1684,9 @@
         "title": "El tiempo no corre igual para todos",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
-          "Dos anillos-reloj minimalistas paralelos girando a distinta velocidad angular.",
+          "Dos anillos-reloj de alto detalle PBRs paralelos girando a distinta velocidad angular.",
           "Uno acelera suavemente dentro de halo cian; Rack Focus limpio."
         ],
         "act2_cards": [
@@ -1384,6 +1708,7 @@
         "title": "La gravedad también frena tus relojes",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Esfera planetaria oscura con dos relojes flotantes: uno bajo y uno alto.",
           "Diferencia visual de ritmo bajo luz dorada vs. cian."
@@ -1404,16 +1729,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "scenes_16x9": [
+          "Dos anillos-reloj de alto detalle PBRs paralelos girando a distinta velocidad angular.",
+          "Uno acelera suavemente dentro de halo cian; Rack Focus limpio."
+        ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "Prop_Compass",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.10_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_10_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.11": {
       "id": "1.11",
       "title": "El Secreto del GPS",
       "hud_title": "MÓDULO 1.11 · El Secreto del GPS",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -1425,8 +1765,9 @@
         "title": "Tu celular usa física espacial cada segundo",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
-          "Smartphone minimalista (Prop_Smartphone) recibiendo un pulso cian desde arriba.",
+          "Smartphone de alto detalle PBR (Prop_Smartphone) recibiendo un pulso cian desde arriba.",
           "Globo terráqueo oscuro (Prop_Globe) con un solo anillo orbital fino."
         ],
         "act2_cards": [
@@ -1448,9 +1789,10 @@
         "title": "31 relojes atómicos sobre tu cabeza",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Tres pulsos orbitales convergiendo suavemente sobre un punto en el globo.",
-          "Reloj/aro dorado de alta precisión sobre pedestal obsidiana."
+          "Reloj/aro dorado de alta precisión en entorno realista detallado."
         ],
         "act2_cards": [
           {
@@ -1468,16 +1810,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "scenes_16x9": [
+          "Smartphone de alto detalle PBR (Prop_Smartphone) recibiendo un pulso cian desde arriba.",
+          "Globo terráqueo oscuro (Prop_Globe) con un solo anillo orbital fino."
+        ],
         "part1_asset": "Prop_Smartphone",
         "part2_asset": "Prop_Globe",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.11_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_11_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.12": {
       "id": "1.12",
       "title": "La Barrera de la Luz",
       "hud_title": "MÓDULO 1.12 · La Barrera de la Luz",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -1489,6 +1846,7 @@
         "title": "Por qué nunca alcanzarás a la luz",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Un haz láser dorado limpio viajando en línea recta junto a un aro de referencia.",
           "Esfera metálica aumentando energía al acercarse al límite c; Dolly Out."
@@ -1512,8 +1870,9 @@
         "title": "El internet viaja por la misma regla",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
-          "Smartphone/fibra óptica minimalista con un pulso luminoso cian continuo.",
+          "Smartphone/fibra óptica de alto detalle PBR con un pulso luminoso cian continuo.",
           "Globo terráqueo oscuro cruzado por una única línea de luz."
         ],
         "act2_cards": [
@@ -1532,16 +1891,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "scenes_16x9": [
+          "Un haz láser dorado limpio viajando en línea recta junto a un aro de referencia.",
+          "Esfera metálica aumentando energía al acercarse al límite c; Dolly Out."
+        ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "Prop_Smartphone",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.12_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_12_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.13": {
       "id": "1.13",
       "title": "Universo Observable",
       "hud_title": "MÓDULO 1.13 · Universo Observable",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Blender 5.0.1 3D",
         "r1_secondary": "Lemo-Opuscar (blueprint)",
@@ -1553,8 +1927,9 @@
         "title": "Mirar al cielo es viajar al pasado",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Telescopio minimalista (Prop_Telescope) apuntando hacia un punto de luz lejano.",
+          "Telescopio de alto detalle PBR (Prop_Telescope) apuntando hacia un punto de luz lejano.",
           "Esfera estelar (STAR_CORE) con un aro de distancia temporal."
         ],
         "act2_cards": [
@@ -1576,6 +1951,7 @@
         "title": "Más grande que la edad del cosmos",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Esfera translúcida azul marcando el horizonte observable en vacío oscuro.",
           "La esfera crece suavemente mostrando expansión espacial."
@@ -1596,16 +1972,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Telescopio de alto detalle PBR (Prop_Telescope) apuntando hacia un punto de luz lejano.",
+          "Esfera estelar (STAR_CORE) con un aro de distancia temporal."
+        ],
         "part1_asset": "Prop_Telescope",
         "part2_asset": "PLANET_RING",
-        "accent": "cosmic"
+        "accent": "cosmic",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.13_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_13_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.14": {
       "id": "1.14",
       "title": "El Pálido Punto Azul",
       "hud_title": "MÓDULO 1.14 · El Pálido Punto Azul",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -1617,6 +2008,7 @@
         "title": "Todo tu mundo en 0.12 píxeles",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Esfera terrestre diminuta azul flotando sola en un haz de luz diagonal sutil.",
           "Dolly Out lento dejando el punto pálido rodeado de inmensidad oscura."
@@ -1644,9 +2036,10 @@
         "title": "La nave más lejana que hemos construido",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Modelo minimalista dorado de sonda espacial alejándose con antena parabólica.",
-          "Disco dorado minimalista girando bajo luz cálida sobre pedestal obsidiana."
+          "Modelo de alto detalle PBR dorado de sonda espacial alejándose con antena parabólica.",
+          "Disco dorado de alto detalle PBR girando bajo luz cálida en entorno realista detallado."
         ],
         "act2_cards": [
           {
@@ -1664,16 +2057,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Esfera terrestre diminuta azul flotando sola en un haz de luz diagonal sutil.",
+          "Dolly Out lento dejando el punto pálido rodeado de inmensidad oscura."
+        ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "STAR_CORE",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.14_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_14_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.15": {
       "id": "1.15",
       "title": "Alfa Centauri",
       "hud_title": "MÓDULO 1.15 · Alfa Centauri",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Blender 5.0.1 3D",
         "r1_secondary": "Lemo-Opuscar (blueprint)",
@@ -1685,6 +2093,7 @@
         "title": "Nuestro vecino estelar no es uno, son tres",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Tres esferas estelares (dos cálidas + una enana roja) en órbita limpia.",
           "Enfoque suave sobre la enana roja con su planeta Próxima b."
@@ -1708,6 +2117,7 @@
         "title": "Cómo planean llegar a Próxima b",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Vela de luz ultrafina plateada iluminada por un haz cian limpio.",
           "Planeta rocoso oscuro iluminado lateralmente por luz rojiza."
@@ -1728,16 +2138,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Tres esferas estelares (dos cálidas + una enana roja) en órbita limpia.",
+          "Enfoque suave sobre la enana roja con su planeta Próxima b."
+        ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "PLANET_RING",
-        "accent": "amber"
+        "accent": "amber",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.15_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_15_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.16": {
       "id": "1.16",
       "title": "Lactómeda",
       "hud_title": "MÓDULO 1.16 · Lactómeda",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Blender 5.0.1 3D",
         "r1_secondary": "Lemo-Opuscar (blueprint)",
@@ -1749,6 +2174,7 @@
         "title": "Dos galaxias chocarán y casi nada tocará",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Dos discos espirales translúcidos (cian y violeta) aproximándose en espacio negro.",
           "Atraviesan limpiamente fusionando sus halos sin colisión puntual."
@@ -1772,9 +2198,10 @@
         "title": "Andrómeda viene a 110 km por segundo",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Esfera/halo azul viajando por una trayectoria limpia con rim dorado.",
-          "Telescopio minimalista (Prop_Telescope) midiendo corrimiento al azul."
+          "Telescopio de alto detalle PBR (Prop_Telescope) midiendo corrimiento al azul."
         ],
         "act2_cards": [
           {
@@ -1792,16 +2219,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Dos discos espirales translúcidos (cian y violeta) aproximándose en espacio negro.",
+          "Atraviesan limpiamente fusionando sus halos sin colisión puntual."
+        ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "Prop_Telescope",
-        "accent": "cosmic"
+        "accent": "cosmic",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.16_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_16_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.17": {
       "id": "1.17",
       "title": "Newton y la Fuerza G",
       "hud_title": "MÓDULO 1.17 · Newton y la Fuerza G",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -1813,6 +2255,7 @@
         "title": "La cuarentena que unió cielo y Tierra",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Esfera terrestre oscura (Prop_Globe) con luna NASA en órbita circular limpia.",
           "Una pequeña esfera cayendo suavemente hacia el horizonte curvo; Dolly In."
@@ -1832,6 +2275,7 @@
         "title": "La fórmula que aún guía naves espaciales",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Dos esferas unidas por un fino vector dorado gravitacional (F = G m₁m₂/r²).",
           "Trayectoria orbital parabólica limpia rodeando al planeta oscuro."
@@ -1852,16 +2296,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Esfera terrestre oscura (Prop_Globe) con luna NASA en órbita circular limpia.",
+          "Una pequeña esfera cayendo suavemente hacia el horizonte curvo; Dolly In."
+        ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "WAVE_FIELD",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.17_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_17_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.18": {
       "id": "1.18",
       "title": "Microgravedad (ISS)",
       "hud_title": "MÓDULO 1.18 · Microgravedad (ISS)",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -1873,8 +2332,9 @@
         "title": "Los astronautas SÍ sienten mucha gravedad",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Planeta Tierra oscuro con una estación mínima orbitando a 400 km de altura.",
+          "Planeta Tierra oscuro con una estación detallada orbitando a 400 km de altura.",
           "Línea punteada curva mostrando caída libre constante sin tocar el suelo."
         ],
         "act2_cards": [
@@ -1896,6 +2356,7 @@
         "title": "El truco de caer para investigar en órbita",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Gota translúcida única flotando esférica en vacío oscuro con rim cian.",
           "MiniBot AI flotando en equilibrio junto a la gota."
@@ -1916,16 +2377,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Planeta Tierra oscuro con una estación detallada orbitando a 400 km de altura.",
+          "Línea punteada curva mostrando caída libre constante sin tocar el suelo."
+        ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "Prop_MiniBot",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.18_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_18_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.19": {
       "id": "1.19",
       "title": "Fisiología Humana en G",
       "hud_title": "MÓDULO 1.19 · Fisiología Humana en G",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Blender 5.0.1 3D",
         "r1_secondary": "Lemo-Opuscar (blueprint)",
@@ -1937,9 +2413,10 @@
         "title": "Tu cuerpo se desarma si quitas la gravedad",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Silueta humana minimalista (Prop_YouthSilhouette) flotando en halo azul suave.",
-          "Dos barras minimalistas de densidad ósea descendiendo suavemente en luz ámbar."
+          "Silueta humana de alto detalle PBR (Prop_YouthSilhouette) flotando en halo azul suave.",
+          "Dos barras de alto detalle PBRs de densidad ósea descendiendo suavemente en luz ámbar."
         ],
         "act2_cards": [
           {
@@ -1960,6 +2437,7 @@
         "title": "El costo mensual de vivir en órbita",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Globo terráqueo oscuro con aro horario rodeándolo en espacio limpio.",
           "Frasco/matraz médico translúcido (Prop_Erlenmeyer) en pedestal obsidiana."
@@ -1980,16 +2458,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Silueta humana de alto detalle PBR (Prop_YouthSilhouette) flotando en halo azul suave.",
+          "Dos barras de alto detalle PBRs de densidad ósea descendiendo suavemente en luz ámbar."
+        ],
         "part1_asset": "Prop_YouthSilhouette",
         "part2_asset": "Prop_Erlenmeyer",
-        "accent": "emerald"
+        "accent": "emerald",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.19_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_19_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.20": {
       "id": "1.20",
       "title": "Velocidad de Escape",
       "hud_title": "MÓDULO 1.20 · Velocidad de Escape",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2001,8 +2494,9 @@
         "title": "Cuando ni la luz logra escapar",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Agujero negro minimalista (BLACKHOLE) con disco cálido y aro de luz cian.",
+          "Agujero negro de alto detalle PBR (BLACKHOLE) con disco cálido y aro de luz cian.",
           "Un punto luminoso curvándose sin lograr salir del horizonte de sucesos."
         ],
         "act2_cards": [
@@ -2024,6 +2518,7 @@
         "title": "550 km/s para salir de nuestra galaxia",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Tierra oscura (11.2 km/s) pasando a halo galáctico (550 km/s).",
           "Vector luminoso dorado escapando limpiamente en diagonal."
@@ -2044,16 +2539,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Agujero negro de alto detalle PBR (BLACKHOLE) con disco cálido y aro de luz cian.",
+          "Un punto luminoso curvándose sin lograr salir del horizonte de sucesos."
+        ],
         "part1_asset": "BLACKHOLE",
         "part2_asset": "Prop_Globe",
-        "accent": "amber"
+        "accent": "amber",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.20_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_20_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.21": {
       "id": "1.21",
       "title": "Baricentros",
       "hud_title": "MÓDULO 1.21 · Baricentros",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2065,6 +2575,7 @@
         "title": "La Tierra NO gira alrededor del Sol",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Dos esferas (estrella dorada y planeta azul) girando alrededor de un punto central común.",
           "Zoom suave mostrando el pequeño círculo que describe el Sol mismo."
@@ -2088,8 +2599,9 @@
         "title": "El planeta que logra sacar al Sol de su sitio",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Júpiter minimalista con halo ámbar desplazando sutilmente a una esfera solar.",
+          "Júpiter de alto detalle PBR con halo ámbar desplazando sutilmente a una esfera solar.",
           "Telescopio (Prop_Telescope) detectando ese bamboleo estelar."
         ],
         "act2_cards": [
@@ -2108,16 +2620,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Dos esferas (estrella dorada y planeta azul) girando alrededor de un punto central común.",
+          "Zoom suave mostrando el pequeño círculo que describe el Sol mismo."
+        ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "Prop_Telescope",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.21_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_21_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.22": {
       "id": "1.22",
       "title": "Zona de Habitabilidad",
       "hud_title": "MÓDULO 1.22 · Zona de Habitabilidad",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2129,6 +2656,7 @@
         "title": "Estar en la zona perfecta no te salva de morir",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Estrella dorada (STAR_CORE) con un delgado anillo verde translúcido (zona Ricitos de Oro).",
           "Planeta rocoso azul oscuro cruzando suavemente ese anillo."
@@ -2152,9 +2680,10 @@
         "title": "El secreto químico que delata vida en otros mundos",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
           "Planeta con atmósfera sutil azul filtrando un haz de luz espectroscópico.",
-          "Matraz minimalista (Prop_Erlenmeyer) con brillo esmeralda sobre pedestal."
+          "Matraz de alto detalle PBR (Prop_Erlenmeyer) con brillo esmeralda sobre pedestal."
         ],
         "act2_cards": [
           {
@@ -2168,16 +2697,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Estrella dorada (STAR_CORE) con un delgado anillo verde translúcido (zona Ricitos de Oro).",
+          "Planeta rocoso azul oscuro cruzando suavemente ese anillo."
+        ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "Prop_Erlenmeyer",
-        "accent": "emerald"
+        "accent": "emerald",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.22_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_22_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.23": {
       "id": "1.23",
       "title": "Composición del Aire",
       "hud_title": "MÓDULO 1.23 · Composición del Aire",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2189,9 +2733,10 @@
         "title": "Casi todo lo que respiras NO es oxígeno",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Globo terráqueo oscuro (Prop_Globe) rodeado de halo atmosférico azul sutil.",
-          "Tres proporciones minimalistas en capas (78% N₂, 21% O₂, 1% otros)."
+          "Tres proporciones de alto detalle PBRs en capas (78% N₂, 21% O₂, 1% otros)."
         ],
         "act2_cards": [
           {
@@ -2212,8 +2757,9 @@
         "title": "La bacteria y el invento que alimentan al planeta",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Planta minimalista (Prop_PottedPlant) sobre pedestal obsidiana con aura esmeralda.",
+          "Planta de alto detalle PBR (Prop_PottedPlant) en escenario real 3D PBR con aura esmeralda.",
           "Matraz (Prop_Erlenmeyer) limpio ilustrando fijación de nitrógeno (Haber-Bosch)."
         ],
         "act2_cards": [
@@ -2232,16 +2778,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Globo terráqueo oscuro (Prop_Globe) rodeado de halo atmosférico azul sutil.",
+          "Tres proporciones de alto detalle PBRs en capas (78% N₂, 21% O₂, 1% otros)."
+        ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "Prop_PottedPlant",
-        "accent": "emerald"
+        "accent": "emerald",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.23_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_23_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.24": {
       "id": "1.24",
       "title": "Presión Atmosférica",
       "hud_title": "MÓDULO 1.24 · Presión Atmosférica",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2253,6 +2814,7 @@
         "title": "Cargas diez toneladas de aire y ni lo notas",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Columna vertical translúcida cian descendiendo suavemente sobre una superficie obsidiana.",
           "Esfera/cubo indicando equilibrio interno y externo limpio; Dolly In."
@@ -2276,8 +2838,9 @@
         "title": "El truco con mercurio que probó que el aire pesa",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Tubo de vidrio minimalista (Prop_Beaker) sobre pedestal obsidiana con líquido plateado.",
+          "Tubo de vidrio de alto detalle PBR (Prop_Beaker) en escenario real 3D PBR con líquido plateado.",
           "Indicador limpio marcando 760 mmHg con luz cálida."
         ],
         "act2_cards": [
@@ -2296,16 +2859,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Columna vertical translúcida cian descendiendo suavemente sobre una superficie obsidiana.",
+          "Esfera/cubo indicando equilibrio interno y externo limpio; Dolly In."
+        ],
         "part1_asset": "Prop_Beaker",
         "part2_asset": "Prop_Globe",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.24_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_24_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.25": {
       "id": "1.25",
       "title": "El Infierno de Venus",
       "hud_title": "MÓDULO 1.25 · El Infierno de Venus",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2317,6 +2895,7 @@
         "title": "El gemelo de la Tierra que se volvió un infierno",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
           "Dos esferas gemelas (azul Tierra y ámbar denso Venus) comparándose lado a lado.",
           "Niebla espesa dorada envolviendo lentamente a Venus; Dolly In."
@@ -2340,6 +2919,7 @@
         "title": "Por qué las sondas humanas mueren en Venus",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
           "Cápsula geométrica plateada descendiendo en atmósfera densa ámbar.",
           "Sombra cálida comprimiendo suavemente el entorno (92 atmósferas)."
@@ -2360,16 +2940,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "scenes_16x9": [
+          "Dos esferas gemelas (azul Tierra y ámbar denso Venus) comparándose lado a lado.",
+          "Niebla espesa dorada envolviendo lentamente a Venus; Dolly In."
+        ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "STAR_CORE",
-        "accent": "amber"
+        "accent": "amber",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.25_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_25_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.26": {
       "id": "1.26",
       "title": "Magnetósfera",
       "hud_title": "MÓDULO 1.26 · Magnetósfera",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2381,6 +2976,7 @@
         "title": "El escudo invisible a 65 mil kilómetros de tu cabeza",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Tierra oscura (Prop_Globe) protegida por dos elegantes arcos magnéticos cian.",
           "Brillo sutil desviando partículas solares alrededor sin tocar el planeta."
@@ -2404,9 +3000,10 @@
         "title": "Cuando el Sol golpea a 3,000 kilómetros por segundo",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Frente brillante cálido chocando suavemente contra el escudo cian polar.",
-          "Destello verde-violeta minimalista simulando una aurora boreal limpia."
+          "Destello verde-violeta de alto detalle PBR simulando una aurora boreal limpia."
         ],
         "act2_cards": [
           {
@@ -2424,16 +3021,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Tierra oscura (Prop_Globe) protegida por dos elegantes arcos magnéticos cian.",
+          "Brillo sutil desviando partículas solares alrededor sin tocar el planeta."
+        ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "WAVE_FIELD",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.26_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_26_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.27": {
       "id": "1.27",
       "title": "Exósfera y Frontera",
       "hud_title": "MÓDULO 1.27 · Exósfera y Frontera",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2445,6 +3057,7 @@
         "title": "¿Dónde diablos empieza el espacio exterior?",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Horizonte curvo de la Tierra con una línea sutil dorada a 100 km (línea de Kármán).",
           "Tilt Up suave atravesando el azul profundo hacia el negro estelar."
@@ -2468,6 +3081,7 @@
         "title": "Las cinco capas invisibles que te salvan cada noche",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Cinco anillos translúcidos delgados rodeando el globo oscuro secuencialmente.",
           "Enfoque limpio en el escudo de ozono y la exósfera."
@@ -2488,16 +3102,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Horizonte curvo de la Tierra con una línea sutil dorada a 100 km (línea de Kármán).",
+          "Tilt Up suave atravesando el azul profundo hacia el negro estelar."
+        ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "PLANET_RING",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.27_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_27_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.28": {
       "id": "1.28",
       "title": "Fisión vs Fusión",
       "hud_title": "MÓDULO 1.28 · Fisión vs Fusión",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2509,8 +3138,9 @@
         "title": "Romper y unir átomos produce energía por la misma razón",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Modelo atómico minimalista (Prop_AtomModel) dividiéndose limpio en dos núcleos menores.",
+          "Modelo atómico de alto detalle PBR (Prop_AtomModel) dividiéndose limpio en dos núcleos menores.",
           "Dos núcleos ligeros fusionándose en uno con pulso dorado breve."
         ],
         "act2_cards": [
@@ -2532,6 +3162,7 @@
         "title": "Cómo encerrar un plasma de 100 millones de grados",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Toroide tipo tokamak luminoso violeta-dorado (WAVE_FIELD) conteniendo un anillo brillante.",
           "Giro orbital suave de cámara mostrando el confinamiento magnético."
@@ -2552,9 +3183,24 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Modelo atómico de alto detalle PBR (Prop_AtomModel) dividiéndose limpio en dos núcleos menores.",
+          "Dos núcleos ligeros fusionándose en uno con pulso dorado breve."
+        ],
         "part1_asset": "Prop_AtomModel",
         "part2_asset": "WAVE_FIELD",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.28_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_28_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.29": {
@@ -2573,6 +3219,7 @@
         "title": "El modo turbo secreto de las estrellas gigantes",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Comparativa cinematográfica 3D fiel al guion: estrella amarilla tranquila (Sol, 'modo normal') junto a estrella gigante azul brillante ('modo turbo').",
           "Animación simple en Manim: un núcleo de Carbono actúa como llave/herramienta reutilizable que convierte 4 hidrógenos en 1 Helio-4 y sale intacto para repetir."
@@ -2600,9 +3247,10 @@
         "title": "La pista que delata si una estrella es joven o antigua",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Primera estrella joven sin carbono (solo H y He) vs. estrella enriquecida por una supernova previa.",
-          "Detector subterráneo minimalista (Borexino, 2020) captando un pulso azul (neutrino solar)."
+          "Detector subterráneo de alto detalle PBR (Borexino, 2020) captando un pulso azul (neutrino solar)."
         ],
         "act2_cards": [
           {
@@ -2620,16 +3268,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "scenes_16x9": [
+          "Comparativa cinematográfica 3D fiel al guion: estrella amarilla tranquila (Sol, 'modo normal') junto a estrella gigante azul brillante ('modo turbo').",
+          "Animación simple en Manim: un núcleo de Carbono actúa como llave/herramienta reutilizable que convierte 4 hidrógenos en 1 Helio-4 y sale intacto para repetir."
+        ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_AtomModel",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.29_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_29_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.30": {
       "id": "1.30",
       "title": "Gigantes Rojas",
       "hud_title": "MÓDULO 1.30 · Gigantes Rojas",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2641,6 +3304,7 @@
         "title": "El día en que el Sol pierda su equilibrio",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Esfera solar dorada equilibrada expandiéndose suavemente en una esfera roja gigante.",
           "Halo cálido atenuado envolviendo su antigua órbita; Dolly Out."
@@ -2664,6 +3328,7 @@
         "title": "Por qué las estrellas pequeñas viven mil veces más",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Pequeña enana roja serena junto a una enorme estrella azul intensa.",
           "Enfoque calmo sobre la enana roja de combustión lenta."
@@ -2680,16 +3345,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Esfera solar dorada equilibrada expandiéndose suavemente en una esfera roja gigante.",
+          "Halo cálido atenuado envolviendo su antigua órbita; Dolly Out."
+        ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "PLANET_RING",
-        "accent": "crimson"
+        "accent": "crimson",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.30_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_30_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.31": {
       "id": "1.31",
       "title": "Supernovas",
       "hud_title": "MÓDULO 1.31 · Supernovas",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2701,6 +3381,7 @@
         "title": "La explosión que brilla más que toda su galaxia",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Núcleo estelar colapsando brevemente antes de liberar una onda expansiva luminosa limpia.",
           "Nebulosa sutil azul-ámbar dispersándose en vacío negro."
@@ -2720,9 +3401,10 @@
         "title": "De dónde salieron los elementos más pesados del cosmos",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Aro dorado dispersando puntos brillantes hacia un planeta oscuro.",
-          "Modelo atómico minimalista (Prop_AtomModel) brillando en oro."
+          "Modelo atómico de alto detalle PBR (Prop_AtomModel) brillando en oro."
         ],
         "act2_cards": [
           {
@@ -2740,16 +3422,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Núcleo estelar colapsando brevemente antes de liberar una onda expansiva luminosa limpia.",
+          "Nebulosa sutil azul-ámbar dispersándose en vacío negro."
+        ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_AtomModel",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.31_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_31_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.32": {
       "id": "1.32",
       "title": "El Hierro: El Asesino",
       "hud_title": "MÓDULO 1.32 · El Hierro",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2761,6 +3458,7 @@
         "title": "El metal común que apaga estrellas gigantes",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Esfera metálica oscura de hierro dentro de un núcleo estelar ámbar apagándose.",
           "Contracción suave con rim frío; transición limpia 0.24 s."
@@ -2784,9 +3482,10 @@
         "title": "Por qué tu sangre lleva el cadáver del horno estelar",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Núcleo rojo-hierro conectándose por luz suave con una esfera atómica limpia.",
-          "Gota minimalista carmesí translúcida flotando sobre pedestal obsidiana."
+          "Gota de alto detalle PBR carmesí translúcida flotando en entorno realista detallado."
         ],
         "act2_cards": [
           {
@@ -2804,16 +3503,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Esfera metálica oscura de hierro dentro de un núcleo estelar ámbar apagándose.",
+          "Contracción suave con rim frío; transición limpia 0.24 s."
+        ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_AtomModel",
-        "accent": "crimson"
+        "accent": "crimson",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.32_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_32_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.33": {
       "id": "1.33",
       "title": "Estrellas de Neutrones",
       "hud_title": "MÓDULO 1.33 · Estrellas de Neutrones",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2825,8 +3539,9 @@
         "title": "Toda la humanidad comprimida en un cubo de azúcar",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Cubo metálico diminuto de alta densidad posado sobre pedestal obsidiana.",
+          "Cubo metálico diminuto de alta densidad posado en entorno realista detallado.",
           "Pequeña esfera hiperdensa azul brillando intensamente en vacío oscuro."
         ],
         "act2_cards": [
@@ -2848,6 +3563,7 @@
         "title": "El material más raro del universo se llama pasta nuclear",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Capas geométricas onduladas translúcidas (WAVE_FIELD) en tono violeta-cian.",
           "Orbit suave mostrando la corteza exótica ultradensa."
@@ -2864,16 +3580,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Cubo metálico diminuto de alta densidad posado en entorno realista detallado.",
+          "Pequeña esfera hiperdensa azul brillando intensamente en vacío oscuro."
+        ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "STAR_CORE",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.33_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_33_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.34": {
       "id": "1.34",
       "title": "Pulsares: Faros",
       "hud_title": "MÓDULO 1.34 · Pulsares",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2885,6 +3616,7 @@
         "title": "La señal extraterrestre que resultó ser un faro cósmico",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Estrella pequeña azul girando con dos haces finos de luz tipo faro.",
           "Un faro terrestre (Prop_Lighthouse) haciendo Match Cut visual del mismo principio."
@@ -2908,6 +3640,7 @@
         "title": "La estrella que gira 716 veces en un solo segundo",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Esfera azul con dos haces girando rítmicamente en vacío oscuro.",
           "Aro cian calibrado ilustrando un reloj cósmico preciso."
@@ -2928,16 +3661,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Estrella pequeña azul girando con dos haces finos de luz tipo faro.",
+          "Un faro terrestre (Prop_Lighthouse) haciendo Match Cut visual del mismo principio."
+        ],
         "part1_asset": "Prop_Lighthouse",
         "part2_asset": "STAR_CORE",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.34_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_34_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.35": {
       "id": "1.35",
       "title": "Agujeros Negros",
       "hud_title": "MÓDULO 1.35 · Agujeros Negros",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Rapier 3D + Three.js",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -2949,8 +3697,9 @@
         "title": "El lugar donde el espacio-tiempo se rompe por completo",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Agujero negro minimalista (BLACKHOLE) con disco de acreción dorado girando.",
+          "Agujero negro de alto detalle PBR (BLACKHOLE) con disco de acreción dorado girando.",
           "Dolly In cauteloso al borde de la sombra del horizonte de sucesos."
         ],
         "act2_cards": [
@@ -2972,6 +3721,7 @@
         "title": "Qué le pasa a tu cuerpo cerca de un agujero negro",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Esfera brillante estirándose suavemente en dirección radial hacia el disco oscuro.",
           "Anillo gravitacional fino cerrándose en silencio obsidiana."
@@ -2988,16 +3738,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Agujero negro de alto detalle PBR (BLACKHOLE) con disco de acreción dorado girando.",
+          "Dolly In cauteloso al borde de la sombra del horizonte de sucesos."
+        ],
         "part1_asset": "BLACKHOLE",
         "part2_asset": "WAVE_FIELD",
-        "accent": "amber"
+        "accent": "amber",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.35_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_35_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.36": {
       "id": "1.36",
       "title": "Hubble y Webb",
       "hud_title": "MÓDULO 1.36 · Hubble y Webb",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Blender 5.0.1 3D",
         "r1_secondary": "Lemo-Opuscar (blueprint)",
@@ -3009,8 +3774,9 @@
         "title": "Diez mil galaxias escondidas en un grano de arroz",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Telescopio minimalista (Prop_Telescope) enfocando una ventana oscura llena de estrellas.",
+          "Telescopio de alto detalle PBR (Prop_Telescope) enfocando una ventana oscura llena de estrellas.",
           "Aumento gradual de puntos luminosos lejanos en un campo profundo limpio."
         ],
         "act2_cards": [
@@ -3028,8 +3794,9 @@
         "title": "Por qué el James Webb necesitó un escudo congelado",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
-          "Espejo hexagonal dorado minimalista flotando sobre un escudo plateado delgado.",
+          "Espejo hexagonal dorado de alto detalle PBR flotando sobre un escudo plateado delgado.",
           "Separación limpia entre lado cálido (Sol) y lado frío (espacio)."
         ],
         "act2_cards": [
@@ -3048,16 +3815,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Telescopio de alto detalle PBR (Prop_Telescope) enfocando una ventana oscura llena de estrellas.",
+          "Aumento gradual de puntos luminosos lejanos en un campo profundo limpio."
+        ],
         "part1_asset": "Prop_Telescope",
         "part2_asset": "PLANET_RING",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.36_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_36_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.37": {
       "id": "1.37",
       "title": "Materia Oscura",
       "hud_title": "MÓDULO 1.37 · Materia Oscura",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Blender 5.0.1 3D",
         "r1_secondary": "Lemo-Opuscar (blueprint)",
@@ -3069,6 +3851,7 @@
         "title": "Casi todo lo que ves en el universo es apenas el cinco por ciento",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Anillo circular partido: 5% dorado brillante frente a 95% azul oscuro translúcido.",
           "Dolly In suave al segmento invisible que sostiene el disco galáctico."
@@ -3092,6 +3875,7 @@
         "title": "Cómo pesar algo totalmente invisible usando la luz",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Haz de luz curvo (WAVE_FIELD) rodeando un centro completamente vacío.",
           "Telescopio (Prop_Telescope) midiendo esa distorsión óptica."
@@ -3108,16 +3892,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Anillo circular partido: 5% dorado brillante frente a 95% azul oscuro translúcido.",
+          "Dolly In suave al segmento invisible que sostiene el disco galáctico."
+        ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "Prop_Telescope",
-        "accent": "cosmic"
+        "accent": "cosmic",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.37_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_37_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.38": {
       "id": "1.38",
       "title": "Energía Oscura",
       "hud_title": "MÓDULO 1.38 · Energía Oscura",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Blender 5.0.1 3D",
         "r1_secondary": "Lemo-Opuscar (blueprint)",
@@ -3129,6 +3928,7 @@
         "title": "El universo no se frena: está pisando el acelerador",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Cuatro puntos galácticos separándose con aceleración progresiva en espacio negro.",
           "Aro expansivo violeta empujando suavemente el volumen."
@@ -3148,6 +3948,7 @@
         "title": "La explosión que sirvió de regla cósmica y halló el Gran Desgarro",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Estrella blanca tipo vela estándar brillando limpia en vacío oscuro.",
           "Escala curva ilustrando el posible destino cósmico."
@@ -3168,16 +3969,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "scenes_16x9": [
+          "Cuatro puntos galácticos separándose con aceleración progresiva en espacio negro.",
+          "Aro expansivo violeta empujando suavemente el volumen."
+        ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "WAVE_FIELD",
-        "accent": "violet"
+        "accent": "violet",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.38_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_38_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.39": {
       "id": "1.39",
       "title": "E = mc²: Equivalencia Masa-Energía",
       "hud_title": "MÓDULO 1.39 · E = mc²",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Manim 3B1B (100% cuerpo)",
         "r1_secondary": "Librosa + CTA 3D",
@@ -3189,6 +4005,7 @@
         "title": "La masa y la energía son exactamente la misma cosa",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Esfera metálica sólida transmutándose limpiamente en un pulso de luz dorada.",
           "Aro cian enmarcando la equivalencia entre masa y energía."
@@ -3208,8 +4025,9 @@
         "title": "Así es como el Sol pierde peso para iluminarte",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
-          "Sol minimalista (STAR_CORE) irradiando calor constante sobre fondo estelar.",
+          "Sol de alto detalle PBR (STAR_CORE) irradiando calor constante sobre fondo estelar.",
           "Partículas doradas suaves escapando radialmente del disco solar."
         ],
         "act2_cards": [
@@ -3228,16 +4046,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "scenes_16x9": [
+          "Esfera metálica sólida transmutándose limpiamente en un pulso de luz dorada.",
+          "Aro cian enmarcando la equivalencia entre masa y energía."
+        ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_AtomModel",
-        "accent": "gold"
+        "accent": "gold",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.39_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_39_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.40": {
       "id": "1.40",
       "title": "Deuterio: El Fuego Estelar",
       "hud_title": "MÓDULO 1.40 · Deuterio",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Blender 5.0.1 3D",
         "r1_secondary": "Lemo-Opuscar (blueprint)",
@@ -3249,9 +4082,10 @@
         "title": "El agua de mar guarda fuego para miles de millones de años",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
           "Gota translúcida de agua iluminada internamente por un brillo azul-dorado.",
-          "Núcleo simple de deuterio (protón + neutrón) girando sobre pedestal obsidiana."
+          "Núcleo simple de deuterio (protón + neutrón) girando en entorno realista detallado."
         ],
         "act2_cards": [
           {
@@ -3272,6 +4106,7 @@
         "title": "El gigante de 23,000 toneladas que construyen 35 países",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
         "act1_3d": [
           "Toroide tokamak limpio (WAVE_FIELD) en tono cian-oro con rotación pausada.",
           "Globo terráqueo oscuro (Prop_Globe) simbolizando 35 países colaborando."
@@ -3292,16 +4127,31 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "scenes_16x9": [
+          "Gota translúcida de agua iluminada internamente por un brillo azul-dorado.",
+          "Núcleo simple de deuterio (protón + neutrón) girando en entorno realista detallado."
+        ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "Prop_Globe",
-        "accent": "cyan"
+        "accent": "cyan",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.40_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_40_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     },
     "1.41": {
       "id": "1.41",
       "title": "Clima Planetario y Sostenibilidad Humana",
       "hud_title": "MÓDULO 1.41 · Clima Planetario y…",
-      "status": "PENDIENTE_GOLD_V2",
+      "status": "PENDIENTE_GOLD_V4",
       "tools": {
         "r1_primary": "Lemo-Opuscar (watercolor / lidar-survey)",
         "r1_secondary": "Blender 5.0.1 3D",
@@ -3313,6 +4163,7 @@
         "title": "Sin efecto invernadero la Tierra sería una bola de hielo",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
           "Globo terráqueo oscuro (Prop_Globe) con fina capa atmosférica dorada protectora.",
           "Haz de luz cálida entrando y quedando parcialmente retenido con suavidad."
@@ -3336,8 +4187,9 @@
         "title": "El efecto dominó del hielo que acelera el calentamiento",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
         "act1_3d": [
-          "Casquete blanco minimalista reduciéndose lentamente sobre esfera azul oscura.",
+          "Casquete blanco de alto detalle PBR reduciéndose lentamente sobre esfera azul oscura.",
           "Mayor absorción cálida sobre la superficie oscura (retroalimentación albedo)."
         ],
         "act2_cards": [
@@ -3356,9 +4208,24 @@
         ]
       },
       "youtube_intro_3d": {
+        "required_3d_16x9": true,
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "scenes_16x9": [
+          "Globo terráqueo oscuro (Prop_Globe) con fina capa atmosférica dorada protectora.",
+          "Haz de luz cálida entrando y quedando parcialmente retenido con suavidad."
+        ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "Prop_PottedPlant",
-        "accent": "emerald"
+        "accent": "emerald",
+        "auto_discovery": [
+          "--intro3d-video",
+          "engine/assets/intros/1.41_youtube_intro3d.mp4",
+          "engine/scenes/yt_1_41_intro3d.py"
+        ],
+        "spoken_framing": [
+          "conexiones_profesionales",
+          "preguntas_reflexion"
+        ]
       }
     }
   }

@@ -73,7 +73,7 @@ CURATED = {
         "yt_assets": ("Prop_Compass", "Prop_Compass", "gold"),
     },
     "0.5": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Matraz translúcido único en luz fría azul dividiendo su reflejo hacia tono ámbar cálido; Dolly In.",
         "r1_p2": "Balanza minimalista metálica en equilibrio delicado sobre pedestal obsidiana; Orbit suave 25°.",
         "r1_beats": [("NATURALEZA DUAL", "Salvar vidas vs. destruir"), ("CRITERIO", "Comités e integridad"), ("PRINCIPIO", "Precaución ante riesgo grave"), ("CLASE COMPLETA", "YouTube")],
@@ -93,7 +93,7 @@ CURATED = {
         "yt_assets": ("Prop_Lighthouse", "Prop_Globe", "emerald"),
     },
     "0.7": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Niebla azulada espesa envolviendo una sola esfera de cristal; Dolly In lento.",
         "r1_p2": "Un haz de luz dorado atraviesa la niebla y despeja la esfera; transición limpia 0.24 s.",
         "r1_beats": [("PARADOJA", "Más datos ≠ más claridad"), ("CRITERIO", "Ruido vs. evidencia verificable"), ("HERRAMIENTA", "Filtrar sesgos"), ("CLASE COMPLETA", "YouTube")],
@@ -103,7 +103,7 @@ CURATED = {
         "yt_assets": ("Prop_Compass", "Prop_Magnifier", "violet"),
     },
     "0.8": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Smartphone minimalista (Prop_Smartphone) flotando en aro cian con ondas limpias; Orbit 30°.",
         "r1_p2": "Pila limpia de libros (Prop_BookStack) sobre pedestal obsidiana bajo luz dorada focal.",
         "r1_beats": [("IDEA CLAVE", "No es un examen"), ("CONEXIÓN", "Tu sistema operativo técnico"), ("EN LA PRÁCTICA", "Documentación y papers"), ("CLASE COMPLETA", "YouTube")],
@@ -113,7 +113,7 @@ CURATED = {
         "yt_assets": ("Prop_Smartphone", "Prop_BookStack", "cyan"),
     },
     "0.9": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Cubo/prisma de cristal iluminado por dentro flotando sobre pedestal obsidiana; Dolly In.",
         "r1_p2": "Cuaderno de ingeniería (Prop_Notebook) con trazo dorado sobre fondo azul noche.",
         "r1_beats": [("IDEA CLAVE", "Riqueza intangible"), ("CONTRASTE", "Recurso finito vs. invención"), ("EN LA PRÁCTICA", "Propiedad intelectual"), ("CLASE COMPLETA", "YouTube")],
@@ -123,7 +123,7 @@ CURATED = {
         "yt_assets": ("Prop_Notebook", "Prop_Magnifier", "gold"),
     },
     "0.10": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Brújula de latón única (Prop_Compass) con aguja oscilando hacia el norte verdadero.",
         "r1_p2": "Pila de libros minimalista (Prop_BookStack) abriendo luz cálida en pedestal obsidiana.",
         "r1_beats": [("IDEA CLAVE", "Un decálogo vivo"), ("HUMILDAD", "Cambiar con evidencia"), ("HERRAMIENTA", "Rigurosidad sin dogma"), ("CLASE COMPLETA", "YouTube")],
@@ -135,7 +135,7 @@ CURATED = {
 
     # ──────────────── CAPÍTULO 1 (41 módulos · 82 Reels · 41 YouTube) ────────────────
     "1.1": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Espacio oscuro minimalista con retícula luminosa elástica expandiéndose radialmente; Dolly Out.",
         "r1_p2": "Pequeña esfera de luz blanca-cian aumentando de radio sin fragmentos de explosión.",
         "r1_beats": [("MITO", "No fue una bomba"), ("REALIDAD", "El espacio mismo se estiró"), ("DATO CLAVE", "13,787 millones de años"), ("CLASE COMPLETA", "YouTube")],
@@ -145,7 +145,7 @@ CURATED = {
         "yt_assets": ("STAR_CORE", "Prop_AtomModel", "cosmic"),
     },
     "1.2": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Esfera translúcida única de plasma líquido brillante (WAVE_FIELD) fluyendo en espacio oscuro.",
         "r1_p2": "Tres puntos luminosos internos agrupándose en equilibrio; Dolly In lento.",
         "r1_beats": [("ESTADO EXTREMO", "Plasma quark-gluón"), ("COMPORTAMIENTO", "Fluido casi perfecto"), ("EN LA PRÁCTICA", "Aceleradores de partículas"), ("CLASE COMPLETA", "YouTube")],
@@ -155,7 +155,7 @@ CURATED = {
         "yt_assets": ("WAVE_FIELD", "Prop_AtomModel", "cosmic"),
     },
     "1.3": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Dos esferas simétricas (cian y carmesí) acercándose suavemente en vacío obsidiana.",
         "r1_p2": "Un destello dorado limpio al centro dejando solo una esfera remanente.",
         "r1_beats": [("DILEMA", "Materia vs. antimateria"), ("ASIMETRÍA", "1 parte en mil millones"), ("RESULTADO", "Por qué existimos"), ("CLASE COMPLETA", "YouTube")],
@@ -165,7 +165,7 @@ CURATED = {
         "yt_assets": ("WAVE_FIELD", "Prop_Notebook", "violet"),
     },
     "1.4": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Niebla densa cálida (Principled Volume) iluminada suavemente por dentro; Tilt lento.",
         "r1_p2": "La niebla se abre revelando un cielo estelar nítido; transición suave 0.24 s.",
         "r1_beats": [("380,000 AÑOS", "El universo era opaco"), ("RECOMBINACIÓN", "La luz se liberó"), ("CONSECUENCIA", "El fondo cósmico"), ("CLASE COMPLETA", "YouTube")],
@@ -175,7 +175,7 @@ CURATED = {
         "yt_assets": ("Prop_Telescope", "PLANET_RING", "amber"),
     },
     "1.5": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Filamentos luminosos minimalistas convergentes hacia un solo nodo cósmico; Dolly In.",
         "r1_p2": "Disco espiral limpio rotando suavemente en vacío negro.",
         "r1_beats": [("ESCALA", "Telaraña cósmica"), ("MOTOR", "Gravedad y materia oscura"), ("EN LA PRÁCTICA", "Dónde vive la Vía Láctea"), ("CLASE COMPLETA", "YouTube")],
@@ -185,7 +185,7 @@ CURATED = {
         "yt_assets": ("PLANET_RING", "Prop_Telescope", "cosmic"),
     },
     "1.6": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Agujero negro minimalista con disco de acreción dorado (BLACKHOLE); Orbit 25°.",
         "r1_p2": "Acercamiento suave al borde luminoso del disco con rim ámbar limpio.",
         "r1_beats": [("CONTRASTE", "Fusión (0.7%) vs. Acreción (hasta 40%)"), ("FÍSICA", "Fricción relativista"), ("CLASE COMPLETA", "YouTube")],
@@ -195,7 +195,7 @@ CURATED = {
         "yt_assets": ("BLACKHOLE", "STAR_CORE", "amber"),
     },
     "1.7": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Esfera planetaria incandescente (roca/magma ámbar) enfriándose suavemente a azul noche.",
         "r1_p2": "Toma cenital limpia de una corteza oscura con vetas cálidas atenuándose.",
         "r1_beats": [("HÁDICO", "Tierra como mar de magma"), ("CAMBIO", "Enfriamiento y océanos"), ("CLASE COMPLETA", "YouTube")],
@@ -205,7 +205,7 @@ CURATED = {
         "yt_assets": ("STAR_CORE", "Prop_Globe", "amber"),
     },
     "1.8": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Dos esferas planetarias (Tierra joven + Theia) aproximándose en espacio negro.",
         "r1_p2": "Aro brillante de escombros condensándose en una luna NASA limpia.",
         "r1_beats": [("IMPACTO", "Colisión oblicua brutal"), ("RESULTADO", "Estabilidad del eje terrestre"), ("CLASE COMPLETA", "YouTube")],
@@ -215,7 +215,7 @@ CURATED = {
         "yt_assets": ("PLANET_RING", "Prop_Globe", "gold"),
     },
     "1.9": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Plano reticular cian fino curvándose suavemente bajo una sola esfera masiva.",
         "r1_p2": "Segunda esfera pequeña rodando limpiamente sobre la curvatura; Dolly In.",
         "r1_beats": [("EINSTEIN 1915", "Relatividad General"), ("CONTRASTE", "Fuerza vs. curvatura"), ("CLASE COMPLETA", "YouTube")],
@@ -225,7 +225,7 @@ CURATED = {
         "yt_assets": ("WAVE_FIELD", "PLANET_RING", "cyan"),
     },
     "1.10": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Dos anillos-reloj minimalistas paralelos girando a distinta velocidad angular.",
         "r1_p2": "Uno acelera suavemente dentro de halo cian; Rack Focus limpio.",
         "r1_beats": [("RELATIVIDAD", "El tiempo es elástico"), ("EFECTO", "A mayor velocidad, más lento"), ("CLASE COMPLETA", "YouTube")],
@@ -235,7 +235,7 @@ CURATED = {
         "yt_assets": ("WAVE_FIELD", "Prop_Compass", "cyan"),
     },
     "1.11": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Smartphone minimalista (Prop_Smartphone) recibiendo un pulso cian desde arriba.",
         "r1_p2": "Globo terráqueo oscuro (Prop_Globe) con un solo anillo orbital fino.",
         "r1_beats": [("DATO CLAVE", "GPS = física espacial"), ("SIN CORRECCIÓN", "Error de ~11 km diarios"), ("CLASE COMPLETA", "YouTube")],
@@ -245,7 +245,7 @@ CURATED = {
         "yt_assets": ("Prop_Smartphone", "Prop_Globe", "cyan"),
     },
     "1.12": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Un haz láser dorado limpio viajando en línea recta junto a un aro de referencia.",
         "r1_p2": "Esfera metálica aumentando energía al acercarse al límite c; Dolly Out.",
         "r1_beats": [("LÍMITE CÓSMICO", "c = 299,792 km/s"), ("POR QUÉ", "Energía infinita para masa"), ("CLASE COMPLETA", "YouTube")],
@@ -255,7 +255,7 @@ CURATED = {
         "yt_assets": ("WAVE_FIELD", "Prop_Smartphone", "gold"),
     },
     "1.13": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Telescopio minimalista (Prop_Telescope) apuntando hacia un punto de luz lejano.",
         "r1_p2": "Esfera estelar (STAR_CORE) con un aro de distancia temporal.",
         "r1_beats": [("IDEA CLAVE", "Mirar lejos = mirar atrás"), ("EJEMPLO", "Sol: 8 min · Andrómeda: 2.5 M años"), ("CLASE COMPLETA", "YouTube")],
@@ -265,7 +265,7 @@ CURATED = {
         "yt_assets": ("Prop_Telescope", "PLANET_RING", "cosmic"),
     },
     "1.14": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Esfera terrestre diminuta azul flotando sola en un haz de luz diagonal sutil.",
         "r1_p2": "Dolly Out lento dejando el punto pálido rodeado de inmensidad oscura.",
         "r1_beats": [("1990 · VOYAGER 1", "A 6,000 millones de km"), ("DATO CLAVE", "0.12 píxeles"), ("PERSPECTIVA", "Nuestro único hogar"), ("CLASE COMPLETA", "YouTube")],
@@ -275,7 +275,7 @@ CURATED = {
         "yt_assets": ("Prop_Globe", "STAR_CORE", "cyan"),
     },
     "1.15": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Tres esferas estelares (dos cálidas + una enana roja) en órbita limpia.",
         "r1_p2": "Enfoque suave sobre la enana roja con su planeta Próxima b.",
         "r1_beats": [("SISTEMA TRIPLE", "A, B y Próxima Centauri"), ("DISTANCIA", "4.24 años luz"), ("CLASE COMPLETA", "YouTube")],
@@ -285,7 +285,7 @@ CURATED = {
         "yt_assets": ("STAR_CORE", "PLANET_RING", "amber"),
     },
     "1.16": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Dos discos espirales translúcidos (cian y violeta) aproximándose en espacio negro.",
         "r1_p2": "Atraviesan limpiamente fusionando sus halos sin colisión puntual.",
         "r1_beats": [("4,500 M AÑOS", "Fusión Vía Láctea + Andrómeda"), ("SORPRESA", "Casi ninguna estrella chocará"), ("CLASE COMPLETA", "YouTube")],
@@ -295,7 +295,7 @@ CURATED = {
         "yt_assets": ("PLANET_RING", "Prop_Telescope", "cosmic"),
     },
     "1.17": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Esfera terrestre oscura (Prop_Globe) con luna NASA en órbita circular limpia.",
         "r1_p2": "Una pequeña esfera cayendo suavemente hacia el horizonte curvo; Dolly In.",
         "r1_beats": [("1665 · NEWTON", "Cielo y Tierra: la misma ley"), ("CLASE COMPLETA", "YouTube")],
@@ -305,7 +305,7 @@ CURATED = {
         "yt_assets": ("Prop_Globe", "WAVE_FIELD", "gold"),
     },
     "1.18": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Planeta Tierra oscuro con una estación mínima orbitando a 400 km de altura.",
         "r1_p2": "Línea punteada curva mostrando caída libre constante sin tocar el suelo.",
         "r1_beats": [("MITO", "Cero gravedad en órbita"), ("REALIDAD", "~90% de la gravedad terrestre"), ("CLASE COMPLETA", "YouTube")],
@@ -315,7 +315,7 @@ CURATED = {
         "yt_assets": ("Prop_Globe", "Prop_MiniBot", "cyan"),
     },
     "1.19": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Silueta humana minimalista (Prop_YouthSilhouette) flotando en halo azul suave.",
         "r1_p2": "Dos barras minimalistas de densidad ósea descendiendo suavemente en luz ámbar.",
         "r1_beats": [("EFECTO", "Pérdida muscular y ósea"), ("CUIDADO", "2 horas de ejercicio diario"), ("CLASE COMPLETA", "YouTube")],
@@ -325,7 +325,7 @@ CURATED = {
         "yt_assets": ("Prop_YouthSilhouette", "Prop_Erlenmeyer", "emerald"),
     },
     "1.20": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Agujero negro minimalista (BLACKHOLE) con disco cálido y aro de luz cian.",
         "r1_p2": "Un punto luminoso curvándose sin lograr salir del horizonte de sucesos.",
         "r1_beats": [("DEFINICIÓN", "Velocidad de escape"), ("EXTREMO", "Cuando supera la luz"), ("CLASE COMPLETA", "YouTube")],
@@ -335,7 +335,7 @@ CURATED = {
         "yt_assets": ("BLACKHOLE", "Prop_Globe", "amber"),
     },
     "1.21": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Dos esferas (estrella dorada y planeta azul) girando alrededor de un punto central común.",
         "r1_p2": "Zoom suave mostrando el pequeño círculo que describe el Sol mismo.",
         "r1_beats": [("MITO", "El centro fijo es el Sol"), ("REALIDAD", "Todo gira en torno al baricentro"), ("CLASE COMPLETA", "YouTube")],
@@ -345,7 +345,7 @@ CURATED = {
         "yt_assets": ("PLANET_RING", "Prop_Telescope", "gold"),
     },
     "1.22": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Estrella dorada (STAR_CORE) con un delgado anillo verde translúcido (zona Ricitos de Oro).",
         "r1_p2": "Planeta rocoso azul oscuro cruzando suavemente ese anillo.",
         "r1_beats": [("HABITABILIDAD", "Agua líquida posible"), ("MATIZ", "Distancia no basta (atmósfera y campo)"), ("CLASE COMPLETA", "YouTube")],
@@ -355,7 +355,7 @@ CURATED = {
         "yt_assets": ("PLANET_RING", "Prop_Erlenmeyer", "emerald"),
     },
     "1.23": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Globo terráqueo oscuro (Prop_Globe) rodeado de halo atmosférico azul sutil.",
         "r1_p2": "Tres proporciones minimalistas en capas (78% N₂, 21% O₂, 1% otros).",
         "r1_beats": [("MITO", "Respiramos puro oxígeno"), ("REALIDAD", "78% nitrógeno · 21% oxígeno"), ("CLASE COMPLETA", "YouTube")],
@@ -365,7 +365,7 @@ CURATED = {
         "yt_assets": ("Prop_Globe", "Prop_PottedPlant", "emerald"),
     },
     "1.24": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Columna vertical translúcida cian descendiendo suavemente sobre una superficie obsidiana.",
         "r1_p2": "Esfera/cubo indicando equilibrio interno y externo limpio; Dolly In.",
         "r1_beats": [("DATO CLAVE", "10 toneladas sobre tu espalda"), ("POR QUÉ NO LO NOTAS", "Presión interna equilibrada"), ("CLASE COMPLETA", "YouTube")],
@@ -375,7 +375,7 @@ CURATED = {
         "yt_assets": ("Prop_Beaker", "Prop_Globe", "cyan"),
     },
     "1.25": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Dos esferas gemelas (azul Tierra y ámbar denso Venus) comparándose lado a lado.",
         "r1_p2": "Niebla espesa dorada envolviendo lentamente a Venus; Dolly In.",
         "r1_beats": [("EFECTO INVERNADERO", "CO₂ descontrolado"), ("DATO CLAVE", "465 °C en superficie"), ("CLASE COMPLETA", "YouTube")],
@@ -385,7 +385,7 @@ CURATED = {
         "yt_assets": ("PLANET_RING", "STAR_CORE", "amber"),
     },
     "1.26": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Tierra oscura (Prop_Globe) protegida por dos elegantes arcos magnéticos cian.",
         "r1_p2": "Brillo sutil desviando partículas solares alrededor sin tocar el planeta.",
         "r1_beats": [("MAGNETÓSFERA", "A 65,000 km de distancia"), ("FUNCIÓN", "Desvía el viento solar"), ("CLASE COMPLETA", "YouTube")],
@@ -395,7 +395,7 @@ CURATED = {
         "yt_assets": ("Prop_Globe", "WAVE_FIELD", "cyan"),
     },
     "1.27": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Horizonte curvo de la Tierra con una línea sutil dorada a 100 km (línea de Kármán).",
         "r1_p2": "Tilt Up suave atravesando el azul profundo hacia el negro estelar.",
         "r1_beats": [("FRONTERA", "No hay pared abrupta"), ("CONVENCIÓN", "100 km: línea de Kármán"), ("CLASE COMPLETA", "YouTube")],
@@ -405,7 +405,7 @@ CURATED = {
         "yt_assets": ("Prop_Globe", "PLANET_RING", "cyan"),
     },
     "1.28": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Modelo atómico minimalista (Prop_AtomModel) dividiéndose limpio en dos núcleos menores.",
         "r1_p2": "Dos núcleos ligeros fusionándose en uno con pulso dorado breve.",
         "r1_beats": [("CONTRASTE", "Fisión (romper) vs. Fusión (unir)"), ("PRINCIPIO", "Energía de enlace nuclear"), ("CLASE COMPLETA", "YouTube")],
@@ -425,7 +425,7 @@ CURATED = {
         "yt_assets": ("STAR_CORE", "Prop_AtomModel", "cyan"),
     },
     "1.30": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Esfera solar dorada equilibrada expandiéndose suavemente en una esfera roja gigante.",
         "r1_p2": "Halo cálido atenuado envolviendo su antigua órbita; Dolly Out.",
         "r1_beats": [("EQUILIBRIO", "Gravedad vs. presión de radiación"), ("5,000 M AÑOS", "El Sol será gigante roja"), ("CLASE COMPLETA", "YouTube")],
@@ -435,7 +435,7 @@ CURATED = {
         "yt_assets": ("STAR_CORE", "PLANET_RING", "crimson"),
     },
     "1.31": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Núcleo estelar colapsando brevemente antes de liberar una onda expansiva luminosa limpia.",
         "r1_p2": "Nebulosa sutil azul-ámbar dispersándose en vacío negro.",
         "r1_beats": [("SUPERNOVA", "Más brillo que toda una galaxia"), ("CLASE COMPLETA", "YouTube")],
@@ -445,7 +445,7 @@ CURATED = {
         "yt_assets": ("STAR_CORE", "Prop_AtomModel", "gold"),
     },
     "1.32": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Esfera metálica oscura de hierro dentro de un núcleo estelar ámbar apagándose.",
         "r1_p2": "Contracción suave con rim frío; transición limpia 0.24 s.",
         "r1_beats": [("EL HIERRO", "No libera energía al fusionarse"), ("EFECTO", "Apaga el horno estelar"), ("CLASE COMPLETA", "YouTube")],
@@ -455,7 +455,7 @@ CURATED = {
         "yt_assets": ("STAR_CORE", "Prop_AtomModel", "crimson"),
     },
     "1.33": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Cubo metálico diminuto de alta densidad posado sobre pedestal obsidiana.",
         "r1_p2": "Pequeña esfera hiperdensa azul brillando intensamente en vacío oscuro.",
         "r1_beats": [("DENSIDAD EXTREMA", "Humanidad en un cubo de azúcar"), ("ESCALA", "20 km con más masa que el Sol"), ("CLASE COMPLETA", "YouTube")],
@@ -465,7 +465,7 @@ CURATED = {
         "yt_assets": ("WAVE_FIELD", "STAR_CORE", "cyan"),
     },
     "1.34": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Estrella pequeña azul girando con dos haces finos de luz tipo faro.",
         "r1_p2": "Un faro terrestre (Prop_Lighthouse) haciendo Match Cut visual del mismo principio.",
         "r1_beats": [("1967 · JOCELYN BELL", "Señal LGM-1"), ("REALIDAD", "Un púlsar cósmico"), ("CLASE COMPLETA", "YouTube")],
@@ -475,7 +475,7 @@ CURATED = {
         "yt_assets": ("Prop_Lighthouse", "STAR_CORE", "cyan"),
     },
     "1.35": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Agujero negro minimalista (BLACKHOLE) con disco de acreción dorado girando.",
         "r1_p2": "Dolly In cauteloso al borde de la sombra del horizonte de sucesos.",
         "r1_beats": [("HORIZONTE", "Punto sin retorno"), ("FÍSICA", "Gravedad extrema"), ("CLASE COMPLETA", "YouTube")],
@@ -485,7 +485,7 @@ CURATED = {
         "yt_assets": ("BLACKHOLE", "WAVE_FIELD", "amber"),
     },
     "1.36": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Telescopio minimalista (Prop_Telescope) enfocando una ventana oscura llena de estrellas.",
         "r1_p2": "Aumento gradual de puntos luminosos lejanos en un campo profundo limpio.",
         "r1_beats": [("HUBBLE", "10,000 galaxias en un punto"), ("CLASE COMPLETA", "YouTube")],
@@ -495,7 +495,7 @@ CURATED = {
         "yt_assets": ("Prop_Telescope", "PLANET_RING", "gold"),
     },
     "1.37": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Anillo circular partido: 5% dorado brillante frente a 95% azul oscuro translúcido.",
         "r1_p2": "Dolly In suave al segmento invisible que sostiene el disco galáctico.",
         "r1_beats": [("5% VISIBLE", "Estrellas, planetas y nosotros"), ("27% OSCURA", "Andamiaje invisible"), ("CLASE COMPLETA", "YouTube")],
@@ -505,7 +505,7 @@ CURATED = {
         "yt_assets": ("WAVE_FIELD", "Prop_Telescope", "cosmic"),
     },
     "1.38": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Cuatro puntos galácticos separándose con aceleración progresiva en espacio negro.",
         "r1_p2": "Aro expansivo violeta empujando suavemente el volumen.",
         "r1_beats": [("68% ENERGÍA OSCURA", "Expansión acelerada"), ("CLASE COMPLETA", "YouTube")],
@@ -515,7 +515,7 @@ CURATED = {
         "yt_assets": ("STAR_CORE", "WAVE_FIELD", "violet"),
     },
     "1.39": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Esfera metálica sólida transmutándose limpiamente en un pulso de luz dorada.",
         "r1_p2": "Aro cian enmarcando la equivalencia entre masa y energía.",
         "r1_beats": [("E = mc²", "Einstein (1905)"), ("CLASE COMPLETA", "YouTube")],
@@ -525,7 +525,7 @@ CURATED = {
         "yt_assets": ("STAR_CORE", "Prop_AtomModel", "gold"),
     },
     "1.40": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Gota translúcida de agua iluminada internamente por un brillo azul-dorado.",
         "r1_p2": "Núcleo simple de deuterio (protón + neutrón) girando sobre pedestal obsidiana.",
         "r1_beats": [("DEUTERIO", "Abundante en el agua de mar"), ("POTENCIAL", "Combustible limpio de fusión"), ("CLASE COMPLETA", "YouTube")],
@@ -535,7 +535,7 @@ CURATED = {
         "yt_assets": ("WAVE_FIELD", "Prop_Globe", "cyan"),
     },
     "1.41": {
-        "status": "PENDIENTE_GOLD_V2",
+        "status": "PENDIENTE_GOLD_V4",
         "r1_p1": "Globo terráqueo oscuro (Prop_Globe) con fina capa atmosférica dorada protectora.",
         "r1_p2": "Haz de luz cálida entrando y quedando parcialmente retenido con suavidad.",
         "r1_beats": [("EFECTO INVERNADERO", "Sin él: -18 °C (bola de hielo)"), ("EQUILIBRIO", "El exceso altera el clima"), ("CLASE COMPLETA", "YouTube")],
@@ -595,6 +595,29 @@ def assign_tools(mid: str, title: str, r1_text: str, r2_text: str) -> dict:
     }
 
 
+def _v4_clean_scene(text: str) -> str:
+    """Elimina frases heredadas de prototipos ('pedestal obsidiana', 'minimalista') para alinearlas a gold_standard_v4_final."""
+    s = str(text or "")
+    s = s.replace("sobre pedestal obsidiana con", "en escenario real 3D PBR con")
+    s = s.replace("sobre pedestal obsidiana bajo", "en escenario real 3D PBR bajo")
+    s = s.replace("sobre pedestal obsidiana", "en entorno realista detallado")
+    s = s.replace(" minimalista", " de alto detalle PBR")
+    s = s.replace("Minimalista", "De alto detalle PBR")
+    s = s.replace("mínima", "detallada")
+    s = s.replace("mínimo", "detallado")
+    return s
+
+
+def _v4_engine_note(mid: str, p1: str, p2: str, title: str) -> str:
+    """Asigna el motor de Acto 1 fotorrealista ideal según los elementos físicos del módulo."""
+    low = f"{title} {p1} {p2}".lower()
+    if any(k in low for k in ("océano", "oceano", "mar ", "agua", "nube", "atmósfera", "atmosfera", "lluvia", "clima", "costa", "hielo", "viento", "niebla")):
+        return "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)"
+    if mid in ("0.5", "0.7", "0.10", "1.1", "1.2", "1.3", "1.10", "1.11", "1.12", "1.29", "1.39"):
+        return "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps"
+    return "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)"
+
+
 def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: dict, by_kp: dict) -> str:
     lines = [
         f"# GUÍA GRÁFICA OFICIAL — CAPÍTULO {ch_num}: {ch_label} (`gold_standard_v4_final` · 60 FPS Permanente)",
@@ -605,7 +628,7 @@ def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: d
         "> ",
         "> - **Reels (`1080×1920 @ 60 fps`):** márgenes seguros reforzados (**−10 % extra** arriba y abajo: `hud-top: 252px`, `captions: bottom 340px / height 190px`, `footer: 248px`, `scrim-t: 390px`, `scrim-b: 580px`, `yt-scene: 310px 62px 460px`, `cta-scene: 310px 46px 430px`), header prominente `MÓDULO {id} · {Título oficial corto}` (`27 px`) + anillo segundero + **subtítulos +30 % más grandes (`68 / 60 / 54 px`) con pill `#facc15` de `0.00 s` al final.**",
         "> - **Cierre obligatorio (Reels y YouTube):** tarjeta YouTube 2.5D con **`youtube.com/@jovenesstem`** + CTA con captura real de `jovenesstem.com`, **click 3D colorido** en `¡Comienza gratis hoy! →`, foto circular de Alberto, **`BASADO EN [Bluebook · Alberto Yépiz]`** y **`ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`**.",
-        "> - **YouTube (`1920×1080 @ 60 fps`):** Intro 16:9 Manim (`manim_youtube_generic.py`) o 3D → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).",
+        f"- **YouTube (`1920×1080 @ 60 fps`):** **Acto 1 Intro 3D fotorrealista 16:9** fiel al guion (`Blender 5.0.1 PBR 1920×1080 @ 24 spp` o `Three.js+GLSL 60 fps`, auto-detectado por `render_youtube.py` vía `--intro3d-video`, `engine/assets/intros/<id>_youtube_intro3d*.mp4` o `engine/scenes/yt_<id>_intro3d.py`, fallback Manim 16:9) → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** + **encuadre hablado automático de Industrias/Campo laboral y Preguntas de reflexión** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).",
         "> - **Regla de audio:** `yepzhi.com` **nunca** se pronuncia (solo crédito visual `creado por yepzhi.com`).",
         "",
         "---",
@@ -635,30 +658,42 @@ def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: d
         kps = by_kp.get(mid, [])[:4]
         yt_p1, yt_p2, yt_acc = c["yt_assets"]
 
+        r1_p1 = _v4_clean_scene(c["r1_p1"])
+        r1_p2 = _v4_clean_scene(c["r1_p2"])
+        r2_p1 = _v4_clean_scene(c["r2_p1"])
+        r2_p2 = _v4_clean_scene(c["r2_p2"])
+        r1_eng = _v4_engine_note(mid, r1_p1, r1_p2, title)
+        r2_eng = _v4_engine_note(mid, r2_p1, r2_p2, title)
+
         lines.extend([
             f"## Módulo `{mid}` — {title}",
             f"- **HUD:** `MÓDULO {mid} · {st}` · **Estado:** `{c['status']}`",
             "",
             f"### Reel `{mid}_reel1` — *{r1.get('title', 'Slot 1')}*",
             f"- **Herramientas:** Principal: **`{tl['r1_primary']}`** · Apoyo: `{tl['r1_secondary']}` · Base: `{tl['always']}`",
-            f"- **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**",
-            f"  - *Plano 1:* {c['r1_p1']}",
-            f"  - *Plano 2:* {c['r1_p2']}",
-            f"- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** {fmt_beats(c['r1_beats'])}",
+            f"- **Motor Acto 1 (`gold_standard_v4_final`):** {r1_eng} · caché `--reuse-base`.",
+            f"- **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**",
+            f"  - *Plano 1:* {r1_p1}",
+            f"  - *Plano 2:* {r1_p2}",
+            f"- **Acto 2 (Manim 60 fps / cartas + subtítulos `68 / 60 / 54 px` en `bottom: 340px`, márgenes `hud: 252px` / `footer: 248px`):** {fmt_beats(c['r1_beats'])}",
             f"- **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.",
             "",
             f"### Reel `{mid}_reel2` — *{r2.get('title', 'Slot 2')}*",
             f"- **Herramientas:** Principal: **`{tl['r2_primary']}`** · Apoyo: `{tl['r2_secondary']}` · Base: `{tl['always']}`",
-            f"- **Acto 1 (visual protagonista `0 → 13–15 s`, sin ASS quemados):**",
-            f"  - *Plano 1:* {c['r2_p1']}",
-            f"  - *Plano 2:* {c['r2_p2']}",
-            f"- **Acto 2 (cartas/animación + subtítulos `68 / 60 / 54 px`):** {fmt_beats(c['r2_beats'])}",
+            f"- **Motor Acto 1 (`gold_standard_v4_final`):** {r2_eng} · caché `--reuse-base`.",
+            f"- **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**",
+            f"  - *Plano 1:* {r2_p1}",
+            f"  - *Plano 2:* {r2_p2}",
+            f"- **Acto 2 (Manim 60 fps / cartas + subtítulos `68 / 60 / 54 px` en `bottom: 340px`, márgenes `hud: 252px` / `footer: 248px`):** {fmt_beats(c['r2_beats'])}",
             f"- **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.",
             "",
-            f"### YouTube `{mid}_youtube` (`1920×1080 @ 60 fps`)",
-            f"- **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `{yt_p1}` → `{yt_p2}`, acento `{yt_acc}`).",
-            f"- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/{mid}.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\\kf` `76 px` (`MarginV=175`)**.",
-            f"- **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).",
+            f"### YouTube `{mid}_youtube` (`1920×1080 @ 60 fps` · `gold_standard_v4_final`)",
+            f"- **Acto 1 · Intro 3D fotorrealista 16:9 (`0 → 12–18 s`, obligatorio):** adaptar en panorámico `1920×1080` la escena única del módulo (`{r1_p1}` → `{r1_p2}`; ref. assets `{yt_p1}` → `{yt_p2}`, acento `{yt_acc}`). Auto-detección en `render_youtube.py`: `--intro3d-video` → `engine/assets/intros/{mid}_youtube_intro3d*.mp4` → `engine/scenes/yt_{mid.replace('.', '_')}_intro3d.py` (fallback Manim 16:9).",
+            f"- **Acto 2 (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/{mid}.json` (`visual_profile: gold_standard_v4_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\\kf` `76 px` (`MarginV=175`)**.",
+            f"- **Encuadre hablado final (automático en `render_youtube.py`):**",
+            f"  - *Conexiones profesionales / Campo laboral:* explica dónde podría trabajar el estudiante e industrias reales donde aplica el módulo.",
+            f"  - *Preguntas de reflexión:* explica para qué sirven (poner a prueba el criterio, conectar con problemas reales y prepararse para el tutor de IA en `jovenesstem.com`).",
+            f"- **Acto 3 (Cierre 16:9 CTA 3D):** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).",
         ])
         if kps:
             kp_short = " · ".join(k.split("(", 1)[0].split(":", 1)[0].strip() for k in kps)
@@ -726,6 +761,12 @@ def main():
         r2 = by_script.get(mid, {}).get(2, {})
         yt_p1, yt_p2, yt_acc = c["yt_assets"]
         tl = assign_tools(mid, m["title"], r1.get("script", ""), r2.get("script", ""))
+        r1_p1 = _v4_clean_scene(c["r1_p1"])
+        r1_p2 = _v4_clean_scene(c["r1_p2"])
+        r2_p1 = _v4_clean_scene(c["r2_p1"])
+        r2_p2 = _v4_clean_scene(c["r2_p2"])
+        r1_eng = _v4_engine_note(mid, r1_p1, r1_p2, m["title"])
+        r2_eng = _v4_engine_note(mid, r2_p1, r2_p2, m["title"])
         json_payload["modules"][mid] = {
             "id": mid,
             "title": m["title"],
@@ -736,20 +777,31 @@ def main():
                 "title": r1.get("title", ""),
                 "primary_tool": tl["r1_primary"],
                 "secondary_tool": tl["r1_secondary"],
-                "act1_3d": [c["r1_p1"], c["r1_p2"]],
+                "act1_engine": r1_eng,
+                "act1_3d": [r1_p1, r1_p2],
                 "act2_cards": [{"kicker": k, "label": v} for k, v in c["r1_beats"]],
             },
             "reel2": {
                 "title": r2.get("title", ""),
                 "primary_tool": tl["r2_primary"],
                 "secondary_tool": tl["r2_secondary"],
-                "act1_3d": [c["r2_p1"], c["r2_p2"]],
+                "act1_engine": r2_eng,
+                "act1_3d": [r2_p1, r2_p2],
                 "act2_cards": [{"kicker": k, "label": v} for k, v in c["r2_beats"]],
             },
             "youtube_intro_3d": {
+                "required_3d_16x9": True,
+                "engine": r1_eng,
+                "scenes_16x9": [r1_p1, r1_p2],
                 "part1_asset": yt_p1,
                 "part2_asset": yt_p2,
                 "accent": yt_acc,
+                "auto_discovery": [
+                    "--intro3d-video",
+                    f"engine/assets/intros/{mid}_youtube_intro3d.mp4",
+                    f"engine/scenes/yt_{mid.replace('.', '_')}_intro3d.py",
+                ],
+                "spoken_framing": ["conexiones_profesionales", "preguntas_reflexion"],
             },
         }
     OUT_JSON.write_text(json.dumps(json_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

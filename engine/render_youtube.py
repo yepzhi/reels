@@ -65,6 +65,29 @@ def strip_standards_footer(raw_text: str) -> str:
     return "\n".join(cleaned_lines).strip()
 
 
+def enrich_youtube_sections(raw_text: str) -> str:
+    """Agrega encuadre hablado breve en 'Conexiones profesionales' y 'Preguntas de reflexión' (sin duplicar)."""
+    t = str(raw_text or "")
+    low = t.lower()
+
+    if "dónde podrías trabajar con este conocimiento" not in low:
+        t = re.sub(
+            r"(?im)^([ \t>*#]*)(conexiones\s+profesionales(?:\s+y\s+campo\s+laboral)?[^\n]*)\n",
+            r"\1\2\nAntes de pasar al cierre, veamos dónde podrías trabajar con este conocimiento: estas son las industrias y carreras reales donde se aplica directamente lo que acabas de aprender.\n",
+            t,
+            count=1,
+        )
+
+    if "sirven para poner a prueba tu criterio" not in t.lower():
+        t = re.sub(
+            r"(?im)^([ \t>*#]*)(preguntas\s+de\s+reflexi[oó]n(?:\s+y\s+an[aá]lisis)?[^\n]*)\n",
+            r"\1\2\nLlegamos a la sección de preguntas de reflexión. Estas preguntas no son un examen para memorizar: sirven para poner a prueba tu criterio, conectar lo que viste con problemas reales y prepararte para la validación interactiva con el tutor de inteligencia artificial en jovenesstem.com. Pausa el video unos segundos después de cada pregunta y piensa tu propia respuesta.\n",
+            t,
+            count=1,
+        )
+    return t
+
+
 def clean_for_tts(text: str) -> str:
     t = str(text or "")
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
@@ -473,19 +496,62 @@ def build_srt_and_ass(
     ass_path.write_text("\n".join(ass) + "\n", encoding="utf-8")
 
 
+def _render_yt_blender_intro(scene_script: Path, out_mp4: Path, dur_sec: float, fps: int = 60) -> Path | None:
+    """Ejecuta un script Blender 5.0.1 dedicado en 1920x1080 @ 24 spp y empaqueta a 60 fps."""
+    if not scene_script.is_file() or shutil.which("blender") is None:
+        return None
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        td_p = Path(td)
+        frames_dir = td_p / "frames"
+        frames_dir.mkdir(parents=True, exist_ok=True)
+        spec_json = td_p / "spec.json"
+        blender_fps = 30
+        frame_count = max(30, int(round(dur_sec * blender_fps)))
+        spec_json.write_text(json.dumps({"frame_count": frame_count, "width": 1920, "height": 1080}), encoding="utf-8")
+        try:
+            subprocess.run(
+                [
+                    "blender", "-b", "--factory-startup",
+                    "--python", str(scene_script),
+                    "--", "--spec", str(spec_json), "--out", str(frames_dir / "frame.png"),
+                    "--fps", str(blender_fps), "--samples", "24", "--res-scale", "100",
+                ],
+                check=True,
+            )
+            pngs = sorted((frames_dir / "frame").glob("frame_*.png")) or sorted(frames_dir.glob("*.png"))
+            if not pngs:
+                return None
+            pattern = str(pngs[0].parent / "frame_%04d.png")
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-framerate", str(blender_fps), "-i", pattern,
+                    "-vf", f"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps={fps}",
+                    "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+                    str(out_mp4),
+                ],
+                check=True,
+            )
+            return out_mp4 if out_mp4.is_file() else None
+        except Exception as exc:
+            print(f"==> AVISO: Intro Blender 3D 16:9 falló ({exc}); usando fallback Manim 16:9.", flush=True)
+            return None
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--module", required=True, help="ID del módulo JSweb, ej. 0.1")
     parser.add_argument("--voice", default="es-MX-DaliaNeural", help="Voz Edge TTS (fija: Dalia Mujer MX)")
     parser.add_argument("--rate", default="+6%", help="Velocidad Edge TTS")
     parser.add_argument("--fps", type=int, default=60, help="FPS de salida (60 default permanente)")
-    parser.add_argument("--no-intro3d", action="store_true", help="Omite el intro 3D real Gold Standard v2")
+    parser.add_argument("--no-intro3d", action="store_true", help="Omite el intro Acto 1 (gold_standard_v4_final)")
+    parser.add_argument("--intro3d-video", default="", help="Ruta opcional a un intro 16:9 Blender 5.0.1 / Three.js fotorrealista para Acto 1")
     args = parser.parse_args()
 
     mod, ch_title = load_module(args.module)
     mod_id = str(mod.get("id"))
     title = str(mod.get("title") or "").strip()
-    full_text = clean_for_tts(strip_standards_footer(mod.get("fullText") or mod.get("content") or ""))
+    full_text = clean_for_tts(enrich_youtube_sections(strip_standards_footer(mod.get("fullText") or mod.get("content") or "")))
     if not full_text:
         print(f"El módulo {mod_id} no tiene contenido.", file=sys.stderr)
         sys.exit(1)
@@ -552,12 +618,43 @@ def main():
 
     t_split = _pick_yt_intro_split(all_entries, total_dur) if (not args.no_intro3d and total_dur > 24.0) else 0.0
     intro3d_path = None
+    intro_source = "none"
     if t_split > 0.0:
-        intro3d_path = build_youtube_manim_intro(
-            mod_id, title, ch_title, mod.get("keyPoints") or [],
-            CACHE_DIR / f"_yt_manim_intro_{mod_id}.mp4",
-            fps=args.fps, dur_sec=round(t_split + 0.45, 2),
-        )
+        custom_intro = Path(args.intro3d_video).expanduser() if args.intro3d_video else None
+        asset_intro_1 = ROOT / "engine" / "assets" / "intros" / f"{mod_id}_youtube_intro3d.mp4"
+        asset_intro_2 = ROOT / "engine" / "assets" / "intros" / f"{mod_id}_youtube_intro3d_clean.mp4"
+        blender_script = ROOT / "engine" / "scenes" / f"yt_{mod_id.replace('.', '_')}_intro3d.py"
+
+        if custom_intro is not None and custom_intro.is_file():
+            intro3d_path = custom_intro
+            intro_source = "custom_video"
+            print(f"==> Usando intro 3D fotorrealista personalizado (gold_standard_v4_final): {intro3d_path}", flush=True)
+        elif asset_intro_1.is_file():
+            intro3d_path = asset_intro_1
+            intro_source = "assets_intro3d"
+            print(f"==> Auto-detectado intro 3D 16:9 en assets: {intro3d_path}", flush=True)
+        elif asset_intro_2.is_file():
+            intro3d_path = asset_intro_2
+            intro_source = "assets_intro3d"
+            print(f"==> Auto-detectado intro 3D 16:9 limpio en assets: {intro3d_path}", flush=True)
+        elif blender_script.is_file():
+            print(f"==> Renderizando intro 3D Blender 5.0.1 16:9 ({blender_script.name}, 1920x1080 @ 24spp)...", flush=True)
+            intro3d_path = _render_yt_blender_intro(
+                blender_script, CACHE_DIR / f"_yt_3d_intro_{mod_id}.mp4",
+                dur_sec=round(t_split + 0.45, 2), fps=args.fps,
+            )
+            if intro3d_path is not None:
+                intro_source = "blender_3d_16x9"
+
+        if intro3d_path is None:
+            intro3d_path = build_youtube_manim_intro(
+                mod_id, title, ch_title, mod.get("keyPoints") or [],
+                CACHE_DIR / f"_yt_manim_intro_{mod_id}.mp4",
+                fps=args.fps, dur_sec=round(t_split + 0.45, 2),
+            )
+            if intro3d_path is not None:
+                intro_source = "manim_3b1b_16x9"
+
         if intro3d_path is None:
             t_split = 0.0
 
@@ -630,7 +727,7 @@ def main():
                         "-i", str(audio_mp3),
                     ]
                     audio_map = "3:a:0"
-                print(f"==> Componiendo YouTube gold_standard_v3 (Manim 0->{t_split:.1f}s + cartas + CTA 3D)...", flush=True)
+                print(f"==> Componiendo YouTube gold_standard_v4_final (Acto 1 0->{t_split:.1f}s + cartas + CTA 3D)...", flush=True)
                 subprocess.run(
                     [
                         "ffmpeg", "-y",
@@ -684,7 +781,7 @@ def main():
                         "-i", str(audio_mp3),
                     ]
                     audio_map = "2:a:0"
-                print(f"==> Componiendo YouTube gold_standard_v3 (Manim 0->{t_split:.1f}s + studio + CTA 3D)...", flush=True)
+                print(f"==> Componiendo YouTube gold_standard_v4_final (Acto 1 0->{t_split:.1f}s + studio + CTA 3D)...", flush=True)
                 subprocess.run(
                     [
                         "ffmpeg", "-y",
@@ -793,8 +890,9 @@ def main():
         "words": len(narration.split()),
         "resolution": "1920x1080",
         "fps": args.fps,
-        "visual_profile": "gold_standard_v3_manim_cta3d",
-        "introManimSec": round(t_split, 2),
+        "visual_profile": "gold_standard_v4_final",
+        "introAct1Sec": round(t_split, 2),
+        "introAct1Source": intro_source,
         "outroCta3dSec": round(total_dur - t_outro, 2) if t_outro > 0 else 0.0,
         "studioLoop": pal["name"] if use_studio else "ffmpeg-fallback",
     }
