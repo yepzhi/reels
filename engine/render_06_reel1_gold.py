@@ -212,7 +212,7 @@ def main():
         en = max(st + 0.16, min(dur, float(ch["end"])))
         words = list(ch["words"])
         joined = " ".join(words)
-        fs_px = 52 if len(joined) <= 12 else (46 if len(joined) <= 22 else 42)
+        fs_px = 68 if len(joined) <= 12 else (60 if len(joined) <= 22 else 54)
         spans = [f'<span class="cw" id="cap-{i}-w-{wi}">{html.escape(w)}</span>' for wi, w in enumerate(words)]
         cap_nodes.append(f'<div class="caption-text" id="cap-{i}" style="font-size:{fs_px}px;">{" ".join(spans)}</div>')
         fi = min(0.10, (en - st) * 0.24)
@@ -261,11 +261,11 @@ def main():
     color: #f8fafc;
   }}
   #root {{ position: relative; width: 1080px; height: 1920px; background: transparent !important; overflow: hidden; perspective: 1300px; }}
-  .scrim-t {{ position: absolute; top: 0; left: 0; right: 0; height: 300px; pointer-events: none; z-index: 5; background: linear-gradient(180deg, rgba(4,7,15,0.74) 0%, rgba(4,7,15,0.22) 60%, transparent 100%); }}
-  .scrim-b {{ position: absolute; bottom: 0; left: 0; right: 0; height: 430px; pointer-events: none; z-index: 5; background: linear-gradient(0deg, rgba(4,7,15,0.88) 0%, rgba(4,7,15,0.38) 58%, transparent 100%); }}
+  .scrim-t {{ position: absolute; top: 0; left: 0; right: 0; height: 390px; pointer-events: none; z-index: 5; background: linear-gradient(180deg, rgba(4,7,15,0.74) 0%, rgba(4,7,15,0.22) 60%, transparent 100%); }}
+  .scrim-b {{ position: absolute; bottom: 0; left: 0; right: 0; height: 580px; pointer-events: none; z-index: 5; background: linear-gradient(0deg, rgba(4,7,15,0.88) 0%, rgba(4,7,15,0.38) 58%, transparent 100%); }}
   .top-bar {{ position: absolute; top: 0; left: 0; width: 1080px; height: 9px; background: rgba(255,255,255,0.12); z-index: 95; }}
   .top-bar-fill {{ height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #facc15, #38bdf8); }}
-  .hud-top {{ position: absolute; top: 156px; left: 54px; right: 54px; display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 90; }}
+  .hud-top {{ position: absolute; top: 252px; left: 54px; right: 54px; display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 90; }}
   .hud-pill {{
     padding: 12px 26px; border-radius: 999px; background: rgba(7, 11, 20, 0.78);
     border: 2.5px solid rgba(250, 204, 21, 0.85);
@@ -282,7 +282,7 @@ def main():
     position: absolute; inset: 0; z-index: 50; opacity: 0;
     background: radial-gradient(920px 760px at 42% 34%, #4f1d2e 0%, #170d1f 58%, #05060e 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 216px 62px 374px; text-align: center; perspective: 1300px;
+    padding: 310px 62px 460px; text-align: center; perspective: 1300px;
   }}
   .dyt-card {{
     width: 880px; background: rgba(10,18,36,0.88); border-radius: 38px; padding: 54px 42px;
@@ -296,7 +296,7 @@ def main():
     position: absolute; inset: 0; z-index: 60; opacity: 0;
     background: radial-gradient(960px 840px at 50% 40%, #1d4ed8 0%, #0f172a 58%, #04070f 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 216px 46px 344px; text-align: center; perspective: 1300px;
+    padding: 310px 46px 430px; text-align: center; perspective: 1300px;
   }}
   .site-stage {{ position: relative; width: 840px; margin-bottom: 22px; transform-style: preserve-3d; }}
   .site-glow {{ position: absolute; inset: -16px; border-radius: 34px; z-index: 0; pointer-events: none; background: linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6, #facc15, #34d399); filter: blur(26px); opacity: 0.34; transform: translateZ(-24px); }}
@@ -332,10 +332,10 @@ def main():
   .align-chip.s {{ background: rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.82); color: #6ee7b7; }}
   .align-chip.w {{ background: rgba(244,114,182,0.18); border-color: rgba(244,114,182,0.82); color: #f9a8d4; }}
   .cta-credit {{ margin-top: 10px; display: inline-block; padding: 7px 22px; border-radius: 999px; background: rgba(56,189,248,0.16); border: 1.5px solid rgba(96,239,255,0.72); font-size: 23px; font-weight: 800; color: #60efff; }}
-  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 208px; height: 150px; z-index: 88; pointer-events: none; }}
-  .caption-text {{ position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-size: 46px; font-weight: 900; line-height: 1.18; letter-spacing: -0.015em; color: #ffffff; opacity: 0; }}
+  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 340px; height: 190px; z-index: 88; pointer-events: none; }}
+  .caption-text {{ position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-size: 60px; font-weight: 900; line-height: 1.16; letter-spacing: -0.015em; color: #ffffff; opacity: 0; }}
   .caption-text .cw {{ display: inline-block; padding: 2px 10px; border-radius: 12px; margin: 0 2px; color: #ffffff; text-shadow: {cap_shadow}; }}
-  .footer-brand {{ position: absolute; left: 0; right: 0; bottom: 154px; text-align: center; font-size: 25px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.03em; text-shadow: 0 4px 16px rgba(0,0,0,0.85); z-index: 82; }}
+  .footer-brand {{ position: absolute; left: 0; right: 0; bottom: 248px; text-align: center; font-size: 25px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.03em; text-shadow: 0 4px 16px rgba(0,0,0,0.85); z-index: 82; }}
   .footer-yepzhi {{ color: #60efff; font-weight: 800; text-shadow: 0 0 16px rgba(56,189,248,0.85); }}
 </style>
 </head>
