@@ -566,11 +566,11 @@ def assign_tools(mid: str, title: str, r1_text: str, r2_text: str) -> dict:
     low = f"{title} {r1_text} {r2_text}".lower().replace("tutor de ia", "")
     has = lambda pat: bool(_re.search(pat, low))
     if mid == "0.4":
-        r1_tool = ("Blender 5.0.1 3D", "HyperFrames dark-glass + Librosa")
-        r2_tool = ("Blender 5.0.1 3D", "HyperFrames dark-glass + Librosa")
+        r1_tool = ("Blender 5.0.1 Super-3D (mar + brújula)", "HyperFrames dark-glass + Librosa")
+        r2_tool = ("Blender 5.0.1 Super-3D", "HyperFrames dark-glass + Librosa")
     elif mid in ("0.5", "0.7", "0.10", "1.1", "1.2", "1.3", "1.10", "1.11", "1.12", "1.29", "1.39"):
-        r1_tool = ("Manim + Librosa", "Lemo-Opuscar (lidar-survey / blueprint)")
-        r2_tool = ("Lemo-Opuscar (oscilloscope-math / watercolor)", "Manim")
+        r1_tool = ("Manim 3B1B (100% cuerpo)", "Librosa + CTA 3D")
+        r2_tool = ("Manim 3B1B (100% cuerpo)", "Librosa + CTA 3D")
     elif mid in ("1.6", "1.8", "1.9", "1.17", "1.18", "1.20", "1.21", "1.24", "1.28", "1.33", "1.34", "1.35"):
         r1_tool = ("Rapier 3D + Three.js", "Blender 5.0.1 3D")
         r2_tool = ("Blender 5.0.1 3D + Manim", "Librosa")
@@ -597,14 +597,15 @@ def assign_tools(mid: str, title: str, r1_text: str, r2_text: str) -> dict:
 
 def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: dict, by_kp: dict) -> str:
     lines = [
-        f"# GUÍA GRÁFICA OFICIAL — CAPÍTULO {ch_num}: {ch_label} (`gold_standard_v3` · 7 Herramientas)",
+        f"# GUÍA GRÁFICA OFICIAL — CAPÍTULO {ch_num}: {ch_label} (`gold_standard_v3_final` · 60 FPS Permanente)",
         "",
         "> **Estándar maestro obligatorio:** [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md)",
         "> ",
-        "> **Arsenal multi-motor asignado por guion:** `Manim v0.22.1` (ecuaciones/diagramas 3B1B) · `Lemo-Opuscar` (lidar-survey / blueprint / watercolor / dark-documentary) · `Blender 5.0.1 + MCP` (3D PBR minimalista) · `Video Shotcraft` (UI 2.5D real) · `Rapier 3D` (física rígida real) · `PixelFX v0.3.1` (244 FX 16-bit) · `Librosa 1.0.1` (beats/cadencia en todos).",
+        "> **Intro según narrativa:** si el hook es físico/espacial (como `0.4` océano + brújula), usar **Super-3D Blender 5.0.1 PBR**; si es conceptual/algorítmico/matemático (como `0.5`), usar **100% Manim v0.22.1 (3Blue1Brown)**.",
         "> ",
-        "> - **Reels (`1080×1920 @ 30 fps`):** HUD `MÓDULO {id} · {Título oficial corto}` + anillo segundero + **subtítulos uniformes `42–52 px` con pill `#facc15` de `0.00 s` al final.**",
-        "> - **YouTube (`1920×1080 @ 30 fps`):** Intro 3D real minimalista widescreen (`12–16 s`, sin texto quemado) → `xfade 0.45 s` → estudio oscuro `yt_studio_v9_gold` + **subtítulos uniformes `54 px` de `0.00 s` al final.**",
+        "> - **Reels (`1080×1920 @ 60 fps`):** márgenes **−15%** (`hud-top: 156px`, `captions: 208px`, `footer: 154px`), header prominente `MÓDULO {id} · {Título oficial corto}` (`27 px`) + anillo segundero + **subtítulos uniformes `42–52 px` con pill `#facc15` de `0.00 s` al final.**",
+        "> - **Cierre obligatorio (Reels y YouTube):** tarjeta YouTube 2.5D con **`youtube.com/@jovenesstem`** + CTA con captura real de `jovenesstem.com`, **click 3D colorido** en `¡Comienza gratis hoy! →`, foto circular de Alberto, **`BASADO EN [Bluebook · Alberto Yépiz]`** y **`ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`**.",
+        "> - **YouTube (`1920×1080 @ 60 fps`):** Intro 16:9 Manim (`manim_youtube_generic.py`) → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).",
         "> - **Regla de audio:** `yepzhi.com` **nunca** se pronuncia (solo crédito visual `creado por yepzhi.com`).",
         "",
         "---",
@@ -644,7 +645,7 @@ def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: d
             f"  - *Plano 1:* {c['r1_p1']}",
             f"  - *Plano 2:* {c['r1_p2']}",
             f"- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** {fmt_beats(c['r1_beats'])}",
-            f"- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oficial `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.",
+            f"- **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.",
             "",
             f"### Reel `{mid}_reel2` — *{r2.get('title', 'Slot 2')}*",
             f"- **Herramientas:** Principal: **`{tl['r2_primary']}`** · Apoyo: `{tl['r2_secondary']}` · Base: `{tl['always']}`",
@@ -652,11 +653,12 @@ def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: d
             f"  - *Plano 1:* {c['r2_p1']}",
             f"  - *Plano 2:* {c['r2_p2']}",
             f"- **Acto 2 (cartas/animación + subtítulos `42–52 px`):** {fmt_beats(c['r2_beats'])}",
-            f"- **Cierre:** Tarjeta YouTube (`CLASE COMPLETA`) + CTA oficial `Certifícate como JovenSTEM` · `jovenesstem.com ↗` · `Creado por yepzhi.com`.",
+            f"- **Cierre:** Tarjeta YouTube 2.5D (`youtube.com/@jovenesstem`) + CTA **click 3D colorido** en `jovenesstem.com` real + foto circular + `BASADO EN [Bluebook · Alberto Yépiz]` + `ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`.",
             "",
-            f"### YouTube `{mid}_youtube` (`1920×1080 @ 30 fps`)",
-            f"- **Intro 3D minimalista (12–16 s, sin texto quemado):** `{yt_p1}` → `{yt_p2}` (acento `{yt_acc}`, `engine/scenes/yt_intro3d_generic.py --module {mid}`).",
-            f"- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/{mid}.json` (`visual_profile: gold_standard_v2`), etiqueta `CONCEPTO CLAVE` sin números engañosos, subtítulos uniformes `54 px`.",
+            f"### YouTube `{mid}_youtube` (`1920×1080 @ 60 fps`)",
+            f"- **Intro 16:9 Manim 3B1B (10–15 s, sin Blender):** `engine/scenes/manim_youtube_generic.py` (ref. assets `{yt_p1}` → `{yt_p2}`, acento `{yt_acc}`).",
+            f"- **Cuerpo editorial (`yt_studio_v9_gold`):** storyboard `engine/youtube_storyboards/{mid}.json` (`visual_profile: gold_standard_v3_final`), etiqueta `CONCEPTO CLAVE`, subtítulos fluidos **ASS `\\kf` `76 px` (`MarginV=175`)**.",
+            f"- **Cierre 16:9 CTA 3D:** `engine/youtube_cta_3d_builder.py` (click 3D en `jovenesstem.com`, foto circular, `youtube.com/@jovenesstem` y 4 estándares).",
         ])
         if kps:
             kp_short = " · ".join(k.split("(", 1)[0].split(":", 1)[0].strip() for k in kps)
@@ -701,7 +703,8 @@ def main():
     )
 
     json_payload = {
-        "visual_profile": "gold_standard_v2",
+        "visual_profile": "gold_standard_v3_final",
+        "fps_default": 60,
         "chapters": {"0": "Mindset STEM & Fundamentos", "1": "Génesis Cósmica y Astrofísica"},
         "modules": {},
     }
@@ -747,8 +750,8 @@ def main():
         if not sb_path.exists():
             continue
         raw = json.loads(sb_path.read_text(encoding="utf-8"))
-        raw["visual_profile"] = "gold_standard_v2"
-        raw["version"] = "gold_standard_v2"
+        raw["visual_profile"] = "gold_standard_v3_final"
+        raw["version"] = "gold_standard_v3_final"
         sb_path.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         stamped += 1
 

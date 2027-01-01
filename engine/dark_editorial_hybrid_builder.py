@@ -14,6 +14,7 @@ Arquitectura ganadora JóvenesSTEM® (graphics-heavy 3D intro -> beats editorial
 """
 import html
 import json
+import math
 import re
 import shutil
 from pathlib import Path
@@ -239,6 +240,37 @@ def _wrap_gold_html(
     audio_rel = audio_mp3.name
     shutil.copy2(audio_mp3, project_dir / audio_rel)
 
+    brand_dir = Path(__file__).resolve().parent / "brand_assets"
+    hero_src = brand_dir / "jovenesstem_hero.jpg"
+    portrait_src = brand_dir / "alberto_portrait.jpg"
+    has_brand_assets = hero_src.exists() and portrait_src.exists()
+    if has_brand_assets:
+        shutil.copy2(hero_src, project_dir / "jovenesstem_hero.jpg")
+        shutil.copy2(portrait_src, project_dir / "alberto_portrait.jpg")
+
+    t_click = round(t_cta + 1.55, 2)
+    spark_colors = ["#facc15", "#38bdf8", "#34d399", "#f472b6", "#a78bfa", "#fb923c"]
+    spark_nodes, spark_tweens = [], []
+    for si in range(12):
+        angle = (si * (2.0 * math.pi / 12.0)) - 0.35
+        dist = 92 + (si % 3) * 38
+        dx = round(math.cos(angle) * dist, 1)
+        dy = round(math.sin(angle) * dist, 1)
+        sz = 12 + (si % 3) * 4
+        col = spark_colors[si % len(spark_colors)]
+        spark_nodes.append(
+            f'<span class="spark" id="spark-{si}" '
+            f'style="width:{sz}px;height:{sz}px;margin-left:{-sz/2:.1f}px;margin-top:{-sz/2:.1f}px;'
+            f'background:{col};box-shadow:0 0 18px {col}, 0 0 6px #ffffff;"></span>'
+        )
+        spark_tweens.append(
+            f'tl.fromTo("#spark-{si}", {{ x: 0, y: 0, scale: 0.25, opacity: 0 }}, '
+            f'{{ x: {dx}, y: {dy}, scale: 1.25, opacity: 1, duration: 0.28, ease: "power3.out" }}, {t_click:.2f});'
+        )
+        spark_tweens.append(
+            f'tl.to("#spark-{si}", {{ x: {dx * 1.28:.1f}, y: {dy * 1.28 + 14:.1f}, scale: 0.08, opacity: 0, duration: 0.52, ease: "power2.in" }}, {t_click + 0.26:.2f});'
+        )
+
     gsap_vendor = Path(__file__).resolve().parent / "vendor" / "gsap.min.js"
     if gsap_vendor.exists() and gsap_vendor.stat().st_size > 10000:
         shutil.copy2(gsap_vendor, project_dir / "gsap.min.js")
@@ -336,13 +368,35 @@ def _wrap_gold_html(
         *timer_tweens,
         *mascot_tweens,
         *extra_tweens,
-        # Exact Production Dark CTA Finale
-        f'tl.fromTo("#scene-cta", {{ opacity: 1, clipPath: "circle(0% at 50% 45%)" }}, {{ clipPath: "circle(138% at 50% 45%)", duration: 0.85, ease: "power2.inOut" }}, {t_cta - 0.12:.2f});',
-        f'tl.fromTo("#cta-diploma", {{ scale: 0.30, rotation: -14 }}, {{ scale: 1, rotation: 0, duration: 0.75, ease: "back.out(1.6)" }}, {t_cta + 0.18:.2f});',
-        f'tl.fromTo("#cta-pill", {{ scale: 0.82, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.58, ease: "power2.out" }}, {t_cta + 0.40:.2f});',
-        f'tl.to("#cta-pill", {{ scale: 1.06, duration: 0.62, ease: "sine.inOut" }}, {t_cta + 1.12:.2f});',
-        f'tl.to("#cta-pill", {{ scale: 1.0, duration: 0.62, ease: "sine.inOut" }}, {t_cta + 1.74:.2f});',
-        f'tl.fromTo(".align-chip", {{ y: 16, opacity: 0, scale: 0.90 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.48, stagger: 0.12, ease: "power2.out" }}, {t_cta + 0.62:.2f});',
+        # Final Gold 3D Click CTA Finale (matching 0.5_reel1 & 0.5_reel2)
+        f'tl.fromTo("#scene-cta", {{ opacity: 1, clipPath: "circle(0% at 50% 45%)" }}, {{ clipPath: "circle(138% at 50% 45%)", duration: 0.78, ease: "power2.inOut" }}, {t_cta - 0.12:.2f});',
+        f'tl.fromTo("#site-stage", {{ rotateY: -16, rotateX: 10, y: 30, scale: 0.86, opacity: 0 }}, {{ rotateY: 7, rotateX: -3, y: 0, scale: 1, opacity: 1, duration: 0.82, ease: "power2.out" }}, {t_cta + 0.10:.2f});',
+        f'tl.fromTo("#site-glow", {{ opacity: 0.18, scale: 0.96 }}, {{ opacity: 0.48, scale: 1.02, duration: 0.80, ease: "power2.out" }}, {t_cta + 0.16:.2f});',
+        f'tl.fromTo("#click-cursor", {{ x: 340, y: 120, scale: 1.25, rotation: 18, opacity: 0 }}, {{ x: 0, y: 0, scale: 1.0, rotation: 0, opacity: 1, duration: 0.80, ease: "power3.out" }}, {t_cta + 0.65:.2f});',
+        f'tl.fromTo("#btn-flash", {{ opacity: 0, scale: 0.90 }}, {{ opacity: 0.55, scale: 1.02, duration: 0.24, ease: "power2.out" }}, {t_click - 0.26:.2f});',
+        f'tl.to("#click-cursor", {{ scale: 0.74, y: 7, rotation: -10, duration: 0.09, ease: "power2.in" }}, {t_click:.2f});',
+        f'tl.to("#click-cursor", {{ scale: 1.06, y: -2, rotation: 2, duration: 0.28, ease: "back.out(2.2)" }}, {t_click + 0.09:.2f});',
+        f'tl.to("#click-cursor", {{ x: 26, y: 18, opacity: 0, duration: 0.45, ease: "power2.in" }}, {t_click + 1.15:.2f});',
+        f'tl.to("#site-stage", {{ scale: 0.945, rotateX: 9, rotateY: -7, y: 8, duration: 0.11, ease: "power2.in" }}, {t_click:.2f});',
+        f'tl.to("#site-stage", {{ scale: 1.035, rotateX: -4, rotateY: 6, y: -4, duration: 0.58, ease: "elastic.out(1, 0.55)" }}, {t_click + 0.11:.2f});',
+        f'tl.to("#site-stage", {{ scale: 1.0, rotateY: -5, rotateX: 2.5, y: 0, duration: 4.3, ease: "sine.inOut" }}, {t_click + 0.75:.2f});',
+        f'tl.to("#site-glow", {{ opacity: 0.95, scale: 1.07, duration: 0.16, ease: "power2.out" }}, {t_click:.2f});',
+        f'tl.to("#site-glow", {{ opacity: 0.58, scale: 1.02, duration: 1.1, ease: "power2.out" }}, {t_click + 0.22:.2f});',
+        f'tl.to("#site-browser", {{ borderColor: "#facc15", duration: 0.14, ease: "power2.out" }}, {t_click:.2f});',
+        f'tl.to("#site-browser", {{ borderColor: "#38bdf8", duration: 0.85, ease: "sine.inOut" }}, {t_click + 0.35:.2f});',
+        f'tl.to("#btn-flash", {{ opacity: 1, scale: 1.16, duration: 0.12, ease: "power2.out" }}, {t_click:.2f});',
+        f'tl.to("#btn-flash", {{ opacity: 0, scale: 1.38, duration: 0.52, ease: "power2.out" }}, {t_click + 0.14:.2f});',
+        f'tl.fromTo("#ripple-1", {{ scale: 0.35, opacity: 1 }}, {{ scale: 4.4, opacity: 0, duration: 0.68, ease: "power2.out" }}, {t_click:.2f});',
+        f'tl.fromTo("#ripple-2", {{ scale: 0.30, opacity: 0.98 }}, {{ scale: 4.0, opacity: 0, duration: 0.72, ease: "power2.out" }}, {t_click + 0.07:.2f});',
+        f'tl.fromTo("#ripple-3", {{ scale: 0.25, opacity: 0.95 }}, {{ scale: 3.6, opacity: 0, duration: 0.74, ease: "power2.out" }}, {t_click + 0.14:.2f});',
+        *spark_tweens,
+        f'tl.fromTo("#click-toast", {{ y: 4, scale: 0.45, opacity: 0 }}, {{ y: -58, scale: 1.05, opacity: 1, duration: 0.42, ease: "back.out(2.0)" }}, {t_click + 0.06:.2f});',
+        f'tl.to("#click-toast", {{ y: -76, scale: 1.0, opacity: 0.96, duration: 1.6, ease: "sine.inOut" }}, {t_click + 0.50:.2f});',
+        f'tl.fromTo("#founder-avatar", {{ scale: 0.22, opacity: 0, rotation: -14 }}, {{ scale: 1, opacity: 1, rotation: 0, duration: 0.68, ease: "back.out(1.8)" }}, {t_click + 0.22:.2f});',
+        f'tl.fromTo("#cta-pill", {{ scale: 0.82, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.52, ease: "power2.out" }}, {t_cta + 0.55:.2f});',
+        f'tl.to("#cta-pill", {{ scale: 1.08, duration: 0.18, ease: "power2.out" }}, {t_click + 0.08:.2f});',
+        f'tl.to("#cta-pill", {{ scale: 1.0, duration: 0.42, ease: "elastic.out(1, 0.55)" }}, {t_click + 0.26:.2f});',
+        f'tl.fromTo(".align-chip", {{ y: 14, opacity: 0, scale: 0.92 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.44, stagger: 0.10, ease: "power2.out" }}, {t_cta + 0.62:.2f});',
         *caption_tweens,
     ]
 
@@ -368,18 +422,20 @@ def _wrap_gold_html(
   .top-bar {{ position: absolute; top: 0; left: 0; width: 1080px; height: 9px; background: rgba(255,255,255,0.10); z-index: 95; }}
   .top-bar-fill {{ height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #facc15, #38bdf8); }}
 
-  /* Gold Standard HUD: Official Module Title + Countdown Timer Ring */
+  /* Gold Standard HUD: Official Module Title (-15% margins, prominent 27px pill) + Countdown Timer Ring */
   .hud-top {{
-    position: absolute; top: 185px; left: 54px; right: 54px;
+    position: absolute; top: 156px; left: 54px; right: 54px;
     display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 90;
   }}
   .hud-pill {{
-    padding: 10px 22px; border-radius: 999px; max-width: 780px;
-    background: rgba(7, 11, 20, 0.62);
-    border: 2px solid rgba(250, 204, 21, 0.66);
-    color: #facc15; font-size: 20px; font-weight: 900; letter-spacing: 0.05em;
+    padding: 12px 26px; border-radius: 999px; max-width: 820px;
+    background: rgba(7, 11, 20, 0.78);
+    border: 2.5px solid rgba(250, 204, 21, 0.85);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.55), 0 0 18px rgba(250,204,21,0.22);
+    color: #ffffff; font-size: 27px; font-weight: 900; letter-spacing: 0.02em;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }}
+  .hud-mod {{ color: #facc15; margin-right: 4px; }}
   .timer-wrap {{ position: relative; width: 84px; height: 84px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }}
   .timer-wrap svg {{ position: absolute; inset: 0; transform: rotate(-90deg); }}
   .timer-label {{ position: relative; width: 64px; height: 42px; text-align: center; }}
@@ -503,46 +559,109 @@ def _wrap_gold_html(
     background: rgba(255,107,94,0.18); border: 2px solid rgba(255,107,94,0.55);
     color: #fecaca; font-size: 29px; font-weight: 800;
   }}
+  .dyt-channel {{
+    font-size: 30px; font-weight: 900; color: #ffffff; letter-spacing: 0.02em;
+    padding: 10px 28px; border-radius: 999px;
+    background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.28);
+  }}
 
   .cta-scene {{
     position: absolute; inset: 0; z-index: 60; opacity: 0;
     background: {DARK_MOODS["cta"]};
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 215px 52px 510px; text-align: center;
+    padding: 216px 46px 344px; text-align: center; perspective: 1300px;
   }}
-  .cta-halo {{
-    width: 148px; height: 148px; border-radius: 999px; margin-bottom: 16px;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle, rgba(250,204,21,0.28), rgba(56,189,248,0.08));
-    border: 3px solid #facc15;
-    box-shadow: 0 0 56px rgba(250,204,21,0.34);
+  .site-stage {{ position: relative; width: 840px; margin-bottom: 22px; transform-style: preserve-3d; }}
+  .site-glow {{
+    position: absolute; inset: -16px; border-radius: 34px; z-index: 0; pointer-events: none;
+    background: linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6, #facc15, #34d399);
+    filter: blur(26px); opacity: 0.34; transform: translateZ(-24px);
   }}
-  .cta-scene h2 {{ font-size: 54px; font-weight: 900; margin-bottom: 10px; letter-spacing: -0.02em; }}
-  .cta-scene p {{ font-size: 27px; color: #dbeafe; margin-bottom: 22px; max-width: 780px; }}
+  .site-browser {{
+    position: relative; z-index: 2; width: 100%; border-radius: 24px; background: #0b1222;
+    border: 2.5px solid rgba(56, 189, 248, 0.82);
+    box-shadow: 0 34px 78px rgba(0, 0, 0, 0.78), 0 0 46px rgba(56, 189, 248, 0.28);
+  }}
+  .site-chrome {{
+    height: 38px; padding: 0 16px; background: rgba(15, 23, 42, 0.96);
+    border-radius: 22px 22px 0 0; border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    display: flex; align-items: center; gap: 8px;
+  }}
+  .sdot {{ width: 11px; height: 11px; border-radius: 50%; }}
+  .surl {{
+    margin-left: 10px; padding: 3px 14px; border-radius: 999px;
+    background: rgba(7, 11, 20, 0.85); color: #7dd3fc; font-family: monospace; font-size: 16px; font-weight: 700;
+  }}
+  .site-viewport {{ position: relative; width: 100%; height: 420px; overflow: visible; }}
+  .site-img-clip {{ width: 100%; height: 100%; overflow: hidden; border-radius: 0 0 21px 21px; }}
+  .site-img {{ width: 100%; height: 420px; object-fit: cover; object-position: center top; display: block; }}
+  .click-overlay {{ position: absolute; inset: 0; pointer-events: none; z-index: 8; overflow: visible; }}
+  .click-anchor {{ position: absolute; left: 252px; top: 397px; width: 0; height: 0; overflow: visible; }}
+  .btn-flash {{
+    position: absolute; left: 0; top: 0; width: 196px; height: 50px; border-radius: 16px;
+    transform: translate(-50%, -50%) scale(0.92); opacity: 0;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.92) 0%, rgba(56,189,248,0.68) 46%, rgba(250,204,21,0.34) 76%, transparent 100%);
+    box-shadow: 0 0 36px rgba(56,189,248,0.95), 0 0 64px rgba(250,204,21,0.65);
+    border: 2.5px solid rgba(255,255,255,0.92);
+  }}
+  .ripple-ring {{
+    position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 999px;
+    margin-left: -23px; margin-top: -23px; opacity: 0; border: 4.5px solid #38bdf8;
+    box-shadow: 0 0 22px currentColor;
+  }}
+  #ripple-1 {{ border-color: #38bdf8; color: #38bdf8; }}
+  #ripple-2 {{ border-color: #facc15; color: #facc15; }}
+  #ripple-3 {{ border-color: #f472b6; color: #f472b6; }}
+  .spark {{ position: absolute; left: 0; top: 0; border-radius: 999px; opacity: 0; }}
+  .click-toast {{
+    position: absolute; left: 0; top: -24px; transform: translate(-50%, -50%) scale(0.5); opacity: 0;
+    white-space: nowrap; padding: 7px 18px; border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8 0%, #a78bfa 50%, #f472b6 100%);
+    color: #fff; font-size: 21px; font-weight: 900; border: 2px solid rgba(255,255,255,0.88);
+    box-shadow: 0 10px 28px rgba(167,139,250,0.68), 0 0 18px rgba(56,189,248,0.55);
+  }}
+  .click-cursor {{
+    position: absolute; left: -8px; top: -6px; width: 64px; height: 64px; opacity: 0;
+    transform-origin: 8px 6px;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.72)) drop-shadow(0 0 12px rgba(56,189,248,0.75));
+  }}
+  .founder-avatar-wrap {{
+    position: absolute; right: -22px; bottom: -32px;
+    width: 156px; height: 156px; border-radius: 999px; padding: 5px;
+    background: linear-gradient(135deg, #facc15 0%, #38bdf8 52%, #f472b6 100%);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.82), 0 0 36px rgba(56,189,248,0.48), 0 0 22px rgba(250,204,21,0.45);
+    z-index: 12;
+  }}
+  .founder-avatar-inner {{ width: 100%; height: 100%; border-radius: 999px; overflow: hidden; background: #0f172a; }}
+  .founder-avatar {{ width: 100%; height: 100%; object-fit: cover; object-position: 54% 22%; display: block; }}
+  .cta-scene h2 {{ font-size: 52px; font-weight: 900; margin-top: 10px; margin-bottom: 8px; letter-spacing: -0.02em; }}
+  .cta-scene p {{ font-size: 26px; color: #dbeafe; margin-bottom: 14px; max-width: 760px; }}
   .cta-pill {{
     display: inline-block; background: #facc15; color: #070b14;
-    font-size: 40px; font-weight: 900; padding: 18px 46px; border-radius: 22px;
+    font-size: 39px; font-weight: 900; padding: 16px 46px; border-radius: 22px;
     box-shadow: 0 20px 52px rgba(250,204,21,0.38);
   }}
-  .ig-tag {{ margin-top: 18px; font-size: 26px; font-weight: 700; color: #ffffff; }}
-  .cta-align-kicker {{ margin-top: 18px; font-size: 18px; font-weight: 800; letter-spacing: 0.14em; color: #94a3b8; text-transform: uppercase; }}
-  .align-badges {{ margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }}
-  .align-chip {{ display: inline-flex; align-items: center; padding: 9px 20px; border-radius: 14px; font-size: 23px; font-weight: 800; border: 2px solid; }}
+  .ig-tag {{ margin-top: 12px; font-size: 22px; font-weight: 700; color: #ffffff; }}
+  .align-stack {{ margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 960px; }}
+  .align-row {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }}
+  .align-label {{ font-size: 18px; font-weight: 800; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 2px; }}
+  .align-chip {{ display: inline-flex; padding: 6px 14px; border-radius: 12px; font-size: 19px; font-weight: 800; border: 2px solid; }}
   .align-chip.bluebook {{ background: rgba(250,204,21,0.16); border-color: rgba(250,204,21,0.82); color: #fde047; }}
   .align-chip.ngss {{ background: rgba(56,189,248,0.18); border-color: rgba(56,189,248,0.82); color: #7dd3fc; }}
   .align-chip.csta {{ background: rgba(167,139,250,0.18); border-color: rgba(167,139,250,0.82); color: #d8b4fe; }}
   .align-chip.sep {{ background: rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.82); color: #6ee7b7; }}
+  .align-chip.w3c {{ background: rgba(244,114,182,0.18); border-color: rgba(244,114,182,0.82); color: #f9a8d4; }}
   .cta-credit {{
-    margin-top: 16px; display: inline-block; padding: 8px 24px; border-radius: 999px;
+    margin-top: 10px; display: inline-block; padding: 7px 22px; border-radius: 999px;
     background: rgba(56,189,248,0.16); border: 1.5px solid rgba(96,239,255,0.72);
-    font-size: 25px; font-weight: 800; color: #60efff;
+    font-size: 23px; font-weight: 800; color: #60efff;
     text-shadow: 0 0 18px rgba(56,189,248,0.85);
   }}
 
   .v4-bot {{ position: absolute; left: 16px; bottom: 515px; width: 186px; height: 186px; z-index: 75; pointer-events: none; opacity: 0; }}
   .v4-profe {{ position: absolute; right: 12px; bottom: 500px; width: 232px; height: 270px; z-index: 75; pointer-events: none; opacity: 0; }}
 
-  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 245px; height: 150px; z-index: 88; pointer-events: none; }}
+  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 208px; height: 150px; z-index: 88; pointer-events: none; }}
   .caption-text {{
     position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
     text-align: center; font-size: 46px; font-weight: 900; line-height: 1.18;
@@ -554,7 +673,7 @@ def _wrap_gold_html(
   }}
 
   .footer-brand {{
-    position: absolute; left: 0; right: 0; bottom: 182px; text-align: center;
+    position: absolute; left: 0; right: 0; bottom: 154px; text-align: center;
     font-size: 25px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.03em;
     text-shadow: 0 4px 16px rgba(0,0,0,0.8); z-index: 82;
   }}
@@ -569,7 +688,7 @@ def _wrap_gold_html(
 
   <!-- Gold Standard HUD: Official Module Title + Countdown Timer Ring -->
   <div class="hud-top">
-    <div class="hud-pill">MÓDULO {mod_id} · {short_mod_title}</div>
+    <div class="hud-pill"><span class="hud-mod">MÓDULO {mod_id}</span> · {short_mod_title}</div>
     <div class="timer-wrap">
       <svg viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="50" fill="rgba(7,11,20,0.65)" stroke="rgba(255,255,255,0.18)" stroke-width="8"/>
@@ -581,19 +700,68 @@ def _wrap_gold_html(
 
   {scenes_html}
 
-  <!-- Production Dark CTA Finale -->
+  <!-- Final Gold 3D Click CTA Finale (matching 0.5_reel1 & 0.5_reel2) -->
   <section class="cta-scene" id="scene-cta">
-    <div class="cta-halo" id="cta-diploma">{_svg_diploma_dark()}</div>
+    <div class="site-stage" id="site-stage">
+      <div class="site-glow" id="site-glow"></div>
+      <div class="site-browser" id="site-browser">
+        <div class="site-chrome">
+          <span class="sdot" style="background:#ff6b5e"></span>
+          <span class="sdot" style="background:#facc15"></span>
+          <span class="sdot" style="background:#34d399"></span>
+          <span class="surl">jovenesstem.com</span>
+        </div>
+        <div class="site-viewport">
+          <div class="site-img-clip">
+            <img class="site-img" src="./jovenesstem_hero.jpg" alt="" />
+          </div>
+        </div>
+      </div>
+      <div class="click-overlay">
+        <div class="click-anchor">
+          <div class="btn-flash" id="btn-flash"></div>
+          <div class="ripple-ring" id="ripple-1"></div>
+          <div class="ripple-ring" id="ripple-2"></div>
+          <div class="ripple-ring" id="ripple-3"></div>
+          {"".join(spark_nodes)}
+          <div class="click-toast" id="click-toast">¡GRATIS! ✨</div>
+          <div class="click-cursor" id="click-cursor">
+            <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="curGrad" x1="8" y1="6" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="65%" stop-color="#e0f2fe"/>
+                  <stop offset="100%" stop-color="#bae6fd"/>
+                </linearGradient>
+              </defs>
+              <path d="M8 6L52 29L32 34L24 54L8 6Z" fill="url(#curGrad)" stroke="#0f172a" stroke-width="3.6" stroke-linejoin="round"/>
+              <path d="M13 13L38 26.5L27 29.3L22.5 40.5L13 13Z" fill="#ffffff" fill-opacity="0.55"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="founder-avatar-wrap" id="founder-avatar">
+        <div class="founder-avatar-inner">
+          <img class="founder-avatar" src="./alberto_portrait.jpg" alt="" />
+        </div>
+      </div>
+    </div>
     <h2>Certifícate como JovenSTEM</h2>
     <p>Valida lo que aprendiste hoy con el tutor de IA gratis</p>
     <div class="cta-pill" id="cta-pill">jovenesstem.com ↗</div>
     <div class="ig-tag">Síguenos en Instagram · @jovenesstem</div>
-    <div class="cta-align-kicker">Basado y alineado a</div>
-    <div class="align-badges">
-      <span class="align-chip bluebook">Bluebook · Alberto Yépiz</span>
-      <span class="align-chip ngss">NGSS</span>
-      <span class="align-chip csta">CSTA</span>
-      <span class="align-chip sep">SEP CONOCER</span>
+    <div class="align-stack">
+      <div class="align-row">
+        <span class="align-label">Basado en</span>
+        <span class="align-chip bluebook">Bluebook · Alberto Yépiz</span>
+      </div>
+      <div class="align-row">
+        <span class="align-label">Alineado a</span>
+        <span class="align-chip ngss">NGSS</span>
+        <span class="align-chip csta">CSTA K-12</span>
+        <span class="align-chip sep">SEP CONOCER · EC0049</span>
+        <span class="align-chip w3c">Open Badges 3.0 · W3C</span>
+      </div>
     </div>
     <div class="cta-credit">Creado por yepzhi.com</div>
   </section>
@@ -655,22 +823,24 @@ def _wrap_gold_html(
   .top-bar {{ position: absolute; top: 0; left: 0; width: 1080px; height: 9px; background: rgba(255,255,255,0.10); z-index: 95; }}
   .top-bar-fill {{ height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #facc15, #38bdf8); }}
   .hud-top {{
-    position: absolute; top: 185px; left: 54px; right: 54px;
+    position: absolute; top: 156px; left: 54px; right: 54px;
     display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 90;
   }}
   .hud-pill {{
-    padding: 10px 22px; border-radius: 999px; max-width: 780px;
-    background: rgba(7, 11, 20, 0.62);
-    border: 2px solid rgba(250, 204, 21, 0.66);
-    color: #facc15; font-size: 20px; font-weight: 900; letter-spacing: 0.05em;
+    padding: 12px 26px; border-radius: 999px; max-width: 820px;
+    background: rgba(7, 11, 20, 0.78);
+    border: 2.5px solid rgba(250, 204, 21, 0.85);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.55), 0 0 18px rgba(250,204,21,0.22);
+    color: #ffffff; font-size: 27px; font-weight: 900; letter-spacing: 0.02em;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }}
+  .hud-mod {{ color: #facc15; margin-right: 4px; }}
   .timer-wrap {{ position: relative; width: 84px; height: 84px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }}
   .timer-wrap svg {{ position: absolute; inset: 0; transform: rotate(-90deg); }}
   .timer-label {{ position: relative; width: 64px; height: 42px; text-align: center; }}
   .timer-num {{ position: absolute; left: 0; right: 0; top: 0; font-size: 28px; font-weight: 900; color: #fff; opacity: 0; }}
   .timer-unit {{ position: absolute; left: 0; right: 0; bottom: 0; font-size: 13px; color: #cbd5e1; font-weight: 700; }}
-  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 245px; height: 150px; z-index: 88; pointer-events: none; }}
+  .captions-box {{ position: absolute; left: 48px; right: 48px; bottom: 208px; height: 150px; z-index: 88; pointer-events: none; }}
   .caption-text {{
     position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
     text-align: center; font-size: 46px; font-weight: 900; line-height: 1.18;
@@ -681,7 +851,7 @@ def _wrap_gold_html(
     color: #ffffff; text-shadow: {cap_shadow};
   }}
   .footer-brand {{
-    position: absolute; left: 0; right: 0; bottom: 182px; text-align: center;
+    position: absolute; left: 0; right: 0; bottom: 154px; text-align: center;
     font-size: 25px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.03em;
     text-shadow: 0 4px 16px rgba(0,0,0,0.8); z-index: 82;
   }}
@@ -694,7 +864,7 @@ def _wrap_gold_html(
   <div class="hud-scrim-bot"></div>
   <div class="top-bar"><div class="top-bar-fill" id="progress-fill"></div></div>
   <div class="hud-top">
-    <div class="hud-pill">MÓDULO {mod_id} · {short_mod_title}</div>
+    <div class="hud-pill"><span class="hud-mod">MÓDULO {mod_id}</span> · {short_mod_title}</div>
     <div class="timer-wrap">
       <svg viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="50" fill="rgba(7,11,20,0.65)" stroke="rgba(255,255,255,0.18)" stroke-width="8"/>
@@ -906,6 +1076,7 @@ def _build_04_slot1(
         <div id="s5-play" style="transform-origin:center center;">{_svg_youtube_dark()}</div>
         <h2 class="dk-h2" style="font-size:62px;">Sigue explorando</h2>
         <div class="dyt-pill">Módulo completo en YouTube</div>
+        <div class="dyt-channel">youtube.com/@jovenesstem</div>
       </div>
     </div>
   </section>"""
@@ -1127,6 +1298,7 @@ def _build_04_slot2(
         <div id="s5-play" style="transform-origin:center center;">{_svg_youtube_dark()}</div>
         <h2 class="dk-h2" style="font-size:62px;">Sigue explorando</h2>
         <div class="dyt-pill">Módulo completo en YouTube</div>
+        <div class="dyt-channel">youtube.com/@jovenesstem</div>
       </div>
     </div>
   </section>"""
@@ -1248,6 +1420,7 @@ def _build_generic_gold(
         <div id="s3-play" style="transform-origin:center center;">{_svg_youtube_dark()}</div>
         <h2 class="dk-h2" style="font-size:62px;">Sigue explorando</h2>
         <div class="dyt-pill">Módulo completo en YouTube</div>
+        <div class="dyt-channel">youtube.com/@jovenesstem</div>
       </div>
     </div>
   </section>"""

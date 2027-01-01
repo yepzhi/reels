@@ -1,5 +1,6 @@
 {
-  "visual_profile": "gold_standard_v2",
+  "visual_profile": "gold_standard_v3_final",
+  "fps_default": 60,
   "chapters": {
     "0": "Mindset STEM & Fundamentos",
     "1": "Génesis Cósmica y Astrofísica"
@@ -227,15 +228,15 @@
       "hud_title": "MÓDULO 0.4 · El Método Científico",
       "status": "GOLD_V2_COMPLETADO (Reels) · LISTO_YOUTUBE",
       "tools": {
-        "r1_primary": "Blender 5.0.1 3D",
+        "r1_primary": "Blender 5.0.1 Super-3D (mar + brújula)",
         "r1_secondary": "HyperFrames dark-glass + Librosa",
-        "r2_primary": "Blender 5.0.1 3D",
+        "r2_primary": "Blender 5.0.1 Super-3D",
         "r2_secondary": "HyperFrames dark-glass + Librosa",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "La brújula para navegar cuando no ves el horizonte",
-        "primary_tool": "Blender 5.0.1 3D",
+        "primary_tool": "Blender 5.0.1 Super-3D (mar + brújula)",
         "secondary_tool": "HyperFrames dark-glass + Librosa",
         "act1_3d": [
           "Océano 3D nocturno (Ocean Modifier) + luna NASA + silueta explorador y MiniBot; Dolly In + niebla volumétrica.",
@@ -262,7 +263,7 @@
       },
       "reel2": {
         "title": "El método científico no empieza con matraces de laboratorio",
-        "primary_tool": "Blender 5.0.1 3D",
+        "primary_tool": "Blender 5.0.1 Super-3D",
         "secondary_tool": "HyperFrames dark-glass + Librosa",
         "act1_3d": [
           "Matraz Erlenmeyer único dentro de aro cian delgado retrocediendo suavemente hacia niebla azulada.",
@@ -299,16 +300,16 @@
       "hud_title": "MÓDULO 0.5 · Ética en la Ciencia",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
         "r2_secondary": "PixelFX v0.3.1 (energía/retro) + Librosa",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "La misma fórmula que salva vidas puede destruirlas",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Matraz translúcido único en luz fría azul dividiendo su reflejo hacia tono ámbar cálido; Dolly In.",
           "Balanza minimalista metálica en equilibrio delicado sobre pedestal obsidiana; Orbit suave 25°."
@@ -334,7 +335,7 @@
       },
       "reel2": {
         "title": "Cuando un algoritmo hereda prejuicios humanos",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
         "act1_3d": [
           "Smartphone/pantalla minimalista en fondo violeta-obsidiana proyectando un prisma limpio.",
@@ -439,16 +440,16 @@
       "hud_title": "MÓDULO 0.7 · Neosys Aeon",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "r2_secondary": "Manim",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
+        "r2_secondary": "Librosa + CTA 3D",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "Por qué tener más información puede nublar tu mente",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Niebla azulada espesa envolviendo una sola esfera de cristal; Dolly In lento.",
           "Un haz de luz dorado atraviesa la niebla y despeja la esfera; transición limpia 0.24 s."
@@ -474,8 +475,8 @@
       },
       "reel2": {
         "title": "Neosys Aeon: el marco abierto para pensar con evidencia",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "secondary_tool": "Manim",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Brújula minimalista (Prop_Compass) calibrándose sobre pedestal obsidiana con aro violeta.",
           "Lupa limpia (Prop_Magnifier) enfocando un cristal translúcido en fondo oscuro."
@@ -647,16 +648,16 @@
       "hud_title": "MÓDULO 0.10 · Los 10 Mandamientos de la…",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "r2_secondary": "Manim",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
+        "r2_secondary": "Librosa + CTA 3D",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "Un decálogo que sí te deja cambiar de opinión",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Brújula de latón única (Prop_Compass) con aguja oscilando hacia el norte verdadero.",
           "Pila de libros minimalista (Prop_BookStack) abriendo luz cálida en pedestal obsidiana."
@@ -682,8 +683,8 @@
       },
       "reel2": {
         "title": "De polvo de estrellas a constructor de soluciones",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "secondary_tool": "Manim",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Núcleo estelar incandescente minimalista en espacio oscuro profundo; Dolly Out.",
           "Modelo atómico limpio (Prop_AtomModel) elevándose desde un halo dorado."
@@ -719,16 +720,16 @@
       "hud_title": "MÓDULO 1.1 · El Gran Amanecer (Big Bang)",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "r2_secondary": "Manim",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
+        "r2_secondary": "Librosa + CTA 3D",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "El Big Bang no fue una explosión",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Espacio oscuro minimalista con retícula luminosa elástica expandiéndose radialmente; Dolly Out.",
           "Pequeña esfera de luz blanca-cian aumentando de radio sin fragmentos de explosión."
@@ -754,8 +755,8 @@
       },
       "reel2": {
         "title": "Los primeros 20 minutos del universo",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "secondary_tool": "Manim",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Núcleo térmico azul-dorado (STAR_CORE) vibrando suavemente en vacío oscuro.",
           "Dos esferas mínimas (hidrógeno y helio) en órbita limpia sobre halo cian."
@@ -791,16 +792,16 @@
       "hud_title": "MÓDULO 1.2 · Eras de la Materia (Quarks)",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "r2_secondary": "Manim",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
+        "r2_secondary": "Librosa + CTA 3D",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "Cuando el universo fluía como líquido",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Esfera translúcida única de plasma líquido brillante (WAVE_FIELD) fluyendo en espacio oscuro.",
           "Tres puntos luminosos internos agrupándose en equilibrio; Dolly In lento."
@@ -826,8 +827,8 @@
       },
       "reel2": {
         "title": "Las piezas invisibles del primer segundo",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "secondary_tool": "Manim",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Modelo atómico minimalista (Prop_AtomModel) rotando con rim violeta.",
           "Aro dorado separando suavemente una escala macro de un núcleo subatómico."
@@ -859,16 +860,16 @@
       "hud_title": "MÓDULO 1.3 · El Dilema de la Antimateria",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "r2_secondary": "Manim",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
+        "r2_secondary": "Librosa + CTA 3D",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "Por qué no nos borramos al nacer",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Dos esferas simétricas (cian y carmesí) acercándose suavemente en vacío obsidiana.",
           "Un destello dorado limpio al centro dejando solo una esfera remanente."
@@ -894,8 +895,8 @@
       },
       "reel2": {
         "title": "La ecuación que predijo un gemelo espejo",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "secondary_tool": "Manim",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Aro espejo minimalista (WAVE_FIELD) reflejando un único punto brillante.",
           "Libro/cuaderno (Prop_Notebook) bajo luz fría con halo cian."
@@ -1327,16 +1328,16 @@
       "hud_title": "MÓDULO 1.10 · Dilatación Temporal",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "r2_secondary": "Manim",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
+        "r2_secondary": "Librosa + CTA 3D",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "El tiempo no corre igual para todos",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Dos anillos-reloj minimalistas paralelos girando a distinta velocidad angular.",
           "Uno acelera suavemente dentro de halo cian; Rack Focus limpio."
@@ -1358,8 +1359,8 @@
       },
       "reel2": {
         "title": "La gravedad también frena tus relojes",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "secondary_tool": "Manim",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Esfera planetaria oscura con dos relojes flotantes: uno bajo y uno alto.",
           "Diferencia visual de ritmo bajo luz dorada vs. cian."
@@ -1391,16 +1392,16 @@
       "hud_title": "MÓDULO 1.11 · El Secreto del GPS",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "r2_secondary": "Manim",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
+        "r2_secondary": "Librosa + CTA 3D",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "Tu celular usa física espacial cada segundo",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Smartphone minimalista (Prop_Smartphone) recibiendo un pulso cian desde arriba.",
           "Globo terráqueo oscuro (Prop_Globe) con un solo anillo orbital fino."
@@ -1422,8 +1423,8 @@
       },
       "reel2": {
         "title": "31 relojes atómicos sobre tu cabeza",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "secondary_tool": "Manim",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Tres pulsos orbitales convergiendo suavemente sobre un punto en el globo.",
           "Reloj/aro dorado de alta precisión sobre pedestal obsidiana."
@@ -1455,16 +1456,16 @@
       "hud_title": "MÓDULO 1.12 · La Barrera de la Luz",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "r2_secondary": "Manim",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
+        "r2_secondary": "Librosa + CTA 3D",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "Por qué nunca alcanzarás a la luz",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Un haz láser dorado limpio viajando en línea recta junto a un aro de referencia.",
           "Esfera metálica aumentando energía al acercarse al límite c; Dolly Out."
@@ -1486,8 +1487,8 @@
       },
       "reel2": {
         "title": "El internet viaja por la misma regla",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "secondary_tool": "Manim",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Smartphone/fibra óptica minimalista con un pulso luminoso cian continuo.",
           "Globo terráqueo oscuro cruzado por una única línea de luz."
@@ -2539,16 +2540,16 @@
       "hud_title": "MÓDULO 1.29 · Ciclo C-N-O",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "r2_secondary": "Manim",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
+        "r2_secondary": "Librosa + CTA 3D",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "El truco estelar que usa carbono sin gastarlo",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Núcleo estelar azul intenso (STAR_CORE) con un aro triangular limpio girando.",
           "Tres nodos mínimos (C, N, O) volviendo exactamente al inicio del ciclo."
@@ -2570,8 +2571,8 @@
       },
       "reel2": {
         "title": "La pista química que delata la edad de una estrella",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "secondary_tool": "Manim",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Dos estrellas de distinto tamaño y color (azul vs. amarilla) lado a lado.",
           "Telescopio (Prop_Telescope) enfocando el espectro químico limpio."
@@ -3147,16 +3148,16 @@
       "hud_title": "MÓDULO 1.39 · E = mc²",
       "status": "PENDIENTE_GOLD_V2",
       "tools": {
-        "r1_primary": "Manim + Librosa",
-        "r1_secondary": "Lemo-Opuscar (lidar-survey / blueprint)",
-        "r2_primary": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "r2_secondary": "Manim",
+        "r1_primary": "Manim 3B1B (100% cuerpo)",
+        "r1_secondary": "Librosa + CTA 3D",
+        "r2_primary": "Manim 3B1B (100% cuerpo)",
+        "r2_secondary": "Librosa + CTA 3D",
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
         "title": "La masa y la energía son exactamente la misma cosa",
-        "primary_tool": "Manim + Librosa",
-        "secondary_tool": "Lemo-Opuscar (lidar-survey / blueprint)",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Esfera metálica sólida transmutándose limpiamente en un pulso de luz dorada.",
           "Aro cian enmarcando la equivalencia entre masa y energía."
@@ -3174,8 +3175,8 @@
       },
       "reel2": {
         "title": "Así es como el Sol pierde peso para iluminarte",
-        "primary_tool": "Lemo-Opuscar (oscilloscope-math / watercolor)",
-        "secondary_tool": "Manim",
+        "primary_tool": "Manim 3B1B (100% cuerpo)",
+        "secondary_tool": "Librosa + CTA 3D",
         "act1_3d": [
           "Sol minimalista (STAR_CORE) irradiando calor constante sobre fondo estelar.",
           "Partículas doradas suaves escapando radialmente del disco solar."

@@ -1,7 +1,7 @@
 {
   "module_id": "0.7",
   "title": "Neosys Aeon: Pensar con Evidencia",
-  "version": "gold_standard_v2",
+  "version": "gold_standard_v3_final",
   "scenes": [
     {
       "trigger": "",
@@ -221,5 +221,5 @@
       "accent": "#facc15"
     }
   ],
-  "visual_profile": "gold_standard_v2"
+  "visual_profile": "gold_standard_v3_final"
 }
