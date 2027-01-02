@@ -105,6 +105,23 @@ def _record_job(kind: str, target: str, cmd: list[str] = None) -> dict:
 _CPU_PREV: tuple[int, int] | None = None
 
 
+def _get_lan_ip() -> str:
+    """Devuelve la IPv4 LAN activa de la Mini PC (inmune a cambios DHCP, 0 subprocesos)."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("1.1.1.1", 80))
+            ip = s.getsockname()[0]
+            if ip and not ip.startswith(("127.", "169.254.", "172.17.", "172.18.")):
+                return ip
+    except Exception:
+        pass
+    return "yzai.local"
+
+
+def _is_cf_request(headers) -> bool:
+    return bool(headers.get("CF-Connecting-IP") or headers.get("CF-Ray"))
+
+
 def _read_hw_metrics() -> dict:
     """Lee GPU%, CPU%, RAM y Temp directo de /sys y /proc (0 subprocesos, <0.2 ms)."""
     global _CPU_PREV
@@ -2090,6 +2107,15 @@ class ReelsHandler(BaseHTTPRequestHandler):
         path = parsed.path
 
         if path in ("/local", "/local/"):
+            if _is_cf_request(self.headers):
+                msg = b"Solo disponible en tu red local (LAN)."
+                self.send_response(403)
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.send_header("Content-Length", str(len(msg)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(msg)
+                return
             raw = _render_local_repo_html()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -2102,6 +2128,7 @@ class ReelsHandler(BaseHTTPRequestHandler):
         if path == "/api/health":
             disk = shutil.disk_usage(ROOT)
             load = os.getloadavg() if hasattr(os, "getloadavg") else (0, 0, 0)
+            lan_ip = _get_lan_ip()
             tools = {
                 "ffmpeg": bool(shutil.which("ffmpeg")),
                 "edge-tts": (ROOT / ".venv" / "bin" / "edge-tts").exists() or bool(shutil.which("edge-tts")),
@@ -2121,6 +2148,8 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "loadAvg": [round(x, 2) for x in load],
                 "pid": os.getpid(),
                 "queueLength": RENDER_QUEUE.qsize(),
+                "lanIp": lan_ip,
+                "localUrl": f"http://{lan_ip}:{PORT}/local",
                 "tools": tools,
             })
 

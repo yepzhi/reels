@@ -728,6 +728,9 @@
     const sideDot = document.getElementById("sidebar-dot");
     const sideNode = document.getElementById("sidebar-node");
     const sideSub = document.getElementById("sidebar-node-sub");
+    const localBtn = document.getElementById("local-repo-btn");
+    const mobileLocalBtn = document.getElementById("mobile-local-btn");
+    const localSub = document.getElementById("local-repo-sub");
 
     if (state.online && state.health) {
       topDot.className = "dot live";
@@ -735,6 +738,11 @@
       sideNode.classList.remove("offline");
       topText.textContent = `Mini PC yzai · ${state.health.diskFreeGb} GB libres`;
       sideSub.textContent = `${state.health.diskFreeGb} GB SSD · En línea`;
+      const localUrl = state.health.localUrl || "http://yzai.local:8790/local";
+      const lanIp = state.health.lanIp || "yzai.local";
+      if (localBtn) localBtn.href = localUrl;
+      if (mobileLocalBtn) mobileLocalBtn.href = localUrl;
+      if (localSub) localSub.textContent = `LAN · ${lanIp}`;
       document.getElementById("tele-model").textContent = state.health.model || "—";
       document.getElementById("tele-endpoint").textContent = state.health.qwenEndpoint || "—";
       document.getElementById("tele-disk").textContent = `${state.health.diskFreeGb} / ${state.health.diskTotalGb} GB`;
