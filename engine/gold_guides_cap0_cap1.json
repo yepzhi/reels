@@ -45,7 +45,7 @@
         "title": "Nadie nace genio: el mito que frena tu innovación",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Bombilla/chispa dorada de alto detalle PBR flotando en escenario real 3D PBR con aro cian; Dolly In suave.",
           "Modelo atómico limpio rotando lentamente mientras la cámara hace Orbit de 25° hacia niebla azul."
@@ -73,7 +73,7 @@
         "title": "Los 3 sectores que definen si un país crea o compra",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Globo terráqueo oscuro de alto detalle PBR con 3 pulsos luminosos dorados; Tilt suave 35 mm.",
           "Un solo micro-chip / engranaje metálico cepillado con rim cian; Dolly In controlado."
@@ -99,7 +99,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Bombilla/chispa dorada de alto detalle PBR flotando en escenario real 3D PBR con aro cian; Dolly In suave.",
           "Modelo atómico limpio rotando lentamente mientras la cámara hace Orbit de 25° hacia niebla azul."
@@ -134,7 +134,7 @@
         "title": "Por qué tu celular empieza en el Big Bang",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Esfera cósmica de alto detalle PBR en expansión suave sobre fondo estelar oscuro; Dolly Out lento.",
           "Smartphone oscuro flotando con pantalla de silicio luminosa; Match Cut suave desde la estrella."
@@ -162,7 +162,7 @@
         "title": "El ingrediente oculto en tu bocina viene de una estrella",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Estrella/núcleo incandescente de alto detalle PBR en espacio negro con halo ámbar; Dolly In.",
           "Altavoz de alto detalle PBR (Prop_Speaker) en entorno realista detallado mostrando un imán brillante."
@@ -188,7 +188,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Esfera cósmica de alto detalle PBR en expansión suave sobre fondo estelar oscuro; Dolly Out lento.",
           "Smartphone oscuro flotando con pantalla de silicio luminosa; Match Cut suave desde la estrella."
@@ -223,7 +223,7 @@
         "title": "La regla invisible que evita que el mundo colapse",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Regla metálica de precisión (Prop_Ruler) suspendida sobre plano obsidiana con líneas guía cian.",
           "Globo de alto detalle PBR con dos arcos de luz alineándose exactamente al centro; Rack Focus."
@@ -251,7 +251,7 @@
         "title": "Por qué un foco de otro continente siempre entra en tu casa",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Bombilla/rosca estándar flotando sola en luz cálida sobre fondo oscuro; giro lento 40°.",
           "Dos mitades de conector geométrico encajando con precisión en entorno realista detallado."
@@ -277,7 +277,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Regla metálica de precisión (Prop_Ruler) suspendida sobre plano obsidiana con líneas guía cian.",
           "Globo de alto detalle PBR con dos arcos de luz alineándose exactamente al centro; Rack Focus."
@@ -312,7 +312,7 @@
         "title": "La brújula para navegar cuando no ves el horizonte",
         "primary_tool": "Blender 5.0.1 Super-3D (mar + brújula)",
         "secondary_tool": "HyperFrames dark-glass + Librosa",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Océano 3D nocturno (Ocean Modifier) + luna NASA + silueta explorador y MiniBot; Dolly In + niebla volumétrica.",
           "Mano con brújula náutica de latón (tapa con bisagra) → carta náutica con ruta roja dibujándose."
@@ -340,7 +340,7 @@
         "title": "El método científico no empieza con matraces de laboratorio",
         "primary_tool": "Blender 5.0.1 Super-3D",
         "secondary_tool": "HyperFrames dark-glass + Librosa",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Matraz Erlenmeyer único dentro de aro cian delgado retrocediendo suavemente hacia niebla azulada.",
           "Planta sobre pedestal circular obsidiana + lupa de latón flotando limpia con partículas doradas."
@@ -366,7 +366,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Océano 3D nocturno (Ocean Modifier) + luna NASA + silueta explorador y MiniBot; Dolly In + niebla volumétrica.",
           "Mano con brújula náutica de latón (tapa con bisagra) → carta náutica con ruta roja dibujándose."
@@ -401,7 +401,7 @@
         "title": "La misma fórmula que salva vidas puede destruirlas",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Matraz translúcido único en luz fría azul dividiendo su reflejo hacia tono ámbar cálido; Dolly In.",
           "Balanza de alto detalle PBR metálica en equilibrio delicado en entorno realista detallado; Orbit suave 25°."
@@ -429,7 +429,7 @@
         "title": "Cuando un algoritmo hereda prejuicios humanos",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Smartphone/pantalla de alto detalle PBR en fondo violeta-obsidiana proyectando un prisma limpio.",
           "MiniBot AI frente a un aro dorado calibrándose suavemente; Rack Focus limpio."
@@ -455,7 +455,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "scenes_16x9": [
           "Matraz translúcido único en luz fría azul dividiendo su reflejo hacia tono ámbar cálido; Dolly In.",
           "Balanza de alto detalle PBR metálica en equilibrio delicado en entorno realista detallado; Orbit suave 25°."
@@ -490,7 +490,7 @@
         "title": "La ciencia no nació para quedarse en un pizarrón",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Salón de clases fotorrealista (Blender 5.0.1 1080×1920 @ 24 spp): muro de yeso PBR, ventana alta con god-rays volumétricos, pizarrón 2K con fórmulas de tiza y escritorio de laboratorio con matraz/tubos de vidrio y motas de polvo.",
           "Exterior real al atardecer: nubes volumétricas 3D (twilight_clouds.hdr), océano Ocean Modifier res 16 con espuma, terreno costero, 3 aerogeneradores girando con Motion Blur y 6 paneles solares."
@@ -518,7 +518,7 @@
         "title": "Con 18 años diseñó una barrera para limpiar el océano",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Océano abierto al atardecer (Blender 5.0.1 PBR 1080×1920 @ 24 spp): nubes volumétricas 3D + Ocean Modifier res 16 con espuma real y barrera flotante curva tipo The Ocean Cleanup (pontones amarillo-ámbar articulados con faldón oscuro y balizas).",
           "Residuos plásticos flotando hacia el arco colector mientras la cámara hace Crane Up + Dolly Forward con Motion Blur e interpolación óptica a 60 fps reales."
@@ -544,7 +544,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Salón de clases fotorrealista (Blender 5.0.1 1080×1920 @ 24 spp): muro de yeso PBR, ventana alta con god-rays volumétricos, pizarrón 2K con fórmulas de tiza y escritorio de laboratorio con matraz/tubos de vidrio y motas de polvo.",
           "Exterior real al atardecer: nubes volumétricas 3D (twilight_clouds.hdr), océano Ocean Modifier res 16 con espuma, terreno costero, 3 aerogeneradores girando con Motion Blur y 6 paneles solares."
@@ -579,7 +579,7 @@
         "title": "Por qué tener más información puede nublar tu mente",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Niebla azulada espesa envolviendo una sola esfera de cristal; Dolly In lento.",
           "Un haz de luz dorado atraviesa la niebla y despeja la esfera; transición limpia 0.24 s."
@@ -607,7 +607,7 @@
         "title": "Neosys Aeon: el marco abierto para pensar con evidencia",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Brújula de alto detalle PBR (Prop_Compass) calibrándose en escenario real 3D PBR con aro violeta.",
           "Lupa limpia (Prop_Magnifier) enfocando un cristal translúcido en fondo oscuro."
@@ -633,7 +633,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Niebla azulada espesa envolviendo una sola esfera de cristal; Dolly In lento.",
           "Un haz de luz dorado atraviesa la niebla y despeja la esfera; transición limpia 0.24 s."
@@ -668,7 +668,7 @@
         "title": "El inglés técnico no es un examen, es tu sistema operativo",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Smartphone de alto detalle PBR (Prop_Smartphone) flotando en aro cian con ondas limpias; Orbit 30°.",
           "Pila limpia de libros (Prop_BookStack) en escenario real 3D PBR bajo luz dorada focal."
@@ -696,7 +696,7 @@
         "title": "3 puertas que se abren al dominar el inglés STEM",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Globo terráqueo oscuro de alto detalle PBR con 3 anillos cian girando suavemente.",
           "MiniBot AI flotando en halo esmeralda con giro sutil; Rack Focus."
@@ -718,7 +718,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Smartphone de alto detalle PBR (Prop_Smartphone) flotando en aro cian con ondas limpias; Orbit 30°.",
           "Pila limpia de libros (Prop_BookStack) en escenario real 3D PBR bajo luz dorada focal."
@@ -753,7 +753,7 @@
         "title": "La riqueza más valiosa del siglo XXI no está bajo tierra",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Cubo/prisma de cristal iluminado por dentro flotando en entorno realista detallado; Dolly In.",
           "Cuaderno de ingeniería (Prop_Notebook) con trazo dorado sobre fondo azul noche."
@@ -781,7 +781,7 @@
         "title": "Los 3 filtros para saber si tu invento se puede patentar",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Lupa de latón (Prop_Magnifier) inspeccionando un prototipo geométrico simple.",
           "Telescopio/instrumento (Prop_Telescope) en luz cálida sobre fondo oscuro limpio."
@@ -803,7 +803,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Cubo/prisma de cristal iluminado por dentro flotando en entorno realista detallado; Dolly In.",
           "Cuaderno de ingeniería (Prop_Notebook) con trazo dorado sobre fondo azul noche."
@@ -838,7 +838,7 @@
         "title": "Un decálogo que sí te deja cambiar de opinión",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Brújula de latón única (Prop_Compass) con aguja oscilando hacia el norte verdadero.",
           "Pila de libros de alto detalle PBR (Prop_BookStack) abriendo luz cálida en pedestal obsidiana."
@@ -866,7 +866,7 @@
         "title": "De polvo de estrellas a constructor de soluciones",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Núcleo estelar incandescente de alto detalle PBR en espacio oscuro profundo; Dolly Out.",
           "Modelo atómico limpio (Prop_AtomModel) elevándose desde un halo dorado."
@@ -892,7 +892,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "scenes_16x9": [
           "Brújula de latón única (Prop_Compass) con aguja oscilando hacia el norte verdadero.",
           "Pila de libros de alto detalle PBR (Prop_BookStack) abriendo luz cálida en pedestal obsidiana."
@@ -927,7 +927,7 @@
         "title": "El Big Bang no fue una explosión",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Espacio oscuro de alto detalle PBR con retícula luminosa elástica expandiéndose radialmente; Dolly Out.",
           "Pequeña esfera de luz blanca-cian aumentando de radio sin fragmentos de explosión."
@@ -955,7 +955,7 @@
         "title": "Los primeros 20 minutos del universo",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Núcleo térmico azul-dorado (STAR_CORE) vibrando suavemente en vacío oscuro.",
           "Dos esferas detalladas (hidrógeno y helio) en órbita limpia sobre halo cian."
@@ -981,7 +981,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "scenes_16x9": [
           "Espacio oscuro de alto detalle PBR con retícula luminosa elástica expandiéndose radialmente; Dolly Out.",
           "Pequeña esfera de luz blanca-cian aumentando de radio sin fragmentos de explosión."
@@ -1016,7 +1016,7 @@
         "title": "Cuando el universo fluía como líquido",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Esfera translúcida única de plasma líquido brillante (WAVE_FIELD) fluyendo en espacio oscuro.",
           "Tres puntos luminosos internos agrupándose en equilibrio; Dolly In lento."
@@ -1044,7 +1044,7 @@
         "title": "Las piezas invisibles del primer segundo",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Modelo atómico de alto detalle PBR (Prop_AtomModel) rotando con rim violeta.",
           "Aro dorado separando suavemente una escala macro de un núcleo subatómico."
@@ -1066,7 +1066,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "scenes_16x9": [
           "Esfera translúcida única de plasma líquido brillante (WAVE_FIELD) fluyendo en espacio oscuro.",
           "Tres puntos luminosos internos agrupándose en equilibrio; Dolly In lento."
@@ -1101,7 +1101,7 @@
         "title": "Por qué no nos borramos al nacer",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Dos esferas simétricas (cian y carmesí) acercándose suavemente en vacío obsidiana.",
           "Un destello dorado limpio al centro dejando solo una esfera remanente."
@@ -1129,7 +1129,7 @@
         "title": "La ecuación que predijo un gemelo espejo",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Aro espejo de alto detalle PBR (WAVE_FIELD) reflejando un único punto brillante.",
           "Libro/cuaderno (Prop_Notebook) bajo luz fría con halo cian."
@@ -1155,7 +1155,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "scenes_16x9": [
           "Dos esferas simétricas (cian y carmesí) acercándose suavemente en vacío obsidiana.",
           "Un destello dorado limpio al centro dejando solo una esfera remanente."
@@ -1190,7 +1190,7 @@
         "title": "El universo fue una niebla opaca",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Niebla densa cálida (Principled Volume) iluminada suavemente por dentro; Tilt lento.",
           "La niebla se abre revelando un cielo estelar nítido; transición suave 0.24 s."
@@ -1218,7 +1218,7 @@
         "title": "El ruido que reveló el eco del Big Bang",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Telescopio/antena de alto detalle PBR (Prop_Telescope) apuntando al cielo estelar.",
           "Esfera cósmica con patrón térmico suave azul-ámbar girando lentamente."
@@ -1244,7 +1244,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Niebla densa cálida (Principled Volume) iluminada suavemente por dentro; Tilt lento.",
           "La niebla se abre revelando un cielo estelar nítido; transición suave 0.24 s."
@@ -1279,7 +1279,7 @@
         "title": "Vivimos dentro de una telaraña gigante",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Filamentos luminosos de alto detalle PBRs convergentes hacia un solo nodo cósmico; Dolly In.",
           "Disco espiral limpio rotando suavemente en vacío negro."
@@ -1307,7 +1307,7 @@
         "title": "El truco para pesar millones de galaxias",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Aro luminoso gravitacional (WAVE_FIELD) curvando un punto de luz lejano.",
           "Telescopio de alto detalle PBR (Prop_Telescope) en entorno realista detallado."
@@ -1329,7 +1329,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Filamentos luminosos de alto detalle PBRs convergentes hacia un solo nodo cósmico; Dolly In.",
           "Disco espiral limpio rotando suavemente en vacío negro."
@@ -1364,7 +1364,7 @@
         "title": "Más eficiente que una bomba nuclear",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Agujero negro de alto detalle PBR con disco de acreción dorado (BLACKHOLE); Orbit 25°.",
           "Acercamiento suave al borde luminoso del disco con rim ámbar limpio."
@@ -1388,7 +1388,7 @@
         "title": "El motor que enciende los cuásares",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Disco brillante emitiendo dos chorros polares verticales finos en vacío negro.",
           "Esfera estelar lejana iluminándose como un faro limpio."
@@ -1410,7 +1410,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Agujero negro de alto detalle PBR con disco de acreción dorado (BLACKHOLE); Orbit 25°.",
           "Acercamiento suave al borde luminoso del disco con rim ámbar limpio."
@@ -1445,7 +1445,7 @@
         "title": "Cuando la Tierra era un mar de magma",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Esfera planetaria incandescente (roca/magma ámbar) enfriándose suavemente a azul noche.",
           "Toma cenital limpia de una corteza oscura con vetas cálidas atenuándose."
@@ -1469,7 +1469,7 @@
         "title": "El escudo que nació del hierro hundido",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Globo de alto detalle PBR (Prop_Globe) con aro magnético azul fino apareciendo alrededor.",
           "Corte limpio conceptual con esfera metálica brillante en el núcleo."
@@ -1491,7 +1491,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Esfera planetaria incandescente (roca/magma ámbar) enfriándose suavemente a azul noche.",
           "Toma cenital limpia de una corteza oscura con vetas cálidas atenuándose."
@@ -1526,7 +1526,7 @@
         "title": "La Luna nació de un choque brutal",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Dos esferas planetarias (Tierra joven + Theia) aproximándose en espacio negro.",
           "Aro brillante de escombros condensándose en una luna NASA limpia."
@@ -1550,7 +1550,7 @@
         "title": "La rosquilla de roca que creó la Luna",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Toroide cálido de alto detalle PBR (tipo synestia) girando alrededor de un núcleo brillante.",
           "Luna con textura NASA real flotando serena frente a la Tierra oscura."
@@ -1572,7 +1572,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Dos esferas planetarias (Tierra joven + Theia) aproximándose en espacio negro.",
           "Aro brillante de escombros condensándose en una luna NASA limpia."
@@ -1607,7 +1607,7 @@
         "title": "La gravedad no es una fuerza invisible",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Plano reticular cian fino curvándose suavemente bajo una sola esfera masiva.",
           "Segunda esfera pequeña rodando limpiamente sobre la curvatura; Dolly In."
@@ -1631,7 +1631,7 @@
         "title": "Cuando la masa dobla hasta la luz",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Haz de luz dorado rectilíneo desviándose al rozar una esfera oscura masiva.",
           "Anillo de luz fino (WAVE_FIELD) enmarcado en vacío negro."
@@ -1653,7 +1653,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Plano reticular cian fino curvándose suavemente bajo una sola esfera masiva.",
           "Segunda esfera pequeña rodando limpiamente sobre la curvatura; Dolly In."
@@ -1688,7 +1688,7 @@
         "title": "El tiempo no corre igual para todos",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Dos anillos-reloj de alto detalle PBRs paralelos girando a distinta velocidad angular.",
           "Uno acelera suavemente dentro de halo cian; Rack Focus limpio."
@@ -1712,7 +1712,7 @@
         "title": "La gravedad también frena tus relojes",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Esfera planetaria oscura con dos relojes flotantes: uno bajo y uno alto.",
           "Diferencia visual de ritmo bajo luz dorada vs. cian."
@@ -1734,7 +1734,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "scenes_16x9": [
           "Dos anillos-reloj de alto detalle PBRs paralelos girando a distinta velocidad angular.",
           "Uno acelera suavemente dentro de halo cian; Rack Focus limpio."
@@ -1769,7 +1769,7 @@
         "title": "Tu celular usa física espacial cada segundo",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Smartphone de alto detalle PBR (Prop_Smartphone) recibiendo un pulso cian desde arriba.",
           "Globo terráqueo oscuro (Prop_Globe) con un solo anillo orbital fino."
@@ -1793,7 +1793,7 @@
         "title": "31 relojes atómicos sobre tu cabeza",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Tres pulsos orbitales convergiendo suavemente sobre un punto en el globo.",
           "Reloj/aro dorado de alta precisión en entorno realista detallado."
@@ -1815,7 +1815,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "scenes_16x9": [
           "Smartphone de alto detalle PBR (Prop_Smartphone) recibiendo un pulso cian desde arriba.",
           "Globo terráqueo oscuro (Prop_Globe) con un solo anillo orbital fino."
@@ -1850,7 +1850,7 @@
         "title": "Por qué nunca alcanzarás a la luz",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Un haz láser dorado limpio viajando en línea recta junto a un aro de referencia.",
           "Esfera metálica aumentando energía al acercarse al límite c; Dolly Out."
@@ -1874,7 +1874,7 @@
         "title": "El internet viaja por la misma regla",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Smartphone/fibra óptica de alto detalle PBR con un pulso luminoso cian continuo.",
           "Globo terráqueo oscuro cruzado por una única línea de luz."
@@ -1896,7 +1896,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "scenes_16x9": [
           "Un haz láser dorado limpio viajando en línea recta junto a un aro de referencia.",
           "Esfera metálica aumentando energía al acercarse al límite c; Dolly Out."
@@ -1931,7 +1931,7 @@
         "title": "Mirar al cielo es viajar al pasado",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Telescopio de alto detalle PBR (Prop_Telescope) apuntando hacia un punto de luz lejano.",
           "Esfera estelar (STAR_CORE) con un aro de distancia temporal."
@@ -1955,7 +1955,7 @@
         "title": "Más grande que la edad del cosmos",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Esfera translúcida azul marcando el horizonte observable en vacío oscuro.",
           "La esfera crece suavemente mostrando expansión espacial."
@@ -1977,7 +1977,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Telescopio de alto detalle PBR (Prop_Telescope) apuntando hacia un punto de luz lejano.",
           "Esfera estelar (STAR_CORE) con un aro de distancia temporal."
@@ -2012,7 +2012,7 @@
         "title": "Todo tu mundo en 0.12 píxeles",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Esfera terrestre diminuta azul flotando sola en un haz de luz diagonal sutil.",
           "Dolly Out lento dejando el punto pálido rodeado de inmensidad oscura."
@@ -2040,7 +2040,7 @@
         "title": "La nave más lejana que hemos construido",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Modelo de alto detalle PBR dorado de sonda espacial alejándose con antena parabólica.",
           "Disco dorado de alto detalle PBR girando bajo luz cálida en entorno realista detallado."
@@ -2062,7 +2062,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Esfera terrestre diminuta azul flotando sola en un haz de luz diagonal sutil.",
           "Dolly Out lento dejando el punto pálido rodeado de inmensidad oscura."
@@ -2097,7 +2097,7 @@
         "title": "Nuestro vecino estelar no es uno, son tres",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Tres esferas estelares (dos cálidas + una enana roja) en órbita limpia.",
           "Enfoque suave sobre la enana roja con su planeta Próxima b."
@@ -2121,7 +2121,7 @@
         "title": "Cómo planean llegar a Próxima b",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Vela de luz ultrafina plateada iluminada por un haz cian limpio.",
           "Planeta rocoso oscuro iluminado lateralmente por luz rojiza."
@@ -2143,7 +2143,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Tres esferas estelares (dos cálidas + una enana roja) en órbita limpia.",
           "Enfoque suave sobre la enana roja con su planeta Próxima b."
@@ -2178,7 +2178,7 @@
         "title": "Dos galaxias chocarán y casi nada tocará",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Dos discos espirales translúcidos (cian y violeta) aproximándose en espacio negro.",
           "Atraviesan limpiamente fusionando sus halos sin colisión puntual."
@@ -2202,7 +2202,7 @@
         "title": "Andrómeda viene a 110 km por segundo",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Esfera/halo azul viajando por una trayectoria limpia con rim dorado.",
           "Telescopio de alto detalle PBR (Prop_Telescope) midiendo corrimiento al azul."
@@ -2224,7 +2224,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Dos discos espirales translúcidos (cian y violeta) aproximándose en espacio negro.",
           "Atraviesan limpiamente fusionando sus halos sin colisión puntual."
@@ -2259,7 +2259,7 @@
         "title": "La cuarentena que unió cielo y Tierra",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Esfera terrestre oscura (Prop_Globe) con luna NASA en órbita circular limpia.",
           "Una pequeña esfera cayendo suavemente hacia el horizonte curvo; Dolly In."
@@ -2279,7 +2279,7 @@
         "title": "La fórmula que aún guía naves espaciales",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Dos esferas unidas por un fino vector dorado gravitacional (F = G m₁m₂/r²).",
           "Trayectoria orbital parabólica limpia rodeando al planeta oscuro."
@@ -2301,7 +2301,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Esfera terrestre oscura (Prop_Globe) con luna NASA en órbita circular limpia.",
           "Una pequeña esfera cayendo suavemente hacia el horizonte curvo; Dolly In."
@@ -2336,7 +2336,7 @@
         "title": "Los astronautas SÍ sienten mucha gravedad",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Planeta Tierra oscuro con una estación detallada orbitando a 400 km de altura.",
           "Línea punteada curva mostrando caída libre constante sin tocar el suelo."
@@ -2360,7 +2360,7 @@
         "title": "El truco de caer para investigar en órbita",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Gota translúcida única flotando esférica en vacío oscuro con rim cian.",
           "MiniBot AI flotando en equilibrio junto a la gota."
@@ -2382,7 +2382,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Planeta Tierra oscuro con una estación detallada orbitando a 400 km de altura.",
           "Línea punteada curva mostrando caída libre constante sin tocar el suelo."
@@ -2417,7 +2417,7 @@
         "title": "Tu cuerpo se desarma si quitas la gravedad",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Silueta humana de alto detalle PBR (Prop_YouthSilhouette) flotando en halo azul suave.",
           "Dos barras de alto detalle PBRs de densidad ósea descendiendo suavemente en luz ámbar."
@@ -2441,7 +2441,7 @@
         "title": "El costo mensual de vivir en órbita",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Globo terráqueo oscuro con aro horario rodeándolo en espacio limpio.",
           "Frasco/matraz médico translúcido (Prop_Erlenmeyer) en pedestal obsidiana."
@@ -2463,7 +2463,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Silueta humana de alto detalle PBR (Prop_YouthSilhouette) flotando en halo azul suave.",
           "Dos barras de alto detalle PBRs de densidad ósea descendiendo suavemente en luz ámbar."
@@ -2498,7 +2498,7 @@
         "title": "Cuando ni la luz logra escapar",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Agujero negro de alto detalle PBR (BLACKHOLE) con disco cálido y aro de luz cian.",
           "Un punto luminoso curvándose sin lograr salir del horizonte de sucesos."
@@ -2522,7 +2522,7 @@
         "title": "550 km/s para salir de nuestra galaxia",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Tierra oscura (11.2 km/s) pasando a halo galáctico (550 km/s).",
           "Vector luminoso dorado escapando limpiamente en diagonal."
@@ -2544,7 +2544,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Agujero negro de alto detalle PBR (BLACKHOLE) con disco cálido y aro de luz cian.",
           "Un punto luminoso curvándose sin lograr salir del horizonte de sucesos."
@@ -2579,7 +2579,7 @@
         "title": "La Tierra NO gira alrededor del Sol",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Dos esferas (estrella dorada y planeta azul) girando alrededor de un punto central común.",
           "Zoom suave mostrando el pequeño círculo que describe el Sol mismo."
@@ -2603,7 +2603,7 @@
         "title": "El planeta que logra sacar al Sol de su sitio",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Júpiter de alto detalle PBR con halo ámbar desplazando sutilmente a una esfera solar.",
           "Telescopio (Prop_Telescope) detectando ese bamboleo estelar."
@@ -2625,7 +2625,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Dos esferas (estrella dorada y planeta azul) girando alrededor de un punto central común.",
           "Zoom suave mostrando el pequeño círculo que describe el Sol mismo."
@@ -2660,7 +2660,7 @@
         "title": "Estar en la zona perfecta no te salva de morir",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Estrella dorada (STAR_CORE) con un delgado anillo verde translúcido (zona Ricitos de Oro).",
           "Planeta rocoso azul oscuro cruzando suavemente ese anillo."
@@ -2684,7 +2684,7 @@
         "title": "El secreto químico que delata vida en otros mundos",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Planeta con atmósfera sutil azul filtrando un haz de luz espectroscópico.",
           "Matraz de alto detalle PBR (Prop_Erlenmeyer) con brillo esmeralda sobre pedestal."
@@ -2702,7 +2702,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Estrella dorada (STAR_CORE) con un delgado anillo verde translúcido (zona Ricitos de Oro).",
           "Planeta rocoso azul oscuro cruzando suavemente ese anillo."
@@ -2737,7 +2737,7 @@
         "title": "Casi todo lo que respiras NO es oxígeno",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Globo terráqueo oscuro (Prop_Globe) rodeado de halo atmosférico azul sutil.",
           "Tres proporciones de alto detalle PBRs en capas (78% N₂, 21% O₂, 1% otros)."
@@ -2761,7 +2761,7 @@
         "title": "La bacteria y el invento que alimentan al planeta",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Planta de alto detalle PBR (Prop_PottedPlant) en escenario real 3D PBR con aura esmeralda.",
           "Matraz (Prop_Erlenmeyer) limpio ilustrando fijación de nitrógeno (Haber-Bosch)."
@@ -2783,7 +2783,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Globo terráqueo oscuro (Prop_Globe) rodeado de halo atmosférico azul sutil.",
           "Tres proporciones de alto detalle PBRs en capas (78% N₂, 21% O₂, 1% otros)."
@@ -2818,7 +2818,7 @@
         "title": "Cargas diez toneladas de aire y ni lo notas",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Columna vertical translúcida cian descendiendo suavemente sobre una superficie obsidiana.",
           "Esfera/cubo indicando equilibrio interno y externo limpio; Dolly In."
@@ -2842,7 +2842,7 @@
         "title": "El truco con mercurio que probó que el aire pesa",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Tubo de vidrio de alto detalle PBR (Prop_Beaker) en escenario real 3D PBR con líquido plateado.",
           "Indicador limpio marcando 760 mmHg con luz cálida."
@@ -2864,7 +2864,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Columna vertical translúcida cian descendiendo suavemente sobre una superficie obsidiana.",
           "Esfera/cubo indicando equilibrio interno y externo limpio; Dolly In."
@@ -2899,7 +2899,7 @@
         "title": "El gemelo de la Tierra que se volvió un infierno",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Dos esferas gemelas (azul Tierra y ámbar denso Venus) comparándose lado a lado.",
           "Niebla espesa dorada envolviendo lentamente a Venus; Dolly In."
@@ -2923,7 +2923,7 @@
         "title": "Por qué las sondas humanas mueren en Venus",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Cápsula geométrica plateada descendiendo en atmósfera densa ámbar.",
           "Sombra cálida comprimiendo suavemente el entorno (92 atmósferas)."
@@ -2945,7 +2945,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Dos esferas gemelas (azul Tierra y ámbar denso Venus) comparándose lado a lado.",
           "Niebla espesa dorada envolviendo lentamente a Venus; Dolly In."
@@ -2980,7 +2980,7 @@
         "title": "El escudo invisible a 65 mil kilómetros de tu cabeza",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Tierra oscura (Prop_Globe) protegida por dos elegantes arcos magnéticos cian.",
           "Brillo sutil desviando partículas solares alrededor sin tocar el planeta."
@@ -3004,7 +3004,7 @@
         "title": "Cuando el Sol golpea a 3,000 kilómetros por segundo",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Frente brillante cálido chocando suavemente contra el escudo cian polar.",
           "Destello verde-violeta de alto detalle PBR simulando una aurora boreal limpia."
@@ -3026,7 +3026,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Tierra oscura (Prop_Globe) protegida por dos elegantes arcos magnéticos cian.",
           "Brillo sutil desviando partículas solares alrededor sin tocar el planeta."
@@ -3061,7 +3061,7 @@
         "title": "¿Dónde diablos empieza el espacio exterior?",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Horizonte curvo de la Tierra con una línea sutil dorada a 100 km (línea de Kármán).",
           "Tilt Up suave atravesando el azul profundo hacia el negro estelar."
@@ -3085,7 +3085,7 @@
         "title": "Las cinco capas invisibles que te salvan cada noche",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Cinco anillos translúcidos delgados rodeando el globo oscuro secuencialmente.",
           "Enfoque limpio en el escudo de ozono y la exósfera."
@@ -3107,7 +3107,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Horizonte curvo de la Tierra con una línea sutil dorada a 100 km (línea de Kármán).",
           "Tilt Up suave atravesando el azul profundo hacia el negro estelar."
@@ -3142,7 +3142,7 @@
         "title": "Romper y unir átomos produce energía por la misma razón",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Modelo atómico de alto detalle PBR (Prop_AtomModel) dividiéndose limpio en dos núcleos menores.",
           "Dos núcleos ligeros fusionándose en uno con pulso dorado breve."
@@ -3166,7 +3166,7 @@
         "title": "Cómo encerrar un plasma de 100 millones de grados",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Toroide tipo tokamak luminoso violeta-dorado (WAVE_FIELD) conteniendo un anillo brillante.",
           "Giro orbital suave de cámara mostrando el confinamiento magnético."
@@ -3188,7 +3188,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Modelo atómico de alto detalle PBR (Prop_AtomModel) dividiéndose limpio en dos núcleos menores.",
           "Dos núcleos ligeros fusionándose en uno con pulso dorado breve."
@@ -3223,7 +3223,7 @@
         "title": "El modo turbo secreto de las estrellas gigantes",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Comparativa cinematográfica 3D fiel al guion: estrella amarilla tranquila (Sol, 'modo normal') junto a estrella gigante azul brillante ('modo turbo').",
           "Animación simple en Manim: un núcleo de Carbono actúa como llave/herramienta reutilizable que convierte 4 hidrógenos en 1 Helio-4 y sale intacto para repetir."
@@ -3251,7 +3251,7 @@
         "title": "La pista que delata si una estrella es joven o antigua",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Primera estrella joven sin carbono (solo H y He) vs. estrella enriquecida por una supernova previa.",
           "Detector subterráneo de alto detalle PBR (Borexino, 2020) captando un pulso azul (neutrino solar)."
@@ -3273,7 +3273,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "scenes_16x9": [
           "Comparativa cinematográfica 3D fiel al guion: estrella amarilla tranquila (Sol, 'modo normal') junto a estrella gigante azul brillante ('modo turbo').",
           "Animación simple en Manim: un núcleo de Carbono actúa como llave/herramienta reutilizable que convierte 4 hidrógenos en 1 Helio-4 y sale intacto para repetir."
@@ -3308,7 +3308,7 @@
         "title": "El día en que el Sol pierda su equilibrio",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Esfera solar dorada equilibrada expandiéndose suavemente en una esfera roja gigante.",
           "Halo cálido atenuado envolviendo su antigua órbita; Dolly Out."
@@ -3332,7 +3332,7 @@
         "title": "Por qué las estrellas pequeñas viven mil veces más",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Pequeña enana roja serena junto a una enorme estrella azul intensa.",
           "Enfoque calmo sobre la enana roja de combustión lenta."
@@ -3350,7 +3350,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Esfera solar dorada equilibrada expandiéndose suavemente en una esfera roja gigante.",
           "Halo cálido atenuado envolviendo su antigua órbita; Dolly Out."
@@ -3385,7 +3385,7 @@
         "title": "La explosión que brilla más que toda su galaxia",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Núcleo estelar colapsando brevemente antes de liberar una onda expansiva luminosa limpia.",
           "Nebulosa sutil azul-ámbar dispersándose en vacío negro."
@@ -3405,7 +3405,7 @@
         "title": "De dónde salieron los elementos más pesados del cosmos",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Aro dorado dispersando puntos brillantes hacia un planeta oscuro.",
           "Modelo atómico de alto detalle PBR (Prop_AtomModel) brillando en oro."
@@ -3427,7 +3427,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Núcleo estelar colapsando brevemente antes de liberar una onda expansiva luminosa limpia.",
           "Nebulosa sutil azul-ámbar dispersándose en vacío negro."
@@ -3462,7 +3462,7 @@
         "title": "El metal común que apaga estrellas gigantes",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Esfera metálica oscura de hierro dentro de un núcleo estelar ámbar apagándose.",
           "Contracción suave con rim frío; transición limpia 0.24 s."
@@ -3486,7 +3486,7 @@
         "title": "Por qué tu sangre lleva el cadáver del horno estelar",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Núcleo rojo-hierro conectándose por luz suave con una esfera atómica limpia.",
           "Gota de alto detalle PBR carmesí translúcida flotando en entorno realista detallado."
@@ -3508,7 +3508,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Esfera metálica oscura de hierro dentro de un núcleo estelar ámbar apagándose.",
           "Contracción suave con rim frío; transición limpia 0.24 s."
@@ -3543,7 +3543,7 @@
         "title": "Toda la humanidad comprimida en un cubo de azúcar",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Cubo metálico diminuto de alta densidad posado en entorno realista detallado.",
           "Pequeña esfera hiperdensa azul brillando intensamente en vacío oscuro."
@@ -3567,7 +3567,7 @@
         "title": "El material más raro del universo se llama pasta nuclear",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Capas geométricas onduladas translúcidas (WAVE_FIELD) en tono violeta-cian.",
           "Orbit suave mostrando la corteza exótica ultradensa."
@@ -3585,7 +3585,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Cubo metálico diminuto de alta densidad posado en entorno realista detallado.",
           "Pequeña esfera hiperdensa azul brillando intensamente en vacío oscuro."
@@ -3620,7 +3620,7 @@
         "title": "La señal extraterrestre que resultó ser un faro cósmico",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Estrella pequeña azul girando con dos haces finos de luz tipo faro.",
           "Un faro terrestre (Prop_Lighthouse) haciendo Match Cut visual del mismo principio."
@@ -3644,7 +3644,7 @@
         "title": "La estrella que gira 716 veces en un solo segundo",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Esfera azul con dos haces girando rítmicamente en vacío oscuro.",
           "Aro cian calibrado ilustrando un reloj cósmico preciso."
@@ -3666,7 +3666,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Estrella pequeña azul girando con dos haces finos de luz tipo faro.",
           "Un faro terrestre (Prop_Lighthouse) haciendo Match Cut visual del mismo principio."
@@ -3701,7 +3701,7 @@
         "title": "El lugar donde el espacio-tiempo se rompe por completo",
         "primary_tool": "Rapier 3D + Three.js",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Agujero negro de alto detalle PBR (BLACKHOLE) con disco de acreción dorado girando.",
           "Dolly In cauteloso al borde de la sombra del horizonte de sucesos."
@@ -3725,7 +3725,7 @@
         "title": "Qué le pasa a tu cuerpo cerca de un agujero negro",
         "primary_tool": "Blender 5.0.1 3D + Manim",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Esfera brillante estirándose suavemente en dirección radial hacia el disco oscuro.",
           "Anillo gravitacional fino cerrándose en silencio obsidiana."
@@ -3743,7 +3743,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Agujero negro de alto detalle PBR (BLACKHOLE) con disco de acreción dorado girando.",
           "Dolly In cauteloso al borde de la sombra del horizonte de sucesos."
@@ -3778,7 +3778,7 @@
         "title": "Diez mil galaxias escondidas en un grano de arroz",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Telescopio de alto detalle PBR (Prop_Telescope) enfocando una ventana oscura llena de estrellas.",
           "Aumento gradual de puntos luminosos lejanos en un campo profundo limpio."
@@ -3798,7 +3798,7 @@
         "title": "Por qué el James Webb necesitó un escudo congelado",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Espejo hexagonal dorado de alto detalle PBR flotando sobre un escudo plateado delgado.",
           "Separación limpia entre lado cálido (Sol) y lado frío (espacio)."
@@ -3820,7 +3820,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Telescopio de alto detalle PBR (Prop_Telescope) enfocando una ventana oscura llena de estrellas.",
           "Aumento gradual de puntos luminosos lejanos en un campo profundo limpio."
@@ -3855,7 +3855,7 @@
         "title": "Casi todo lo que ves en el universo es apenas el cinco por ciento",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Anillo circular partido: 5% dorado brillante frente a 95% azul oscuro translúcido.",
           "Dolly In suave al segmento invisible que sostiene el disco galáctico."
@@ -3879,7 +3879,7 @@
         "title": "Cómo pesar algo totalmente invisible usando la luz",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Haz de luz curvo (WAVE_FIELD) rodeando un centro completamente vacío.",
           "Telescopio (Prop_Telescope) midiendo esa distorsión óptica."
@@ -3897,7 +3897,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Anillo circular partido: 5% dorado brillante frente a 95% azul oscuro translúcido.",
           "Dolly In suave al segmento invisible que sostiene el disco galáctico."
@@ -3932,7 +3932,7 @@
         "title": "El universo no se frena: está pisando el acelerador",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Cuatro puntos galácticos separándose con aceleración progresiva en espacio negro.",
           "Aro expansivo violeta empujando suavemente el volumen."
@@ -3952,7 +3952,7 @@
         "title": "La explosión que sirvió de regla cósmica y halló el Gran Desgarro",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Estrella blanca tipo vela estándar brillando limpia en vacío oscuro.",
           "Escala curva ilustrando el posible destino cósmico."
@@ -3974,7 +3974,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Cuatro puntos galácticos separándose con aceleración progresiva en espacio negro.",
           "Aro expansivo violeta empujando suavemente el volumen."
@@ -4009,7 +4009,7 @@
         "title": "La masa y la energía son exactamente la misma cosa",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Esfera metálica sólida transmutándose limpiamente en un pulso de luz dorada.",
           "Aro cian enmarcando la equivalencia entre masa y energía."
@@ -4029,7 +4029,7 @@
         "title": "Así es como el Sol pierde peso para iluminarte",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "act1_3d": [
           "Sol de alto detalle PBR (STAR_CORE) irradiando calor constante sobre fondo estelar.",
           "Partículas doradas suaves escapando radialmente del disco solar."
@@ -4051,7 +4051,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps",
+        "engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
         "scenes_16x9": [
           "Esfera metálica sólida transmutándose limpiamente en un pulso de luz dorada.",
           "Aro cian enmarcando la equivalencia entre masa y energía."
@@ -4086,7 +4086,7 @@
         "title": "El agua de mar guarda fuego para miles de millones de años",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Lemo-Opuscar (blueprint)",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Gota translúcida de agua iluminada internamente por un brillo azul-dorado.",
           "Núcleo simple de deuterio (protón + neutrón) girando en entorno realista detallado."
@@ -4110,7 +4110,7 @@
         "title": "El gigante de 23,000 toneladas que construyen 35 países",
         "primary_tool": "Manim + Lemo-Opuscar",
         "secondary_tool": "PixelFX v0.3.1 (energía/retro) + Librosa",
-        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)",
+        "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Toroide tokamak limpio (WAVE_FIELD) en tono cian-oro con rotación pausada.",
           "Globo terráqueo oscuro (Prop_Globe) simbolizando 35 países colaborando."
@@ -4132,7 +4132,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Gota translúcida de agua iluminada internamente por un brillo azul-dorado.",
           "Núcleo simple de deuterio (protón + neutrón) girando en entorno realista detallado."
@@ -4167,7 +4167,7 @@
         "title": "Sin efecto invernadero la Tierra sería una bola de hielo",
         "primary_tool": "Lemo-Opuscar (watercolor / lidar-survey)",
         "secondary_tool": "Blender 5.0.1 3D",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Globo terráqueo oscuro (Prop_Globe) con fina capa atmosférica dorada protectora.",
           "Haz de luz cálida entrando y quedando parcialmente retenido con suavidad."
@@ -4191,7 +4191,7 @@
         "title": "El efecto dominó del hielo que acelera el calentamiento",
         "primary_tool": "Blender 5.0.1 3D",
         "secondary_tool": "Manim + Librosa",
-        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "act1_engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "act1_3d": [
           "Casquete blanco de alto detalle PBR reduciéndose lentamente sobre esfera azul oscura.",
           "Mayor absorción cálida sobre la superficie oscura (retroalimentación albedo)."
@@ -4213,7 +4213,7 @@
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
-        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)",
+        "engine": "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)",
         "scenes_16x9": [
           "Globo terráqueo oscuro (Prop_Globe) con fina capa atmosférica dorada protectora.",
           "Haz de luz cálida entrando y quedando parcialmente retenido con suavidad."

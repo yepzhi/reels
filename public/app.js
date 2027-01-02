@@ -482,10 +482,11 @@
       const ytProg = document.getElementById("yt-inline-progress");
       if (ytJob) {
         ytProg.hidden = false;
-        document.getElementById("yt-prog-fill").style.width = `${ytJob.status === "queued" ? 4 : (ytJob.progress || 10)}%`;
+        const pct = ytJob.status === "queued" ? 4 : Math.max(1, Math.min(100, Number(ytJob.progress || 10)));
+        document.getElementById("yt-prog-fill").style.width = `${pct}%`;
         document.getElementById("yt-prog-text").textContent = ytJob.status === "queued"
           ? "YouTube · en cola (esperando turno)"
-          : `YouTube · ${ytJob.stage || "procesando"} (${ytJob.progress || 0}%)`;
+          : `YouTube · ${ytJob.stage || "procesando"} (${pct.toFixed(1)}%)${fmtEtaShort(ytJob.etaSec)}`;
       } else {
         ytProg.hidden = true;
       }
@@ -538,10 +539,11 @@
     const inlineProg = document.getElementById("ed-inline-progress");
     if (activeJob) {
       inlineProg.hidden = false;
-      document.getElementById("ed-prog-fill").style.width = `${activeJob.status === "queued" ? 4 : (activeJob.progress || 8)}%`;
+      const pct = activeJob.status === "queued" ? 4 : Math.max(1, Math.min(100, Number(activeJob.progress || 8)));
+      document.getElementById("ed-prog-fill").style.width = `${pct}%`;
       document.getElementById("ed-prog-text").textContent = activeJob.status === "queued"
         ? "En cola · esperando a que termine el render actual…"
-        : `Renderizando MP4 · ${activeJob.stage || "procesando"} (${activeJob.progress || 0}%)`;
+        : `Renderizando MP4 · ${activeJob.stage || "procesando"} (${pct.toFixed(1)}%)${fmtEtaShort(activeJob.etaSec)}`;
     } else {
       inlineProg.hidden = true;
     }
@@ -758,12 +760,15 @@
     if (running) {
       bar.hidden = false;
       bar.classList.remove("error");
-      const pct = running.progress || 5;
+      const pct = Math.max(1, Math.min(100, Number(running.progress || 5)));
       document.getElementById("job-bar-title").textContent =
         `⏳ Renderizando MP4: ${running.target}${queuedCount ? ` (+${queuedCount} en cola)` : ""}`;
-      document.getElementById("job-bar-meta").textContent = `${pct}%`;
+      document.getElementById("job-bar-meta").textContent = `${pct.toFixed(1)}%`;
       document.getElementById("job-bar-fill").style.width = `${pct}%`;
-      document.getElementById("job-bar-stage").textContent = `Etapa: ${running.stage || "procesando"}`;
+      document.getElementById("job-bar-stage").textContent = `Etapa: ${running.stage || "procesando"}${running.totalFrames ? ` · ${running.doneFrames || 0}/${running.totalFrames}f` : ""}${fmtEtaShort(running.etaSec)}`;
+    } else if (_wasLiveActive) {
+      // Mantener barra visible cuando hay un render CLI/systemd activo
+      bar.hidden = false;
     } else if (queuedFirst) {
       bar.hidden = false;
       bar.classList.remove("error");
@@ -876,6 +881,8 @@
         const bar = document.getElementById("global-job-bar");
         if (active && bar) {
           const pct = Math.max(1, Math.min(100, Number(d.pct || 0)));
+          const etaTxt = fmtEtaShort(d.etaSec);
+          const framesTxt = d.totalFrames ? ` · ${d.doneFrames || 0}/${d.totalFrames}f` : "";
           bar.hidden = false;
           bar.classList.remove("error");
           const tEl = document.getElementById("job-bar-title");
@@ -885,7 +892,27 @@
           if (tEl) tEl.textContent = `⏳ Renderizando: ${d.target || ""}${d.queued ? ` (+${d.queued} en cola)` : ""}`;
           if (mEl) mEl.textContent = `${pct.toFixed(1)}%`;
           if (fEl) fEl.style.width = `${pct}%`;
-          if (sEl) sEl.textContent = `Etapa: ${d.stage || "procesando"}${d.totalFrames ? ` · ${d.doneFrames || 0}/${d.totalFrames}f` : ""}${fmtEtaShort(d.etaSec)}${fmtHwShort(d.hw)}`;
+          if (sEl) sEl.textContent = `Etapa: ${d.stage || "procesando"}${framesTxt}${etaTxt}${fmtHwShort(d.hw)}`;
+          // Sincronizar también barra inline del Reel o YouTube abierto si coincide
+          const curMod = state.selectedModId;
+          const curKey = curMod ? reelKey(curMod, state.selectedSlot) : "";
+          if (d.target && d.target === curKey) {
+            if (state.selectedSlot === "youtube") {
+              const yp = document.getElementById("yt-inline-progress");
+              if (yp) {
+                yp.hidden = false;
+                document.getElementById("yt-prog-fill").style.width = `${pct}%`;
+                document.getElementById("yt-prog-text").textContent = `YouTube · ${d.stage || "procesando"} (${pct.toFixed(1)}%)${etaTxt}`;
+              }
+            } else {
+              const ep = document.getElementById("ed-inline-progress");
+              if (ep) {
+                ep.hidden = false;
+                document.getElementById("ed-prog-fill").style.width = `${pct}%`;
+                document.getElementById("ed-prog-text").textContent = `Renderizando MP4 · ${d.stage || "procesando"} (${pct.toFixed(1)}%)${etaTxt}`;
+              }
+            }
+          }
         } else if (_wasLiveActive) {
           _wasLiveActive = false;
           syncFromMiniPC(false);
@@ -894,6 +921,7 @@
       }
     } catch {}
     // Solo consulta cada 1 s mientras hay render activo — 0 peticiones cuando está en reposo
+    _liveProgTimer = null;
     if (active && !document.hidden) {
       _liveProgTimer = setTimeout(pollLiveProgress, 1000);
     }
@@ -944,6 +972,7 @@
       renderGallery();
       renderTelemetryAndJobBar();
       schedulePoll(newActiveIds.size > 0);
+      if (!_liveProgTimer) pollLiveProgress();
     } catch {
       state.online = false;
       renderGallery();

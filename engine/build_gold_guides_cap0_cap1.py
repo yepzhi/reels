@@ -612,10 +612,10 @@ def _v4_engine_note(mid: str, p1: str, p2: str, title: str) -> str:
     """Asigna el motor de Acto 1 fotorrealista ideal según los elementos físicos del módulo."""
     low = f"{title} {p1} {p2}".lower()
     if any(k in low for k in ("océano", "oceano", "mar ", "agua", "nube", "atmósfera", "atmosfera", "lluvia", "clima", "costa", "hielo", "viento", "niebla")):
-        return "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`)"
+        return "Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps)"
     if mid in ("0.5", "0.7", "0.10", "1.1", "1.2", "1.3", "1.10", "1.11", "1.12", "1.29", "1.39"):
-        return "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps"
-    return "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`)"
+        return "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps"
+    return "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)"
 
 
 def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: dict, by_kp: dict) -> str:
@@ -624,11 +624,11 @@ def render_chapter_md(ch_num: str, ch_label: str, mods: list[dict], by_script: d
         "",
         "> **Estándar maestro obligatorio:** [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md)",
         "> ",
-        "> **Acto 1 · Intro 3D fotorrealista fiel al guion (`0 → 15–18 s`):** cada sustantivo del audio aparece como objeto 3D real (`Blender 5.0.1` **`1080×1920` nativo @ `24 spp`**, Raytracing, Motion Blur, volumétricos/*god-rays*/nubes reales, `Ocean Modifier` res 16). Alternativa ultrarrápida: **6 skills Three.js/GLSL** (`MengTo/Skills` + `threejs-volumetric-clouds`). Conservar `base_*.mp4` para re-renderizar subtítulos/márgenes con `--reuse-base`.",
+        "> **Acto 1 · Intro 3D fotorrealista fiel al guion (`0 → 15–18 s`):** cada sustantivo del audio aparece como objeto 3D real (`Blender 5.0.1` **`1080×1920` nativo @ `24 spp`**, Raytracing, Motion Blur, volumétricos/*god-rays*/nubes reales, `Ocean Modifier` res 16, **interpolación óptica `minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`**). Alternativa ultrarrápida: **6 skills Three.js/GLSL** (`MengTo/Skills` + `threejs-volumetric-clouds`). Conservar `base_*.mp4` para re-renderizar subtítulos/márgenes con `--reuse-base`.",
         "> ",
         "> - **Reels (`1080×1920 @ 60 fps`):** márgenes seguros reforzados (**−10 % extra** arriba y abajo: `hud-top: 252px`, `captions: bottom 340px / height 190px`, `footer: 248px`, `scrim-t: 390px`, `scrim-b: 580px`, `yt-scene: 310px 62px 460px`, `cta-scene: 310px 46px 430px`), header prominente `MÓDULO {id} · {Título oficial corto}` (`27 px`) + anillo segundero + **subtítulos +30 % más grandes (`68 / 60 / 54 px`) con pill `#facc15` de `0.00 s` al final.**",
         "> - **Cierre obligatorio (Reels y YouTube):** tarjeta YouTube 2.5D con **`youtube.com/@jovenesstem`** + CTA con captura real de `jovenesstem.com`, **click 3D colorido** en `¡Comienza gratis hoy! →`, foto circular de Alberto, **`BASADO EN [Bluebook · Alberto Yépiz]`** y **`ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`**.",
-        f"- **YouTube (`1920×1080 @ 60 fps`):** **Acto 1 Intro 3D fotorrealista 16:9** fiel al guion (`Blender 5.0.1 PBR 1920×1080 @ 24 spp` o `Three.js+GLSL 60 fps`, auto-detectado por `render_youtube.py` vía `--intro3d-video`, `engine/assets/intros/<id>_youtube_intro3d*.mp4` o `engine/scenes/yt_<id>_intro3d.py`, fallback Manim 16:9) → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** + **encuadre hablado automático de Industrias/Campo laboral y Preguntas de reflexión** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).",
+        f"> - **YouTube (`1920×1080 @ 60 fps`):** **Acto 1 Intro 3D fotorrealista 16:9** fiel al guion (`Blender 5.0.1 PBR 1920×1080 @ 24 spp` + **`minterpolate` 30→60 fps** o `Three.js+GLSL 60 fps`, auto-detectado por `render_youtube.py` vía `--intro3d-video`, `engine/assets/intros/<id>_youtube_intro3d*.mp4` o `engine/scenes/yt_<id>_intro3d.py`, fallback Manim 16:9) → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** + **encuadre hablado automático de Industrias/Campo laboral y Preguntas de reflexión** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).",
         "> - **Regla de audio:** `yepzhi.com` **nunca** se pronuncia (solo crédito visual `creado por yepzhi.com`).",
         "",
         "---",

@@ -4,7 +4,7 @@ Especificación final **bloqueada a `60 FPS` permanentes** para **TODOS los Reel
 
 > **Principio rector (`gold_standard_v4_final`):**
 > - **Acto 1 · Intro 3D fotorrealista fiel al guion (`0 → 15–18 s`):** cada sustantivo importante de la voz debe aparecer como **objeto 3D real, reconocible y de alto poligonaje** — prohibido reciclar primitivas, aros o props decorativos que no expliquen lo que se dice.
->   - **Motor principal (Blender 5.0.1 PBR):** resolución nativa **`1080×1920` (`--res-scale 100`)**, **`24 samples`**, EEVEE Next Raytracing + `AgX - Punchy` + **Motion Blur** + iluminación volumétrica (*god-rays* / nubes 3D reales) + `Ocean Modifier` res 16 con espuma + `Subdivision`/`Bevel` + texturas PBR 2K.
+>   - **Motor principal (Blender 5.0.1 PBR):** resolución nativa **`1080×1920` (`--res-scale 100`)**, **`24 samples`**, EEVEE Next Raytracing + `AgX - Punchy` + **Motion Blur** + iluminación volumétrica (*god-rays* / nubes 3D reales) + `Ocean Modifier` res 16 con espuma + `Subdivision`/`Bevel` + texturas PBR 2K + **interpolación óptica real 30→60 fps (`minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`)** en Reels y YouTube.
 >   - **Motor alternativo / complemento rápido (Three.js + GLSL a 60 fps):** 6 skills instaladas (`MengTo/Skills` + `threejs-volumetric-clouds`) para agua Gerstner ultrarrealista, cielos, rayos de sol y nubes *raymarched* a ~10–15 ms/frame.
 >   - **Caché de iteración rápida (`--reuse-base`):** conservar `base_*.mp4` al terminar para re-renderizar subtítulos, HUD o márgenes en **~2 min** sin repetir el 3D.
 > - **Acto 2 · Cuerpo explicativo (`t_intro → t_yt`):** **100% Manim v0.22.1 (3Blue1Brown)** a `60 fps` nativos (o cartas oscuras editoriales cuando el guion sea breve).
@@ -42,7 +42,7 @@ Especificación final **bloqueada a `60 FPS` permanentes** para **TODOS los Reel
   - Crédito visual: `jovenesstem.com · creado por yepzhi.com` (**nunca** pronunciar `yepzhi.com` en audio).
 
 ### YouTube (`1920×1080 @ 60 fps` permanente · `gold_standard_v4_final`)
-- **Acto 1 (`0 → 12–18 s` · 3D fotorrealista obligatorio):** animación **3D 16:9 fiel al guion** (`Blender 5.0.1 PBR 1920×1080 @ 24 spp` + Raytracing + Motion Blur + volumétricos, o `Three.js + GLSL 60 fps` con `MengTo/Skills` + `threejs-volumetric-clouds`). `render_youtube.py` la auto-detecta en este orden: `--intro3d-video <ruta.mp4>` → `engine/assets/intros/<id>_youtube_intro3d*.mp4` → `engine/scenes/yt_<id>_intro3d.py` → fallback [manim_youtube_generic.py](file:///Users/yepz/yepzDev/reels/engine/scenes/manim_youtube_generic.py).
+- **Acto 1 (`0 → 12–18 s` · 3D fotorrealista obligatorio):** animación **3D 16:9 fiel al guion** (`Blender 5.0.1 PBR 1920×1080 @ 24 spp` + Raytracing + Motion Blur + volumétricos + **interpolación óptica `minterpolate` 30→60 fps**, o `Three.js + GLSL 60 fps` con `MengTo/Skills` + `threejs-volumetric-clouds`). `render_youtube.py` la auto-detecta en este orden: `--intro3d-video <ruta.mp4>` → `engine/assets/intros/<id>_youtube_intro3d*.mp4` → `engine/scenes/yt_<id>_intro3d.py` → fallback [manim_youtube_generic.py](file:///Users/yepz/yepzDev/reels/engine/scenes/manim_youtube_generic.py).
 - **Acto 2 (`t_intro → t_outro`):** `yt_studio_v9_gold` con `CONCEPTO CLAVE`, storyboards SVG y mascotas exteriores.
 - **Encuadre hablado automático al cierre ([render_youtube.py](file:///Users/yepz/yepzDev/reels/engine/render_youtube.py)):**
   - **Industrias / Campo laboral:** antes de `Conexiones profesionales`, explica **dónde podrías trabajar** e industrias reales donde aplica el módulo.

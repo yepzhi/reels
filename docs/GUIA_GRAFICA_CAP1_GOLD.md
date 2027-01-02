@@ -2,11 +2,11 @@
 
 > **Estándar maestro obligatorio:** [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md)
 > 
-> **Acto 1 · Intro 3D fotorrealista fiel al guion (`0 → 15–18 s`):** cada sustantivo del audio aparece como objeto 3D real (`Blender 5.0.1` **`1080×1920` nativo @ `24 spp`**, Raytracing, Motion Blur, volumétricos/*god-rays*/nubes reales, `Ocean Modifier` res 16). Alternativa ultrarrápida: **6 skills Three.js/GLSL** (`MengTo/Skills` + `threejs-volumetric-clouds`). Conservar `base_*.mp4` para re-renderizar subtítulos/márgenes con `--reuse-base`.
+> **Acto 1 · Intro 3D fotorrealista fiel al guion (`0 → 15–18 s`):** cada sustantivo del audio aparece como objeto 3D real (`Blender 5.0.1` **`1080×1920` nativo @ `24 spp`**, Raytracing, Motion Blur, volumétricos/*god-rays*/nubes reales, `Ocean Modifier` res 16, **interpolación óptica `minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`**). Alternativa ultrarrápida: **6 skills Three.js/GLSL** (`MengTo/Skills` + `threejs-volumetric-clouds`). Conservar `base_*.mp4` para re-renderizar subtítulos/márgenes con `--reuse-base`.
 > 
 > - **Reels (`1080×1920 @ 60 fps`):** márgenes seguros reforzados (**−10 % extra** arriba y abajo: `hud-top: 252px`, `captions: bottom 340px / height 190px`, `footer: 248px`, `scrim-t: 390px`, `scrim-b: 580px`, `yt-scene: 310px 62px 460px`, `cta-scene: 310px 46px 430px`), header prominente `MÓDULO {id} · {Título oficial corto}` (`27 px`) + anillo segundero + **subtítulos +30 % más grandes (`68 / 60 / 54 px`) con pill `#facc15` de `0.00 s` al final.**
 > - **Cierre obligatorio (Reels y YouTube):** tarjeta YouTube 2.5D con **`youtube.com/@jovenesstem`** + CTA con captura real de `jovenesstem.com`, **click 3D colorido** en `¡Comienza gratis hoy! →`, foto circular de Alberto, **`BASADO EN [Bluebook · Alberto Yépiz]`** y **`ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`**.
-- **YouTube (`1920×1080 @ 60 fps`):** **Acto 1 Intro 3D fotorrealista 16:9** fiel al guion (`Blender 5.0.1 PBR 1920×1080 @ 24 spp` o `Three.js+GLSL 60 fps`, auto-detectado por `render_youtube.py` vía `--intro3d-video`, `engine/assets/intros/<id>_youtube_intro3d*.mp4` o `engine/scenes/yt_<id>_intro3d.py`, fallback Manim 16:9) → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** + **encuadre hablado automático de Industrias/Campo laboral y Preguntas de reflexión** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).
+> - **YouTube (`1920×1080 @ 60 fps`):** **Acto 1 Intro 3D fotorrealista 16:9** fiel al guion (`Blender 5.0.1 PBR 1920×1080 @ 24 spp` + **`minterpolate` 30→60 fps** o `Three.js+GLSL 60 fps`, auto-detectado por `render_youtube.py` vía `--intro3d-video`, `engine/assets/intros/<id>_youtube_intro3d*.mp4` o `engine/scenes/yt_<id>_intro3d.py`, fallback Manim 16:9) → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** + **encuadre hablado automático de Industrias/Campo laboral y Preguntas de reflexión** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).
 > - **Regla de audio:** `yepzhi.com` **nunca** se pronuncia (solo crédito visual `creado por yepzhi.com`).
 
 ---
@@ -64,7 +64,7 @@
 
 ### Reel `1.1_reel1` — *El Big Bang no fue una explosión*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Espacio oscuro de alto detalle PBR con retícula luminosa elástica expandiéndose radialmente; Dolly Out.
   - *Plano 2:* Pequeña esfera de luz blanca-cian aumentando de radio sin fragmentos de explosión.
@@ -73,7 +73,7 @@
 
 ### Reel `1.1_reel2` — *Los primeros 20 minutos del universo*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Núcleo térmico azul-dorado (STAR_CORE) vibrando suavemente en vacío oscuro.
   - *Plano 2:* Dos esferas detalladas (hidrógeno y helio) en órbita limpia sobre halo cian.
@@ -96,7 +96,7 @@
 
 ### Reel `1.2_reel1` — *Cuando el universo fluía como líquido*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera translúcida única de plasma líquido brillante (WAVE_FIELD) fluyendo en espacio oscuro.
   - *Plano 2:* Tres puntos luminosos internos agrupándose en equilibrio; Dolly In lento.
@@ -105,7 +105,7 @@
 
 ### Reel `1.2_reel2` — *Las piezas invisibles del primer segundo*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Modelo atómico de alto detalle PBR (Prop_AtomModel) rotando con rim violeta.
   - *Plano 2:* Aro dorado separando suavemente una escala macro de un núcleo subatómico.
@@ -128,7 +128,7 @@
 
 ### Reel `1.3_reel1` — *Por qué no nos borramos al nacer*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Dos esferas simétricas (cian y carmesí) acercándose suavemente en vacío obsidiana.
   - *Plano 2:* Un destello dorado limpio al centro dejando solo una esfera remanente.
@@ -137,7 +137,7 @@
 
 ### Reel `1.3_reel2` — *La ecuación que predijo un gemelo espejo*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Aro espejo de alto detalle PBR (WAVE_FIELD) reflejando un único punto brillante.
   - *Plano 2:* Libro/cuaderno (Prop_Notebook) bajo luz fría con halo cian.
@@ -160,7 +160,7 @@
 
 ### Reel `1.4_reel1` — *El universo fue una niebla opaca*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Niebla densa cálida (Principled Volume) iluminada suavemente por dentro; Tilt lento.
   - *Plano 2:* La niebla se abre revelando un cielo estelar nítido; transición suave 0.24 s.
@@ -169,7 +169,7 @@
 
 ### Reel `1.4_reel2` — *El ruido que reveló el eco del Big Bang*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Manim + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Telescopio/antena de alto detalle PBR (Prop_Telescope) apuntando al cielo estelar.
   - *Plano 2:* Esfera cósmica con patrón térmico suave azul-ámbar girando lentamente.
@@ -192,7 +192,7 @@
 
 ### Reel `1.5_reel1` — *Vivimos dentro de una telaraña gigante*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Lemo-Opuscar (blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Filamentos luminosos de alto detalle PBRs convergentes hacia un solo nodo cósmico; Dolly In.
   - *Plano 2:* Disco espiral limpio rotando suavemente en vacío negro.
@@ -201,7 +201,7 @@
 
 ### Reel `1.5_reel2` — *El truco para pesar millones de galaxias*
 - **Herramientas:** Principal: **`Manim + Lemo-Opuscar`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Aro luminoso gravitacional (WAVE_FIELD) curvando un punto de luz lejano.
   - *Plano 2:* Telescopio de alto detalle PBR (Prop_Telescope) en entorno realista detallado.
@@ -224,7 +224,7 @@
 
 ### Reel `1.6_reel1` — *Más eficiente que una bomba nuclear*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Agujero negro de alto detalle PBR con disco de acreción dorado (BLACKHOLE); Orbit 25°.
   - *Plano 2:* Acercamiento suave al borde luminoso del disco con rim ámbar limpio.
@@ -233,7 +233,7 @@
 
 ### Reel `1.6_reel2` — *El motor que enciende los cuásares*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Disco brillante emitiendo dos chorros polares verticales finos en vacío negro.
   - *Plano 2:* Esfera estelar lejana iluminándose como un faro limpio.
@@ -256,7 +256,7 @@
 
 ### Reel `1.7_reel1` — *Cuando la Tierra era un mar de magma*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera planetaria incandescente (roca/magma ámbar) enfriándose suavemente a azul noche.
   - *Plano 2:* Toma cenital limpia de una corteza oscura con vetas cálidas atenuándose.
@@ -265,7 +265,7 @@
 
 ### Reel `1.7_reel2` — *El escudo que nació del hierro hundido*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Manim + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Globo de alto detalle PBR (Prop_Globe) con aro magnético azul fino apareciendo alrededor.
   - *Plano 2:* Corte limpio conceptual con esfera metálica brillante en el núcleo.
@@ -288,7 +288,7 @@
 
 ### Reel `1.8_reel1` — *La Luna nació de un choque brutal*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Dos esferas planetarias (Tierra joven + Theia) aproximándose en espacio negro.
   - *Plano 2:* Aro brillante de escombros condensándose en una luna NASA limpia.
@@ -297,7 +297,7 @@
 
 ### Reel `1.8_reel2` — *La rosquilla de roca que creó la Luna*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Toroide cálido de alto detalle PBR (tipo synestia) girando alrededor de un núcleo brillante.
   - *Plano 2:* Luna con textura NASA real flotando serena frente a la Tierra oscura.
@@ -320,7 +320,7 @@
 
 ### Reel `1.9_reel1` — *La gravedad no es una fuerza invisible*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Plano reticular cian fino curvándose suavemente bajo una sola esfera masiva.
   - *Plano 2:* Segunda esfera pequeña rodando limpiamente sobre la curvatura; Dolly In.
@@ -329,7 +329,7 @@
 
 ### Reel `1.9_reel2` — *Cuando la masa dobla hasta la luz*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Haz de luz dorado rectilíneo desviándose al rozar una esfera oscura masiva.
   - *Plano 2:* Anillo de luz fino (WAVE_FIELD) enmarcado en vacío negro.
@@ -352,7 +352,7 @@
 
 ### Reel `1.10_reel1` — *El tiempo no corre igual para todos*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Dos anillos-reloj de alto detalle PBRs paralelos girando a distinta velocidad angular.
   - *Plano 2:* Uno acelera suavemente dentro de halo cian; Rack Focus limpio.
@@ -361,7 +361,7 @@
 
 ### Reel `1.10_reel2` — *La gravedad también frena tus relojes*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera planetaria oscura con dos relojes flotantes: uno bajo y uno alto.
   - *Plano 2:* Diferencia visual de ritmo bajo luz dorada vs. cian.
@@ -384,7 +384,7 @@
 
 ### Reel `1.11_reel1` — *Tu celular usa física espacial cada segundo*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Smartphone de alto detalle PBR (Prop_Smartphone) recibiendo un pulso cian desde arriba.
   - *Plano 2:* Globo terráqueo oscuro (Prop_Globe) con un solo anillo orbital fino.
@@ -393,7 +393,7 @@
 
 ### Reel `1.11_reel2` — *31 relojes atómicos sobre tu cabeza*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Tres pulsos orbitales convergiendo suavemente sobre un punto en el globo.
   - *Plano 2:* Reloj/aro dorado de alta precisión en entorno realista detallado.
@@ -416,7 +416,7 @@
 
 ### Reel `1.12_reel1` — *Por qué nunca alcanzarás a la luz*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Un haz láser dorado limpio viajando en línea recta junto a un aro de referencia.
   - *Plano 2:* Esfera metálica aumentando energía al acercarse al límite c; Dolly Out.
@@ -425,7 +425,7 @@
 
 ### Reel `1.12_reel2` — *El internet viaja por la misma regla*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Smartphone/fibra óptica de alto detalle PBR con un pulso luminoso cian continuo.
   - *Plano 2:* Globo terráqueo oscuro cruzado por una única línea de luz.
@@ -448,7 +448,7 @@
 
 ### Reel `1.13_reel1` — *Mirar al cielo es viajar al pasado*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Lemo-Opuscar (blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Telescopio de alto detalle PBR (Prop_Telescope) apuntando hacia un punto de luz lejano.
   - *Plano 2:* Esfera estelar (STAR_CORE) con un aro de distancia temporal.
@@ -457,7 +457,7 @@
 
 ### Reel `1.13_reel2` — *Más grande que la edad del cosmos*
 - **Herramientas:** Principal: **`Manim + Lemo-Opuscar`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera translúcida azul marcando el horizonte observable en vacío oscuro.
   - *Plano 2:* La esfera crece suavemente mostrando expansión espacial.
@@ -480,7 +480,7 @@
 
 ### Reel `1.14_reel1` — *Todo tu mundo en 0.12 píxeles*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera terrestre diminuta azul flotando sola en un haz de luz diagonal sutil.
   - *Plano 2:* Dolly Out lento dejando el punto pálido rodeado de inmensidad oscura.
@@ -489,7 +489,7 @@
 
 ### Reel `1.14_reel2` — *La nave más lejana que hemos construido*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Manim + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Modelo de alto detalle PBR dorado de sonda espacial alejándose con antena parabólica.
   - *Plano 2:* Disco dorado de alto detalle PBR girando bajo luz cálida en entorno realista detallado.
@@ -512,7 +512,7 @@
 
 ### Reel `1.15_reel1` — *Nuestro vecino estelar no es uno, son tres*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Lemo-Opuscar (blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Tres esferas estelares (dos cálidas + una enana roja) en órbita limpia.
   - *Plano 2:* Enfoque suave sobre la enana roja con su planeta Próxima b.
@@ -521,7 +521,7 @@
 
 ### Reel `1.15_reel2` — *Cómo planean llegar a Próxima b*
 - **Herramientas:** Principal: **`Manim + Lemo-Opuscar`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Vela de luz ultrafina plateada iluminada por un haz cian limpio.
   - *Plano 2:* Planeta rocoso oscuro iluminado lateralmente por luz rojiza.
@@ -544,7 +544,7 @@
 
 ### Reel `1.16_reel1` — *Dos galaxias chocarán y casi nada tocará*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Lemo-Opuscar (blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Dos discos espirales translúcidos (cian y violeta) aproximándose en espacio negro.
   - *Plano 2:* Atraviesan limpiamente fusionando sus halos sin colisión puntual.
@@ -553,7 +553,7 @@
 
 ### Reel `1.16_reel2` — *Andrómeda viene a 110 km por segundo*
 - **Herramientas:** Principal: **`Manim + Lemo-Opuscar`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera/halo azul viajando por una trayectoria limpia con rim dorado.
   - *Plano 2:* Telescopio de alto detalle PBR (Prop_Telescope) midiendo corrimiento al azul.
@@ -576,7 +576,7 @@
 
 ### Reel `1.17_reel1` — *La cuarentena que unió cielo y Tierra*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera terrestre oscura (Prop_Globe) con luna NASA en órbita circular limpia.
   - *Plano 2:* Una pequeña esfera cayendo suavemente hacia el horizonte curvo; Dolly In.
@@ -585,7 +585,7 @@
 
 ### Reel `1.17_reel2` — *La fórmula que aún guía naves espaciales*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Dos esferas unidas por un fino vector dorado gravitacional (F = G m₁m₂/r²).
   - *Plano 2:* Trayectoria orbital parabólica limpia rodeando al planeta oscuro.
@@ -608,7 +608,7 @@
 
 ### Reel `1.18_reel1` — *Los astronautas SÍ sienten mucha gravedad*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Planeta Tierra oscuro con una estación detallada orbitando a 400 km de altura.
   - *Plano 2:* Línea punteada curva mostrando caída libre constante sin tocar el suelo.
@@ -617,7 +617,7 @@
 
 ### Reel `1.18_reel2` — *El truco de caer para investigar en órbita*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Gota translúcida única flotando esférica en vacío oscuro con rim cian.
   - *Plano 2:* MiniBot AI flotando en equilibrio junto a la gota.
@@ -640,7 +640,7 @@
 
 ### Reel `1.19_reel1` — *Tu cuerpo se desarma si quitas la gravedad*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Lemo-Opuscar (blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Silueta humana de alto detalle PBR (Prop_YouthSilhouette) flotando en halo azul suave.
   - *Plano 2:* Dos barras de alto detalle PBRs de densidad ósea descendiendo suavemente en luz ámbar.
@@ -649,7 +649,7 @@
 
 ### Reel `1.19_reel2` — *El costo mensual de vivir en órbita*
 - **Herramientas:** Principal: **`Manim + Lemo-Opuscar`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Globo terráqueo oscuro con aro horario rodeándolo en espacio limpio.
   - *Plano 2:* Frasco/matraz médico translúcido (Prop_Erlenmeyer) en pedestal obsidiana.
@@ -672,7 +672,7 @@
 
 ### Reel `1.20_reel1` — *Cuando ni la luz logra escapar*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Agujero negro de alto detalle PBR (BLACKHOLE) con disco cálido y aro de luz cian.
   - *Plano 2:* Un punto luminoso curvándose sin lograr salir del horizonte de sucesos.
@@ -681,7 +681,7 @@
 
 ### Reel `1.20_reel2` — *550 km/s para salir de nuestra galaxia*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Tierra oscura (11.2 km/s) pasando a halo galáctico (550 km/s).
   - *Plano 2:* Vector luminoso dorado escapando limpiamente en diagonal.
@@ -704,7 +704,7 @@
 
 ### Reel `1.21_reel1` — *La Tierra NO gira alrededor del Sol*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Dos esferas (estrella dorada y planeta azul) girando alrededor de un punto central común.
   - *Plano 2:* Zoom suave mostrando el pequeño círculo que describe el Sol mismo.
@@ -713,7 +713,7 @@
 
 ### Reel `1.21_reel2` — *El planeta que logra sacar al Sol de su sitio*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Júpiter de alto detalle PBR con halo ámbar desplazando sutilmente a una esfera solar.
   - *Plano 2:* Telescopio (Prop_Telescope) detectando ese bamboleo estelar.
@@ -736,7 +736,7 @@
 
 ### Reel `1.22_reel1` — *Estar en la zona perfecta no te salva de morir*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Estrella dorada (STAR_CORE) con un delgado anillo verde translúcido (zona Ricitos de Oro).
   - *Plano 2:* Planeta rocoso azul oscuro cruzando suavemente ese anillo.
@@ -745,7 +745,7 @@
 
 ### Reel `1.22_reel2` — *El secreto químico que delata vida en otros mundos*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Manim + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Planeta con atmósfera sutil azul filtrando un haz de luz espectroscópico.
   - *Plano 2:* Matraz de alto detalle PBR (Prop_Erlenmeyer) con brillo esmeralda sobre pedestal.
@@ -768,7 +768,7 @@
 
 ### Reel `1.23_reel1` — *Casi todo lo que respiras NO es oxígeno*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Globo terráqueo oscuro (Prop_Globe) rodeado de halo atmosférico azul sutil.
   - *Plano 2:* Tres proporciones de alto detalle PBRs en capas (78% N₂, 21% O₂, 1% otros).
@@ -777,7 +777,7 @@
 
 ### Reel `1.23_reel2` — *La bacteria y el invento que alimentan al planeta*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Manim + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Planta de alto detalle PBR (Prop_PottedPlant) en escenario real 3D PBR con aura esmeralda.
   - *Plano 2:* Matraz (Prop_Erlenmeyer) limpio ilustrando fijación de nitrógeno (Haber-Bosch).
@@ -800,7 +800,7 @@
 
 ### Reel `1.24_reel1` — *Cargas diez toneladas de aire y ni lo notas*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Columna vertical translúcida cian descendiendo suavemente sobre una superficie obsidiana.
   - *Plano 2:* Esfera/cubo indicando equilibrio interno y externo limpio; Dolly In.
@@ -809,7 +809,7 @@
 
 ### Reel `1.24_reel2` — *El truco con mercurio que probó que el aire pesa*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Tubo de vidrio de alto detalle PBR (Prop_Beaker) en escenario real 3D PBR con líquido plateado.
   - *Plano 2:* Indicador limpio marcando 760 mmHg con luz cálida.
@@ -832,7 +832,7 @@
 
 ### Reel `1.25_reel1` — *El gemelo de la Tierra que se volvió un infierno*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Dos esferas gemelas (azul Tierra y ámbar denso Venus) comparándose lado a lado.
   - *Plano 2:* Niebla espesa dorada envolviendo lentamente a Venus; Dolly In.
@@ -841,7 +841,7 @@
 
 ### Reel `1.25_reel2` — *Por qué las sondas humanas mueren en Venus*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Manim + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Cápsula geométrica plateada descendiendo en atmósfera densa ámbar.
   - *Plano 2:* Sombra cálida comprimiendo suavemente el entorno (92 atmósferas).
@@ -864,7 +864,7 @@
 
 ### Reel `1.26_reel1` — *El escudo invisible a 65 mil kilómetros de tu cabeza*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Tierra oscura (Prop_Globe) protegida por dos elegantes arcos magnéticos cian.
   - *Plano 2:* Brillo sutil desviando partículas solares alrededor sin tocar el planeta.
@@ -873,7 +873,7 @@
 
 ### Reel `1.26_reel2` — *Cuando el Sol golpea a 3,000 kilómetros por segundo*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `PixelFX v0.3.1 (energía/retro) + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Frente brillante cálido chocando suavemente contra el escudo cian polar.
   - *Plano 2:* Destello verde-violeta de alto detalle PBR simulando una aurora boreal limpia.
@@ -896,7 +896,7 @@
 
 ### Reel `1.27_reel1` — *¿Dónde diablos empieza el espacio exterior?*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Horizonte curvo de la Tierra con una línea sutil dorada a 100 km (línea de Kármán).
   - *Plano 2:* Tilt Up suave atravesando el azul profundo hacia el negro estelar.
@@ -905,7 +905,7 @@
 
 ### Reel `1.27_reel2` — *Las cinco capas invisibles que te salvan cada noche*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Manim + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Cinco anillos translúcidos delgados rodeando el globo oscuro secuencialmente.
   - *Plano 2:* Enfoque limpio en el escudo de ozono y la exósfera.
@@ -928,7 +928,7 @@
 
 ### Reel `1.28_reel1` — *Romper y unir átomos produce energía por la misma razón*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Modelo atómico de alto detalle PBR (Prop_AtomModel) dividiéndose limpio en dos núcleos menores.
   - *Plano 2:* Dos núcleos ligeros fusionándose en uno con pulso dorado breve.
@@ -937,7 +937,7 @@
 
 ### Reel `1.28_reel2` — *Cómo encerrar un plasma de 100 millones de grados*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `PixelFX v0.3.1 (energía/retro) + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Toroide tipo tokamak luminoso violeta-dorado (WAVE_FIELD) conteniendo un anillo brillante.
   - *Plano 2:* Giro orbital suave de cámara mostrando el confinamiento magnético.
@@ -960,7 +960,7 @@
 
 ### Reel `1.29_reel1` — *El modo turbo secreto de las estrellas gigantes*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Comparativa cinematográfica 3D fiel al guion: estrella amarilla tranquila (Sol, 'modo normal') junto a estrella gigante azul brillante ('modo turbo').
   - *Plano 2:* Animación simple en Manim: un núcleo de Carbono actúa como llave/herramienta reutilizable que convierte 4 hidrógenos en 1 Helio-4 y sale intacto para repetir.
@@ -969,7 +969,7 @@
 
 ### Reel `1.29_reel2` — *La pista que delata si una estrella es joven o antigua*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Primera estrella joven sin carbono (solo H y He) vs. estrella enriquecida por una supernova previa.
   - *Plano 2:* Detector subterráneo de alto detalle PBR (Borexino, 2020) captando un pulso azul (neutrino solar).
@@ -992,7 +992,7 @@
 
 ### Reel `1.30_reel1` — *El día en que el Sol pierda su equilibrio*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera solar dorada equilibrada expandiéndose suavemente en una esfera roja gigante.
   - *Plano 2:* Halo cálido atenuado envolviendo su antigua órbita; Dolly Out.
@@ -1001,7 +1001,7 @@
 
 ### Reel `1.30_reel2` — *Por qué las estrellas pequeñas viven mil veces más*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Manim + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Pequeña enana roja serena junto a una enorme estrella azul intensa.
   - *Plano 2:* Enfoque calmo sobre la enana roja de combustión lenta.
@@ -1024,7 +1024,7 @@
 
 ### Reel `1.31_reel1` — *La explosión que brilla más que toda su galaxia*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Núcleo estelar colapsando brevemente antes de liberar una onda expansiva luminosa limpia.
   - *Plano 2:* Nebulosa sutil azul-ámbar dispersándose en vacío negro.
@@ -1033,7 +1033,7 @@
 
 ### Reel `1.31_reel2` — *De dónde salieron los elementos más pesados del cosmos*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `PixelFX v0.3.1 (energía/retro) + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Aro dorado dispersando puntos brillantes hacia un planeta oscuro.
   - *Plano 2:* Modelo atómico de alto detalle PBR (Prop_AtomModel) brillando en oro.
@@ -1056,7 +1056,7 @@
 
 ### Reel `1.32_reel1` — *El metal común que apaga estrellas gigantes*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera metálica oscura de hierro dentro de un núcleo estelar ámbar apagándose.
   - *Plano 2:* Contracción suave con rim frío; transición limpia 0.24 s.
@@ -1065,7 +1065,7 @@
 
 ### Reel `1.32_reel2` — *Por qué tu sangre lleva el cadáver del horno estelar*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Manim + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Núcleo rojo-hierro conectándose por luz suave con una esfera atómica limpia.
   - *Plano 2:* Gota de alto detalle PBR carmesí translúcida flotando en entorno realista detallado.
@@ -1088,7 +1088,7 @@
 
 ### Reel `1.33_reel1` — *Toda la humanidad comprimida en un cubo de azúcar*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Cubo metálico diminuto de alta densidad posado en entorno realista detallado.
   - *Plano 2:* Pequeña esfera hiperdensa azul brillando intensamente en vacío oscuro.
@@ -1097,7 +1097,7 @@
 
 ### Reel `1.33_reel2` — *El material más raro del universo se llama pasta nuclear*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Capas geométricas onduladas translúcidas (WAVE_FIELD) en tono violeta-cian.
   - *Plano 2:* Orbit suave mostrando la corteza exótica ultradensa.
@@ -1120,7 +1120,7 @@
 
 ### Reel `1.34_reel1` — *La señal extraterrestre que resultó ser un faro cósmico*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Estrella pequeña azul girando con dos haces finos de luz tipo faro.
   - *Plano 2:* Un faro terrestre (Prop_Lighthouse) haciendo Match Cut visual del mismo principio.
@@ -1129,7 +1129,7 @@
 
 ### Reel `1.34_reel2` — *La estrella que gira 716 veces en un solo segundo*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `PixelFX v0.3.1 (energía/retro) + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera azul con dos haces girando rítmicamente en vacío oscuro.
   - *Plano 2:* Aro cian calibrado ilustrando un reloj cósmico preciso.
@@ -1152,7 +1152,7 @@
 
 ### Reel `1.35_reel1` — *El lugar donde el espacio-tiempo se rompe por completo*
 - **Herramientas:** Principal: **`Rapier 3D + Three.js`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Agujero negro de alto detalle PBR (BLACKHOLE) con disco de acreción dorado girando.
   - *Plano 2:* Dolly In cauteloso al borde de la sombra del horizonte de sucesos.
@@ -1161,7 +1161,7 @@
 
 ### Reel `1.35_reel2` — *Qué le pasa a tu cuerpo cerca de un agujero negro*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D + Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera brillante estirándose suavemente en dirección radial hacia el disco oscuro.
   - *Plano 2:* Anillo gravitacional fino cerrándose en silencio obsidiana.
@@ -1184,7 +1184,7 @@
 
 ### Reel `1.36_reel1` — *Diez mil galaxias escondidas en un grano de arroz*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Lemo-Opuscar (blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Telescopio de alto detalle PBR (Prop_Telescope) enfocando una ventana oscura llena de estrellas.
   - *Plano 2:* Aumento gradual de puntos luminosos lejanos en un campo profundo limpio.
@@ -1193,7 +1193,7 @@
 
 ### Reel `1.36_reel2` — *Por qué el James Webb necesitó un escudo congelado*
 - **Herramientas:** Principal: **`Manim + Lemo-Opuscar`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Espejo hexagonal dorado de alto detalle PBR flotando sobre un escudo plateado delgado.
   - *Plano 2:* Separación limpia entre lado cálido (Sol) y lado frío (espacio).
@@ -1216,7 +1216,7 @@
 
 ### Reel `1.37_reel1` — *Casi todo lo que ves en el universo es apenas el cinco por ciento*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Lemo-Opuscar (blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Anillo circular partido: 5% dorado brillante frente a 95% azul oscuro translúcido.
   - *Plano 2:* Dolly In suave al segmento invisible que sostiene el disco galáctico.
@@ -1225,7 +1225,7 @@
 
 ### Reel `1.37_reel2` — *Cómo pesar algo totalmente invisible usando la luz*
 - **Herramientas:** Principal: **`Manim + Lemo-Opuscar`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Haz de luz curvo (WAVE_FIELD) rodeando un centro completamente vacío.
   - *Plano 2:* Telescopio (Prop_Telescope) midiendo esa distorsión óptica.
@@ -1248,7 +1248,7 @@
 
 ### Reel `1.38_reel1` — *El universo no se frena: está pisando el acelerador*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Lemo-Opuscar (blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Cuatro puntos galácticos separándose con aceleración progresiva en espacio negro.
   - *Plano 2:* Aro expansivo violeta empujando suavemente el volumen.
@@ -1257,7 +1257,7 @@
 
 ### Reel `1.38_reel2` — *La explosión que sirvió de regla cósmica y halló el Gran Desgarro*
 - **Herramientas:** Principal: **`Manim + Lemo-Opuscar`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Estrella blanca tipo vela estándar brillando limpia en vacío oscuro.
   - *Plano 2:* Escala curva ilustrando el posible destino cósmico.
@@ -1280,7 +1280,7 @@
 
 ### Reel `1.39_reel1` — *La masa y la energía son exactamente la misma cosa*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera metálica sólida transmutándose limpiamente en un pulso de luz dorada.
   - *Plano 2:* Aro cian enmarcando la equivalencia entre masa y energía.
@@ -1289,7 +1289,7 @@
 
 ### Reel `1.39_reel2` — *Así es como el Sol pierde peso para iluminarte*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Sol de alto detalle PBR (STAR_CORE) irradiando calor constante sobre fondo estelar.
   - *Plano 2:* Partículas doradas suaves escapando radialmente del disco solar.
@@ -1312,7 +1312,7 @@
 
 ### Reel `1.40_reel1` — *El agua de mar guarda fuego para miles de millones de años*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Lemo-Opuscar (blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Gota translúcida de agua iluminada internamente por un brillo azul-dorado.
   - *Plano 2:* Núcleo simple de deuterio (protón + neutrón) girando en entorno realista detallado.
@@ -1321,7 +1321,7 @@
 
 ### Reel `1.40_reel2` — *El gigante de 23,000 toneladas que construyen 35 países*
 - **Herramientas:** Principal: **`Manim + Lemo-Opuscar`** · Apoyo: `PixelFX v0.3.1 (energía/retro) + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Toroide tokamak limpio (WAVE_FIELD) en tono cian-oro con rotación pausada.
   - *Plano 2:* Globo terráqueo oscuro (Prop_Globe) simbolizando 35 países colaborando.
@@ -1344,7 +1344,7 @@
 
 ### Reel `1.41_reel1` — *Sin efecto invernadero la Tierra sería una bola de hielo*
 - **Herramientas:** Principal: **`Lemo-Opuscar (watercolor / lidar-survey)`** · Apoyo: `Blender 5.0.1 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Globo terráqueo oscuro (Prop_Globe) con fina capa atmosférica dorada protectora.
   - *Plano 2:* Haz de luz cálida entrando y quedando parcialmente retenido con suavidad.
@@ -1353,7 +1353,7 @@
 
 ### Reel `1.41_reel2` — *El efecto dominó del hielo que acelera el calentamiento*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D`** · Apoyo: `Manim + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Casquete blanco de alto detalle PBR reduciéndose lentamente sobre esfera azul oscura.
   - *Plano 2:* Mayor absorción cálida sobre la superficie oscura (retroalimentación albedo).

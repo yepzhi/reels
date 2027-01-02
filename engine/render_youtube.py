@@ -510,6 +510,7 @@ def _render_yt_blender_intro(scene_script: Path, out_mp4: Path, dur_sec: float, 
         frame_count = max(30, int(round(dur_sec * blender_fps)))
         spec_json.write_text(json.dumps({"frame_count": frame_count, "width": 1920, "height": 1080}), encoding="utf-8")
         try:
+            print(f"==> Blender 5.0.1 YouTube 16:9 ({frame_count} frames · {dur_sec:.1f}s @ 24spp)", flush=True)
             subprocess.run(
                 [
                     "blender", "-b", "--factory-startup",
@@ -523,6 +524,7 @@ def _render_yt_blender_intro(scene_script: Path, out_mp4: Path, dur_sec: float, 
             if not pngs:
                 return None
             pattern = str(pngs[0].parent / "frame_%04d.png")
+            print(f"==> Interpolando Intro 3D YouTube 30→{fps} fps ({dur_sec:.1f}s)...", flush=True)
             subprocess.run(
                 [
                     "ffmpeg", "-y", "-framerate", str(blender_fps), "-i", pattern,

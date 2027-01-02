@@ -2,11 +2,11 @@
 
 > **Estándar maestro obligatorio:** [REELS_GOLD_STANDARD.md](file:///Users/yepz/yepzDev/reels/REELS_GOLD_STANDARD.md)
 > 
-> **Acto 1 · Intro 3D fotorrealista fiel al guion (`0 → 15–18 s`):** cada sustantivo del audio aparece como objeto 3D real (`Blender 5.0.1` **`1080×1920` nativo @ `24 spp`**, Raytracing, Motion Blur, volumétricos/*god-rays*/nubes reales, `Ocean Modifier` res 16). Alternativa ultrarrápida: **6 skills Three.js/GLSL** (`MengTo/Skills` + `threejs-volumetric-clouds`). Conservar `base_*.mp4` para re-renderizar subtítulos/márgenes con `--reuse-base`.
+> **Acto 1 · Intro 3D fotorrealista fiel al guion (`0 → 15–18 s`):** cada sustantivo del audio aparece como objeto 3D real (`Blender 5.0.1` **`1080×1920` nativo @ `24 spp`**, Raytracing, Motion Blur, volumétricos/*god-rays*/nubes reales, `Ocean Modifier` res 16, **interpolación óptica `minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`**). Alternativa ultrarrápida: **6 skills Three.js/GLSL** (`MengTo/Skills` + `threejs-volumetric-clouds`). Conservar `base_*.mp4` para re-renderizar subtítulos/márgenes con `--reuse-base`.
 > 
 > - **Reels (`1080×1920 @ 60 fps`):** márgenes seguros reforzados (**−10 % extra** arriba y abajo: `hud-top: 252px`, `captions: bottom 340px / height 190px`, `footer: 248px`, `scrim-t: 390px`, `scrim-b: 580px`, `yt-scene: 310px 62px 460px`, `cta-scene: 310px 46px 430px`), header prominente `MÓDULO {id} · {Título oficial corto}` (`27 px`) + anillo segundero + **subtítulos +30 % más grandes (`68 / 60 / 54 px`) con pill `#facc15` de `0.00 s` al final.**
 > - **Cierre obligatorio (Reels y YouTube):** tarjeta YouTube 2.5D con **`youtube.com/@jovenesstem`** + CTA con captura real de `jovenesstem.com`, **click 3D colorido** en `¡Comienza gratis hoy! →`, foto circular de Alberto, **`BASADO EN [Bluebook · Alberto Yépiz]`** y **`ALINEADO A [NGSS] [CSTA K-12] [SEP CONOCER · EC0049] [Open Badges 3.0 · W3C]`**.
-- **YouTube (`1920×1080 @ 60 fps`):** **Acto 1 Intro 3D fotorrealista 16:9** fiel al guion (`Blender 5.0.1 PBR 1920×1080 @ 24 spp` o `Three.js+GLSL 60 fps`, auto-detectado por `render_youtube.py` vía `--intro3d-video`, `engine/assets/intros/<id>_youtube_intro3d*.mp4` o `engine/scenes/yt_<id>_intro3d.py`, fallback Manim 16:9) → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** + **encuadre hablado automático de Industrias/Campo laboral y Preguntas de reflexión** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).
+> - **YouTube (`1920×1080 @ 60 fps`):** **Acto 1 Intro 3D fotorrealista 16:9** fiel al guion (`Blender 5.0.1 PBR 1920×1080 @ 24 spp` + **`minterpolate` 30→60 fps** o `Three.js+GLSL 60 fps`, auto-detectado por `render_youtube.py` vía `--intro3d-video`, `engine/assets/intros/<id>_youtube_intro3d*.mp4` o `engine/scenes/yt_<id>_intro3d.py`, fallback Manim 16:9) → estudio oscuro `yt_studio_v9_gold` + **subtítulos fluidos ASS `\kf` `76 px` (`MarginV=175`, arriba del ecualizador; `52 px` en CTA)** + **encuadre hablado automático de Industrias/Campo laboral y Preguntas de reflexión** → cierre 16:9 con click 3D (`youtube_cta_3d_builder.py`).
 > - **Regla de audio:** `yepzhi.com` **nunca** se pronuncia (solo crédito visual `creado por yepzhi.com`).
 
 ---
@@ -33,7 +33,7 @@
 
 ### Reel `0.1_reel1` — *Nadie nace genio: el mito que frena tu innovación*
 - **Herramientas:** Principal: **`Video Shotcraft 2.5D UI`** · Apoyo: `Lemo-Opuscar (dark-documentary / blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Bombilla/chispa dorada de alto detalle PBR flotando en escenario real 3D PBR con aro cian; Dolly In suave.
   - *Plano 2:* Modelo atómico limpio rotando lentamente mientras la cámara hace Orbit de 25° hacia niebla azul.
@@ -42,7 +42,7 @@
 
 ### Reel `0.1_reel2` — *Los 3 sectores que definen si un país crea o compra*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D / Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Globo terráqueo oscuro de alto detalle PBR con 3 pulsos luminosos dorados; Tilt suave 35 mm.
   - *Plano 2:* Un solo micro-chip / engranaje metálico cepillado con rim cian; Dolly In controlado.
@@ -65,7 +65,7 @@
 
 ### Reel `0.2_reel1` — *Por qué tu celular empieza en el Big Bang*
 - **Herramientas:** Principal: **`Video Shotcraft 2.5D UI`** · Apoyo: `Lemo-Opuscar (dark-documentary / blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Esfera cósmica de alto detalle PBR en expansión suave sobre fondo estelar oscuro; Dolly Out lento.
   - *Plano 2:* Smartphone oscuro flotando con pantalla de silicio luminosa; Match Cut suave desde la estrella.
@@ -74,7 +74,7 @@
 
 ### Reel `0.2_reel2` — *El ingrediente oculto en tu bocina viene de una estrella*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D / Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Estrella/núcleo incandescente de alto detalle PBR en espacio negro con halo ámbar; Dolly In.
   - *Plano 2:* Altavoz de alto detalle PBR (Prop_Speaker) en entorno realista detallado mostrando un imán brillante.
@@ -97,7 +97,7 @@
 
 ### Reel `0.3_reel1` — *La regla invisible que evita que el mundo colapse*
 - **Herramientas:** Principal: **`Video Shotcraft 2.5D UI`** · Apoyo: `Lemo-Opuscar (dark-documentary / blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Regla metálica de precisión (Prop_Ruler) suspendida sobre plano obsidiana con líneas guía cian.
   - *Plano 2:* Globo de alto detalle PBR con dos arcos de luz alineándose exactamente al centro; Rack Focus.
@@ -106,7 +106,7 @@
 
 ### Reel `0.3_reel2` — *Por qué un foco de otro continente siempre entra en tu casa*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D / Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Bombilla/rosca estándar flotando sola en luz cálida sobre fondo oscuro; giro lento 40°.
   - *Plano 2:* Dos mitades de conector geométrico encajando con precisión en entorno realista detallado.
@@ -129,7 +129,7 @@
 
 ### Reel `0.4_reel1` — *La brújula para navegar cuando no ves el horizonte*
 - **Herramientas:** Principal: **`Blender 5.0.1 Super-3D (mar + brújula)`** · Apoyo: `HyperFrames dark-glass + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Océano 3D nocturno (Ocean Modifier) + luna NASA + silueta explorador y MiniBot; Dolly In + niebla volumétrica.
   - *Plano 2:* Mano con brújula náutica de latón (tapa con bisagra) → carta náutica con ruta roja dibujándose.
@@ -138,7 +138,7 @@
 
 ### Reel `0.4_reel2` — *El método científico no empieza con matraces de laboratorio*
 - **Herramientas:** Principal: **`Blender 5.0.1 Super-3D`** · Apoyo: `HyperFrames dark-glass + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Matraz Erlenmeyer único dentro de aro cian delgado retrocediendo suavemente hacia niebla azulada.
   - *Plano 2:* Planta sobre pedestal circular obsidiana + lupa de latón flotando limpia con partículas doradas.
@@ -161,7 +161,7 @@
 
 ### Reel `0.5_reel1` — *La misma fórmula que salva vidas puede destruirlas*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Matraz translúcido único en luz fría azul dividiendo su reflejo hacia tono ámbar cálido; Dolly In.
   - *Plano 2:* Balanza de alto detalle PBR metálica en equilibrio delicado en entorno realista detallado; Orbit suave 25°.
@@ -170,7 +170,7 @@
 
 ### Reel `0.5_reel2` — *Cuando un algoritmo hereda prejuicios humanos*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `PixelFX v0.3.1 (energía/retro) + Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Smartphone/pantalla de alto detalle PBR en fondo violeta-obsidiana proyectando un prisma limpio.
   - *Plano 2:* MiniBot AI frente a un aro dorado calibrándose suavemente; Rack Focus limpio.
@@ -193,7 +193,7 @@
 
 ### Reel `0.6_reel1` — *La ciencia no nació para quedarse en un pizarrón*
 - **Herramientas:** Principal: **`Video Shotcraft 2.5D UI`** · Apoyo: `Lemo-Opuscar (dark-documentary / blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Salón de clases fotorrealista (Blender 5.0.1 1080×1920 @ 24 spp): muro de yeso PBR, ventana alta con god-rays volumétricos, pizarrón 2K con fórmulas de tiza y escritorio de laboratorio con matraz/tubos de vidrio y motas de polvo.
   - *Plano 2:* Exterior real al atardecer: nubes volumétricas 3D (twilight_clouds.hdr), océano Ocean Modifier res 16 con espuma, terreno costero, 3 aerogeneradores girando con Motion Blur y 6 paneles solares.
@@ -202,7 +202,7 @@
 
 ### Reel `0.6_reel2` — *Con 18 años diseñó una barrera para limpiar el océano*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D / Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Océano abierto al atardecer (Blender 5.0.1 PBR 1080×1920 @ 24 spp): nubes volumétricas 3D + Ocean Modifier res 16 con espuma real y barrera flotante curva tipo The Ocean Cleanup (pontones amarillo-ámbar articulados con faldón oscuro y balizas).
   - *Plano 2:* Residuos plásticos flotando hacia el arco colector mientras la cámara hace Crane Up + Dolly Forward con Motion Blur e interpolación óptica a 60 fps reales.
@@ -225,7 +225,7 @@
 
 ### Reel `0.7_reel1` — *Por qué tener más información puede nublar tu mente*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Three.js + GLSL 60 fps (`MengTo/Skills` + `threejs-volumetric-clouds`) o Blender 5.0.1 PBR (`Ocean Modifier` res 16 + volumétricos, `1080×1920 @ 24 spp` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Niebla azulada espesa envolviendo una sola esfera de cristal; Dolly In lento.
   - *Plano 2:* Un haz de luz dorado atraviesa la niebla y despeja la esfera; transición limpia 0.24 s.
@@ -234,7 +234,7 @@
 
 ### Reel `0.7_reel2` — *Neosys Aeon: el marco abierto para pensar con evidencia*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Brújula de alto detalle PBR (Prop_Compass) calibrándose en escenario real 3D PBR con aro violeta.
   - *Plano 2:* Lupa limpia (Prop_Magnifier) enfocando un cristal translúcido en fondo oscuro.
@@ -257,7 +257,7 @@
 
 ### Reel `0.8_reel1` — *El inglés técnico no es un examen, es tu sistema operativo*
 - **Herramientas:** Principal: **`Video Shotcraft 2.5D UI`** · Apoyo: `Lemo-Opuscar (dark-documentary / blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Smartphone de alto detalle PBR (Prop_Smartphone) flotando en aro cian con ondas limpias; Orbit 30°.
   - *Plano 2:* Pila limpia de libros (Prop_BookStack) en escenario real 3D PBR bajo luz dorada focal.
@@ -266,7 +266,7 @@
 
 ### Reel `0.8_reel2` — *3 puertas que se abren al dominar el inglés STEM*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D / Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Globo terráqueo oscuro de alto detalle PBR con 3 anillos cian girando suavemente.
   - *Plano 2:* MiniBot AI flotando en halo esmeralda con giro sutil; Rack Focus.
@@ -289,7 +289,7 @@
 
 ### Reel `0.9_reel1` — *La riqueza más valiosa del siglo XXI no está bajo tierra*
 - **Herramientas:** Principal: **`Video Shotcraft 2.5D UI`** · Apoyo: `Lemo-Opuscar (dark-documentary / blueprint)` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Cubo/prisma de cristal iluminado por dentro flotando en entorno realista detallado; Dolly In.
   - *Plano 2:* Cuaderno de ingeniería (Prop_Notebook) con trazo dorado sobre fondo azul noche.
@@ -298,7 +298,7 @@
 
 ### Reel `0.9_reel2` — *Los 3 filtros para saber si tu invento se puede patentar*
 - **Herramientas:** Principal: **`Blender 5.0.1 3D / Manim`** · Apoyo: `Librosa` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy`) · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps) · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Lupa de latón (Prop_Magnifier) inspeccionando un prototipo geométrico simple.
   - *Plano 2:* Telescopio/instrumento (Prop_Telescope) en luz cálida sobre fondo oscuro limpio.
@@ -321,7 +321,7 @@
 
 ### Reel `0.10_reel1` — *Un decálogo que sí te deja cambiar de opinión*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Brújula de latón única (Prop_Compass) con aguja oscilando hacia el norte verdadero.
   - *Plano 2:* Pila de libros de alto detalle PBR (Prop_BookStack) abriendo luz cálida en pedestal obsidiana.
@@ -330,7 +330,7 @@
 
 ### Reel `0.10_reel2` — *De polvo de estrellas a constructor de soluciones*
 - **Herramientas:** Principal: **`Manim 3B1B (100% cuerpo)`** · Apoyo: `Librosa + CTA 3D` · Base: `Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme`
-- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
+- **Motor Acto 1 (`gold_standard_v4_final`):** Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps · caché `--reuse-base`.
 - **Acto 1 (visual protagonista fiel al guion `0 → 15–18 s`, cero primitivas desconectadas):**
   - *Plano 1:* Núcleo estelar incandescente de alto detalle PBR en espacio oscuro profundo; Dolly Out.
   - *Plano 2:* Modelo atómico limpio (Prop_AtomModel) elevándose desde un halo dorado.
