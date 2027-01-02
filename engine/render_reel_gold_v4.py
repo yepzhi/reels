@@ -159,7 +159,7 @@ def main():
     parser = argparse.ArgumentParser(description="Renderizador universal gold_standard_v4_final @ 60fps")
     parser.add_argument("--module", required=True, help="ID del módulo (ej. 0.7)")
     parser.add_argument("--slot", type=int, default=1, help="Slot del reel (1, 2, ...)")
-    parser.add_argument("--rate", default="+3%", help="Velocidad natural Edge TTS (default: +3%)")
+    parser.add_argument("--rate", default="+3%", help="Velocidad natural Edge TTS (default: +3%%)")
     parser.add_argument("--voice-audio", default="", help="Ruta opcional a nota de voz real grabada por Alberto")
     parser.add_argument("--founder-clip", default="", help="Ruta opcional a clip corto real (3-5s) o PiP de Alberto")
     parser.add_argument("--reuse-base", action="store_true")
