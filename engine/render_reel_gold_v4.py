@@ -127,7 +127,17 @@ def _detect_manim_scene_class(py_path: Path) -> str:
     raise ValueError(f"No se encontró clase Scene en {py_path}")
 
 
-def ensure_tts(row: dict, audio_mp3: Path, vtt_file: Path, force: bool = False):
+def ensure_tts(row: dict, audio_mp3: Path, vtt_file: Path, force: bool = False,
+               rate: str = "+3%", voice_audio: str = ""):
+    if voice_audio:
+        va = Path(voice_audio).expanduser().resolve()
+        if not va.is_file():
+            raise FileNotFoundError(f"No existe --voice-audio: {va}")
+        shutil.copy2(va, audio_mp3)
+        if not vtt_file.exists():
+            # Si el usuario subió su propia voz y no hay VTT, avisar sin fallar si ya existe VTT.
+            print("==> AVISO: --voice-audio copiado; conserva o genera .vtt correspondiente.", flush=True)
+        return
     if not force and audio_mp3.exists() and vtt_file.exists():
         return
     text = prepare_tts_text(str(row["script"]))
@@ -136,12 +146,12 @@ def ensure_tts(row: dict, audio_mp3: Path, vtt_file: Path, force: bool = False):
     edge_bin = str(venv_edge) if venv_edge.exists() else "edge-tts"
     run(
         [
-            edge_bin, "--voice", voice, "--rate=+6%",
+            edge_bin, "--voice", voice, f"--rate={rate}",
             "--text", text,
             "--write-media", str(audio_mp3),
             "--write-subtitles", str(vtt_file),
         ],
-        f"Generando voz + VTT edge-tts para {row.get('module_id')}_reel{row.get('slot', 1)}",
+        f"Generando voz + VTT edge-tts ({rate}) para {row.get('module_id')}_reel{row.get('slot', 1)}",
     )
 
 
@@ -149,6 +159,9 @@ def main():
     parser = argparse.ArgumentParser(description="Renderizador universal gold_standard_v4_final @ 60fps")
     parser.add_argument("--module", required=True, help="ID del módulo (ej. 0.7)")
     parser.add_argument("--slot", type=int, default=1, help="Slot del reel (1, 2, ...)")
+    parser.add_argument("--rate", default="+3%", help="Velocidad natural Edge TTS (default: +3%)")
+    parser.add_argument("--voice-audio", default="", help="Ruta opcional a nota de voz real grabada por Alberto")
+    parser.add_argument("--founder-clip", default="", help="Ruta opcional a clip corto real (3-5s) o PiP de Alberto")
     parser.add_argument("--reuse-base", action="store_true")
     parser.add_argument("--regen-tts", action="store_true")
     args = parser.parse_args()
@@ -166,7 +179,7 @@ def main():
     out_final = EXPORT_DIR / f"{mod_id}_reel{slot}.mp4"
     base_mp4 = work_dir / f"base_{slug}_r{slot}.mp4"
 
-    ensure_tts(row, audio_mp3, vtt_file, force=args.regen_tts)
+    ensure_tts(row, audio_mp3, vtt_file, force=args.regen_tts, rate=args.rate, voice_audio=args.voice_audio)
     cues = _parse_vtt_cues(vtt_file)
     dur = round(get_dur(audio_mp3), 2)
 

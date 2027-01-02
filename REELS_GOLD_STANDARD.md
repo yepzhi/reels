@@ -66,7 +66,22 @@ Especificación final **bloqueada a `60 FPS` permanentes** para **TODOS los Reel
 
 ---
 
-## 3. Reglas de Prohibición
+## 3. Reglas de Enfoque Humano (`gold_standard_v4_final` · Activo permanente)
+Para que los reels se sientan cercanos, memorables y humanos (sin perder rigor técnico ni términos clave):
+1. **Escenas de vida real según temática:**
+   - **Temas físicos / naturaleza / ciencia dura** (océano, espacio, estrellas, laboratorio): **Blender 5.0.1 PBR / Three.js + Manim**, integrando **personajes humanos 3D reales** (MPFB / MakeHuman: manos, escritorios, cuartos de noche, personas reales viviendo la historia) cuando aplique a la narrativa.
+   - **Temas humanos / digitales / mindset** (redes, desinformación, ética, patentes, inglés): **Modo HyperFrames Editorial Premium Humano** (100% HTML/SVG/GSAP + grano fílmico @ 60 fps, ~2 min), con interfaces cotidianas reales (feed nocturno, chats, notificaciones), tipografía cinética y fotos/clips reales.
+2. **Guion y voz conversacionales (`+3%` por defecto):**
+   - Escribir de tú a tú con ejemplos cotidianos reales, **conservando términos técnicos precisos clave** (ej. *sesgo de confirmación*, *razonamiento motivado*, *brújula metodológica*).
+   - Velocidad natural Edge TTS **`--rate=+3%`** (antes `+6%`) con pausas de respiro entre ideas, y soporte para **audio grabado por Alberto (`--voice-audio <ruta.mp3>`)**.
+3. **Presencia real de Alberto en cámara (opcional):**
+   - Además de la foto circular al cierre, soporte para **clip corto real (3–5 s) o burbuja PiP (`--founder-clip <ruta.mp4>`)** presentando el gancho o cerrando el video.
+4. **Look cálido y cercano:**
+   - Combinar la estética oscura/cinematográfica con **iluminación cálida natural** (lámpara de escritorio, luz de ventana, atardecer, reflejo cálido de pantalla) sobre paleta medianoche cálida + acentos ámbar/dorado (`#f59e0b` / `#fde68a`), evitando saturar con neón frío sci-fi.
+
+---
+
+## 4. Reglas de Prohibición
 - Cero primitivas o props desconectados de lo que dice el audio.
 - Cero imágenes estáticas saturadas de objetos.
 - Cero subtítulos pequeños o pegados a las orillas superior/inferior.
