@@ -3,7 +3,7 @@
 engine/scenes/r07_1_intro3d.py — Intro SUPER-3D fotorrealista rediseñada para `0.7_reel1` (Blender 5.0.1).
 
 Concepto visual claro, cinematográfico y rico en shaders:
-  "Pasillo de Datos e IA → Tormenta Viral de Desinformación → Lente de Claridad"
+  "Pasillo de Datos e IA → Tormenta Viral de Desinformación → Ente IA de Claridad"
 
   - Primera mitad (0 → ~9s, "datos masivos, algoritmos acelerados y modelos predictivos"):
       Corredor de centro de datos con piso de obsidiana-vidrio reflectivo (micro-bump PBR),
@@ -12,8 +12,10 @@ Concepto visual claro, cinematográfico y rico en shaders:
   - Segunda mitad (~9s → ~18.4s, "más información no produce claridad... desinformación algorítmica"):
       Las luces y LEDs viran de cian limpio a carmesí/magenta saturado, sube la niebla volumétrica,
       irrumpe una tormenta orbital de 26 tarjetas 3D de redes sociales virales (sin fuente)
-      cerrándose alrededor de un lente óptico de latón/titanio y cristal refractivo.
-      En los últimos ~3s un haz dorado cálido atraviesa el lente y disipa el ruido.
+      cerrándose alrededor de un Ente IA 3D animado (torso aeroespacial cerámico-metálico, visor
+      negro espejo con dos ojos LED expresivos, brazos flotantes articulados y 18 nodos neuronales
+      orbitando en 3 planos). En los últimos ~3s un haz dorado cálido atraviesa al Ente IA mientras
+      abre sus brazos y disipa el ruido.
 """
 import argparse
 import json
@@ -384,56 +386,408 @@ def _build_viral_card_storm(tex_paths: dict[str, Path], f_count: int):
     cm.set_bezier_ease(orbit_root, "BEZIER", "EASE_IN_OUT")
 
 
-def _build_optical_clarity_lens(f_count: int):
-    """Lente óptico de precisión PBR (anillos de latón/titanio + cristal refractivo) al fondo."""
-    lens_root = bpy.data.objects.new("OpticalClarityLens", None)
-    bpy.context.collection.objects.link(lens_root)
-    lens_root.location = (0.0, 5.2, 2.25)
+def _make_shifting_emissive_mat(
+    name: str,
+    f_count: int,
+    c_start,
+    c_mid,
+    c_end,
+    strength_vals,
+    roughness: float = 0.14,
+):
+    """Material emisivo que cambia suavemente de color/intensidad en la línea de tiempo."""
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    mid = max(20, int(f_count * 0.48))
+    end_clear = max(mid + 20, int(f_count * 0.82))
+    cm.set_bsdf_input(bsdf, ["Roughness"], roughness)
 
-    brass_mat = cm.make_pbr_mat("R071_LensBrass", (0.96, 0.76, 0.26, 1.0), metallic=0.94, roughness=0.20, coat=0.45)
-    titanium_mat = cm.make_pbr_mat("R071_LensTi", (0.34, 0.40, 0.48, 1.0), metallic=0.90, roughness=0.26)
-    glass_mat = cm.make_pbr_mat(
-        "R071_LensGlass", (0.92, 0.97, 1.0, 1.0),
-        metallic=0.0, roughness=0.04, transmission=0.94, ior=1.52, coat=0.80,
-        emission=(1.0, 0.86, 0.42, 1.0), emission_strength=0.35,
+    def kf_val(sock, frame: int, val):
+        sock.default_value = val
+        sock.keyframe_insert(data_path="default_value", frame=max(1, int(frame)))
+
+    for sname in ("Base Color", "Emission Color"):
+        if sname in bsdf.inputs:
+            sk = bsdf.inputs[sname]
+            kf_val(sk, 1, c_start)
+            kf_val(sk, mid - 10, c_start)
+            kf_val(sk, mid + 18, c_mid)
+            kf_val(sk, end_clear, c_mid)
+            kf_val(sk, f_count, c_end)
+    if "Emission Strength" in bsdf.inputs:
+        es = bsdf.inputs["Emission Strength"]
+        for fk, sv in strength_vals:
+            kf_val(es, fk, sv)
+    return mat
+
+
+def _build_ai_entity(f_count: int):
+    """Ente IA 3D animado y expresivo que levita, escanea y disipa la tormenta viral."""
+    mid = max(20, int(f_count * 0.48))
+    end_clear = max(mid + 20, int(f_count * 0.82))
+    base_loc = (0.0, 5.2, 2.05)
+
+    root = bpy.data.objects.new("AIEntityRoot", None)
+    bpy.context.collection.objects.link(root)
+    root.location = base_loc
+
+    # Materiales PBR premium
+    body_mat = cm.make_pbr_mat(
+        "R071_AI_CeramicDark",
+        (0.055, 0.072, 0.115, 1.0),
+        metallic=0.78,
+        roughness=0.22,
+        coat=0.75,
+    )
+    helmet_mat = cm.make_pbr_mat(
+        "R071_AI_TitaniumPearl",
+        (0.76, 0.82, 0.90, 1.0),
+        metallic=0.76,
+        roughness=0.18,
+        coat=0.82,
+    )
+    trim_mat = cm.make_pbr_mat(
+        "R071_AI_TrimGold",
+        (0.92, 0.75, 0.34, 1.0),
+        metallic=0.94,
+        roughness=0.18,
+        coat=0.55,
+    )
+    visor_mat = cm.make_pbr_mat(
+        "R071_AI_VisorBlack",
+        (0.010, 0.015, 0.025, 1.0),
+        metallic=0.92,
+        roughness=0.04,
+        coat=1.0,
+    )
+    core_mat = _make_shifting_emissive_mat(
+        "R071_AI_CorePulse",
+        f_count,
+        c_start=(0.14, 0.86, 1.0, 1.0),
+        c_mid=(1.0, 0.18, 0.36, 1.0),
+        c_end=(1.0, 0.82, 0.28, 1.0),
+        strength_vals=[
+            (1, 5.8),
+            (int(f_count * 0.25), 7.4),
+            (mid, 6.2),
+            (int(f_count * 0.68), 9.6),
+            (end_clear, 8.8),
+            (f_count, 11.5),
+        ],
+    )
+    eye_mat = _make_shifting_emissive_mat(
+        "R071_AI_EyesLED",
+        f_count,
+        c_start=(0.24, 0.94, 1.0, 1.0),
+        c_mid=(1.0, 0.36, 0.44, 1.0),
+        c_end=(0.28, 0.96, 0.68, 1.0),
+        strength_vals=[
+            (1, 9.0),
+            (mid, 10.5),
+            (int(f_count * 0.68), 12.0),
+            (f_count, 11.0),
+        ],
+    )
+    node_mat = _make_shifting_emissive_mat(
+        "R071_AI_NeuralNodes",
+        f_count,
+        c_start=(0.20, 0.84, 1.0, 1.0),
+        c_mid=(1.0, 0.24, 0.46, 1.0),
+        c_end=(1.0, 0.84, 0.32, 1.0),
+        strength_vals=[(1, 5.6), (mid, 7.2), (f_count, 8.4)],
+    )
+    orbit_ring_mat = cm.make_pbr_mat(
+        "R071_AI_OrbitRing",
+        (0.28, 0.44, 0.66, 1.0),
+        metallic=0.88,
+        roughness=0.22,
+        alpha=0.55,
     )
 
-    # Anillo exterior biselado de latón
+    # --- Torso aerodinámico oscuro ---
+    torso_pivot = bpy.data.objects.new("AITorsoPivot", None)
+    bpy.context.collection.objects.link(torso_pivot)
+    torso_pivot.parent = root
+    torso_pivot.location = (0.0, 0.0, 0.0)
+
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=28, radius=0.62, location=(0.0, 0.0, 0.16))
+    chest = bpy.context.active_object
+    chest.scale = (1.06, 0.66, 0.96)
+    chest.parent = torso_pivot
+    cm.smooth(chest)
+    cm.assign_mat(chest, body_mat)
+
+    # Cono inferior flotante / cintura estilizada
+    bpy.ops.mesh.primitive_cone_add(
+        vertices=36, radius1=0.46, radius2=0.14, depth=0.72,
+        location=(0.0, 0.02, -0.58), rotation=(math.pi, 0.0, 0.0),
+    )
+    waist = bpy.context.active_object
+    waist.scale = (0.98, 0.64, 1.0)
+    waist.parent = torso_pivot
+    cm.smooth(waist)
+    cm.assign_mat(waist, body_mat)
+
+    # Anillo de cuello metálico
     bpy.ops.mesh.primitive_torus_add(
-        major_segments=84, minor_segments=24, major_radius=1.18, minor_radius=0.11,
-        location=(0.0, 0.0, 0.0), rotation=(math.pi / 2, 0.0, 0.0),
+        major_segments=48, minor_segments=14, major_radius=0.31, minor_radius=0.042,
+        location=(0.0, 0.0, 0.64),
     )
-    outer = bpy.context.active_object
-    outer.parent = lens_root
-    cm.smooth(outer)
-    cm.assign_mat(outer, brass_mat)
+    collar = bpy.context.active_object
+    collar.parent = torso_pivot
+    cm.smooth(collar)
+    cm.assign_mat(collar, trim_mat)
 
-    # Anillo medio de titanio
+    # Núcleo energético pulsante en el pecho + bisel
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=36, ring_count=20, radius=0.175, location=(0.0, -0.39, 0.22))
+    core = bpy.context.active_object
+    core.scale = (1.0, 0.55, 1.0)
+    core.parent = torso_pivot
+    cm.smooth(core)
+    cm.assign_mat(core, core_mat)
+
     bpy.ops.mesh.primitive_torus_add(
-        major_segments=72, minor_segments=18, major_radius=1.34, minor_radius=0.048,
-        location=(0.0, 0.0, 0.0), rotation=(math.pi / 2, 0.0, 0.0),
+        major_segments=48, minor_segments=14, major_radius=0.22, minor_radius=0.028,
+        location=(0.0, -0.38, 0.22), rotation=(math.pi / 2, 0.0, 0.0),
     )
-    mid_ring = bpy.context.active_object
-    mid_ring.parent = lens_root
-    cm.smooth(mid_ring)
-    cm.assign_mat(mid_ring, titanium_mat)
+    core_bezel = bpy.context.active_object
+    core_bezel.parent = torso_pivot
+    cm.smooth(core_bezel)
+    cm.assign_mat(core_bezel, trim_mat)
 
-    # Cristal central biconvexo
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1.08, location=(0.0, 0.0, 0.0))
-    glass = bpy.context.active_object
-    glass.scale = (1.0, 0.24, 1.0)
-    glass.parent = lens_root
-    cm.smooth(glass)
-    cm.assign_mat(glass, glass_mat)
+    # Costillas laterales luminosas sutiles
+    for side in (-1.0, 1.0):
+        bpy.ops.mesh.primitive_torus_add(
+            major_segments=32, minor_segments=10, major_radius=0.24, minor_radius=0.018,
+            location=(side * 0.44, -0.14, 0.06), rotation=(math.pi / 2, 0.0, side * math.radians(52)),
+        )
+        rib = bpy.context.active_object
+        rib.parent = torso_pivot
+        cm.smooth(rib)
+        cm.assign_mat(rib, node_mat)
 
-    # Rotación gimbal elegante
-    cm.kf_rot(mid_ring, 1, (math.pi / 2, 0.0, 0.0))
-    cm.kf_rot(mid_ring, f_count, (math.pi / 2, math.radians(160), math.radians(38)))
-    cm.set_bezier_ease(mid_ring, "BEZIER", "EASE_IN_OUT")
-    cm.kf_scale(lens_root, 1, (0.86, 0.86, 0.86))
-    cm.kf_scale(lens_root, int(f_count * 0.5), (1.02, 1.02, 1.02))
-    cm.kf_scale(lens_root, f_count, (1.16, 1.16, 1.16))
-    cm.set_bezier_ease(lens_root, "BEZIER", "EASE_IN_OUT")
+    # --- Hombros flotantes y brazos/orbes manipuladores ---
+    arm_pivots = []
+    for side in (-1.0, 1.0):
+        sh_piv = bpy.data.objects.new(f"AIArmPivot_{'L' if side < 0 else 'R'}", None)
+        bpy.context.collection.objects.link(sh_piv)
+        sh_piv.parent = torso_pivot
+        sh_piv.location = (side * 0.88, 0.02, 0.36)
+
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=16, radius=0.22, location=(0.0, 0.0, 0.0))
+        shoulder = bpy.context.active_object
+        shoulder.scale = (1.12, 0.82, 0.88)
+        shoulder.parent = sh_piv
+        cm.smooth(shoulder)
+        cm.assign_mat(shoulder, helmet_mat)
+
+        bpy.ops.mesh.primitive_torus_add(
+            major_segments=32, minor_segments=10, major_radius=0.24, minor_radius=0.020,
+            location=(0.0, 0.0, -0.02), rotation=(0.0, math.pi / 2, 0.0),
+        )
+        sh_ring = bpy.context.active_object
+        sh_ring.parent = sh_piv
+        cm.smooth(sh_ring)
+        cm.assign_mat(sh_ring, node_mat)
+
+        # Antebrazo estilizado flotante
+        bpy.ops.mesh.primitive_cone_add(
+            vertices=28, radius1=0.14, radius2=0.09, depth=0.68,
+            location=(side * 0.14, -0.10, -0.52), rotation=(math.radians(18), side * math.radians(-10), 0.0),
+        )
+        forearm = bpy.context.active_object
+        forearm.parent = sh_piv
+        cm.smooth(forearm)
+        cm.assign_mat(forearm, body_mat)
+
+        # Orbe manipulador en la mano
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=16, radius=0.115, location=(side * 0.22, -0.24, -0.96))
+        hand_orb = bpy.context.active_object
+        hand_orb.parent = sh_piv
+        cm.smooth(hand_orb)
+        cm.assign_mat(hand_orb, core_mat)
+
+        bpy.ops.mesh.primitive_torus_add(
+            major_segments=32, minor_segments=10, major_radius=0.165, minor_radius=0.016,
+            location=(side * 0.22, -0.24, -0.96), rotation=(math.radians(65), side * math.radians(25), 0.0),
+        )
+        hand_ring = bpy.context.active_object
+        hand_ring.parent = sh_piv
+        cm.smooth(hand_ring)
+        cm.assign_mat(hand_ring, trim_mat)
+
+        arm_pivots.append((side, sh_piv))
+
+    # --- Cabeza / casco titanio-perla + visor espejo + 2 ojos LED + antenas ---
+    head_pivot = bpy.data.objects.new("AIHeadPivot", None)
+    bpy.context.collection.objects.link(head_pivot)
+    head_pivot.parent = torso_pivot
+    head_pivot.location = (0.0, 0.0, 1.06)
+
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=28, radius=0.46, location=(0.0, 0.02, 0.02))
+    helmet = bpy.context.active_object
+    helmet.scale = (0.96, 1.05, 1.08)
+    helmet.parent = head_pivot
+    cm.smooth(helmet)
+    cm.assign_mat(helmet, helmet_mat)
+
+    # Visor curvo negro espejo
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=0.41, location=(0.0, -0.14, 0.01))
+    visor = bpy.context.active_object
+    visor.scale = (0.96, 0.84, 0.56)
+    visor.parent = head_pivot
+    cm.smooth(visor)
+    cm.assign_mat(visor, visor_mat)
+
+    # Dos ojos LED horizontales expresivos
+    eye_objs = []
+    for side in (-1.0, 1.0):
+        bpy.ops.mesh.primitive_uv_sphere_add(
+            segments=24, ring_count=14, radius=0.068,
+            location=(side * 0.148, -0.455, 0.028),
+        )
+        eye = bpy.context.active_object
+        eye.scale = (1.65, 0.34, 0.54)
+        eye.parent = head_pivot
+        cm.smooth(eye)
+        cm.assign_mat(eye, eye_mat)
+        eye_objs.append(eye)
+
+        # Antena/halo lateral fino en el casco
+        bpy.ops.mesh.primitive_torus_add(
+            major_segments=32, minor_segments=10, major_radius=0.145, minor_radius=0.018,
+            location=(side * 0.445, 0.02, 0.02), rotation=(0.0, math.pi / 2, 0.0),
+        )
+        ear_ring = bpy.context.active_object
+        ear_ring.parent = head_pivot
+        cm.smooth(ear_ring)
+        cm.assign_mat(ear_ring, trim_mat)
+
+        bpy.ops.mesh.primitive_cylinder_add(
+            vertices=16, radius=0.014, depth=0.36,
+            location=(side * 0.465, 0.05, 0.24), rotation=(math.radians(-10), side * math.radians(10), 0.0),
+        )
+        ant = bpy.context.active_object
+        ant.parent = head_pivot
+        cm.smooth(ant)
+        cm.assign_mat(ant, trim_mat)
+
+        bpy.ops.mesh.primitive_uv_sphere_add(
+            segments=16, ring_count=10, radius=0.036,
+            location=(side * 0.495, 0.08, 0.42),
+        )
+        tip = bpy.context.active_object
+        tip.parent = head_pivot
+        cm.smooth(tip)
+        cm.assign_mat(tip, eye_mat)
+
+    # --- 18 nodos neuronales orbitando en 3 planos inclinados ---
+    ring_specs = [
+        (1.62, (math.radians(68), math.radians(18), 0.0), (0.0, 0.0, 1.0), 145),
+        (1.92, (math.radians(52), math.radians(-32), math.radians(22)), (0.0, 0.0, -1.0), -118),
+        (2.18, (math.radians(78), math.radians(40), math.radians(-18)), (0.0, 0.0, 1.0), 96),
+    ]
+    for ri, (rad, tilt, _axis, spin_deg) in enumerate(ring_specs):
+        opiv = bpy.data.objects.new(f"AINeuralPlane_{ri}", None)
+        bpy.context.collection.objects.link(opiv)
+        opiv.parent = root
+        opiv.location = (0.0, 0.0, 0.34 if ri == 0 else 0.16)
+        opiv.rotation_euler = tilt
+
+        bpy.ops.mesh.primitive_torus_add(
+            major_segments=72, minor_segments=10, major_radius=rad, minor_radius=0.011,
+            location=(0.0, 0.0, 0.0),
+        )
+        track = bpy.context.active_object
+        track.parent = opiv
+        cm.smooth(track)
+        cm.assign_mat(track, orbit_ring_mat)
+
+        # 6 nodos emisivos por plano (18 en total)
+        for ni in range(6):
+            ang = (ni / 6.0) * math.pi * 2.0 + ri * 0.45
+            nx = math.cos(ang) * rad
+            ny = math.sin(ang) * rad
+            bpy.ops.mesh.primitive_uv_sphere_add(
+                segments=16, ring_count=10, radius=0.056 if ni % 2 == 0 else 0.042,
+                location=(nx, ny, 0.0),
+            )
+            node = bpy.context.active_object
+            node.parent = opiv
+            cm.smooth(node)
+            cm.assign_mat(node, node_mat)
+
+        cm.kf_rot(opiv, 1, (tilt[0], tilt[1], tilt[2]))
+        cm.kf_rot(opiv, f_count, (tilt[0], tilt[1], tilt[2] + math.radians(spin_deg)))
+        cm.set_bezier_ease(opiv, "LINEAR", "AUTO")
+
+    # --- Animación orgánica completa ---
+    fps_est = max(12.0, bpy.context.scene.render.fps)
+    step = max(8, f_count // 18)
+    for fi in list(range(1, f_count + 1, step)) + [f_count]:
+        t = (fi - 1) / fps_est
+        dz = math.sin(t * 2.0) * 0.16
+        cm.kf_loc(root, fi, (base_loc[0], base_loc[1], base_loc[2] + dz))
+        # Respiración sutil del núcleo
+        cp = 1.0 + math.sin(t * 3.4) * 0.12
+        cm.kf_scale(core, fi, (cp, 0.55 * cp, cp))
+    cm.set_bezier_ease(root, "BEZIER", "EASE_IN_OUT")
+    cm.set_bezier_ease(core, "BEZIER", "EASE_IN_OUT")
+
+    # Torso: leve balanceo y apertura
+    cm.kf_rot(torso_pivot, 1, (math.radians(3), 0.0, math.radians(-6)))
+    cm.kf_rot(torso_pivot, int(f_count * 0.35), (math.radians(2), 0.0, math.radians(6)))
+    cm.kf_rot(torso_pivot, mid + 14, (math.radians(-6), 0.0, math.radians(-4)))
+    cm.kf_rot(torso_pivot, end_clear, (math.radians(-4), 0.0, math.radians(2)))
+    cm.kf_rot(torso_pivot, f_count, (0.0, 0.0, 0.0))
+    cm.set_bezier_ease(torso_pivot, "BEZIER", "EASE_IN_OUT")
+
+    # Cabeza: escanea el pasillo → reacciona a la tormenta → fija mirada segura a cámara
+    cm.kf_rot(head_pivot, 1, (math.radians(5), 0.0, math.radians(-16)))
+    cm.kf_rot(head_pivot, int(f_count * 0.24), (math.radians(2), 0.0, math.radians(15)))
+    cm.kf_rot(head_pivot, mid, (math.radians(-4), math.radians(-4), math.radians(-10)))
+    cm.kf_rot(head_pivot, int(f_count * 0.66), (math.radians(4), math.radians(3), math.radians(12)))
+    cm.kf_rot(head_pivot, end_clear, (math.radians(-2), 0.0, math.radians(-3)))
+    cm.kf_rot(head_pivot, f_count, (0.0, 0.0, 0.0))
+    cm.set_bezier_ease(head_pivot, "BEZIER", "EASE_IN_OUT")
+
+    # Parpadeo sutil de los dos ojos LED
+    blink_frames = [
+        int(f_count * 0.19),
+        int(f_count * 0.56),
+        int(f_count * 0.85),
+    ]
+    for eye in eye_objs:
+        cm.kf_scale(eye, 1, (1.65, 0.34, 0.54))
+        for bf in blink_frames:
+            if 5 < bf < f_count - 6:
+                cm.kf_scale(eye, bf - 3, (1.65, 0.34, 0.54))
+                cm.kf_scale(eye, bf, (1.72, 0.34, 0.09))
+                cm.kf_scale(eye, bf + 4, (1.65, 0.34, 0.54))
+        cm.kf_scale(eye, f_count, (1.68, 0.34, 0.58))
+        cm.set_bezier_ease(eye, "BEZIER", "EASE_IN_OUT")
+
+    # Brazos/orbes: calmos junto al torso → se abren y elevan para "despejar el ruido viral"
+    for side, sh_piv in arm_pivots:
+        cm.kf_loc(sh_piv, 1, (side * 0.88, 0.02, 0.36))
+        cm.kf_rot(sh_piv, 1, (math.radians(8), side * math.radians(-6), 0.0))
+
+        cm.kf_loc(sh_piv, mid, (side * 0.94, -0.02, 0.38))
+        cm.kf_rot(sh_piv, mid, (math.radians(-6), side * math.radians(-10), 0.0))
+
+        cm.kf_loc(sh_piv, int(f_count * 0.72), (side * 1.16, -0.18, 0.56))
+        cm.kf_rot(sh_piv, int(f_count * 0.72), (math.radians(-52), side * math.radians(32), side * math.radians(-18)))
+
+        cm.kf_loc(sh_piv, f_count, (side * 1.24, -0.24, 0.62))
+        cm.kf_rot(sh_piv, f_count, (math.radians(-64), side * math.radians(40), side * math.radians(-22)))
+        cm.set_bezier_ease(sh_piv, "BEZIER", "EASE_IN_OUT")
+
+    # Escala heroica sutil conforme avanza la cámara
+    cm.kf_scale(root, 1, (0.94, 0.94, 0.94))
+    cm.kf_scale(root, mid, (1.02, 1.02, 1.02))
+    cm.kf_scale(root, f_count, (1.08, 1.08, 1.08))
 
 
 def _build_volumetric_fog(f_count: int):
@@ -488,7 +842,7 @@ def _build_scene(f_count: int):
     _build_reflective_floor_and_rails(led_mat)
     _build_server_corridor(led_mat)
     _build_holographic_screens(tex_paths, f_count)
-    _build_optical_clarity_lens(f_count)
+    _build_ai_entity(f_count)
     _build_viral_card_storm(tex_paths, f_count)
     _build_volumetric_fog(f_count)
 
@@ -519,7 +873,7 @@ def _build_scene(f_count: int):
         [(1, (0.58, 0.40, 1.0)), (mid - 10, (0.58, 0.40, 1.0)), (mid + 16, (0.98, 0.24, 0.62)), (f_count, (0.42, 0.84, 1.0))],
     )
 
-    # Haz dorado volumétrico atravesando el lente óptico al final
+    # Haz dorado volumétrico atravesando al Ente IA al final
     beam_d = bpy.data.lights.new("GoldenClarityBeam", type="SPOT")
     beam_d.color = (1.0, 0.82, 0.34)
     beam_d.spot_size = math.radians(32.0)
@@ -532,7 +886,7 @@ def _build_scene(f_count: int):
         beam_d.energy = en
         beam_d.keyframe_insert(data_path="energy", frame=f_k)
 
-    # Cámara 30mm f/2.4: Dolly In inmersivo por el pasillo hacia el lente óptico
+    # Cámara 30mm f/2.4: Dolly In inmersivo por el pasillo hacia el Ente IA
     cam, tgt = cm.make_camera(lens=30.0, fstop=2.4, loc=(0.0, -4.6, 1.95), target=(0.0, 5.2, 2.25))
     cm.kf_loc(cam, 1, (0.18, -4.8, 1.85))
     cm.kf_loc(cam, mid, (-0.16, -0.95, 2.05))
