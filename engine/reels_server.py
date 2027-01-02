@@ -199,9 +199,13 @@ def _find_active_cli_render() -> dict | None:
             continue
         if not raw:
             continue
-        cmd = raw.replace(b"\x00", b" ").decode("utf-8", errors="ignore").strip()
-        if "python" not in cmd:
+        argv = [a.decode("utf-8", errors="ignore") for a in raw.split(b"\x00") if a]
+        if not argv:
             continue
+        exe_name = Path(argv[0]).name.lower()
+        if not exe_name.startswith("python"):
+            continue
+        cmd = " ".join(argv)
         m_gold = _CLI_RE_GOLD_SCRIPT.search(cmd)
         if m_gold:
             digits, slot = m_gold.group(1), m_gold.group(2)
@@ -222,6 +226,34 @@ def _find_active_cli_render() -> dict | None:
                 "mod_id": mod_id,
             }
     return None
+
+
+def _find_active_blender_spec() -> tuple[Path | None, Path | None]:
+    """Busca un proceso blender activo en /proc y devuelve (--spec, --out)."""
+    proc_root = Path("/proc")
+    if not proc_root.exists():
+        return None, None
+    for entry in proc_root.iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            raw = (entry / "cmdline").read_bytes()
+        except Exception:
+            continue
+        if not raw:
+            continue
+        argv = [a.decode("utf-8", errors="ignore") for a in raw.split(b"\x00") if a]
+        if not argv or not Path(argv[0]).name.lower().startswith("blender"):
+            continue
+        spec_p = None
+        out_p = None
+        for i, tok in enumerate(argv[:-1]):
+            if tok == "--spec":
+                spec_p = Path(argv[i + 1])
+            elif tok == "--out":
+                out_p = Path(argv[i + 1])
+        return spec_p, out_p
+    return None, None
 
 
 def _read_recent_batch_log(max_age_sec: float = 120.0) -> tuple[str, float] | tuple[None, None]:
@@ -392,14 +424,52 @@ def _estimate_cli_progress(info: dict) -> dict:
             "source": "cli",
         }
 
-    # Kind == "youtube": estimar desde el log reciente (última sección del módulo)
+    # Kind == "youtube": priorizar proceso Blender activo (--spec/--out) y luego log reciente
     pct = 3.0
     stage = "Edge TTS"
     done_f = None
     total_f = None
     eta_sec = None
+    seg = ""
     if log_text:
         seg = log_text.split(f"=== START {target}")[-1] if f"=== START {target}" in log_text else log_text
+    spec_p, out_p = _find_active_blender_spec()
+    if spec_p is not None:
+        yt_b_frames = 540
+        try:
+            if spec_p.exists():
+                yt_b_frames = int(json.loads(spec_p.read_text(encoding="utf-8")).get("frame_count") or 540)
+        except Exception:
+            pass
+        pngs = []
+        if out_p is not None:
+            cand_dir = out_p.parent / out_p.stem
+            if cand_dir.is_dir():
+                pngs = list(cand_dir.glob("frame_*.png"))
+            elif out_p.parent.is_dir():
+                pngs = list(out_p.parent.glob("frame_*.png"))
+        done_f = len(pngs)
+        total_f = yt_b_frames
+        if done_f == 0 and seg:
+            sms = list(_RE_SAVED_FRAME.finditer(seg))
+            if sms:
+                done_f = int(sms[-1].group(1))
+        if done_f > 0:
+            r = min(1.0, done_f / max(1, yt_b_frames))
+            pct = round(8.0 + r * 34.0, 1)
+            stage = f"Intro 3D 16:9 ({done_f}/{yt_b_frames})"
+            if len(pngs) >= 2:
+                mtimes = [f.stat().st_mtime for f in pngs]
+                elapsed = max(0.5, max(mtimes) - min(mtimes))
+                spf = elapsed / max(1, len(pngs) - 1)
+                eta_sec = int(max(0, (yt_b_frames - done_f) * spf) + 420)
+            else:
+                eta_sec = int(max(0, (yt_b_frames - done_f) * 1.8) + 420)
+        else:
+            pct = 8.0
+            stage = f"Intro 3D 16:9 (0/{yt_b_frames})"
+            eta_sec = int(yt_b_frames * 1.8 + 420)
+    elif seg:
         expected_dur = None
         for m in _RE_AUDIO_DUR.finditer(seg):
             expected_dur = float(m.group(1) or m.group(2))
@@ -457,17 +527,19 @@ def _estimate_cli_progress(info: dict) -> dict:
                 total_f = int(round(yt_b_dur * 60))
                 stage = f"Flujo óptico 16:9 ({int(r * 100)}%)"
                 eta_sec = int(max(0, (total_f - done_f) / 3.2) + 240)
-        elif "==> Blender 5.0.1 YouTube 16:9" in seg:
-            tail_s = seg.split("==> Blender 5.0.1 YouTube 16:9")[-1]
+        elif "==> Blender 5.0.1 YouTube 16:9" in seg or "==> Renderizando intro 3D Blender 5.0.1 16:9" in seg:
+            tail_s = seg.split("==> Blender 5.0.1 YouTube 16:9")[-1] if "==> Blender 5.0.1 YouTube 16:9" in seg else seg.split("==> Renderizando intro 3D Blender 5.0.1 16:9")[-1]
             sms = list(_RE_SAVED_FRAME.finditer(tail_s))
-            total_f = yt_b_frames
-            if sms and yt_b_frames:
+            total_f = yt_b_frames or 540
+            if sms:
                 done_f = int(sms[-1].group(1))
-                r = min(1.0, done_f / yt_b_frames)
+                r = min(1.0, done_f / max(1, total_f))
                 pct = round(8.0 + r * 34.0, 1)
-                stage = f"Intro 3D 16:9 ({done_f}/{yt_b_frames})"
-                eta_sec = int(max(0, (yt_b_frames - done_f) * 2.0) + 420)
+                stage = f"Intro 3D 16:9 ({done_f}/{total_f})"
+                eta_sec = int(max(0, (total_f - done_f) * 2.0) + 420)
             else:
+                pct = 8.0
+                stage = "Intro 3D 16:9 (iniciando)"
                 pct = 8.0
                 stage = "Intro 3D 16:9 (iniciando)"
         elif "==> Renderizando intro Manim" in seg:
