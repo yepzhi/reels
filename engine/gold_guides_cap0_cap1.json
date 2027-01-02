@@ -67,7 +67,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "01_data_ai_corridor",
+        "variant": "alert",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "Los 3 sectores que definen si un país crea o compra",
@@ -95,7 +99,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "cells",
+        "accent": "emerald",
+        "manim_template": "three_gates"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -115,7 +123,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "01_data_ai_corridor",
+        "variant": "alert",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "0.2": {
@@ -156,7 +168,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "dna",
+        "accent": "emerald",
+        "manim_template": "cycle_flow"
       },
       "reel2": {
         "title": "El ingrediente oculto en tu bocina viene de una estrella",
@@ -184,7 +200,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "06_global_network",
+        "variant": "portals",
+        "accent": "emerald",
+        "manim_template": "three_gates"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -195,7 +215,7 @@
         ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "Prop_Smartphone",
-        "accent": "gold",
+        "accent": "emerald",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/0.2_youtube_intro3d.mp4",
@@ -204,7 +224,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "dna",
+        "manim_template": "cycle_flow",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "0.3": {
@@ -245,7 +269,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "vault",
+        "accent": "gold",
+        "manim_template": "cycle_flow"
       },
       "reel2": {
         "title": "Por qué un foco de otro continente siempre entra en tu casa",
@@ -273,7 +301,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "04_warm_study_desk",
+        "variant": "os",
+        "accent": "cyan",
+        "manim_template": "three_gates"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -293,7 +325,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "vault",
+        "manim_template": "cycle_flow",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "0.4": {
@@ -334,7 +370,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "El método científico no empieza con matraces de laboratorio",
@@ -362,7 +402,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "01_data_ai_corridor",
+        "variant": "clarity",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -382,7 +426,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "0.5": {
@@ -423,7 +471,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "01_data_ai_corridor",
+        "variant": "alert",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "Cuando un algoritmo hereda prejuicios humanos",
@@ -451,7 +503,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "01_data_ai_corridor",
+        "variant": "clarity",
+        "accent": "cyan",
+        "manim_template": "three_gates"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -462,7 +518,7 @@
         ],
         "part1_asset": "Prop_Erlenmeyer",
         "part2_asset": "Prop_MiniBot",
-        "accent": "violet",
+        "accent": "cyan",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/0.5_youtube_intro3d.mp4",
@@ -471,7 +527,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "01_data_ai_corridor",
+        "variant": "alert",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "0.6": {
@@ -512,7 +572,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "Con 18 años diseñó una barrera para limpiar el océano",
@@ -540,7 +604,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "gates",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -551,7 +619,7 @@
         ],
         "part1_asset": "Prop_Lighthouse",
         "part2_asset": "Prop_Globe",
-        "accent": "emerald",
+        "accent": "gold",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/0.6_youtube_intro3d.mp4",
@@ -560,7 +628,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "0.7": {
@@ -601,10 +673,14 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "01_data_ai_corridor",
+        "variant": "alert",
+        "accent": "cyan",
+        "manim_template": "wave_filter"
       },
       "reel2": {
-        "title": "Neosys Aeon: el marco abierto para pensar con evidencia",
+        "title": "Neosys Aeon: tu antivirus mental contra el ruido",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
         "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
@@ -614,21 +690,25 @@
         ],
         "act2_cards": [
           {
-            "kicker": "NEOSYS AEON",
-            "label": "Marco abierto de evidencia"
+            "kicker": "MOTOR 01",
+            "label": "Verdad sobre comodidad"
           },
           {
-            "kicker": "EL PROCESO",
-            "label": "01 Fuente · 02 Contexto · 03 Prueba · 04 Conclusión"
+            "kicker": "MOTOR 02",
+            "label": "Rigor empírico real"
           },
           {
-            "kicker": "EN LA PRÁCTICA",
-            "label": "Decidir con rigor"
-          },
-          {
-            "kicker": "CLASE COMPLETA",
-            "label": "YouTube"
+            "kicker": "MOTOR 03",
+            "label": "Mentalidad constructora"
           }
+        ],
+        "archetype": "01_data_ai_corridor",
+        "variant": "clarity",
+        "accent": "violet",
+        "manim_template": "three_gates",
+        "pivot_keywords": [
+          "neosys",
+          "tres motores"
         ]
       },
       "youtube_intro_3d": {
@@ -640,7 +720,7 @@
         ],
         "part1_asset": "Prop_Compass",
         "part2_asset": "Prop_Magnifier",
-        "accent": "violet",
+        "accent": "cyan",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/0.7_youtube_intro3d.mp4",
@@ -649,7 +729,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "01_data_ai_corridor",
+        "variant": "alert",
+        "manim_template": "wave_filter",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "0.8": {
@@ -665,7 +749,7 @@
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
-        "title": "El inglés técnico no es un examen, es tu sistema operativo",
+        "title": "El 90% de la tecnología no nace en español",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
         "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
@@ -675,21 +759,25 @@
         ],
         "act2_cards": [
           {
-            "kicker": "IDEA CLAVE",
-            "label": "No es un examen"
+            "kicker": "MITO ESCOLAR",
+            "label": "Un examen de gramática"
           },
           {
-            "kicker": "CONEXIÓN",
+            "kicker": "REALIDAD STEM",
             "label": "Tu sistema operativo técnico"
           },
           {
             "kicker": "EN LA PRÁCTICA",
-            "label": "Documentación y papers"
-          },
-          {
-            "kicker": "CLASE COMPLETA",
-            "label": "YouTube"
+            "label": "Docs, IA y papers día 1"
           }
+        ],
+        "archetype": "04_warm_study_desk",
+        "variant": "os",
+        "accent": "cyan",
+        "manim_template": "split_contrast",
+        "pivot_keywords": [
+          "sistema operativo",
+          "llave"
         ]
       },
       "reel2": {
@@ -703,17 +791,25 @@
         ],
         "act2_cards": [
           {
-            "kicker": "TRES PUERTAS",
-            "label": "01 Investigación · 02 Software global · 03 Becas"
+            "kicker": "PUERTA 01",
+            "label": "Documentación oficial"
           },
           {
-            "kicker": "VENTAJA STEM",
-            "label": "Leer la fuente original"
+            "kicker": "PUERTA 02",
+            "label": "Código abierto global"
           },
           {
-            "kicker": "CLASE COMPLETA",
-            "label": "YouTube"
+            "kicker": "PUERTA 03",
+            "label": "Literatura científica original"
           }
+        ],
+        "archetype": "06_global_network",
+        "variant": "portals",
+        "accent": "emerald",
+        "manim_template": "three_gates",
+        "pivot_keywords": [
+          "segunda puerta",
+          "open source"
         ]
       },
       "youtube_intro_3d": {
@@ -734,7 +830,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "04_warm_study_desk",
+        "variant": "os",
+        "manim_template": "split_contrast",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "0.9": {
@@ -750,7 +850,7 @@
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
-        "title": "La riqueza más valiosa del siglo XXI no está bajo tierra",
+        "title": "Una línea de código puede valer más que un pozo petrolero",
         "primary_tool": "Video Shotcraft 2.5D UI",
         "secondary_tool": "Lemo-Opuscar (dark-documentary / blueprint)",
         "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
@@ -760,25 +860,29 @@
         ],
         "act2_cards": [
           {
-            "kicker": "IDEA CLAVE",
-            "label": "Riqueza intangible"
+            "kicker": "ECONOMÍA ANTIGUA",
+            "label": "Solo petróleo y territorio"
           },
           {
-            "kicker": "CONTRASTE",
-            "label": "Recurso finito vs. invención"
-          },
-          {
-            "kicker": "EN LA PRÁCTICA",
+            "kicker": "ACTIVO SIGLO XXI",
             "label": "Propiedad intelectual"
           },
           {
-            "kicker": "CLASE COMPLETA",
-            "label": "YouTube"
+            "kicker": "EN LA PRÁCTICA",
+            "label": "Patentes, software y marcas"
           }
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "vault",
+        "accent": "gold",
+        "manim_template": "split_contrast",
+        "pivot_keywords": [
+          "propiedad intelectual",
+          "escudo"
         ]
       },
       "reel2": {
-        "title": "Los 3 filtros para saber si tu invento se puede patentar",
+        "title": "¿Inventaste algo genial? Tiene que pasar estos 3 filtros",
         "primary_tool": "Blender 5.0.1 3D / Manim",
         "secondary_tool": "Librosa",
         "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, EEVEE Next Raytracing + Motion Blur + `AgX - Punchy` + `minterpolate` 30→60 fps)",
@@ -788,17 +892,25 @@
         ],
         "act2_cards": [
           {
-            "kicker": "LOS 3 FILTROS",
-            "label": "01 Novedad · 02 Actividad inventiva · 03 Aplicación industrial"
+            "kicker": "FILTRO 01",
+            "label": "Novedad absoluta mundial"
           },
           {
-            "kicker": "CRITERIO",
-            "label": "¿Es patentable tu idea?"
+            "kicker": "FILTRO 02",
+            "label": "Actividad inventiva no obvia"
           },
           {
-            "kicker": "CLASE COMPLETA",
-            "label": "YouTube"
+            "kicker": "FILTRO 03",
+            "label": "Aplicación industrial real"
           }
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "gates",
+        "accent": "violet",
+        "manim_template": "three_gates",
+        "pivot_keywords": [
+          "segundo",
+          "actividad inventiva"
         ]
       },
       "youtube_intro_3d": {
@@ -819,7 +931,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "vault",
+        "manim_template": "split_contrast",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "0.10": {
@@ -835,7 +951,7 @@
         "always": "Librosa 1.0.1 (beat/cadence SFX) + HyperFrames HUD uniforme"
       },
       "reel1": {
-        "title": "Un decálogo que sí te deja cambiar de opinión",
+        "title": "El código de 10 reglas donde equivocarte es un superpoder",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
         "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
@@ -845,25 +961,29 @@
         ],
         "act2_cards": [
           {
-            "kicker": "IDEA CLAVE",
-            "label": "Un decálogo vivo"
+            "kicker": "RUIDO / DOGMA",
+            "label": "Certezas ciegas cómodas"
           },
           {
-            "kicker": "HUMILDAD",
+            "kicker": "DECÁLOGO VIVO",
             "label": "Cambiar con evidencia"
           },
           {
-            "kicker": "HERRAMIENTA",
-            "label": "Rigurosidad sin dogma"
-          },
-          {
-            "kicker": "CLASE COMPLETA",
-            "label": "YouTube"
+            "kicker": "SUPERPODER STEM",
+            "label": "Humildad cósmica real"
           }
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "accent": "gold",
+        "manim_template": "wave_filter",
+        "pivot_keywords": [
+          "verdad",
+          "diez mandamientos"
         ]
       },
       "reel2": {
-        "title": "De polvo de estrellas a constructor de soluciones",
+        "title": "Eres polvo de estrellas, pero decides qué construir",
         "primary_tool": "Manim 3B1B (100% cuerpo)",
         "secondary_tool": "Librosa + CTA 3D",
         "act1_engine": "Blender 5.0.1 PBR (`1080×1920 @ 24 spp`, Motion Blur, `minterpolate` 30→60 fps, fiel al guion) + Manim v0.22.1 60 fps",
@@ -873,21 +993,25 @@
         ],
         "act2_cards": [
           {
-            "kicker": "ORIGEN",
-            "label": "Polvo de estrellas"
+            "kicker": "5 INTERIORES",
+            "label": "Comprender con rigor"
           },
           {
-            "kicker": "PROPÓSITO",
-            "label": "Constructor de soluciones"
+            "kicker": "FILTRO CRÍTICO",
+            "label": "Validar con evidencia"
           },
           {
-            "kicker": "EN LA PRÁCTICA",
-            "label": "Actitud científica diaria"
-          },
-          {
-            "kicker": "CLASE COMPLETA",
-            "label": "YouTube"
+            "kicker": "5 AL MUNDO",
+            "label": "Construir soluciones"
           }
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "star_forge",
+        "accent": "gold",
+        "manim_template": "cycle_flow",
+        "pivot_keywords": [
+          "siguientes cinco",
+          "mundo real"
         ]
       },
       "youtube_intro_3d": {
@@ -908,7 +1032,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "manim_template": "wave_filter",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.1": {
@@ -949,7 +1077,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "cyan",
+        "manim_template": "three_gates"
       },
       "reel2": {
         "title": "Los primeros 20 minutos del universo",
@@ -977,7 +1109,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -988,7 +1124,7 @@
         ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_AtomModel",
-        "accent": "cosmic",
+        "accent": "cyan",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.1_youtube_intro3d.mp4",
@@ -997,7 +1133,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "manim_template": "three_gates",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.2": {
@@ -1038,7 +1178,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "cyan",
+        "manim_template": "wave_filter"
       },
       "reel2": {
         "title": "Las piezas invisibles del primer segundo",
@@ -1062,7 +1206,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "collider",
+        "accent": "cyan",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1073,7 +1221,7 @@
         ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "Prop_AtomModel",
-        "accent": "cosmic",
+        "accent": "cyan",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.2_youtube_intro3d.mp4",
@@ -1082,7 +1230,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "manim_template": "wave_filter",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.3": {
@@ -1123,7 +1275,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "La ecuación que predijo un gemelo espejo",
@@ -1151,7 +1307,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "collider",
+        "accent": "cyan",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1162,7 +1322,7 @@
         ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "Prop_Notebook",
-        "accent": "violet",
+        "accent": "cyan",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.3_youtube_intro3d.mp4",
@@ -1171,7 +1331,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.4": {
@@ -1212,7 +1376,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cmb_fog",
+        "accent": "amber",
+        "manim_template": "wave_filter"
       },
       "reel2": {
         "title": "El ruido que reveló el eco del Big Bang",
@@ -1240,7 +1408,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cmb_fog",
+        "accent": "amber",
+        "manim_template": "three_gates"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1260,7 +1432,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cmb_fog",
+        "manim_template": "wave_filter",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.5": {
@@ -1301,7 +1477,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "wave_filter"
       },
       "reel2": {
         "title": "El truco para pesar millones de galaxias",
@@ -1325,7 +1505,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1345,7 +1529,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "manim_template": "wave_filter",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.6": {
@@ -1382,7 +1570,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "blackhole",
+        "accent": "amber",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "El motor que enciende los cuásares",
@@ -1406,7 +1598,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "blackhole",
+        "accent": "amber",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1426,7 +1622,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "blackhole",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.7": {
@@ -1463,7 +1663,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "El escudo que nació del hierro hundido",
@@ -1487,7 +1691,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "dawn",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1498,7 +1706,7 @@
         ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_Globe",
-        "accent": "amber",
+        "accent": "gold",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.7_youtube_intro3d.mp4",
@@ -1507,7 +1715,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.8": {
@@ -1544,7 +1756,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "La rosquilla de roca que creó la Luna",
@@ -1568,7 +1784,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "dawn",
+        "accent": "gold",
+        "manim_template": "three_gates"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1579,7 +1799,7 @@
         ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "Prop_Globe",
-        "accent": "gold",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.8_youtube_intro3d.mp4",
@@ -1588,7 +1808,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.9": {
@@ -1625,7 +1849,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "wave_filter"
       },
       "reel2": {
         "title": "Cuando la masa dobla hasta la luz",
@@ -1649,7 +1877,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1660,7 +1892,7 @@
         ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "PLANET_RING",
-        "accent": "cyan",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.9_youtube_intro3d.mp4",
@@ -1669,7 +1901,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "wave_filter",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.10": {
@@ -1706,7 +1942,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "wave_filter"
       },
       "reel2": {
         "title": "La gravedad también frena tus relojes",
@@ -1730,7 +1970,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "collider",
+        "accent": "cyan",
+        "manim_template": "three_gates"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1741,7 +1985,7 @@
         ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "Prop_Compass",
-        "accent": "cyan",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.10_youtube_intro3d.mp4",
@@ -1750,7 +1994,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "wave_filter",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.11": {
@@ -1787,7 +2035,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "dna",
+        "accent": "emerald",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "31 relojes atómicos sobre tu cabeza",
@@ -1811,7 +2063,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "gates",
+        "accent": "gold",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1822,7 +2078,7 @@
         ],
         "part1_asset": "Prop_Smartphone",
         "part2_asset": "Prop_Globe",
-        "accent": "cyan",
+        "accent": "emerald",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.11_youtube_intro3d.mp4",
@@ -1831,7 +2087,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "dna",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.12": {
@@ -1868,7 +2128,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "El internet viaja por la misma regla",
@@ -1892,7 +2156,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "dawn",
+        "accent": "gold",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1903,7 +2171,7 @@
         ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "Prop_Smartphone",
-        "accent": "gold",
+        "accent": "cyan",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.12_youtube_intro3d.mp4",
@@ -1912,7 +2180,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.13": {
@@ -1949,7 +2221,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "Más grande que la edad del cosmos",
@@ -1973,7 +2249,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "blackhole",
+        "accent": "amber",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -1993,7 +2273,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.14": {
@@ -2034,7 +2318,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "La nave más lejana que hemos construido",
@@ -2058,7 +2346,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "gold",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2069,7 +2361,7 @@
         ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "STAR_CORE",
-        "accent": "cyan",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.14_youtube_intro3d.mp4",
@@ -2078,7 +2370,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.15": {
@@ -2115,7 +2411,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "three_gates"
       },
       "reel2": {
         "title": "Cómo planean llegar a Próxima b",
@@ -2139,7 +2439,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "star_forge",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2150,7 +2454,7 @@
         ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "PLANET_RING",
-        "accent": "amber",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.15_youtube_intro3d.mp4",
@@ -2159,7 +2463,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "three_gates",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.16": {
@@ -2196,7 +2504,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "cycle_flow"
       },
       "reel2": {
         "title": "Andrómeda viene a 110 km por segundo",
@@ -2220,7 +2532,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "star_forge",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2240,7 +2556,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "manim_template": "cycle_flow",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.17": {
@@ -2273,7 +2593,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "La fórmula que aún guía naves espaciales",
@@ -2297,7 +2621,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "star_forge",
+        "accent": "gold",
+        "manim_template": "three_gates"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2308,7 +2636,7 @@
         ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "WAVE_FIELD",
-        "accent": "gold",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.17_youtube_intro3d.mp4",
@@ -2317,7 +2645,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.18": {
@@ -2354,7 +2686,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "split_contrast"
       },
       "reel2": {
         "title": "El truco de caer para investigar en órbita",
@@ -2378,7 +2714,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "cells",
+        "accent": "emerald",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2389,7 +2729,7 @@
         ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "Prop_MiniBot",
-        "accent": "cyan",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.18_youtube_intro3d.mp4",
@@ -2398,7 +2738,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "split_contrast",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.19": {
@@ -2435,7 +2779,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "dna",
+        "accent": "emerald",
+        "manim_template": "cycle_flow"
       },
       "reel2": {
         "title": "El costo mensual de vivir en órbita",
@@ -2459,7 +2807,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "cells",
+        "accent": "emerald",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2479,7 +2831,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "dna",
+        "manim_template": "cycle_flow",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.20": {
@@ -2516,7 +2872,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "550 km/s para salir de nuestra galaxia",
@@ -2540,7 +2900,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2551,7 +2915,7 @@
         ],
         "part1_asset": "BLACKHOLE",
         "part2_asset": "Prop_Globe",
-        "accent": "amber",
+        "accent": "cyan",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.20_youtube_intro3d.mp4",
@@ -2560,7 +2924,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.21": {
@@ -2597,7 +2965,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "El planeta que logra sacar al Sol de su sitio",
@@ -2621,7 +2993,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "dawn",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2632,7 +3008,7 @@
         ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "Prop_Telescope",
-        "accent": "gold",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.21_youtube_intro3d.mp4",
@@ -2641,7 +3017,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.22": {
@@ -2678,7 +3058,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "accent": "gold",
+        "manim_template": "three_gates"
       },
       "reel2": {
         "title": "El secreto químico que delata vida en otros mundos",
@@ -2698,7 +3082,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "dawn",
+        "accent": "gold",
+        "manim_template": "three_gates"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2709,7 +3097,7 @@
         ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "Prop_Erlenmeyer",
-        "accent": "emerald",
+        "accent": "gold",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.22_youtube_intro3d.mp4",
@@ -2718,7 +3106,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "manim_template": "three_gates",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.23": {
@@ -2755,7 +3147,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "dna",
+        "accent": "emerald",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "La bacteria y el invento que alimentan al planeta",
@@ -2779,7 +3175,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "gates",
+        "accent": "gold",
+        "manim_template": "three_gates"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2799,7 +3199,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "08_bio_nanolab",
+        "variant": "dna",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.24": {
@@ -2836,7 +3240,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "accent": "gold",
+        "manim_template": "three_gates"
       },
       "reel2": {
         "title": "El truco con mercurio que probó que el aire pesa",
@@ -2860,7 +3268,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "dawn",
+        "accent": "gold",
+        "manim_template": "split_contrast"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2871,7 +3283,7 @@
         ],
         "part1_asset": "Prop_Beaker",
         "part2_asset": "Prop_Globe",
-        "accent": "cyan",
+        "accent": "gold",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.24_youtube_intro3d.mp4",
@@ -2880,7 +3292,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "manim_template": "three_gates",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.25": {
@@ -2917,7 +3333,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "Por qué las sondas humanas mueren en Venus",
@@ -2941,7 +3361,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "gates",
+        "accent": "gold",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -2952,7 +3376,7 @@
         ],
         "part1_asset": "PLANET_RING",
         "part2_asset": "STAR_CORE",
-        "accent": "amber",
+        "accent": "gold",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.25_youtube_intro3d.mp4",
@@ -2961,7 +3385,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.26": {
@@ -2998,7 +3426,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "Cuando el Sol golpea a 3,000 kilómetros por segundo",
@@ -3022,7 +3454,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "star_forge",
+        "accent": "gold",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3042,7 +3478,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.27": {
@@ -3079,7 +3519,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "accent": "gold",
+        "manim_template": "cycle_flow"
       },
       "reel2": {
         "title": "Las cinco capas invisibles que te salvan cada noche",
@@ -3103,7 +3547,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "dawn",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3114,7 +3562,7 @@
         ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "PLANET_RING",
-        "accent": "cyan",
+        "accent": "gold",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.27_youtube_intro3d.mp4",
@@ -3123,7 +3571,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "manim_template": "cycle_flow",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.28": {
@@ -3160,7 +3612,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "Cómo encerrar un plasma de 100 millones de grados",
@@ -3184,7 +3640,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "gates",
+        "accent": "gold",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3195,7 +3655,7 @@
         ],
         "part1_asset": "Prop_AtomModel",
         "part2_asset": "WAVE_FIELD",
-        "accent": "gold",
+        "accent": "cyan",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.28_youtube_intro3d.mp4",
@@ -3204,7 +3664,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.29": {
@@ -3245,7 +3709,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "La pista que delata si una estrella es joven o antigua",
@@ -3269,7 +3737,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "star_forge",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3289,7 +3761,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.30": {
@@ -3326,7 +3802,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "wave_filter"
       },
       "reel2": {
         "title": "Por qué las estrellas pequeñas viven mil veces más",
@@ -3346,7 +3826,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "collider",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3357,7 +3841,7 @@
         ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "PLANET_RING",
-        "accent": "crimson",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.30_youtube_intro3d.mp4",
@@ -3366,7 +3850,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "wave_filter",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.31": {
@@ -3399,7 +3887,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "three_gates"
       },
       "reel2": {
         "title": "De dónde salieron los elementos más pesados del cosmos",
@@ -3423,7 +3915,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "star_forge",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3434,7 +3930,7 @@
         ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_AtomModel",
-        "accent": "gold",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.31_youtube_intro3d.mp4",
@@ -3443,7 +3939,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "three_gates",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.32": {
@@ -3480,7 +3980,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "Por qué tu sangre lleva el cadáver del horno estelar",
@@ -3504,7 +4008,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "star_forge",
+        "accent": "gold",
+        "manim_template": "split_contrast"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3515,7 +4023,7 @@
         ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "Prop_AtomModel",
-        "accent": "crimson",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.32_youtube_intro3d.mp4",
@@ -3524,7 +4032,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.33": {
@@ -3561,7 +4073,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "blackhole",
+        "accent": "amber",
+        "manim_template": "wave_filter"
       },
       "reel2": {
         "title": "El material más raro del universo se llama pasta nuclear",
@@ -3581,7 +4097,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "collider",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3592,7 +4112,7 @@
         ],
         "part1_asset": "WAVE_FIELD",
         "part2_asset": "STAR_CORE",
-        "accent": "cyan",
+        "accent": "amber",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.33_youtube_intro3d.mp4",
@@ -3601,7 +4121,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "blackhole",
+        "manim_template": "wave_filter",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.34": {
@@ -3638,7 +4162,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "accent": "cosmic",
+        "manim_template": "three_gates"
       },
       "reel2": {
         "title": "La estrella que gira 716 veces en un solo segundo",
@@ -3662,7 +4190,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "gold",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3673,7 +4205,7 @@
         ],
         "part1_asset": "Prop_Lighthouse",
         "part2_asset": "STAR_CORE",
-        "accent": "cyan",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.34_youtube_intro3d.mp4",
@@ -3682,7 +4214,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "expansion",
+        "manim_template": "three_gates",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.35": {
@@ -3719,7 +4255,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "blackhole",
+        "accent": "amber",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "Qué le pasa a tu cuerpo cerca de un agujero negro",
@@ -3739,7 +4279,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "blackhole",
+        "accent": "amber",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3759,7 +4303,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "blackhole",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.36": {
@@ -3792,7 +4340,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "three_gates"
       },
       "reel2": {
         "title": "Por qué el James Webb necesitó un escudo congelado",
@@ -3816,7 +4368,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3827,7 +4383,7 @@
         ],
         "part1_asset": "Prop_Telescope",
         "part2_asset": "PLANET_RING",
-        "accent": "gold",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.36_youtube_intro3d.mp4",
@@ -3836,7 +4392,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "manim_template": "three_gates",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.37": {
@@ -3873,7 +4433,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "Cómo pesar algo totalmente invisible usando la luz",
@@ -3893,7 +4457,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3913,7 +4481,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.38": {
@@ -3946,7 +4518,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "cycle_flow"
       },
       "reel2": {
         "title": "La explosión que sirvió de regla cósmica y halló el Gran Desgarro",
@@ -3970,7 +4546,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "accent": "cosmic",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -3981,7 +4561,7 @@
         ],
         "part1_asset": "STAR_CORE",
         "part2_asset": "WAVE_FIELD",
-        "accent": "violet",
+        "accent": "cosmic",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.38_youtube_intro3d.mp4",
@@ -3990,7 +4570,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "02_deep_cosmos",
+        "variant": "cosmic_web",
+        "manim_template": "cycle_flow",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.39": {
@@ -4023,7 +4607,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "vault",
+        "accent": "gold",
+        "manim_template": "three_gates"
       },
       "reel2": {
         "title": "Así es como el Sol pierde peso para iluminarte",
@@ -4047,7 +4635,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "collider",
+        "accent": "cyan",
+        "manim_template": "scale_compare"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -4067,7 +4659,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "05_prototype_vault",
+        "variant": "vault",
+        "manim_template": "three_gates",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.40": {
@@ -4104,7 +4700,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "accent": "cyan",
+        "manim_template": "three_gates"
       },
       "reel2": {
         "title": "El gigante de 23,000 toneladas que construyen 35 países",
@@ -4128,7 +4728,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "collider",
+        "accent": "cyan",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -4148,7 +4752,11 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "03_quantum_atom_lab",
+        "variant": "orbitals",
+        "manim_template": "three_gates",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     },
     "1.41": {
@@ -4185,7 +4793,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "accent": "gold",
+        "manim_template": "scale_compare"
       },
       "reel2": {
         "title": "El efecto dominó del hielo que acelera el calentamiento",
@@ -4209,7 +4821,11 @@
             "kicker": "CLASE COMPLETA",
             "label": "YouTube"
           }
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "dawn",
+        "accent": "gold",
+        "manim_template": "wave_filter"
       },
       "youtube_intro_3d": {
         "required_3d_16x9": true,
@@ -4220,7 +4836,7 @@
         ],
         "part1_asset": "Prop_Globe",
         "part2_asset": "Prop_PottedPlant",
-        "accent": "emerald",
+        "accent": "gold",
         "auto_discovery": [
           "--intro3d-video",
           "engine/assets/intros/1.41_youtube_intro3d.mp4",
@@ -4229,8 +4845,13 @@
         "spoken_framing": [
           "conexiones_profesionales",
           "preguntas_reflexion"
-        ]
+        ],
+        "archetype": "07_ocean_earth_epic",
+        "variant": "compass",
+        "manim_template": "scale_compare",
+        "cinema_engine": "blender_5_0_1_archetypes_16x9_minterpolate_60fps"
       }
     }
-  }
+  },
+  "schema_version": "gold_standard_v4.2_archetypes_vtt_sync"
 }

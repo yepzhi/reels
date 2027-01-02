@@ -390,23 +390,38 @@ def build_generic_part(mod_id: str, part: str, f_count: int, fps: int):
 def main():
     args = parse_args()
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
-    f_count = max(12, int(spec.get("frame_count", 215)))
-    cm.clear_scene()
-    scene = bpy.context.scene
-    scene.frame_start = 1
-    scene.frame_end = f_count
-    cm.configure_render(
-        scene, fps=args.fps, samples=args.samples, res_scale=args.res_scale,
-        out_path=args.out, test_frame=args.test_frame, width=1920, height=1080,
-    )
-    if str(args.module).strip() == "0.4":
+    f_count = max(12, int(spec.get("frame_count", 360)))
+    mod_id = str(spec.get("module_id") or args.module).strip()
+    if mod_id == "0.4":
+        cm.clear_scene()
+        scene = bpy.context.scene
+        scene.frame_start = 1
+        scene.frame_end = f_count
+        cm.configure_render(
+            scene, fps=args.fps, samples=args.samples, res_scale=args.res_scale,
+            out_path=args.out, test_frame=args.test_frame, width=1920, height=1080,
+        )
         if args.part == "1":
             build_04_youtube_part1(f_count, args.fps)
         else:
             build_04_youtube_part2(f_count, args.fps)
-    else:
-        build_generic_part(str(args.module).strip(), args.part, f_count, args.fps)
-    cm.finish_render(scene, args.test_frame, args.out)
+        cm.finish_render(scene, args.test_frame, args.out)
+        return
+
+    import cinema_archetypes_3d as arch3d
+    spec.setdefault("width", 1920)
+    spec.setdefault("height", 1080)
+    arch3d.render_archetype_scene(
+        mod_id=mod_id,
+        slot=1,
+        mode="youtube",
+        spec=spec,
+        out_path=args.out,
+        fps=args.fps,
+        samples=args.samples,
+        res_scale=args.res_scale,
+        test_frame=args.test_frame,
+    )
 
 
 if __name__ == "__main__":

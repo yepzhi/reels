@@ -162,7 +162,8 @@ def _build_ocean_cleanup_barrier(f_count: int):
     cm.set_bezier_ease(debris_root, "BEZIER", "EASE_IN_OUT")
 
 
-def _build_ocean_cleanup_scene(f_count: int):
+def _build_ocean_cleanup_scene(f_count: int, pivot_u: float = 0.52):
+    pivot_f = max(16, min(f_count - 16, int(round(f_count * max(0.25, min(0.78, pivot_u))))))
     # Sky HDRI twilight_clouds.hdr real
     world = bpy.data.worlds.new("OceanCleanupWorld")
     bpy.context.scene.world = world
@@ -181,14 +182,17 @@ def _build_ocean_cleanup_scene(f_count: int):
         bg.inputs["Color"].default_value = (0.14, 0.24, 0.38, 1.0)
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
-    # Sol bajo dramático + relleno frío de cielo
+    # Sol bajo dramático que intensifica su brillo cálido justo en el pivote narrativo del VTT
     sun_d = bpy.data.lights.new("SunsetSun", type="SUN")
-    sun_d.energy = 5.6
-    sun_d.color = (1.0, 0.74, 0.42)
+    sun_d.energy = 5.2
+    sun_d.color = (1.0, 0.72, 0.40)
     sun_d.angle = math.radians(2.0)
     sun = bpy.data.objects.new("SunsetSun", sun_d)
     bpy.context.collection.objects.link(sun)
     sun.rotation_euler = (math.radians(74.0), math.radians(10.0), math.radians(146.0))
+    for fk, en in [(1, 4.8), (max(2, pivot_f - 10), 5.0), (min(f_count, pivot_f + 16), 7.2), (f_count, 6.4)]:
+        sun_d.energy = en
+        sun_d.keyframe_insert(data_path="energy", frame=fk)
     cm.add_light("OceanSkyFill", "AREA", (-7.0, -5.0, 12.0), 460, (0.58, 0.80, 1.0),
                  size=11.0, target=(0.0, 4.5, 0.5), glossy=False)
 
@@ -196,12 +200,36 @@ def _build_ocean_cleanup_scene(f_count: int):
     r061._build_volumetric_clouds(f_count)
     _build_ocean_cleanup_barrier(f_count)
 
+    # Panel holográfico 2K flotante sincronizado al pivote ("The Ocean Cleanup · 18 años")
+    try:
+        import cinema_archetypes_3d as arch3d
+        tex = arch3d._make_2k_panel_texture(
+            "0.6_r2_ocean",
+            "INGENIERÍA REAL · 18 AÑOS",
+            "THE OCEAN CLEANUP",
+            ["Barrera en U con corrientes", "Millones de kg retirados", "De idea joven a escala"],
+            accent_rgb=(56, 189, 248),
+            secondary_rgb=(250, 204, 21),
+            badge="PACÍFICO · LIVE",
+        )
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=(1.45, 5.2, 2.55), rotation=(math.pi / 2, 0.0, math.radians(-16)))
+        hud = bpy.context.active_object
+        cm.assign_mat(hud, arch3d._make_screen_mat("R062_OceanHUD", tex, 2.6))
+        cm.kf_scale(hud, 1, (0.01, 0.01, 1.0))
+        cm.kf_scale(hud, max(2, pivot_f - 10), (0.01, 0.01, 1.0))
+        cm.kf_scale(hud, min(f_count, pivot_f + 16), (2.25, 1.35, 1.0))
+        cm.kf_scale(hud, f_count, (2.35, 1.41, 1.0))
+        cm.set_bezier_ease(hud, "BEZIER", "EASE_IN_OUT")
+    except Exception:
+        pass
+
     # Cámara 32mm f/3.8: Crane Up + Dolly Forward desde las olas hacia el arco flotante al atardecer
     cam, tgt = cm.make_camera(lens=32.0, fstop=3.8, loc=(-2.2, -3.8, 1.55), target=(0.0, 4.4, 0.45))
     cm.kf_loc(cam, 1, (-2.8, -4.4, 1.38))
+    cm.kf_loc(cam, pivot_f, (-0.8, -2.2, 3.10))
     cm.kf_loc(cam, f_count, (1.1, -0.4, 5.25))
     cm.kf_loc(tgt, 1, (0.0, 3.8, 0.28))
-    cm.kf_loc(tgt, f_count, (0.2, 5.4, 0.85))
+    cm.kf_loc(tgt, f_count, (0.2, 5.4, 0.95))
     cm.set_bezier_ease(cam, "BEZIER", "EASE_IN_OUT")
     cm.set_bezier_ease(tgt, "BEZIER", "EASE_IN_OUT")
 
@@ -210,6 +238,7 @@ def main():
     args = parse_args()
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
     f_count = max(18, int(spec.get("frame_count", 420)))
+    pivot_u = float(spec.get("pivot_u", 0.52))
 
     cm.clear_scene()
     scene = bpy.context.scene
@@ -223,7 +252,7 @@ def main():
         out_path=args.out,
         test_frame=args.test_frame,
     )
-    _build_ocean_cleanup_scene(f_count)
+    _build_ocean_cleanup_scene(f_count, pivot_u=pivot_u)
     cm.finish_render(scene, args.test_frame, args.out)
 
 

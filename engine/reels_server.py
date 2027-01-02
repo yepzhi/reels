@@ -2217,6 +2217,18 @@ class ReelsHandler(BaseHTTPRequestHandler):
                     return self._json({"ok": False, "error": f"JSON inválido en disco: {exc}"}, 500)
             return self._json({"ok": True, "moduleId": mod_id, "exists": False, "storyboard": {"module_id": mod_id, "scenes": []}})
 
+        if path.startswith("/api/preview-3d/"):
+            rest = unquote(path[len("/api/preview-3d/"):]).strip("/")
+            parts = rest.split("/")
+            if len(parts) != 2 or not SAFE_KEY_RE.match(parts[0]) or not re.match(r"^f[123]\.png$", parts[1]):
+                return self._json({"ok": False, "error": "Ruta preview inválida"}, 400)
+            pdir = (EXPORT_DIR / "_preview3d" / parts[0]).resolve()
+            fpath = (pdir / parts[1]).resolve()
+            if fpath.parent != pdir or not fpath.is_file():
+                return self._json({"ok": False, "error": "Preview no encontrado"}, 404)
+            self._serve_file_with_range(fpath)
+            return
+
         if path.startswith("/api/file/"):
             fname = unquote(path[len("/api/file/"):])
             if not SAFE_NAME_RE.match(fname):
@@ -2358,6 +2370,12 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 return self._json({"ok": False, "error": "El guion no puede estar vacío"}, 400)
             EXPORT_DIR.mkdir(exist_ok=True)
             out_file = EXPORT_DIR / f"{mod_id}_reel{slot}.json"
+            prev_script = ""
+            if out_file.exists():
+                try:
+                    prev_script = str(json.loads(out_file.read_text(encoding="utf-8")).get("script") or "").strip()
+                except Exception:
+                    prev_script = ""
             s_title = str(body.get("title") or "").strip()
             s_hook = str(body.get("hook") or "").strip()
             s_ig = str(body.get("igCaption") or body.get("ig_caption") or "").strip()
@@ -2375,7 +2393,21 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "ig_caption": s_ig,
             }
             out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-            return self._json({"ok": True, "file": out_file.name, "data": payload})
+            tts_invalidated = False
+            if prev_script and prev_script != script_text:
+                for stale in (
+                    EXPORT_DIR / f"{mod_id}_reel{slot}.mp3",
+                    EXPORT_DIR / f"{mod_id}_reel{slot}.vtt",
+                    EXPORT_DIR / f"{mod_id}_reel{slot}_beats.json",
+                    EXPORT_DIR / f"{mod_id}_reel{slot}_tts.sha256",
+                ):
+                    try:
+                        if stale.exists():
+                            stale.unlink()
+                            tts_invalidated = True
+                    except Exception:
+                        pass
+            return self._json({"ok": True, "file": out_file.name, "ttsInvalidated": tts_invalidated, "data": payload})
 
         if parsed.path == "/api/published":
             key = str(body.get("key") or "").strip()
@@ -2408,33 +2440,120 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 "error": "Qwen está deshabilitado: los 468 guiones curados están protegidos y no se regeneran.",
             }, 403)
 
+        if parsed.path == "/api/preview-3d":
+            mod_id = str(body.get("moduleId") or "").strip()
+            slot = str(body.get("slot") or "1").strip()
+            mode = str(body.get("mode") or "reel").strip().lower()
+            if mode not in ("reel", "youtube"):
+                mode = "reel"
+            if not SAFE_MOD_RE.match(mod_id) or (mode == "reel" and (not SAFE_SLOT_RE.match(slot) or int(slot) > 20)):
+                return self._json({"ok": False, "error": "Parámetros inválidos"}, 400)
+            lp = _detect_live_progress()
+            if lp.get("active"):
+                return self._json({
+                    "ok": False,
+                    "error": f"GPU ocupada renderizando {lp.get('target')} ({lp.get('stage')}). Intenta el Preview 3D al terminar.",
+                }, 409)
+            blender_bin = shutil.which("blender")
+            if not blender_bin:
+                return self._json({"ok": False, "error": "Blender 5.0.1 no está instalado en la Mini PC"}, 500)
+
+            slug = mod_id.replace(".", "")
+            slug_u = mod_id.replace(".", "_")
+            key = f"{mod_id}_youtube" if mode == "youtube" else f"{mod_id}_reel{slot}"
+            pdir = EXPORT_DIR / "_preview3d" / key
+            pdir.mkdir(parents=True, exist_ok=True)
+
+            # Resolver escena 3D real (dedicada o 8 Arquetipos Cinema 3D)
+            if mode == "youtube":
+                cand = ROOT / "engine" / "scenes" / f"yt_{slug_u}_intro3d.py"
+                scene_script = cand if cand.is_file() else (ROOT / "engine" / "scenes" / "yt_intro3d_generic.py")
+                extra_cli = ["--module", mod_id] if scene_script.name == "yt_intro3d_generic.py" else []
+                spec_payload = {"frame_count": 360, "width": 1920, "height": 1080, "module_id": mod_id, "pivot_u": 0.48}
+            else:
+                cand = ROOT / "engine" / "scenes" / f"r{slug}_{slot}_intro3d.py"
+                scene_script = cand if cand.is_file() else (ROOT / "engine" / "scenes" / "reel_intro3d_generic.py")
+                extra_cli = ["--module", mod_id, "--slot", slot] if scene_script.name == "reel_intro3d_generic.py" else []
+                script_data = {}
+                sf = EXPORT_DIR / f"{mod_id}_reel{slot}.json"
+                if sf.exists():
+                    try:
+                        script_data = json.loads(sf.read_text(encoding="utf-8"))
+                    except Exception:
+                        script_data = {}
+                spec_payload = {
+                    "frame_count": 480,
+                    "module_id": mod_id,
+                    "slot": int(slot),
+                    "title": str(script_data.get("title") or ""),
+                    "script": str(script_data.get("script") or ""),
+                    "pivot_u": 0.48,
+                }
+
+            spec_path = pdir / "spec.json"
+            spec_path.write_text(json.dumps(spec_payload, ensure_ascii=False), encoding="utf-8")
+            fc = int(spec_payload["frame_count"])
+            sample_frames = [
+                ("f1.png", "Inicio (15%)", max(1, int(fc * 0.15))),
+                ("f2.png", "Giro VTT (55%)", max(2, int(fc * 0.55))),
+                ("f3.png", "Clímax (90%)", max(3, int(fc * 0.90))),
+            ]
+            archetype_info = scene_script.name
+            try:
+                sys.path.insert(0, str(ROOT / "engine" / "scenes"))
+                import cinema_archetypes_3d as arch3d
+                rcfg = arch3d.resolve_archetype_config(mod_id, slot=int(slot if mode == "reel" else 1), mode=mode, spec=spec_payload)
+                if scene_script.name in ("reel_intro3d_generic.py", "yt_intro3d_generic.py"):
+                    archetype_info = f"{rcfg['archetype']} ({rcfg['variant']})"
+                else:
+                    archetype_info = f"Dedicada: {scene_script.name}"
+            except Exception:
+                pass
+
+            out_frames = []
+            ts = int(time.time())
+            try:
+                for fn, lbl, fnum in sample_frames:
+                    out_png = pdir / fn
+                    subprocess.run(
+                        [
+                            blender_bin, "-b", "--factory-startup",
+                            "--python", str(scene_script),
+                            "--", "--spec", str(spec_path), "--out", str(out_png),
+                            "--fps", "30", "--samples", "8", "--res-scale", "45",
+                            "--test-frame", str(fnum), *extra_cli,
+                        ],
+                        check=True,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.PIPE,
+                        timeout=60,
+                    )
+                    out_frames.append({"label": lbl, "frame": fnum, "url": f"/api/preview-3d/{key}/{fn}?t={ts}"})
+            except Exception as exc:
+                return self._json({"ok": False, "error": f"Falló Preview 3D: {exc}"}, 500)
+
+            return self._json({
+                "ok": True,
+                "key": key,
+                "mode": mode,
+                "engine": archetype_info,
+                "frames": out_frames,
+            })
+
         if parsed.path == "/api/render":
             mod_id = str(body.get("moduleId") or "").strip()
             slot = str(body.get("slot") or "1").strip()
-            # Locked Reel render settings (gold_standard_v4_final · 60fps permanente · Dalia MX)
-            engine = "hyperframes"
-            fps = 60
-            rate = "+0%"
+            # Locked Reel render settings (gold_standard_v4_final · 60fps permanente · Dalia MX +3%)
             if not SAFE_MOD_RE.match(mod_id) or not SAFE_SLOT_RE.match(slot) or int(slot) > 20:
                 return self._json({"ok": False, "error": "Parámetros inválidos"}, 400)
             script_rel = f"exportar/{mod_id}_reel{slot}.json"
             if not (ROOT / script_rel).exists():
                 return self._json({"ok": False, "error": f"Primero genera o guarda el guion ({script_rel})"}, 400)
-            gold_slug = mod_id.replace(".", "")
-            gold_under = mod_id.replace(".", "_")
-            gold_candidates = [
-                ROOT / "engine" / f"render_{gold_slug}_reel{slot}_gold.py",
-                ROOT / "engine" / f"render_{gold_under}_reel{slot}_gold.py",
+            cmd = [
+                PYTHON_BIN, str(ROOT / "engine" / "render_reel_gold_v4.py"),
+                "--module", mod_id,
+                "--slot", slot,
             ]
-            gold_script = next((p for p in gold_candidates if p.is_file()), None)
-            if gold_script is not None:
-                cmd = [PYTHON_BIN, str(gold_script)]
-            else:
-                cmd = [
-                    PYTHON_BIN, str(ROOT / "engine" / "render_reel_gold_v4.py"),
-                    "--module", mod_id,
-                    "--slot", slot,
-                ]
             job = _record_job("render", f"{mod_id}_reel{slot}", cmd)
             _enqueue_job(job, cmd)
             return self._json({"ok": True, "job": job, "queueLength": RENDER_QUEUE.qsize()}, 202)

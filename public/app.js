@@ -1166,6 +1166,48 @@
     }
   });
 
+  async function runPreview3D(mode) {
+    if (!state.selectedModuleId) return;
+    const areaId = mode === "youtube" ? "yt-preview3d-area" : "ed-preview3d-area";
+    const btnId = mode === "youtube" ? "btn-preview-3d-yt" : "btn-preview-3d-reel";
+    const area = document.getElementById(areaId);
+    const btn = document.getElementById(btnId);
+    if (!area || !btn) return;
+    btn.disabled = true;
+    area.hidden = false;
+    area.innerHTML = `<p class="muted" style="margin:0;">⏳ Generando Preview 3D rápido (3 cuadros en ~12 s en Blender 5.0.1)…</p>`;
+    try {
+      const res = await postJson("/api/preview-3d", {
+        moduleId: state.selectedModuleId,
+        slot: state.selectedSlot,
+        mode
+      });
+      const frames = Array.isArray(res?.frames) ? res.frames : [];
+      area.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;color:#7dd3fc;">👁️ Preview 3D · ${escapeHtml(res?.engine || "Cinema 3D")}</strong>
+          <button type="button" class="btn-secondary btn-sm" onclick="document.getElementById('${areaId}').hidden=true">Cerrar</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+          ${frames.map(fr => `
+            <div style="background:#070b14;border-radius:10px;padding:6px;border:1px solid rgba(148,163,184,0.22);text-align:center;">
+              <img src="${MINIPC_API}${fr.url}" alt="${escapeHtml(fr.label)}" style="width:100%;height:auto;border-radius:7px;display:block;margin-bottom:4px;" />
+              <span class="muted" style="font-size:11px;">${escapeHtml(fr.label)}</span>
+            </div>
+          `).join("")}
+        </div>`;
+      showToast(`👁️ Preview 3D listo (${res?.engine || "Blender 3D"})`);
+    } catch (err) {
+      area.innerHTML = `<p style="margin:0;color:#fda4af;font-size:13px;">⚠️ ${escapeHtml(err.message)}</p>`;
+      showToast(`Preview 3D: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById("btn-preview-3d-reel")?.addEventListener("click", () => runPreview3D("reel"));
+  document.getElementById("btn-preview-3d-yt")?.addEventListener("click", () => runPreview3D("youtube"));
+
   document.getElementById("btn-render-mp4").addEventListener("click", async () => {
     if (!state.selectedModuleId) return;
     const mod = (state.catalog?.modules || []).find(m => m.id === state.selectedModuleId);

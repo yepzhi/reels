@@ -125,11 +125,11 @@
     "slot": 2,
     "title": "Con 18 años diseñó una barrera para limpiar el océano",
     "voice": "es-MX-DaliaNeural",
-    "hook": "Equivocarte al diseñar un prototipo no significa que fallaste. En ingeniería, el fallo es parte del plano.",
+    "hook": "¿Crees que para cambiar el mundo necesitas un laboratorio millonario y 40 años de carrera?",
     "script": "¿Crees que para cambiar el mundo necesitas un laboratorio millonario y cuarenta años de carrera? En dos mil trece, un joven de apenas dieciocho años miró un mar lleno de plástico y diseñó una barrera flotante usando las propias corrientes oceánicas. Hoy ese proyecto, The Ocean Cleanup, ha retirado millones de kilos de basura del Pacífico. Ese es el verdadero poder de un agente de cambio STEM: no esperar a que alguien más arregle el problema. Empiezas observando una crisis cerca de ti: agua contaminada, basura, calor extremo o desperdicio de energía. Pruebas un prototipo pequeño, fallas rápido, mejoras con datos reales y lo haces escalable. Un cuaderno, curiosidad y código pueden mover mucho más que mil quejas. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
     "visuals": "Montaje dinámico de 4 tarjetas numeradas sobre B-roll de laboratorio maker: prototipo fallando y reajustándose, diagrama de sistemas interconectados, impacto ambiental/social y replicación de una solución a escala.",
     "angle": "aplicacion_dato",
-    "ig_caption": "⚡ Equivocarte al diseñar un prototipo no significa que fallaste. En ingeniería, el fallo es parte del plano.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
+    "ig_caption": "⚡ ¿Crees que para cambiar el mundo necesitas un laboratorio millonario y 40 años de carrera?\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
   },
   {
     "module_id": "0.7",
@@ -145,79 +145,79 @@
   {
     "module_id": "0.7",
     "slot": 2,
-    "title": "Neosys Aeon: el marco abierto para pensar con evidencia",
+    "title": "Neosys Aeon: tu antivirus mental contra el ruido",
     "voice": "es-MX-DaliaNeural",
-    "hook": "¿Cómo construyes criterio propio en la era de la IA? JóvenesSTEM diseñó una arquitectura mental abierta para lograrlo.",
-    "script": "Para no navegar a ciegas entre algoritmos y sesgos cognitivos, en JóvenesSTEM creamos Neosys Aeon: un marco conceptual abierto pensado para fundamentar el pensamiento en la evidencia. Su núcleo son los 10 Principios del Cosmos, una guía ética y metodológica no dogmática para explorar la realidad sin caer en fanatismos. Se apoya en tres motores claros: la búsqueda de la verdad por encima de la comodidad cognitiva, el rigor metodológico para validar cada dato empírico, y una mentalidad constructora que traduce la ciencia en herramientas útiles para la sociedad. Más que teoría, es tu sistema de defensa intelectual para construir el futuro. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
-    "visuals": "Animación geométrica sobria de estilo científico formando un emblema limpio de nodos; aparecen tres bloques luminosos: Búsqueda de la verdad, Rigor metodológico y Mentalidad constructora sobre escenas de jóvenes analizando datos.",
+    "hook": "¿Cómo sabes que un video viral o una IA no te están manipulando ahora mismo? Necesitas un antivirus mental.",
+    "script": "¿Cómo sabes que un video viral o una IA no te están manipulando ahora mismo? Necesitas un antivirus mental. Para no navegar a ciegas entre algoritmos y sesgos cognitivos, en JóvenesSTEM diseñamos Neosys Aeon: un marco abierto para pensar con evidencia real. Su núcleo son los Diez Principios del Cosmos, una brújula ética y metodológica sin dogmas que se apoya en tres motores claros. Primero, poner la verdad por encima de la comodidad. Segundo, rigor empírico para comprobar cada fuente antes de compartirla. Y tercero, mentalidad constructora para convertir la ciencia en herramientas útiles. No es teoría escolar: es tu sistema de defensa intelectual para el futuro. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
+    "visuals": "Corredor de datos PBR + Ente IA con prisma hexagonal filtrando ruido en 3 motores (Verdad, Rigor, Construcción) + Manim 3 compuertas.",
     "angle": "aplicacion_dato",
-    "ig_caption": "⚡ ¿Cómo construyes criterio propio en la era de la IA? JóvenesSTEM diseñó una arquitectura mental abierta para lograrlo.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
+    "ig_caption": "⚡ ¿Cómo sabes que un video viral o una IA no te están manipulando ahora mismo? Necesitas un antivirus mental.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
   },
   {
     "module_id": "0.8",
     "slot": 1,
-    "title": "El inglés técnico no es un examen, es tu sistema operativo",
+    "title": "El 90% de la tecnología no nace en español",
     "voice": "es-MX-DaliaNeural",
-    "hook": "Muchos ven el inglés como una materia escolar más. En ciencia y tecnología, es el idioma en que opera todo el planeta.",
-    "script": "No importa si naciste en México, en Japón o en Alemania. Si quieres aportar a la ciencia y la tecnología de esta generación, existe un idioma común donde se programan computadoras, se escriben investigaciones académicas y se discuten estándares técnicos internacionales: el inglés. Desarrollar English STEM Literacy no es pasar un examen de gramática ni memorizar listas escolares; es obtener acceso al sistema operativo de la civilización científica de nuestra era. Sin esa llave, dependes de traducciones que siempre llegan tarde y pierdes contexto clave. Con ella, investigas, colaboras y te conectas directo con quienes están descubriendo y programando el mañana. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
-    "visuals": "Tres ventanas simultáneas de jóvenes en México, Japón y Alemania frente a laptops; sus líneas de código, artículos y mensajes se conectan en un nodo central con la frase English STEM Literacy en estética limpia.",
+    "hook": "El noventa por ciento de la tecnología que cambiará tu futuro no se publica primero en español.",
+    "script": "El noventa por ciento de la tecnología que cambiará tu futuro no se publica primero en español. Esperar traducciones te deja meses o años atrás del mundo real. Desde programar inteligencia artificial hasta leer estándares científicos internacionales, el inglés técnico es el idioma donde se diseña el mañana. Por eso, desarrollar English STEM Literacy no tiene nada que ver con pasar un examen de gramática aburrido ni memorizar verbos en la escuela. Es instalar el sistema operativo de la civilización científica en tu mente. Con esa llave dejas de consumir resúmenes de segunda mano y empiezas a investigar, programar y colaborar directo con quienes están construyendo el futuro. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
+    "visuals": "Escritorio cálido nocturno PBR con lámpara de latón + laptop 3D proyectando STEM_OS v1.0 en holograma 2K + Manim contraste Examen vs Sistema Operativo.",
     "angle": "gancho_conceptual",
-    "ig_caption": "⚡ Muchos ven el inglés como una materia escolar más. En ciencia y tecnología, es el idioma en que opera todo el planeta.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
+    "ig_caption": "⚡ El noventa por ciento de la tecnología que cambiará tu futuro no se publica primero en español.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
   },
   {
     "module_id": "0.8",
     "slot": 2,
     "title": "3 puertas que se abren al dominar el inglés STEM",
     "voice": "es-MX-DaliaNeural",
-    "hook": "La mayoría de los errores técnicos se resuelven leyendo una página oficial. Pero esa página casi siempre está en inglés.",
-    "script": "El inglés unificado en ciencia no nació por capricho, sino por necesidad de comunicación técnica: transmitir información precisa y directa sin ambigüedades. En la práctica, eso te abre tres puertas enormes. Primero, la lectura de documentación: consultar manuales y especificaciones oficiales para aprender herramientas y software de primera mano. Segundo, la colaboración en código abierto u Open Source, donde desarrolladores de todo el mundo construyen software público y libre. Tercero, la literatura científica: leer los artículos originales donde se publican los hallazgos antes de que nadie los resuma. Es tu pase directo a la primera fila tecnológica. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
-    "visuals": "Transición rápida por tres interfaces reales estilizadas: documentación técnica oficial, repositorio colaborativo Open Source con contribuciones globales y un paper científico destacado con palabras clave subrayadas.",
+    "hook": "Dominar el inglés técnico no te da una nota escolar: te abre tres puertas que casi nadie aprovecha.",
+    "script": "Dominar el inglés técnico no te da una nota escolar: te abre tres puertas que casi nadie aprovecha. El inglés en ciencia nació para comunicar ideas complejas con precisión quirúrgica, sin ambigüedades. Y en la práctica cambia por completo tu carrera. Primera puerta: documentación oficial, para aprender software, APIs y hardware directo de sus creadores, sin intermediarios. Segunda puerta: código abierto u Open Source, donde jóvenes y expertos de todo el planeta construyen tecnología pública juntos. Y tercera puerta: literatura científica original, para leer los descubrimientos el mismo día que se publican. Es tu pase directo a la primera fila tecnológica global. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
+    "visuals": "Globo PBR conectado por fibra óptica con 3 portales 2K luminosos (Docs/API, Open Source, Papers) + Manim 3 puertas.",
     "angle": "aplicacion_dato",
-    "ig_caption": "⚡ La mayoría de los errores técnicos se resuelven leyendo una página oficial. Pero esa página casi siempre está en inglés.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
+    "ig_caption": "⚡ Dominar el inglés técnico no te da una nota escolar: te abre tres puertas que casi nadie aprovecha.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
   },
   {
     "module_id": "0.9",
     "slot": 1,
-    "title": "La riqueza más valiosa del siglo XXI no está bajo tierra",
+    "title": "Una línea de código puede valer más que un pozo petrolero",
     "voice": "es-MX-DaliaNeural",
-    "hook": "Antes, una nación era rica por su territorio o su petróleo. Hoy el activo más poderoso nace dentro de la mente.",
-    "script": "En la economía del siglo XXI, la riqueza de un país ya no se define solo por sus kilómetros de territorio ni por materias primas como petróleo o minerales. Hoy el activo más valioso es la propiedad intelectual: el marco legal que protege las creaciones de la mente, desde patentes científicas hasta marcas y derechos de autor de software. Sin esa protección, cualquiera podría copiar años de investigación sin pagar el esfuerzo y nadie querría invertir en desarrollo tecnológico. Comprender este mundo es clave si algún día creas algo nuevo y quieres convertir una gran idea en una estrategia real de innovación. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
-    "visuals": "Contraste cinematográfico entre un pozo petrolero o mina y un laboratorio de diseño con planos digitales protegidos por un candado geométrico translúcido, simbolizando propiedad intelectual y patentes.",
+    "hook": "Hoy una sola línea de código o un diseño en tu laptop puede valer más que un pozo petrolero entero.",
+    "script": "Hoy una sola línea de código o un diseño en tu laptop puede valer más que un pozo petrolero entero. La riqueza real del siglo veintiuno ya no está escondida bajo tierra ni en kilómetros de territorio. El activo más poderoso del planeta es la propiedad intelectual: el escudo legal que protege las creaciones de tu mente, desde patentes científicas hasta marcas y derechos de autor de software. Sin ese blindaje, cualquiera podría copiar años de investigación en segundos y nadie invertiría en innovar. Entender cómo funciona te da el mapa para transformar una buena idea en un proyecto real, protegido y con valor en el mundo. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
+    "visuals": "Bóveda futurista PBR protegiendo un microchip dorado bajo cúpula cristalina con arcos 2K (Patentes, Software, Marcas) + Manim contraste.",
     "angle": "gancho_conceptual",
-    "ig_caption": "⚡ Antes, una nación era rica por su territorio o su petróleo. Hoy el activo más poderoso nace dentro de la mente.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
+    "ig_caption": "⚡ Hoy una sola línea de código o un diseño en tu laptop puede valer más que un pozo petrolero entero.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
   },
   {
     "module_id": "0.9",
     "slot": 2,
-    "title": "Los 3 filtros para saber si tu invento se puede patentar",
+    "title": "¿Inventaste algo genial? Tiene que pasar estos 3 filtros",
     "voice": "es-MX-DaliaNeural",
-    "hook": "Tener una idea genial no basta para registrarla. Si la publicas antes de tiempo, puedes perder la patente en segundos.",
-    "script": "¿Qué separa un proyecto curioso de una invención patentable? El mundo de las patentes evalúa tres requisitos legales muy concretos. Primero, novedad: tu invento no debe haber sido revelado públicamente en ninguna parte del mundo antes de presentar la solicitud. Segundo, actividad inventiva: la solución no puede resultar obvia para un experto en esa disciplina. Y tercero, aplicación industrial: debe poder fabricarse o utilizarse en algún tipo de industria física. Dominar estos tres filtros te da una estrategia de innovación real para proteger tus creaciones, evitar copias desleales y competir en el mercado tecnológico con respaldo legal. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
-    "visuals": "Un prototipo recorriendo tres compuertas visuales tipo escáner con sellos de aprobación: 1) Novedad (globo con señal de no publicado), 2) Actividad inventiva (engranaje no obvio) y 3) Aplicación industrial (fábrica/línea de producción).",
+    "hook": "¿Inventaste algo genial en tu cuarto y temes que una empresa gigante te lo copie? Pasa estos tres filtros.",
+    "script": "¿Inventaste algo genial en tu cuarto y temes que una empresa gigante te lo copie? Para que una idea pase de experimento curioso a invención patentable, debe superar tres filtros muy concretos. Primero, novedad absoluta: tu invento no puede haberse publicado antes en ningún rincón del mundo, ni siquiera en un video tuyo. Segundo, actividad inventiva: tu solución tiene que dar un salto creativo real que no resulte obvio para un experto. Y tercero, aplicación industrial: debe poder fabricarse o usarse en una industria física real. Dominar estos tres filtros convierte tu creatividad en una estrategia de innovación con respaldo legal. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
+    "visuals": "Línea de inspección 3D de prototipos con 3 arcos láser 2K (01 Novedad, 02 Salto Creativo, 03 Aplicación Industrial) + Manim 3 compuertas.",
     "angle": "aplicacion_dato",
-    "ig_caption": "⚡ Tener una idea genial no basta para registrarla. Si la publicas antes de tiempo, puedes perder la patente en segundos.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
+    "ig_caption": "⚡ ¿Inventaste algo genial en tu cuarto y temes que una empresa gigante te lo copie? Pasa estos tres filtros.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
   },
   {
     "module_id": "0.10",
     "slot": 1,
-    "title": "Un decálogo que sí te deja cambiar de opinión",
+    "title": "El código de 10 reglas donde equivocarte es un superpoder",
     "voice": "es-MX-DaliaNeural",
-    "hook": "¿Y si los mandamientos de la ciencia existieran para dudar de ellos mismos? Justo esa es su mayor fortaleza.",
-    "script": "La ciencia no es un catálogo frío de fórmulas, sino una postura ética frente a la realidad. Por eso Neosys Aeon resume su código operativo en Los 10 Mandamientos de la Ciencia, también llamados Los 10 Principios del Cosmos. A diferencia de un dogma rígido, este decálogo es revisable y no dogmático. Empieza honrando la verdad por encima de la comodidad: no adorar certezas falsas aunque incomoden. Cultiva la curiosidad antes de afirmar, la humildad cósmica frente a la inmensidad del universo y trata lo desconocido como una invitación a investigar, nunca como superstición. Un código pensado para mentes despiertas. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
-    "visuals": "Visual minimalista de diez constelaciones numeradas en romano (I–X) sobre fondo oscuro; se iluminan los primeros principios (verdad, curiosidad, humildad cósmica) con líneas limpias y efecto de lupa revisable.",
+    "hook": "¿Te imaginas un código de diez reglas donde cambiar de opinión no sea una derrota, sino tu mayor superpoder?",
+    "script": "¿Te imaginas un código de diez reglas donde cambiar de opinión no sea una derrota, sino tu mayor superpoder? La ciencia real no es una lista fría de fórmulas, sino una actitud viva frente a la realidad. Por eso Neosys Aeon reúne los Diez Mandamientos de la Ciencia, un decálogo abierto y revisable que rechaza cualquier dogma ciego. Empieza honrando la verdad por encima de la comodidad, incluso cuando contradice lo que ya creías. Te entrena para preguntar antes de afirmar, practicar humildad cósmica frente al universo y ver lo desconocido como una invitación a investigar, nunca como miedo ni superstición. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
+    "visuals": "Océano al atardecer con brújula de cristal/latón y 10 glifos luminosos orbitales reconfigurándose + Manim filtro de ondas.",
     "angle": "gancho_conceptual",
-    "ig_caption": "⚡ ¿Y si los mandamientos de la ciencia existieran para dudar de ellos mismos? Justo esa es su mayor fortaleza.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
+    "ig_caption": "⚡ ¿Te imaginas un código de diez reglas donde cambiar de opinión no sea una derrota, sino tu mayor superpoder?\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
   },
   {
     "module_id": "0.10",
     "slot": 2,
-    "title": "De polvo de estrellas a constructor de soluciones",
+    "title": "Eres polvo de estrellas, pero decides qué construir",
     "voice": "es-MX-DaliaNeural",
-    "hook": "Los 10 principios siguen una ruta exacta: empiezan ordenando tu mente y terminan protegiendo al planeta entero.",
-    "script": "Los 10 Mandamientos de la Ciencia no están en desorden. Los primeros cinco forman la disciplina interior: verdad, curiosidad, pertenencia estelar —recordar que somos polvo de estrellas con conciencia—, evidencia como filtro contra el autoengaño y humildad cósmica. Los siguientes cinco nos sacan al mundo colectivo: cuidar la Tierra como nuestro único hogar comprobado, respetar toda forma de vida como límite ético de la tecnología, ver el misterio como invitación, compartir el conocimiento como luz y no como monopolio, y finalmente ser constructor. Todo sigue una cadena simple: comprender, validar y aplicar para mejorar la realidad. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
-    "visuals": "Diagrama vertical en dos bloques: Principios I–V iluminando la silueta de una mente humana con estrellas adentro; Principios VI–X expandiéndose hacia la Tierra, vida y comunidad. Cierre con las tres palabras cinéticas: Comprender → Validar → Aplicar.",
+    "hook": "Eres literalmente átomos forjados en estrellas muertas... pero lo que importa es qué construyes con ellos.",
+    "script": "Eres literalmente átomos forjados en estrellas muertas... pero lo que de verdad importa es qué construyes con ellos. Los Diez Mandamientos de la Ciencia siguen una arquitectura simple dividida en dos mitades. Los primeros cinco forjan tu disciplina interior: buscar la verdad, cultivar curiosidad, recordar tu origen estelar, filtrar el autoengaño con evidencia y mantener humildad cósmica. Los siguientes cinco te lanzan al mundo real: cuidar la Tierra, respetar toda forma de vida como límite ético de la tecnología, abrazar el misterio, compartir el conocimiento como luz abierta y convertirte en constructor de soluciones. Comprender, validar y crear: así se cambia el futuro. Escucha este módulo completo en YouTube. Valida lo que aprendiste hoy y certifícate como JovenSTEM con el tutor de IA en jovenesstem.com.",
+    "visuals": "Núcleo estelar volumétrico PBR en forja cósmica con anillos expansivos dorados y HUD 2K (5 Interiores -> 5 Al Mundo) + Manim ciclo vivo.",
     "angle": "aplicacion_dato",
-    "ig_caption": "⚡ Los 10 principios siguen una ruta exacta: empiezan ordenando tu mente y terminan protegiendo al planeta entero.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
+    "ig_caption": "⚡ Eres literalmente átomos forjados en estrellas muertas... pero lo que importa es qué construyes con ellos.\n\n🎬 Clase completa en YouTube · Aprende gratis con tutor IA en 👉 jovenesstem.com\n\nCreado por @yepzhi · Síguenos en @jovenesstem\n#JovenesSTEM #STEM #EducacionSTEM #FuturoSTEM #CienciaYTecnologia"
   },
   {
     "module_id": "1.1",

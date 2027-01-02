@@ -19,6 +19,7 @@ Garantiza por arquitectura que ningún reel vuelva a caer a tarjetas básicas:
          foto circular de Alberto + 4 estándares.
 """
 import argparse
+import hashlib
 import html
 import json
 import math
@@ -94,12 +95,13 @@ def _load_reel_entry(mod_id: str, slot: int) -> dict:
     raise FileNotFoundError(f"No se encontró guion para {mod_id}_reel{slot}")
 
 
-def _load_guide_meta(mod_id: str, slot: int) -> tuple[str, list[dict]]:
-    """Devuelve (hud_label, act2_cards) desde `gold_guides_cap0_cap1.json`."""
+def _load_guide_meta(mod_id: str, slot: int) -> tuple[str, list[dict], dict]:
+    """Devuelve (hud_label, act2_cards, reel_guide_dict) desde `gold_guides_cap0_cap1.json`."""
     hud_label = f'<span class="hud-mod">MÓDULO {html.escape(mod_id)}</span> · JóvenesSTEM'
     cards: list[dict] = []
+    r_data: dict = {}
     if not GUIDES_JSON.exists():
-        return hud_label, cards
+        return hud_label, cards, r_data
     try:
         raw = json.loads(GUIDES_JSON.read_text(encoding="utf-8"))
         mod = (raw.get("modules") or {}).get(str(mod_id)) or {}
@@ -115,7 +117,23 @@ def _load_guide_meta(mod_id: str, slot: int) -> tuple[str, list[dict]]:
             cards = r_data["act2_cards"]
     except Exception:
         pass
-    return hud_label, cards
+    return hud_label, cards, r_data
+
+
+def _compute_pivot_u(cues: list, act1_dur: float, pivot_keywords: list[str] | None = None) -> float:
+    """Calcula el ratio normalizado [0.25..0.78] del pivote narrativo real en el VTT."""
+    kws = list(pivot_keywords or []) + [
+        "pero", "sin embargo", "ocean cleanup", "millones", "neosys", "sistema operativo",
+        "segunda puerta", "open source", "propiedad intelectual", "segundo", "actividad inventiva",
+        "verdad", "siguientes cinco", "evidencia", "en realidad", "por eso", "hoy",
+    ]
+    low_t = max(2.0, act1_dur * 0.25)
+    high_t = max(low_t + 1.0, act1_dur * 0.80)
+    for kw in kws:
+        t_hit = find_cue_time(cues, [kw], -1.0)
+        if low_t <= t_hit <= high_t:
+            return round(max(0.25, min(0.78, t_hit / max(1.0, act1_dur))), 3)
+    return 0.48
 
 
 def _detect_manim_scene_class(py_path: Path) -> str:
@@ -128,20 +146,29 @@ def _detect_manim_scene_class(py_path: Path) -> str:
 
 
 def ensure_tts(row: dict, audio_mp3: Path, vtt_file: Path, force: bool = False,
-               rate: str = "+3%", voice_audio: str = ""):
+               rate: str = "+3%", voice_audio: str = "") -> bool:
+    """Genera/actualiza voz + VTT. Devuelve True si el audio fue regenerado (para refrescar beats)."""
     if voice_audio:
         va = Path(voice_audio).expanduser().resolve()
         if not va.is_file():
             raise FileNotFoundError(f"No existe --voice-audio: {va}")
         shutil.copy2(va, audio_mp3)
         if not vtt_file.exists():
-            # Si el usuario subió su propia voz y no hay VTT, avisar sin fallar si ya existe VTT.
             print("==> AVISO: --voice-audio copiado; conserva o genera .vtt correspondiente.", flush=True)
-        return
-    if not force and audio_mp3.exists() and vtt_file.exists():
-        return
+        return True
+
     text = prepare_tts_text(str(row["script"]))
     voice = str(row.get("voice") or "es-MX-DaliaNeural")
+    hash_file = audio_mp3.with_name(audio_mp3.stem + "_tts.sha256")
+    cur_hash = hashlib.sha256(f"{text}|{voice}|{rate}".encode("utf-8")).hexdigest()
+    prev_hash = hash_file.read_text(encoding="utf-8").strip() if hash_file.exists() else ""
+
+    if not force and audio_mp3.exists() and vtt_file.exists() and prev_hash == cur_hash:
+        return False
+
+    if prev_hash and prev_hash != cur_hash:
+        print(f"==> Guion modificado detectado (SHA-256 distinto): regenerando voz + VTT ({rate})...", flush=True)
+
     venv_edge = ROOT / ".venv" / "bin" / "edge-tts"
     edge_bin = str(venv_edge) if venv_edge.exists() else "edge-tts"
     run(
@@ -153,6 +180,8 @@ def ensure_tts(row: dict, audio_mp3: Path, vtt_file: Path, force: bool = False,
         ],
         f"Generando voz + VTT edge-tts ({rate}) para {row.get('module_id')}_reel{row.get('slot', 1)}",
     )
+    hash_file.write_text(cur_hash + "\n", encoding="utf-8")
+    return True
 
 
 def main():
@@ -170,7 +199,7 @@ def main():
     slot = int(args.slot)
     slug = mod_id.replace(".", "")
     row = _load_reel_entry(mod_id, slot)
-    hud_label, act2_cards = _load_guide_meta(mod_id, slot)
+    hud_label, act2_cards, guide_slot = _load_guide_meta(mod_id, slot)
 
     audio_mp3 = EXPORT_DIR / f"{mod_id}_reel{slot}.mp3"
     vtt_file = EXPORT_DIR / f"{mod_id}_reel{slot}.vtt"
@@ -179,18 +208,21 @@ def main():
     out_final = EXPORT_DIR / f"{mod_id}_reel{slot}.mp4"
     base_mp4 = work_dir / f"base_{slug}_r{slot}.mp4"
 
-    ensure_tts(row, audio_mp3, vtt_file, force=args.regen_tts, rate=args.rate, voice_audio=args.voice_audio)
+    tts_regenerated = ensure_tts(row, audio_mp3, vtt_file, force=args.regen_tts, rate=args.rate, voice_audio=args.voice_audio)
     cues = _parse_vtt_cues(vtt_file)
     dur = round(get_dur(audio_mp3), 2)
 
     t_manim = max(12.5, min(19.5, round(dur * 0.36, 2)))
     t_mid = max(t_manim + 5.5, min(dur - 14.0, round(dur * 0.60, 2)))
+    t_proto = find_cue_time(cues, ["prototipo", "fallas", "datos reales", "segundo", "motores"], t_mid)
+    t_cierre = find_cue_time(cues, ["cuaderno", "quejas", "futuro", "conclusión", "criterio"], min(dur - 10.5, t_proto + 6.5))
     t_yt = find_cue_time(cues, ["youtube", "módulo completo", "modulo completo"], max(t_mid + 3.0, dur - 9.8))
     t_cta = find_cue_time(cues, ["valida", "certifícate", "jovenesstem"], max(t_yt + 2.6, dur - 6.6))
     t_click = round(t_cta + 1.55, 2)
+    pivot_u = _compute_pivot_u(cues, t_manim, guide_slot.get("pivot_keywords"))
     print(
-        f"==> Timings {mod_id}_reel{slot} ({dur:.2f}s): manim={t_manim:.2f} mid={t_mid:.2f} "
-        f"yt={t_yt:.2f} cta={t_cta:.2f}",
+        f"==> Timings {mod_id}_reel{slot} ({dur:.2f}s): manim={t_manim:.2f} pivot_u={pivot_u:.2f} "
+        f"mid={t_mid:.2f} yt={t_yt:.2f} cta={t_cta:.2f}",
         flush=True,
     )
 
@@ -206,7 +238,7 @@ def main():
             shutil.rmtree(work_dir)
         work_dir.mkdir(parents=True, exist_ok=True)
 
-    if (args.regen_tts or not beats_file.exists()) and MOTION_PY.exists():
+    if (args.regen_tts or tts_regenerated or not beats_file.exists()) and MOTION_PY.exists():
         run(
             [str(MOTION_PY), str(ROOT / "engine" / "librosa_beats.py"), "--audio", str(audio_mp3), "--dur", str(dur), "--out", str(beats_file)],
             f"Extrayendo beats Librosa para {mod_id}_reel{slot}",
@@ -214,7 +246,7 @@ def main():
     beats = list(json.loads(beats_file.read_text(encoding="utf-8")).get("beats") or []) if beats_file.exists() else []
 
     if not reuse_base:
-        # Auto-descubrir escena 3D PBR dedicada o usar motor genérico gold_standard_v4_final
+        # Auto-descubrir escena 3D PBR dedicada o usar motor genérico de 8 Arquetipos gold_standard_v4_final
         custom_b3d = ROOT / "engine" / "scenes" / f"r{slug}_{slot}_intro3d.py"
         generic_b3d = ROOT / "engine" / "scenes" / "reel_intro3d_generic.py"
         b3d_script = custom_b3d if custom_b3d.is_file() else generic_b3d
@@ -224,7 +256,17 @@ def main():
         p1_png = work_dir / "p1.png"
         p1_dir = work_dir / "p1"
         p1_dir.mkdir(parents=True, exist_ok=True)
-        p1_spec.write_text(json.dumps({"frame_count": p1_frames, "module_id": mod_id, "slot": slot}), encoding="utf-8")
+        p1_spec.write_text(json.dumps({
+            "frame_count": p1_frames,
+            "module_id": mod_id,
+            "slot": slot,
+            "title": str(row.get("title") or ""),
+            "script": str(row.get("script") or ""),
+            "pivot_u": pivot_u,
+            "archetype": str(guide_slot.get("archetype") or ""),
+            "variant": str(guide_slot.get("variant") or ""),
+            "accent": str(guide_slot.get("accent") or ""),
+        }, ensure_ascii=False), encoding="utf-8")
 
         b_cmd = [
             "blender", "-b", "--factory-startup",
@@ -263,9 +305,12 @@ def main():
             "slot": slot,
             "title": str(row.get("title") or ""),
             "hook": str(row.get("hook") or ""),
+            "manim_template": str(guide_slot.get("manim_template") or ""),
             "act2_cards": act2_cards,
             "start_offset": t_manim,
             "t_mid": t_mid,
+            "t_proto": t_proto,
+            "t_cierre": t_cierre,
             "t_yt": t_yt + 0.6,
         }, ensure_ascii=False), encoding="utf-8")
         manim_env = os.environ.copy()
@@ -583,8 +628,32 @@ def main():
     mixed = work_dir / "mix.m4a"
     final_audio = mix_audio_with_sfx(audio_mp3, sorted(sfx + beat_ev, key=lambda e: e["t"]), mixed, dur)
 
-    run(
-        [
+    founder_clip = Path(args.founder_clip).expanduser().resolve() if args.founder_clip else None
+    if founder_clip is None or not founder_clip.is_file():
+        cand_clip = EXPORT_DIR / "_founder_clips" / f"{mod_id}_reel{slot}.mp4"
+        founder_clip = cand_clip if cand_clip.is_file() else None
+
+    if founder_clip is not None:
+        print(f"==> Integrando burbuja PiP circular de Alberto (--founder-clip): {founder_clip.name}", flush=True)
+        fc_comp = (
+            f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=12,trim=0:{dur:.2f},setpts=PTS-STARTPTS,format=rgba[bg];"
+            f"[1:v]fps={FPS},trim=0:{dur:.2f},setpts=PTS-STARTPTS,format=rgba[hd];"
+            f"[bg][hd]overlay=0:0:shortest=1[base_hud];"
+            f"[3:v]fps={FPS},scale=220:220:force_original_aspect_ratio=increase,crop=220:220,format=yuva420p,"
+            f"geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='if(lte(hypot(X-110,Y-110),106),255,0)',"
+            f"setpts=PTS+{t_cta:.2f}/TB[pip];"
+            f"[base_hud][pip]overlay=x=804:y=680:enable='between(t,{t_cta:.2f},{dur:.2f})':eof_action=pass,format=yuv420p[v]"
+        )
+        ff_cmd = [
+            "ffmpeg", "-y",
+            "-i", str(base_mp4),
+            "-i", str(hud_mov),
+            "-i", str(final_audio),
+            "-stream_loop", "-1", "-i", str(founder_clip),
+            "-filter_complex", fc_comp,
+        ]
+    else:
+        ff_cmd = [
             "ffmpeg", "-y",
             "-i", str(base_mp4),
             "-i", str(hud_mov),
@@ -593,6 +662,10 @@ def main():
             f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=12,trim=0:{dur:.2f},setpts=PTS-STARTPTS,format=rgba[bg];"
             f"[1:v]fps={FPS},trim=0:{dur:.2f},setpts=PTS-STARTPTS,format=rgba[hd];"
             f"[bg][hd]overlay=0:0:shortest=1,format=yuv420p[v]",
+        ]
+
+    run(
+        ff_cmd + [
             "-map", "[v]", "-map", "2:a:0", "-r", str(FPS),
             "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p",
             "-c:a", "copy" if final_audio == mixed else "aac",

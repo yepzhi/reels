@@ -221,7 +221,7 @@
                   <label class="field">
                     <span>Velocidad de voz</span>
                     <select id="ed-rate" class="select" disabled>
-                      <option value="+0%" selected>Normal (+0%)</option>
+                      <option value="+3%" selected>Natural (+3% · Gold v4)</option>
                     </select>
                   </label>
                 </div>
@@ -232,8 +232,12 @@
                 <div class="ws-head">
                   <span class="step-pill emerald">Paso 3</span>
                   <h3>Video final (guardado en SSD)</h3>
-                  <button class="btn-primary" id="btn-render-mp4" type="button">🎬 Renderizar MP4</button>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn-secondary btn-sm" id="btn-preview-3d-reel" type="button">👁️ Preview 3D (3 cuadros)</button>
+                    <button class="btn-primary" id="btn-render-mp4" type="button">🎬 Renderizar MP4</button>
+                  </div>
                 </div>
+                <div id="ed-preview3d-area" hidden style="margin:10px 0 12px;padding:12px;border-radius:14px;background:rgba(15,23,42,0.72);border:1px solid rgba(56,189,248,0.35);"></div>
                 <div id="ed-inline-progress" class="inline-progress" hidden>
                   <div class="progress-track"><div class="progress-fill" id="ed-prog-fill" style="width:0%"></div></div>
                   <span class="muted" id="ed-prog-text">Preparando render…</span>
@@ -255,8 +259,12 @@
                   <div class="ws-head">
                     <span class="step-pill">16:9 HD</span>
                     <h3>Clase completa para YouTube</h3>
-                    <button class="btn-primary" id="btn-render-yt" type="button">🎬 Renderizar YouTube</button>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <button class="btn-secondary btn-sm" id="btn-preview-3d-yt" type="button">👁️ Preview 3D 16:9</button>
+                      <button class="btn-primary" id="btn-render-yt" type="button">🎬 Renderizar YouTube</button>
+                    </div>
                   </div>
+                  <div id="yt-preview3d-area" hidden style="margin:10px 0 12px;padding:12px;border-radius:14px;background:rgba(15,23,42,0.72);border:1px solid rgba(56,189,248,0.35);"></div>
                   <p class="muted" id="yt-lecture-stats" style="margin-bottom:12px;">Lectura completa: — palabras · ~— min</p>
                   <div class="settings-grid">
                     <label class="field">

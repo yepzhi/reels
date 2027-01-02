@@ -14,6 +14,7 @@ Renderizador YouTube 1080p (1920×1080, 16:9) de la LECTURA COMPLETA de un módu
 - Renderiza exportar/<id>_youtube.mp4 + exportar/<id>_youtube_meta.json (título, descripción SEO, tags)
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -496,8 +497,31 @@ def build_srt_and_ass(
     ass_path.write_text("\n".join(ass) + "\n", encoding="utf-8")
 
 
-def _render_yt_blender_intro(scene_script: Path, out_mp4: Path, dur_sec: float, fps: int = 60) -> Path | None:
-    """Ejecuta un script Blender 5.0.1 dedicado en 1920x1080 @ 24 spp y empaqueta a 60 fps."""
+def _compute_yt_pivot_u(entries: list[tuple[float, float, str]], act1_dur: float) -> float:
+    """Detecta el pivote narrativo real en los primeros segundos del VTT para sincronizar el 3D 16:9."""
+    kws = (
+        "pero", "sin embargo", "hoy", "por eso", "evidencia", "sistema", "energía",
+        "tecnología", "universo", "ciencia", "algoritmo", "patente", "inglés",
+    )
+    low_t = max(1.8, act1_dur * 0.25)
+    high_t = max(low_t + 1.0, act1_dur * 0.80)
+    for s, _e, txt in entries:
+        if s > high_t:
+            break
+        if s >= low_t and any(k in txt.lower() for k in kws):
+            return round(max(0.25, min(0.78, s / max(1.0, act1_dur))), 3)
+    return 0.48
+
+
+def _render_yt_blender_intro(
+    scene_script: Path,
+    out_mp4: Path,
+    dur_sec: float,
+    fps: int = 60,
+    spec_extra: dict | None = None,
+    extra_args: list[str] | None = None,
+) -> Path | None:
+    """Ejecuta un script Blender 5.0.1 (dedicado o 8 Arquetipos 16:9) a 1920x1080 @ 24 spp y empaqueta a 60 fps."""
     if not scene_script.is_file() or shutil.which("blender") is None:
         return None
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -508,18 +532,21 @@ def _render_yt_blender_intro(scene_script: Path, out_mp4: Path, dur_sec: float, 
         spec_json = td_p / "spec.json"
         blender_fps = 30
         frame_count = max(30, int(round(dur_sec * blender_fps)))
-        spec_json.write_text(json.dumps({"frame_count": frame_count, "width": 1920, "height": 1080}), encoding="utf-8")
+        payload = {"frame_count": frame_count, "width": 1920, "height": 1080}
+        if spec_extra:
+            payload.update(spec_extra)
+        spec_json.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         try:
-            print(f"==> Blender 5.0.1 YouTube 16:9 ({frame_count} frames · {dur_sec:.1f}s @ 24spp)", flush=True)
-            subprocess.run(
-                [
-                    "blender", "-b", "--factory-startup",
-                    "--python", str(scene_script),
-                    "--", "--spec", str(spec_json), "--out", str(frames_dir / "frame.png"),
-                    "--fps", str(blender_fps), "--samples", "24", "--res-scale", "100",
-                ],
-                check=True,
-            )
+            print(f"==> Blender 5.0.1 YouTube 16:9 ({scene_script.name}, {frame_count} frames · {dur_sec:.1f}s @ 24spp)", flush=True)
+            cmd = [
+                "blender", "-b", "--factory-startup",
+                "--python", str(scene_script),
+                "--", "--spec", str(spec_json), "--out", str(frames_dir / "frame.png"),
+                "--fps", str(blender_fps), "--samples", "24", "--res-scale", "100",
+            ]
+            if extra_args:
+                cmd.extend(extra_args)
+            subprocess.run(cmd, check=True)
             pngs = sorted((frames_dir / "frame").glob("frame_*.png")) or sorted(frames_dir.glob("*.png"))
             if not pngs:
                 return None
@@ -550,6 +577,8 @@ def main():
     parser.add_argument("--fps", type=int, default=60, help="FPS de salida (60 default permanente)")
     parser.add_argument("--no-intro3d", action="store_true", help="Omite el intro Acto 1 (gold_standard_v4_final)")
     parser.add_argument("--intro3d-video", default="", help="Ruta opcional a un intro 16:9 Blender 5.0.1 / Three.js fotorrealista para Acto 1")
+    parser.add_argument("--founder-clip", default="", help="Ruta opcional a clip corto real de Alberto (PiP circular en cierre)")
+    parser.add_argument("--regen-tts", action="store_true", help="Forzar regeneración de audio/subtítulos TTS")
     args = parser.parse_args()
 
     mod, ch_title = load_module(args.module)
@@ -580,37 +609,56 @@ def main():
     meta_file = EXPORT_DIR / f"{mod_id}_youtube_meta.json"
 
     voice = "es-MX-DaliaNeural"
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    tts_cache_json = CACHE_DIR / f"_yt_tts_{mod_id}.json"
+    narration_hash = hashlib.sha256(f"{narration}|{voice}|{args.rate}".encode("utf-8")).hexdigest()
     all_entries = []
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td)
-        mp3_parts = []
-        offset = 0.0
-        for i, ch_text in enumerate(chunks):
-            p_mp3 = tmp / f"part_{i}.mp3"
-            p_vtt = tmp / f"part_{i}.vtt"
-            print(f"==> Edge TTS segmento {i + 1}/{len(chunks)} ({len(ch_text)} chars)...", flush=True)
-            subprocess.run(
-                [
-                    edge_bin, "--voice", voice, f"--rate={args.rate}",
-                    "--text", ch_text,
-                    "--write-media", str(p_mp3),
-                    "--write-subtitles", str(p_vtt),
-                ],
-                check=True,
-            )
-            mp3_parts.append(p_mp3)
-            all_entries.extend(parse_vtt_entries(p_vtt, offset_sec=offset))
-            offset += get_duration(p_mp3)
+    cached_ok = False
+    if not args.regen_tts and audio_mp3.exists() and tts_cache_json.exists():
+        try:
+            c_obj = json.loads(tts_cache_json.read_text(encoding="utf-8"))
+            if c_obj.get("hash") == narration_hash and isinstance(c_obj.get("entries"), list) and c_obj["entries"]:
+                all_entries = [(float(e[0]), float(e[1]), str(e[2])) for e in c_obj["entries"]]
+                cached_ok = True
+                print(f"==> Reutilizando audio TTS YouTube en caché (SHA-256 idéntico): {audio_mp3.name}", flush=True)
+        except Exception:
+            cached_ok = False
 
-        if len(mp3_parts) == 1:
-            audio_mp3.write_bytes(mp3_parts[0].read_bytes())
-        else:
-            concat_txt = tmp / "concat.txt"
-            concat_txt.write_text("\n".join(f"file '{p}'" for p in mp3_parts), encoding="utf-8")
-            subprocess.run(
-                ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(audio_mp3)],
-                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            )
+    if not cached_ok:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            mp3_parts = []
+            offset = 0.0
+            for i, ch_text in enumerate(chunks):
+                p_mp3 = tmp / f"part_{i}.mp3"
+                p_vtt = tmp / f"part_{i}.vtt"
+                print(f"==> Edge TTS segmento {i + 1}/{len(chunks)} ({len(ch_text)} chars)...", flush=True)
+                subprocess.run(
+                    [
+                        edge_bin, "--voice", voice, f"--rate={args.rate}",
+                        "--text", ch_text,
+                        "--write-media", str(p_mp3),
+                        "--write-subtitles", str(p_vtt),
+                    ],
+                    check=True,
+                )
+                mp3_parts.append(p_mp3)
+                all_entries.extend(parse_vtt_entries(p_vtt, offset_sec=offset))
+                offset += get_duration(p_mp3)
+
+            if len(mp3_parts) == 1:
+                audio_mp3.write_bytes(mp3_parts[0].read_bytes())
+            else:
+                concat_txt = tmp / "concat.txt"
+                concat_txt.write_text("\n".join(f"file '{p}'" for p in mp3_parts), encoding="utf-8")
+                subprocess.run(
+                    ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(audio_mp3)],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                )
+        tts_cache_json.write_text(
+            json.dumps({"hash": narration_hash, "entries": all_entries}, ensure_ascii=False),
+            encoding="utf-8",
+        )
 
     total_dur = get_duration(audio_mp3)
     print(f"==> Audio completo: {total_dur:.2f}s ({total_dur/60:.1f} min)", flush=True)
@@ -628,6 +676,8 @@ def main():
         asset_intro_1 = ROOT / "engine" / "assets" / "intros" / f"{mod_id}_youtube_intro3d.mp4"
         asset_intro_2 = ROOT / "engine" / "assets" / "intros" / f"{mod_id}_youtube_intro3d_clean.mp4"
         blender_script = ROOT / "engine" / "scenes" / f"yt_{mod_id.replace('.', '_')}_intro3d.py"
+        generic_yt_3d = ROOT / "engine" / "scenes" / "yt_intro3d_generic.py"
+        yt_pivot_u = _compute_yt_pivot_u(all_entries, t_split)
 
         if custom_intro is not None and custom_intro.is_file():
             intro3d_path = custom_intro
@@ -642,13 +692,30 @@ def main():
             intro_source = "assets_intro3d"
             print(f"==> Auto-detectado intro 3D 16:9 limpio en assets: {intro3d_path}", flush=True)
         elif blender_script.is_file():
-            print(f"==> Renderizando intro 3D Blender 5.0.1 16:9 ({blender_script.name}, 1920x1080 @ 24spp)...", flush=True)
+            print(f"==> Renderizando intro 3D Blender 5.0.1 16:9 dedicado ({blender_script.name}, 1920x1080 @ 24spp)...", flush=True)
             intro3d_path = _render_yt_blender_intro(
                 blender_script, CACHE_DIR / f"_yt_3d_intro_{mod_id}.mp4",
                 dur_sec=round(t_split + 0.45, 2), fps=args.fps,
+                spec_extra={"module_id": mod_id, "title": title, "pivot_u": yt_pivot_u},
             )
             if intro3d_path is not None:
-                intro_source = "blender_3d_16x9"
+                intro_source = "blender_3d_16x9_dedicated"
+        elif generic_yt_3d.is_file():
+            print(f"==> Renderizando intro 3D Blender 5.0.1 16:9 (8 Arquetipos Cinema 3D · pivot_u={yt_pivot_u:.2f})...", flush=True)
+            intro3d_path = _render_yt_blender_intro(
+                generic_yt_3d, CACHE_DIR / f"_yt_3d_intro_{mod_id}.mp4",
+                dur_sec=round(t_split + 0.45, 2), fps=args.fps,
+                spec_extra={
+                    "module_id": mod_id,
+                    "title": title,
+                    "script": full_text[:1200],
+                    "key_points": [normalize_subtitle_text(clean_for_tts(k)) for k in (mod.get("keyPoints") or [])[:4]],
+                    "pivot_u": yt_pivot_u,
+                },
+                extra_args=["--module", mod_id],
+            )
+            if intro3d_path is not None:
+                intro_source = "blender_3d_16x9_archetype"
 
         if intro3d_path is None:
             intro3d_path = build_youtube_manim_intro(
@@ -872,6 +939,31 @@ def main():
             ],
             check=True,
         )
+
+    # Si se pasó --founder-clip (o existe exportar/_founder_clips/<mod>_youtube.mp4), agregar burbuja PiP circular en cierre CTA
+    founder_clip = Path(args.founder_clip).expanduser().resolve() if args.founder_clip else None
+    if founder_clip is None or not founder_clip.is_file():
+        cand_clip = EXPORT_DIR / "_founder_clips" / f"{mod_id}_youtube.mp4"
+        founder_clip = cand_clip if cand_clip.is_file() else None
+    if founder_clip is not None and out_mp4.is_file() and t_outro > 0.0:
+        print(f"==> Integrando burbuja PiP circular de Alberto en cierre YouTube: {founder_clip.name}", flush=True)
+        tmp_pip = out_mp4.with_name(f"._pip_{out_mp4.name}")
+        fc_pip = (
+            f"[1:v]fps={args.fps},scale=240:240:force_original_aspect_ratio=increase,crop=240:240,format=yuva420p,"
+            f"geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='if(lte(hypot(X-120,Y-120),116),255,0)',"
+            f"setpts=PTS+{t_outro:.2f}/TB[pip];"
+            f"[0:v][pip]overlay=x=1620:y=680:enable='between(t,{t_outro:.2f},{dur_safe:.2f})':eof_action=pass,format=yuv420p[vout]"
+        )
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(out_mp4), "-stream_loop", "-1", "-i", str(founder_clip),
+                "-filter_complex", fc_pip, "-map", "[vout]", "-map", "0:a:0",
+                "-r", str(args.fps), "-c:v", "libx264", "-crf", "21", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                "-c:a", "copy", "-movflags", "+faststart", "-shortest", str(tmp_pip),
+            ],
+            check=True,
+        )
+        tmp_pip.replace(out_mp4)
 
     # Save YouTube SEO metadata
     clean_ch = re.sub(r"\s+", " ", ch_title)

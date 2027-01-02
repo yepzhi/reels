@@ -87,3 +87,20 @@ Toques humanos integrados en ese mismo stack:
 - Cero cierres viejos con solo ícono de diploma (siempre el cierre **3D colorido con `jovenesstem.com` real + foto circular + 4 estándares**).
 - Nunca pronunciar `yepzhi.com` en el audio.
 - Nunca alterar ni borrar el histórico lanzado (`0.1_*`–`0.3_*`).
+
+
+---
+
+## Actualización Gold v4.2 — 8 Arquetipos 3D Cinematográficos + VTT Pivot Sync + YouTube Extrapolado
+
+Reglas permanentes aplicadas tanto a **Reels (9:16)** como a **YouTube (16:9)**:
+1. **Motor 3D Cinematográfico Universal (`engine/scenes/cinema_archetypes_3d.py`):**
+   - Cero props solitarios en fondo negro vacío. Todo reel y todo video de YouTube sin escena dedicada renderiza uno de los **8 Arquetipos Cinematográficos PBR** (`01_data_ai_corridor`, `02_deep_cosmos`, `03_quantum_atom_lab`, `04_warm_study_desk`, `05_prototype_vault`, `06_global_network`, `07_ocean_earth_epic`, `08_bio_nanolab`) con **texturas holográficas 2K dinámicas** generadas desde el título/guion real y diferenciación automática entre Reel 1 y Reel 2.
+2. **Sincronía al VTT (`pivot_u`):**
+   - `render_reel_gold_v4.py` y `render_youtube.py` detectan el segundo exacto de la palabra pivote narrativa en el VTT y pasan `pivot_u` a Blender para que el giro de luz/cámara/revelación ocurra exactamente cuando lo dice la voz.
+3. **5 Plantillas Visuales Manim 3Blue1Brown (`manim_reel_generic.py` y `manim_youtube_generic.py`):**
+   - `wave_filter`, `three_gates`, `scale_compare`, `cycle_flow`, `split_contrast` @ 60 fps nativos.
+4. **Caché TTS/VTT con auto-invalidación SHA-256:**
+   - Editar un guion en `yepzhi.com/reels` invalida automáticamente `.mp3`/`.vtt`/`_beats.json` y regenera voz + subtítulos exactos.
+5. **Preview 3D rápido (3 cuadros en ~12 s) y `--founder-clip`:**
+   - Endpoint `POST /api/preview-3d` en Mini PC + botón en `yepzhi.com/reels` para validar el Acto 1 3D antes de lanzar renders de 45 min, y soporte real de burbuja PiP circular de Alberto (`--founder-clip`) tanto en Reels como en YouTube.
