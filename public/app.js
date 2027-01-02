@@ -854,6 +854,7 @@
   // Ultra-low-bandwidth live progress + HW telemetry poller: 1 s ONLY while active, 0 polling when idle!
   let _liveProgTimer = null;
   let _wasLiveActive = false;
+  let _liveErrStreak = 0;
   function fmtEtaShort(sec) {
     if (sec == null || !isFinite(sec) || sec <= 0) return "";
     const m = Math.floor(sec / 60);
@@ -871,59 +872,70 @@
   }
   async function pollLiveProgress() {
     clearTimeout(_liveProgTimer);
+    _liveProgTimer = null;
     if (document.hidden) return;
-    let active = false;
+    let nextDelay = 0;
+    let abortId = null;
     try {
-      const r = await fetch(`${MINIPC_API}/api/live-progress`, { cache: "no-store" });
-      if (r.ok) {
-        const d = await r.json();
-        active = Boolean(d.active);
-        const bar = document.getElementById("global-job-bar");
-        if (active && bar) {
-          const pct = Math.max(1, Math.min(100, Number(d.pct || 0)));
-          const etaTxt = fmtEtaShort(d.etaSec);
-          const framesTxt = d.totalFrames ? ` · ${d.doneFrames || 0}/${d.totalFrames}f` : "";
-          bar.hidden = false;
-          bar.classList.remove("error");
-          const tEl = document.getElementById("job-bar-title");
-          const mEl = document.getElementById("job-bar-meta");
-          const fEl = document.getElementById("job-bar-fill");
-          const sEl = document.getElementById("job-bar-stage");
-          if (tEl) tEl.textContent = `⏳ Renderizando: ${d.target || ""}${d.queued ? ` (+${d.queued} en cola)` : ""}`;
-          if (mEl) mEl.textContent = `${pct.toFixed(1)}%`;
-          if (fEl) fEl.style.width = `${pct}%`;
-          if (sEl) sEl.textContent = `Etapa: ${d.stage || "procesando"}${framesTxt}${etaTxt}${fmtHwShort(d.hw)}`;
-          // Sincronizar también barra inline del Reel o YouTube abierto si coincide
-          const curMod = state.selectedModId;
-          const curKey = curMod ? reelKey(curMod, state.selectedSlot) : "";
-          if (d.target && d.target === curKey) {
-            if (state.selectedSlot === "youtube") {
-              const yp = document.getElementById("yt-inline-progress");
-              if (yp) {
-                yp.hidden = false;
-                document.getElementById("yt-prog-fill").style.width = `${pct}%`;
-                document.getElementById("yt-prog-text").textContent = `YouTube · ${d.stage || "procesando"} (${pct.toFixed(1)}%)${etaTxt}`;
-              }
-            } else {
-              const ep = document.getElementById("ed-inline-progress");
-              if (ep) {
-                ep.hidden = false;
-                document.getElementById("ed-prog-fill").style.width = `${pct}%`;
-                document.getElementById("ed-prog-text").textContent = `Renderizando MP4 · ${d.stage || "procesando"} (${pct.toFixed(1)}%)${etaTxt}`;
-              }
+      const ctrl = new AbortController();
+      abortId = setTimeout(() => ctrl.abort(), 4000);
+      const r = await fetch(`${MINIPC_API}/api/live-progress`, { cache: "no-store", signal: ctrl.signal });
+      clearTimeout(abortId);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const d = await r.json();
+      _liveErrStreak = 0;
+      const active = Boolean(d.active);
+      const bar = document.getElementById("global-job-bar");
+      if (active && bar) {
+        _wasLiveActive = true;
+        const pct = Math.max(1, Math.min(100, Number(d.pct || 0)));
+        const etaTxt = fmtEtaShort(d.etaSec);
+        const framesTxt = d.totalFrames ? ` · ${d.doneFrames || 0}/${d.totalFrames}f` : "";
+        bar.hidden = false;
+        bar.classList.remove("error");
+        const tEl = document.getElementById("job-bar-title");
+        const mEl = document.getElementById("job-bar-meta");
+        const fEl = document.getElementById("job-bar-fill");
+        const sEl = document.getElementById("job-bar-stage");
+        if (tEl) tEl.textContent = `⏳ Renderizando: ${d.target || ""}${d.queued ? ` (+${d.queued} en cola)` : ""}`;
+        if (mEl) mEl.textContent = `${pct.toFixed(1)}%`;
+        if (fEl) fEl.style.width = `${pct}%`;
+        if (sEl) sEl.textContent = `Etapa: ${d.stage || "procesando"}${framesTxt}${etaTxt}${fmtHwShort(d.hw)}`;
+        // Sincronizar también barra inline del Reel o YouTube abierto si coincide
+        const curMod = state.selectedModId;
+        const curKey = curMod ? reelKey(curMod, state.selectedSlot) : "";
+        if (d.target && d.target === curKey) {
+          if (state.selectedSlot === "youtube") {
+            const yp = document.getElementById("yt-inline-progress");
+            if (yp) {
+              yp.hidden = false;
+              document.getElementById("yt-prog-fill").style.width = `${pct}%`;
+              document.getElementById("yt-prog-text").textContent = `YouTube · ${d.stage || "procesando"} (${pct.toFixed(1)}%)${etaTxt}`;
+            }
+          } else {
+            const ep = document.getElementById("ed-inline-progress");
+            if (ep) {
+              ep.hidden = false;
+              document.getElementById("ed-prog-fill").style.width = `${pct}%`;
+              document.getElementById("ed-prog-text").textContent = `Renderizando MP4 · ${d.stage || "procesando"} (${pct.toFixed(1)}%)${etaTxt}`;
             }
           }
-        } else if (_wasLiveActive) {
-          _wasLiveActive = false;
-          syncFromMiniPC(false);
         }
-        _wasLiveActive = active;
+        nextDelay = 1000;
+      } else if (_wasLiveActive) {
+        _wasLiveActive = false;
+        syncFromMiniPC(false);
       }
-    } catch {}
-    // Solo consulta cada 1 s mientras hay render activo — 0 peticiones cuando está en reposo
-    _liveProgTimer = null;
-    if (active && !document.hidden) {
-      _liveProgTimer = setTimeout(pollLiveProgress, 1000);
+    } catch {
+      if (abortId) clearTimeout(abortId);
+      if (_wasLiveActive && _liveErrStreak < 15) {
+        _liveErrStreak += 1;
+        nextDelay = 2000;
+      }
+    }
+    // Solo consulta cada 1 s mientras hay render activo (2 s al reintentar) — 0 polling en reposo
+    if (nextDelay > 0 && !document.hidden) {
+      _liveProgTimer = setTimeout(pollLiveProgress, nextDelay);
     }
   }
 

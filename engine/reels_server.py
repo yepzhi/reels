@@ -1940,7 +1940,18 @@ def _render_local_repo_html() -> bytes:
   const liveHw = document.getElementById('live-hw-row');
   const ssdPillTxt = document.getElementById('ssd-pill-txt');
   let _wasLiveActive = false;
+  let _lastTarget = '';
+  let _errStreak = 0;
+  let _idleGraceDone = false;
   let _liveTimer = null;
+
+  function isVideoPlaying() {{
+    const vs = document.querySelectorAll('video');
+    for (let i = 0; i < vs.length; i++) {{
+      if (!vs[i].paused && !vs[i].ended) return true;
+    }}
+    return false;
+  }}
 
   function fmtEta(sec) {{
     if (sec == null || !isFinite(sec) || sec <= 0) return '';
@@ -1965,36 +1976,65 @@ def _render_local_repo_html() -> bytes:
   }}
 
   async function pollLiveLocal() {{
+    clearTimeout(_liveTimer);
+    _liveTimer = null;
     if (document.hidden) return;
-    let active = false;
+    let ctrl = null;
+    let abortId = null;
+    let nextDelay = 0;
     try {{
-      const r = await fetch('/api/live-progress', {{ cache: 'no-store' }});
-      if (r.ok) {{
-        const d = await r.json();
-        active = Boolean(d.active);
-        if (active && liveCard) {{
-          liveCard.hidden = false;
-          const pct = Math.max(1, Math.min(100, Number(d.pct || 0)));
-          if (liveTitle) liveTitle.textContent = 'Renderizando: ' + (d.target || '') + (d.queued ? ' (+' + d.queued + ' en cola)' : '');
-          if (livePct) livePct.textContent = pct.toFixed(1) + '%';
-          if (liveFill) liveFill.style.width = pct + '%';
-          if (liveStage) liveStage.textContent = 'Etapa: ' + (d.stage || 'procesando') + (d.totalFrames ? (' · frame ' + (d.doneFrames || 0) + '/' + d.totalFrames) : '');
-          if (liveEta) liveEta.textContent = fmtEta(d.etaSec);
-          renderHwChips(d.hw);
-        }} else if (liveCard) {{
+      ctrl = new AbortController();
+      abortId = setTimeout(() => ctrl.abort(), 4000);
+      const r = await fetch('/api/live-progress', {{ cache: 'no-store', signal: ctrl.signal }});
+      clearTimeout(abortId);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      _errStreak = 0;
+      const active = Boolean(d.active);
+      if (active && liveCard) {{
+        _idleGraceDone = false;
+        const curTarget = String(d.target || '');
+        if (_lastTarget && curTarget && curTarget !== _lastTarget && !isVideoPlaying()) {{
+          location.reload();
+          return;
+        }}
+        _lastTarget = curTarget;
+        _wasLiveActive = true;
+        liveCard.hidden = false;
+        const pct = Math.max(1, Math.min(100, Number(d.pct || 0)));
+        if (liveTitle) liveTitle.textContent = 'Renderizando: ' + curTarget + (d.queued ? ' (+' + d.queued + ' en cola)' : '');
+        if (livePct) livePct.textContent = pct.toFixed(1) + '%';
+        if (liveFill) liveFill.style.width = pct + '%';
+        if (liveStage) liveStage.textContent = 'Etapa: ' + (d.stage || 'procesando') + (d.totalFrames ? (' · frame ' + (d.doneFrames || 0) + '/' + d.totalFrames) : '');
+        if (liveEta) liveEta.textContent = fmtEta(d.etaSec);
+        renderHwChips(d.hw);
+        nextDelay = 1000;
+      }} else if (liveCard) {{
+        if (_wasLiveActive && !_idleGraceDone) {{
+          _idleGraceDone = true;
+          nextDelay = 2000;
+        }} else {{
           liveCard.hidden = true;
           if (liveHw) liveHw.hidden = true;
-          if (_wasLiveActive) {{
+          if (_wasLiveActive && !isVideoPlaying()) {{
             location.reload();
             return;
           }}
+          _wasLiveActive = false;
+          _lastTarget = '';
         }}
-        _wasLiveActive = active;
       }}
-    }} catch (e) {{}}
-    // 1 s ONLY while actively generating — 0 polling when idle!
-    if (active && !document.hidden) {{
-      _liveTimer = setTimeout(pollLiveLocal, 1000);
+    }} catch (e) {{
+      if (abortId) clearTimeout(abortId);
+      // Si había render activo y ocurrió un micro-corte Wi-Fi o timeout, reintentar automáticamente
+      if (_wasLiveActive && _errStreak < 15) {{
+        _errStreak += 1;
+        nextDelay = 2000;
+      }}
+    }}
+    // 1 s mientras hay render activo (2 s al reintentar) — 0 polling en reposo
+    if (nextDelay > 0 && !document.hidden) {{
+      _liveTimer = setTimeout(pollLiveLocal, nextDelay);
     }}
   }}
   pollLiveLocal();
