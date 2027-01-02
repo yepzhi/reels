@@ -738,8 +738,12 @@
       sideNode.classList.remove("offline");
       topText.textContent = `Mini PC yzai · ${state.health.diskFreeGb} GB libres`;
       sideSub.textContent = `${state.health.diskFreeGb} GB SSD · En línea`;
-      const localUrl = state.health.localUrl || "http://yzai.local:8790/local";
-      const lanIp = state.health.lanIp || "yzai.local";
+      const localUrl = state.health.localUrl || localStorage.getItem("reels_last_local_url") || "http://192.168.1.152:8790/local";
+      const lanIp = state.health.lanIp || localStorage.getItem("reels_last_lan_ip") || "192.168.1.152";
+      try {
+        if (state.health.localUrl) localStorage.setItem("reels_last_local_url", state.health.localUrl);
+        if (state.health.lanIp) localStorage.setItem("reels_last_lan_ip", state.health.lanIp);
+      } catch {}
       if (localBtn) localBtn.href = localUrl;
       if (mobileLocalBtn) mobileLocalBtn.href = localUrl;
       if (localSub) localSub.textContent = `LAN · ${lanIp}`;
@@ -757,6 +761,13 @@
       sideNode.classList.add("offline");
       topText.textContent = "Mini PC fuera de línea";
       sideSub.textContent = "Sin conexión";
+      try {
+        const savedUrl = localStorage.getItem("reels_last_local_url") || "http://192.168.1.152:8790/local";
+        const savedIp = localStorage.getItem("reels_last_lan_ip") || "192.168.1.152";
+        if (localBtn) localBtn.href = savedUrl;
+        if (mobileLocalBtn) mobileLocalBtn.href = savedUrl;
+        if (localSub) localSub.textContent = `LAN · ${savedIp}`;
+      } catch {}
     }
 
     // Global progress bar
