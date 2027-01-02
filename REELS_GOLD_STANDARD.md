@@ -66,18 +66,17 @@ Especificación final **bloqueada a `60 FPS` permanentes** para **TODOS los Reel
 
 ---
 
-## 3. Reglas de Enfoque Humano (`gold_standard_v4_final` · Activo permanente)
-Para que los reels se sientan cercanos, memorables y humanos (sin perder rigor técnico ni términos clave):
-1. **Escenas de vida real según temática:**
-   - **Temas físicos / naturaleza / ciencia dura** (océano, espacio, estrellas, laboratorio): **Blender 5.0.1 PBR / Three.js + Manim**, integrando **personajes humanos 3D reales** (MPFB / MakeHuman: manos, escritorios, cuartos de noche, personas reales viviendo la historia) cuando aplique a la narrativa.
-   - **Temas humanos / digitales / mindset** (redes, desinformación, ética, patentes, inglés): **Modo HyperFrames Editorial Premium Humano** (100% HTML/SVG/GSAP + grano fílmico @ 60 fps, ~2 min), con interfaces cotidianas reales (feed nocturno, chats, notificaciones), tipografía cinética y fotos/clips reales.
-2. **Guion y voz conversacionales (`+3%` por defecto):**
-   - Escribir de tú a tú con ejemplos cotidianos reales, **conservando términos técnicos precisos clave** (ej. *sesgo de confirmación*, *razonamiento motivado*, *brújula metodológica*).
-   - Velocidad natural Edge TTS **`--rate=+3%`** (antes `+6%`) con pausas de respiro entre ideas, y soporte para **audio grabado por Alberto (`--voice-audio <ruta.mp3>`)**.
-3. **Presencia real de Alberto en cámara (opcional):**
-   - Además de la foto circular al cierre, soporte para **clip corto real (3–5 s) o burbuja PiP (`--founder-clip <ruta.mp4>`)** presentando el gancho o cerrando el video.
-4. **Look cálido y cercano:**
-   - Combinar la estética oscura/cinematográfica con **iluminación cálida natural** (lámpara de escritorio, luz de ventana, atardecer, reflejo cálido de pantalla) sobre paleta medianoche cálida + acentos ámbar/dorado (`#f59e0b` / `#fde68a`), evitando saturar con neón frío sci-fi.
+## 3. Flujo de Producción Bloqueado + Enfoque Humano (`gold_standard_v4_final`)
+**Único flujo oficial de producción** (confirmado tras pruebas comparativas — no sustituir por reels 2D puros):
+- **Acto 1 · Pro 3D fotorrealista** (`Blender 5.0.1 PBR`, `1080×1920 @ 24 spp`, Motion Blur, volumétricos, `Ocean Modifier` res 16, **interpolación óptica `minterpolate` 30→60 fps**).
+- **Acto 2 · Explicador vectorial STEM** (`Manim Community v0.22.1` Estilo 3Blue1Brown @ `60 fps` nativos).
+- **Acto 3 / Capa global · HyperFrames** (`HUD MÓDULO`, subtítulos `+30%` `68/60/54 px` @ `bottom: 340px`, márgenes `-10%`, YouTube 2.5D `youtube.com/@jovenesstem`, CTA click 3D colorido, foto circular y 4 estándares).
+
+Toques humanos integrados en ese mismo stack:
+1. **Escenas humanas en 3D:** incluir personajes/manos/escritorios/cuartos reales (MPFB / MakeHuman en Blender 5.0.1) cuando aplique a la historia.
+2. **Guion y voz conversacionales (`+3%` por defecto):** de tú a tú conservando términos técnicos clave precisos, ritmo natural **`--rate=+3%`** y soporte para **`--voice-audio <tu_audio.mp3>`**.
+3. **Presencia real de Alberto en cámara (opcional):** soporte para **`--founder-clip <tu_clip.mp4>`** al inicio o cierre.
+4. **Look cálido y cercano:** iluminación cálida natural (lámpara, ventana, atardecer) sobre atmósfera oscura cinematográfica, evitando exceso de neón frío sci-fi.
 
 ---
 
