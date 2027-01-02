@@ -42,7 +42,6 @@ from sfx_engine import mix_audio_with_sfx
 
 FPS = 60
 REGISTRY_BLOCKS = [
-    "aurora",
     "x-post",
     "macos-notification",
     "message-thread-reveal",
@@ -252,10 +251,15 @@ def main():
                 radial-gradient(880px 820px at 18% 74%, rgba(56, 189, 248, 0.16) 0%, transparent 58%),
                 linear-gradient(175deg, #0b1326 0%, #070b14 60%, #050811 100%);
   }}
-  .aurora-bg {{
-    position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
-    transform: translate(-50%, -50%) rotate(90deg) scale(1.08);
-    opacity: 0.42; z-index: 1; pointer-events: none;
+  .aurora-orb-a {{
+    position: absolute; top: -180px; right: -160px; width: 920px; height: 920px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(250, 204, 21, 0.08) 45%, transparent 72%);
+    z-index: 1; pointer-events: none;
+  }}
+  .aurora-orb-b {{
+    position: absolute; bottom: -160px; left: -180px; width: 920px; height: 920px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(139, 92, 246, 0.12) 48%, transparent 74%);
+    z-index: 1; pointer-events: none;
   }}
   .block-slot {{
     position: absolute; inset: 0; z-index: 12; opacity: 0; pointer-events: none;
@@ -298,10 +302,9 @@ def main():
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{dur:.2f}" data-width="1080" data-height="1920">
-  <!-- Fondo oficial WebGPU del registro HyperFrames (`aurora`) -->
-  <div class="clip aurora-bg" data-start="0" data-duration="{dur:.2f}" data-track-index="0"
-       data-composition-id="aurora" data-composition-src="compositions/aurora.html"
-       data-layout-allow-overflow></div>
+  <!-- Fondo aurora animado (sin WebGPU para compatibilidad total en Chrome Linux) -->
+  <div class="aurora-orb-a" id="aurora-a"></div>
+  <div class="aurora-orb-b" id="aurora-b"></div>
 
   {hud_html}
 
@@ -309,17 +312,17 @@ def main():
   <section class="clip block-slot" id="scene-s1" data-start="0" data-duration="{d1:.2f}" data-track-index="1" data-layout-allow-overlap>
     <div class="slot-kicker">BLOQUE OFICIAL · x-post</div>
     <div class="slot-title">11:00 PM · Un post viral</div>
-    <div class="mount-xpost"
+    <div class="mount-xpost" id="host-xpost"
          data-composition-id="x-post" data-composition-src="compositions/x-post.html"
          data-start="0" data-duration="{d1:.2f}" data-width="1920" data-height="1080"></div>
-    <div class="mount-notif"
+    <div class="mount-notif" id="host-notif"
          data-composition-id="macos-notification" data-composition-src="compositions/macos-notification.html"
          data-start="1.1" data-duration="{max(1.5, d1 - 1.1):.2f}" data-width="1920" data-height="1080"></div>
   </section>
 
   <!-- ESCENA 2: Bloque oficial `message-thread-reveal` (nativo 1080×1920) -->
   <section class="clip block-slot" id="scene-s2" data-start="{t_s2:.2f}" data-duration="{d2:.2f}" data-track-index="1" data-layout-allow-overlap>
-    <div class="mount-thread"
+    <div class="mount-thread" id="host-thread"
          data-composition-id="message-thread-reveal" data-composition-src="compositions/message-thread-reveal.html"
          data-start="{t_s2:.2f}" data-duration="{d2:.2f}" data-width="1080" data-height="1920"></div>
   </section>
@@ -352,6 +355,8 @@ def main():
   const tl = gsap.timeline({{ paused: true }});
   {shared_js}
 
+  tl.to("#aurora-a", {{ x: -120, y: 110, scale: 1.16, duration: {dur * 0.5:.2f}, ease: "sine.inOut", yoyo: true, repeat: 1 }}, 0);
+  tl.to("#aurora-b", {{ x: 140, y: -95, scale: 1.18, duration: {dur * 0.5:.2f}, ease: "sine.inOut", yoyo: true, repeat: 1 }}, 0);
   // Escena 1
   tl.fromTo("#scene-s1", {{ opacity: 0, scale: 0.94 }}, {{ opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }}, 0.05);
   tl.to("#scene-s1", {{ opacity: 0, y: -32, duration: 0.40, ease: "power2.in" }}, {max(0.5, t_s2 - 0.35):.2f});
