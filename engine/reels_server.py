@@ -170,6 +170,9 @@ def _read_hw_metrics() -> dict:
 _CLI_RE_GOLD_SCRIPT = re.compile(r"render_(\d+)_reel(\d+)_gold\.py")
 _CLI_RE_GOLD_V4 = re.compile(r"render_reel_gold_v4\.py.*--module\s+([0-9]+(?:\.[0-9]+)?).*--slot\s+([0-9]+)")
 _CLI_RE_YT_MOD = re.compile(r"render_youtube\.py.*--module\s+([0-9]+(?:\.[0-9]+)?)")
+_CLI_RE_HF_DEMO = re.compile(r"render_07_reel1_human_demo\.py")
+_CLI_RE_HF_SUITE = re.compile(r"render_07_reel1_showcase_suite\.py")
+_RE_HF_VARIANT = re.compile(r"==> HyperFrames\s+([^\s]+)\.mp4")
 _RE_SAVED_FRAME = re.compile(r"Saved:\s+'.*frame_(\d+)\.png'")
 _RE_FFMPEG_TIME = re.compile(r"time=(\d+):(\d+):(\d+(?:\.\d+)?)")
 _RE_TIMINGS_DUR = re.compile(r"==> Timings\s+\S+\s+\((\d+(?:\.\d+)?)s\)")
@@ -237,6 +240,19 @@ def _find_active_cli_render() -> dict | None:
                 "target": f"{mod_id}_youtube",
                 "mod_id": mod_id,
             }
+        if _CLI_RE_HF_DEMO.search(cmd):
+            return {
+                "kind": "hf_demo",
+                "target": "0.7_reel1_humano",
+                "log_name": "demo_07_humano.log",
+                "hf_index": EXPORT_DIR / "_hf_07_r1_humano" / "hf" / "index.html",
+            }
+        if _CLI_RE_HF_SUITE.search(cmd):
+            return {
+                "kind": "hf_suite",
+                "target": "0.7_reel1_suite",
+                "log_name": "demo_07_suite.log",
+            }
     return None
 
 
@@ -268,40 +284,162 @@ def _find_active_blender_spec() -> tuple[Path | None, Path | None]:
     return None, None
 
 
-def _read_recent_batch_log(max_age_sec: float = 120.0) -> tuple[str, float] | tuple[None, None]:
-    """Lee el final del log batch_*.log más reciente si fue actualizado recientemente."""
+def _read_recent_batch_log(max_age_sec: float = 120.0, preferred_name: str | None = None) -> tuple[str, float] | tuple[None, None]:
+    """Lee hasta 256 KB del final del log preferido o más reciente si fue actualizado recientemente."""
     logs_dir = ROOT / "logs"
     if not logs_dir.exists():
         return None, None
     now = time.time()
-    candidates = []
-    for p in logs_dir.glob("*.log"):
+    path = None
+    mtime = None
+    if preferred_name:
+        cand = logs_dir / preferred_name
         try:
-            st = p.stat()
-            if (now - st.st_mtime) <= max_age_sec:
-                candidates.append((st.st_mtime, p))
+            if cand.exists():
+                st = cand.stat()
+                if (now - st.st_mtime) <= max_age_sec:
+                    path, mtime = cand, st.st_mtime
         except Exception:
-            continue
-    if not candidates:
-        return None, None
-    candidates.sort(key=lambda x: x[0], reverse=True)
-    mtime, path = candidates[0]
+            pass
+    if path is None:
+        candidates = []
+        for p in logs_dir.glob("*.log"):
+            try:
+                st = p.stat()
+                if (now - st.st_mtime) <= max_age_sec:
+                    candidates.append((st.st_mtime, p))
+            except Exception:
+                continue
+        if not candidates:
+            return None, None
+        candidates.sort(key=lambda x: x[0], reverse=True)
+        mtime, path = candidates[0]
     try:
         with path.open("rb") as fh:
             fh.seek(0, os.SEEK_END)
             size = fh.tell()
-            fh.seek(max(0, size - 32768))
+            fh.seek(max(0, size - 262144))
             text = fh.read().decode("utf-8", errors="ignore")
         return text.replace("\r", "\n"), mtime
     except Exception:
         return None, None
 
 
+def _parse_hf_progress_metrics(log_text: str | None, ref_index: Path | None, mux_extra_sec: int = 25) -> tuple[float | None, int | None, int | None, int | None]:
+    """Devuelve (hf_ratio 0..1, done, total, eta_sec) reales desde el último @hf-progress."""
+    if not log_text:
+        return None, None, None, None
+    pms = list(HF_PROGRESS_RE.finditer(log_text))
+    if not pms:
+        return None, None, None, None
+    try:
+        evt = json.loads(pms[-1].group(1))
+    except Exception:
+        return None, None, None, None
+    done = evt.get("done")
+    total = evt.get("total")
+    hf_pct = evt.get("pct")
+    ratio = None
+    if isinstance(done, (int, float)) and isinstance(total, (int, float)) and total > 0:
+        done = int(done)
+        total = int(total)
+        ratio = max(0.0, min(1.0, done / float(total)))
+    elif hf_pct is not None:
+        try:
+            ratio = max(0.0, min(1.0, float(hf_pct) / 100.0))
+        except Exception:
+            ratio = None
+        done = None
+        total = None
+    else:
+        done = None
+        total = None
+
+    eta_sec = None
+    if done and total and total > done and ref_index is not None and ref_index.exists():
+        try:
+            elapsed = max(1.0, time.time() - ref_index.stat().st_mtime)
+            fps_real = max(0.5, done / elapsed)
+            eta_sec = int(max(0, (total - done) / fps_real) + mux_extra_sec)
+        except Exception:
+            pass
+    elif ratio is not None and ratio >= 0.03 and ref_index is not None and ref_index.exists():
+        try:
+            elapsed = max(1.0, time.time() - ref_index.stat().st_mtime)
+            eta_sec = int(max(0, (1.0 - ratio) * (elapsed / ratio)) + mux_extra_sec)
+        except Exception:
+            pass
+    return ratio, done, total, eta_sec
+
+
 def _estimate_cli_progress(info: dict) -> dict:
     """Calcula progreso %, etapa, frames y ETA reales para un render CLI/systemd activo."""
     target = info["target"]
     kind = info["kind"]
-    log_text, _ = _read_recent_batch_log(max_age_sec=120.0)
+    pref_log = info.get("log_name")
+    if kind == "reel_gold" and not pref_log:
+        pref_log = f"reel_{info['digits']}_{info['slot']}.log"
+    log_text, _ = _read_recent_batch_log(max_age_sec=120.0, preferred_name=pref_log)
+
+    if kind in ("hf_demo", "hf_suite"):
+        hf_index: Path | None = info.get("hf_index")
+        if kind == "hf_suite" and log_text:
+            vm = list(_RE_HF_VARIANT.finditer(log_text))
+            if vm:
+                vname = vm[-1].group(1)
+                target = vname
+                for vk in ("v3", "v4", "v5", "v6"):
+                    if f"_{vk}_" in vname:
+                        hf_index = EXPORT_DIR / f"_hf_07_r1_{vk}" / "hf" / "index.html"
+                        break
+        seg = log_text or ""
+        if target and f"==> HyperFrames {target}.mp4" in seg:
+            seg = seg.split(f"==> HyperFrames {target}.mp4")[-1]
+        pct = 3.0
+        stage = "HyperFrames (iniciando)"
+        done_f = None
+        total_f = None
+        eta_sec = None
+        if "==> Empaquetando ->" in seg:
+            tail_m = seg.split("==> Empaquetando ->")[-1]
+            tms = list(_RE_FFMPEG_TIME.finditer(tail_m))
+            expected_dur = 52.0
+            if log_text:
+                m_d = re.search(r"\((\d+(?:\.\d+)?)s\):", log_text)
+                if m_d:
+                    expected_dur = max(10.0, float(m_d.group(1)))
+            if tms:
+                cur_sec = int(tms[-1].group(1)) * 3600 + int(tms[-1].group(2)) * 60 + float(tms[-1].group(3))
+                r = max(0.0, min(1.0, cur_sec / expected_dur))
+                pct = round(95.0 + r * 4.5, 1)
+                done_f = int(round(cur_sec * 60))
+                total_f = int(round(expected_dur * 60))
+                stage = f"Mux final 60fps ({int(r * 100)}%)"
+                eta_sec = int(max(3, (1.0 - r) * 20))
+            else:
+                pct = 95.0
+                stage = "Mux final 60fps"
+                eta_sec = 15
+        else:
+            hf_r, done_f, total_f, eta_sec = _parse_hf_progress_metrics(seg, hf_index, mux_extra_sec=15)
+            if hf_r is not None:
+                pct = round(4.0 + hf_r * 90.0, 1)
+                if done_f is not None and total_f is not None:
+                    stage = f"HyperFrames 60fps ({done_f}/{total_f})"
+                else:
+                    stage = f"HyperFrames 60fps ({int(round(hf_r * 100))}%)"
+        return {
+            "ok": True,
+            "active": True,
+            "target": target,
+            "stage": stage,
+            "pct": pct,
+            "doneFrames": done_f,
+            "totalFrames": total_f,
+            "etaSec": eta_sec,
+            "hw": _read_hw_metrics(),
+            "source": "cli",
+        }
 
     if kind == "reel_gold":
         work_dir: Path = info["work_dir"]
@@ -310,6 +448,7 @@ def _estimate_cli_progress(info: dict) -> dict:
         p1_mp4 = work_dir / "p1.mp4"
         base_mp4 = work_dir / f"base_{info['digits']}_r{info['slot']}.mp4"
         hud_mov = work_dir / "hud_cta.mov"
+        hf_index = work_dir / "hf_overlay" / "index.html"
         manim_dir = work_dir / "manim_media"
 
         total_b_frames = None
@@ -336,7 +475,7 @@ def _estimate_cli_progress(info: dict) -> dict:
         # Detectar etapa más avanzada a partir del filesystem y el log reciente
         if log_text and "==> Componiendo versión final" in log_text and hud_mov.exists():
             stage = "Mux final 60fps"
-            pct = 94.0
+            pct = 95.0
             done_f = None
             total_f = None
             seg = log_text.split("==> Componiendo versión final")[-1]
@@ -344,28 +483,28 @@ def _estimate_cli_progress(info: dict) -> dict:
             if tms and expected_dur:
                 cur_sec = int(tms[-1].group(1)) * 3600 + int(tms[-1].group(2)) * 60 + float(tms[-1].group(3))
                 r = max(0.0, min(1.0, cur_sec / max(1.0, expected_dur)))
-                pct = round(94.0 + r * 5.0, 1)
+                pct = round(95.0 + r * 4.5, 1)
                 done_f = int(round(cur_sec * 60))
                 total_f = int(round(expected_dur * 60))
-                eta_sec = int(max(5, (1.0 - r) * 35))
+                try:
+                    elapsed_m = max(1.0, time.time() - hud_mov.stat().st_mtime)
+                    eta_sec = int(max(2, (1.0 - r) * (elapsed_m / max(0.03, r))))
+                except Exception:
+                    eta_sec = int(max(3, (1.0 - r) * 30))
                 stage = f"Mux final 60fps ({int(r * 100)}%)"
-        elif (work_dir / "hf_overlay" / "index.html").exists() or (log_text and "==> HyperFrames HUD" in log_text):
+        elif hf_index.exists() or (log_text and ("==> HyperFrames HUD" in log_text or "@hf-progress" in log_text)):
             pct = 82.0
             stage = "HUD + CTA 3D"
             done_f = None
             total_f = None
-            eta_sec = 90
-            if log_text and "==> HyperFrames HUD" in log_text:
-                seg = log_text.split("==> HyperFrames HUD")[-1]
-                pms = list(HF_PROGRESS_RE.finditer(seg))
-                if pms:
-                    try:
-                        hf_pct = max(0.0, min(100.0, float(json.loads(pms[-1].group(1)).get("pct", 0))))
-                        pct = round(82.0 + (hf_pct / 100.0) * 12.0, 1)
-                        stage = f"HUD + CTA 3D ({int(round(hf_pct))}%)"
-                        eta_sec = int(max(35, (1.0 - hf_pct / 100.0) * 95 + 35))
-                    except Exception:
-                        pass
+            eta_sec = None
+            hf_r, done_f, total_f, eta_sec = _parse_hf_progress_metrics(log_text, hf_index, mux_extra_sec=25)
+            if hf_r is not None:
+                pct = round(82.0 + hf_r * 13.0, 1)
+                if done_f is not None and total_f is not None:
+                    stage = f"HUD + CTA 3D ({done_f}/{total_f})"
+                else:
+                    stage = f"HUD + CTA 3D ({int(round(hf_r * 100))}%)"
         elif base_mp4.exists() or (log_text and "==> Uniendo Intro 3D + Manim" in log_text):
             pct = 80.5
             stage = "Uniendo 3D + Manim"
