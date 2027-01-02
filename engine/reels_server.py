@@ -13,6 +13,7 @@ import os
 import queue
 import re
 import shutil
+import socket
 import subprocess
 import threading
 import time
@@ -1418,7 +1419,7 @@ def _render_local_repo_html() -> bytes:
           </div>
           <div class="actions">
             <button class="btn ghost preview-btn" type="button" data-src="/api/file/{enc}" data-name="{enc}" data-title="{enc_title}" data-kind="{kind_cls}">▶ Preview</button>
-            <a class="btn primary" href="/api/file/{enc}?download=1">Descargar MP4</a>
+            <a class="btn primary" href="/api/file/{enc}?download=1" download="{enc}">Descargar MP4</a>
             <div class="copy-wrap">
               <button class="btn ghost copy-btn" type="button" data-copy="{enc_cap}">Copy</button>
               <div class="copy-tip">{enc_cap}</div>
@@ -2227,8 +2228,13 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 pass
 
         length = end - start + 1
+        try:
+            self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        except Exception:
+            pass
         self.send_response(status)
-        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Type", "application/octet-stream" if download else ctype)
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(length))
@@ -2238,17 +2244,21 @@ class ReelsHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Disposition", f'attachment; filename="{fpath.name}"')
         self._cors()
         self.end_headers()
+        try:
+            self.wfile.flush()
+        except Exception:
+            return
 
         with fpath.open("rb") as f:
             f.seek(start)
             remaining = length
             while remaining > 0:
-                chunk = f.read(min(65536, remaining))
+                chunk = f.read(min(262144, remaining))
                 if not chunk:
                     break
                 try:
                     self.wfile.write(chunk)
-                except BrokenPipeError:
+                except (BrokenPipeError, ConnectionResetError, TimeoutError, OSError):
                     break
                 remaining -= len(chunk)
 
