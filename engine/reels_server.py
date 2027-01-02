@@ -168,6 +168,7 @@ def _read_hw_metrics() -> dict:
 
 
 _CLI_RE_GOLD_SCRIPT = re.compile(r"render_(\d+)_reel(\d+)_gold\.py")
+_CLI_RE_GOLD_V4 = re.compile(r"render_reel_gold_v4\.py.*--module\s+([0-9]+(?:\.[0-9]+)?).*--slot\s+([0-9]+)")
 _CLI_RE_YT_MOD = re.compile(r"render_youtube\.py.*--module\s+([0-9]+(?:\.[0-9]+)?)")
 _RE_SAVED_FRAME = re.compile(r"Saved:\s+'.*frame_(\d+)\.png'")
 _RE_FFMPEG_TIME = re.compile(r"time=(\d+):(\d+):(\d+(?:\.\d+)?)")
@@ -210,6 +211,17 @@ def _find_active_cli_render() -> dict | None:
         if m_gold:
             digits, slot = m_gold.group(1), m_gold.group(2)
             mod_id = _parse_mod_from_gold_digits(digits)
+            return {
+                "kind": "reel_gold",
+                "target": f"{mod_id}_reel{slot}",
+                "digits": digits,
+                "slot": slot,
+                "work_dir": EXPORT_DIR / f"_gold_{digits}_r{slot}",
+            }
+        m_v4 = _CLI_RE_GOLD_V4.search(cmd)
+        if m_v4:
+            mod_id, slot = m_v4.group(1), m_v4.group(2)
+            digits = mod_id.replace(".", "")
             return {
                 "kind": "reel_gold",
                 "target": f"{mod_id}_reel{slot}",
@@ -263,7 +275,7 @@ def _read_recent_batch_log(max_age_sec: float = 120.0) -> tuple[str, float] | tu
         return None, None
     now = time.time()
     candidates = []
-    for p in logs_dir.glob("batch_*.log"):
+    for p in logs_dir.glob("*.log"):
         try:
             st = p.stat()
             if (now - st.st_mtime) <= max_age_sec:
@@ -2201,12 +2213,9 @@ class ReelsHandler(BaseHTTPRequestHandler):
                 cmd = [PYTHON_BIN, str(gold_script)]
             else:
                 cmd = [
-                    PYTHON_BIN, str(ROOT / "engine" / "render_reel.py"),
-                    "--script", script_rel,
-                    "--engine", engine,
-                    "--fps", str(fps),
-                    "--rate", rate,
-                    "--profile", "gold_standard_v2",
+                    PYTHON_BIN, str(ROOT / "engine" / "render_reel_gold_v4.py"),
+                    "--module", mod_id,
+                    "--slot", slot,
                 ]
             job = _record_job("render", f"{mod_id}_reel{slot}", cmd)
             _enqueue_job(job, cmd)
